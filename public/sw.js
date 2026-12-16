@@ -1,4 +1,4 @@
-const CACHE_NAME = "oratio-cache-v27"
+const CACHE_NAME = "oratio-cache-v28"
 
 /* ============================= */
 /* APP SHELL */
@@ -71,7 +71,12 @@ self.addEventListener("install", (event) => {
 
  )
 
- self.skipWaiting()
+ /*
+ SEM skipWaiting() aqui, de propósito. A versão nova instala e fica em
+ "waiting" até a pessoa tocar em "Atualizar" no <UpdateBanner/>, que manda
+ a mensagem SKIP_WAITING (handler abaixo). Antes, o skipWaiting automático
+ fazia o app recarregar sozinho — mesmo no meio de um formulário.
+ */
 
 })
 
@@ -241,7 +246,10 @@ self.addEventListener("fetch", (event) => {
 
    try {
     const response = await fetch(request)
-    cache.put(request, response.clone())
+
+    /* só guarda resposta boa — um 404/500 de chunk antigo não pode virar cache */
+    if (response.ok) cache.put(request, response.clone())
+
     return response
     } catch {
     const cached = await cache.match(request)
