@@ -23,7 +23,8 @@ Padrão da casa. Sem dependência nova, sem rota nova, sem chave nova de `localS
 - Tocar num dia → fecha a folha e mostra a liturgia daquele dia (o card, as leituras e o santo do
   dia passam a ser os dele).
 - Setas de mês e de ano; "Ir para hoje". Anos de 2000 a 2100.
-- As setas ◀ ▶ do card continuam e **não têm mais limite** de +2 dias.
+- As setas ◀ ▶ do card continuam, sem o limite de +2 dias — travam só nos extremos do calendário
+  (01/01/2000 e 31/12/2100). O `?offset=N` da URL só vale se for inteiro e cair nesse intervalo.
 - O selo do card acompanha o dia ("de hoje" / "de ontem" / "de amanhã" / "do dia").
 - Visitante: igual (leitura, sem identidade).
 - Esc, botão X e toque fora fecham a folha.
@@ -77,6 +78,21 @@ Padrão da casa. Sem dependência nova, sem rota nova, sem chave nova de `localS
 
 - Sem `APP_VERSION`. `CACHE_NAME` sobe **no release** (muda JS), como sempre — não neste commit.
 - Sem chave nova de `localStorage`; `vercel.json` intocado.
+
+## Dívidas registradas (achadas no `/review-pr`, fora deste PR)
+
+- **O link compartilhado de uma leitura leva um offset RELATIVO** (`?leitura=…&offset=-40`,
+  `LiturgyReadingButtons.tsx`): aberto em outro dia, mostra outro dia. Já era assim com ±1; o
+  calendário torna offsets grandes comuns. Correção: o link levar a data (`dia/mes/ano`) e a Home
+  converter em offset. Mexe no formato de um link já distribuído — decidir antes.
+- **O "dia" é o do fuso do aparelho**; "Hoje" (offset 0) quem decide é o backend. Perto da meia-noite
+  ou em outro fuso os dois podem divergir. Mesmo padrão que já existia.
+- **App aberto atravessando a meia-noite**: o offset deixa de apontar pro mesmo dia (`today` é
+  calculado uma vez). Recarregar resolve.
+- **Folha do calendário — a11y**: o foco não volta pro botão que a abriu ao fechar; sem trap de
+  foco; botões de mês/ano com 36px (o ideal é 44px).
+- **`?leitura=` com `?offset=` e cache de hoje**: pode abrir o modal com a leitura de hoje antes de
+  o dia certo carregar (não confirmado rodando o app).
 
 ## Questões em aberto
 

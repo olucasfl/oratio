@@ -1,10 +1,19 @@
-import { render, screen, fireEvent } from "@testing-library/react"
-import { describe, it, expect, vi, beforeEach } from "vitest"
+import { render, screen, fireEvent, waitFor } from "@testing-library/react"
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 
 vi.mock("../LiturgyReadingButtons/LiturgyReadingButtons", () => ({ default: () => <div>reading-buttons</div> }))
 vi.mock("../SaintOfDayCard/SaintOfDayCard", () => ({ default: () => <div>saint-card</div> }))
 
+vi.mock("../../services/liturgiaService", () => ({
+  getLiturgia: vi.fn(),
+  getLiturgiaFull: vi.fn(),
+}))
+
 import LiturgyCard from "./LiturgyCard"
+import { useLiturgy } from "../../hooks/useLiturgy"
+import { getLiturgia } from "../../services/liturgiaService"
+
+const getLiturgiaMock = getLiturgia as unknown as ReturnType<typeof vi.fn>
 
 const baseProps = {
   liturgy: { liturgia: "São Bento, abade", cor: "branco" } as never,
@@ -41,6 +50,16 @@ describe("LiturgyCard", () => {
   it("não trava mais a seta de avançar: qualquer data é possível", () => {
     render(<LiturgyCard {...baseProps} dateOffset={40} />)
     expect(screen.getByRole("button", { name: "Próximo dia" })).toBeEnabled()
+  })
+
+  it("as setas travam no último dia que o calendário oferece (31/12/2100)", () => {
+    const hoje = new Date()
+    const ultimo = Math.round(
+      (Date.UTC(2100, 11, 31) - Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / 86400000
+    )
+    render(<LiturgyCard {...baseProps} dateOffset={ultimo} />)
+    expect(screen.getByRole("button", { name: "Próximo dia" })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "Dia anterior" })).toBeEnabled()
   })
 
   it("o rótulo do dia abre o calendário e escolher uma data muda o dia", () => {
@@ -131,6 +150,91 @@ describe("LiturgyCard", () => {
 
     rerender(<LiturgyCard {...baseProps} liturgy={null} liturgyError="Falha" />)
     expect(screen.getByText("Falha")).toBeInTheDocument()
+  })
+
+})
+
+/*
+Fluxo completo com o hook REAL (só o service é mockado): escolher uma data no
+calendário tem que pedir o dia certo ao backend e mostrar a liturgia dele.
+Nenhum dos testes isolados prova a ligação picker → hook → card.
+*/
+function Home() {
+  const l = useLiturgy()
+  return <LiturgyCard {...l} liturgy={l.liturgy} />
+}
+
+describe("LiturgyCard + useLiturgy + calendário (fluxo completo)", () => {
+
+  beforeEach(() => {
+    localStorage.clear()
+    // sábado, 12/12/2026 — só a data é falsa; os timers do waitFor continuam reais
+    vi.useFakeTimers({ toFake: ["Date"] })
+    vi.setSystemTime(new Date(2026, 11, 12, 12, 0, 0))
+  })
+
+  afterEach(() => vi.useRealTimers())
+
+  it("escolher o dia 25 pede 25/12/2026 ao backend e mostra a liturgia dele", async () => {
+    getLiturgiaMock.mockImplementation(async (dia?: string) =>
+      dia === "25"
+        ? { liturgia: "Natal do Senhor", cor: "branco", leituras: { evangelho: [{ referencia: "Jo 1" }] } }
+        : { liturgia: "Sábado da 3ª Semana do Advento", cor: "roxo" }
+    )
+
+    render(<Home />)
+    expect(await screen.findByText("Sábado da 3ª Semana do Advento")).toBeInTheDocument()
+    expect(getLiturgiaMock).toHaveBeenCalledWith()
+
+    fireEvent.click(screen.getByRole("button", { name: /Escolher o dia da liturgia/ }))
+    fireEvent.click(screen.getByRole("button", { name: "sexta-feira, 25 de dezembro de 2026" }))
+
+    expect(await screen.findByText("Natal do Senhor")).toBeInTheDocument()
+    expect(getLiturgiaMock).toHaveBeenLastCalledWith("25", "12", 2026)
+    expect(screen.getByText("25/12/2026")).toBeInTheDocument()
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+  })
+
+  it("data sem liturgia mostra a mensagem com a data escolhida e permite escolher outro dia", async () => {
+    getLiturgiaMock.mockImplementation(async (dia?: string) => {
+      if (dia === "25") throw { response: { status: 404 } }
+      return { liturgia: "Sábado da 3ª Semana do Advento" }
+    })
+
+    render(<Home />)
+    await screen.findByText("Sábado da 3ª Semana do Advento")
+
+    fireEvent.click(screen.getByRole("button", { name: /Escolher o dia da liturgia/ }))
+    fireEvent.click(screen.getByRole("button", { name: "sexta-feira, 25 de dezembro de 2026" }))
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Não encontramos a liturgia de 25/12/2026.")
+    expect(screen.queryByRole("button", { name: "Tentar de novo" })).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole("button", { name: "Escolher outro dia" }))
+    expect(screen.getByRole("dialog")).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole("button", { name: "Ir para hoje" }))
+    await waitFor(() => expect(screen.getByText("Sábado da 3ª Semana do Advento")).toBeInTheDocument())
+  })
+
+  it("falha de rede: 'Tentar de novo' pede de novo o MESMO dia e mostra o resultado", async () => {
+    getLiturgiaMock.mockImplementation(async (dia?: string) => {
+      if (dia === undefined) return { liturgia: "Sábado da 3ª Semana do Advento" }
+      throw { response: { status: 503 } }
+    })
+
+    render(<Home />)
+    await screen.findByText("Sábado da 3ª Semana do Advento")
+
+    fireEvent.click(screen.getByRole("button", { name: "Próximo dia" }))
+    const retry = await screen.findByRole("button", { name: "Tentar de novo" })
+    expect(getLiturgiaMock).toHaveBeenLastCalledWith("13", "12", 2026)
+
+    getLiturgiaMock.mockResolvedValue({ liturgia: "Domingo da 3ª Semana do Advento" })
+    fireEvent.click(retry)
+
+    expect(await screen.findByText("Domingo da 3ª Semana do Advento")).toBeInTheDocument()
+    expect(getLiturgiaMock).toHaveBeenLastCalledWith("13", "12", 2026)
   })
 
 })

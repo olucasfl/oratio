@@ -79,6 +79,7 @@ import { FraseDiaria } from "../../components/FraseDiaria/FraseDiaria"
 import LiturgyCard from "../../components/LiturgyCard/LiturgyCard"
 
 import { useLiturgy } from "../../hooks/useLiturgy"
+import { isValidOffset } from "../../utils/liturgyDate"
 
 import { usePullToRefresh } from "../../hooks/usePullToRefresh"
 
@@ -174,7 +175,7 @@ export default function Home(){
   const offsetParam = searchParams.get("offset")
   if(offsetParam){
    const parsed = Number(offsetParam)
-   if(!Number.isNaN(parsed)) setDateOffset(parsed)
+   if(isValidOffset(parsed)) setDateOffset(parsed)
   }
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[])

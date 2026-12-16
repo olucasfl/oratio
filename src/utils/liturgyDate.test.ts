@@ -7,6 +7,7 @@ import {
   daysInMonth,
   formatLongDate,
   isWithinSupportedYears,
+  isValidOffset,
 } from "./liturgyDate"
 
 // "hoje" fixo: sábado, 12/12/2026 (ao meio-dia, longe de qualquer virada de dia)
@@ -85,6 +86,38 @@ describe("formatLongDate / limites", () => {
     expect(isWithinSupportedYears(2026)).toBe(true)
     expect(isWithinSupportedYears(1999)).toBe(false)
     expect(isWithinSupportedYears(2101)).toBe(false)
+  })
+
+})
+
+describe("isValidOffset", () => {
+
+  it("aceita inteiros dentro dos anos oferecidos, inclusive negativos", () => {
+    expect(isValidOffset(0)).toBe(true)
+    expect(isValidOffset(-40)).toBe(true)
+    expect(isValidOffset(365)).toBe(true)
+  })
+
+  it("recusa o que viria de um ?offset= digitado à mão", () => {
+    expect(isValidOffset(NaN)).toBe(false)
+    expect(isValidOffset(Infinity)).toBe(false)
+    expect(isValidOffset(1.5)).toBe(false)
+    expect(isValidOffset(1e9)).toBe(false)
+    expect(isValidOffset(-1e9)).toBe(false)
+  })
+
+  it("recusa o primeiro dia depois do último ano e antes do primeiro", () => {
+    const hoje = new Date()
+    const ultimo = Math.round(
+      (Date.UTC(2100, 11, 31) - Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / 86400000
+    )
+    const primeiro = Math.round(
+      (Date.UTC(2000, 0, 1) - Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / 86400000
+    )
+    expect(isValidOffset(ultimo)).toBe(true)
+    expect(isValidOffset(ultimo + 1)).toBe(false)
+    expect(isValidOffset(primeiro)).toBe(true)
+    expect(isValidOffset(primeiro - 1)).toBe(false)
   })
 
 })

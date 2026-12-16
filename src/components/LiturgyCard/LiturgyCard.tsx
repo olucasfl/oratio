@@ -7,6 +7,7 @@ import SaintOfDayCard from "../SaintOfDayCard/SaintOfDayCard"
 import LiturgyDatePicker from "../LiturgyDatePicker/LiturgyDatePicker"
 import type { LiturgyData, LiturgyErrorKind } from "../../hooks/useLiturgy"
 import { getLiturgicalColor, parseCelebration } from "../../utils/liturgicalCelebration"
+import { isValidOffset } from "../../utils/liturgyDate"
 
 import styles from "../../pages/Home/Home.module.css"
 
@@ -83,6 +84,7 @@ export default function LiturgyCard({
      <button
       className={styles.liturgyNavBtn}
       onClick={()=>setDateOffset(o=>o-1)}
+      disabled={!isValidOffset(dateOffset - 1)}
       aria-label="Dia anterior"
      >
       <ChevronLeft size={18}/>
@@ -101,6 +103,7 @@ export default function LiturgyCard({
      <button
       className={styles.liturgyNavBtn}
       onClick={()=>setDateOffset(o=>o+1)}
+      disabled={!isValidOffset(dateOffset + 1)}
       aria-label="Próximo dia"
      >
       <ChevronRight size={18}/>

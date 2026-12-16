@@ -89,3 +89,14 @@ export function formatLongDate(year: number, month: number, day: number){
 export function isWithinSupportedYears(year: number){
  return year >= MIN_YEAR && year <= MAX_YEAR
 }
+
+/*
+Um offset só é aceito se for inteiro e cair num ano que o calendário oferece.
+Protege o `?offset=N` da URL (qualquer um pode digitar) e as setas ◀ ▶, que
+não têm mais o limite de +2: sem isso, `1e9`, `1.5` ou `Infinity` viravam
+"Invalid Date" no rótulo e uma chamada ao backend com NaN/NaN/NaN.
+*/
+export function isValidOffset(offset: number){
+ return Number.isInteger(offset) &&
+  isWithinSupportedYears(ymdFromOffset(offset).year)
+}
