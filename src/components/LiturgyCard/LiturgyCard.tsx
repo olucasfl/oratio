@@ -1,9 +1,11 @@
+import { useState } from "react"
 import type { Dispatch, SetStateAction } from "react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react"
 
 import LiturgyReadingButtons from "../LiturgyReadingButtons/LiturgyReadingButtons"
 import SaintOfDayCard from "../SaintOfDayCard/SaintOfDayCard"
-import type { LiturgyData } from "../../hooks/useLiturgy"
+import LiturgyDatePicker from "../LiturgyDatePicker/LiturgyDatePicker"
+import type { LiturgyData, LiturgyErrorKind } from "../../hooks/useLiturgy"
 import { getLiturgicalColor, parseCelebration } from "../../utils/liturgicalCelebration"
 
 import styles from "../../pages/Home/Home.module.css"
@@ -12,19 +14,34 @@ interface Props {
  liturgy: LiturgyData | null
  loadingLiturgy: boolean
  liturgyError: string | null
+ /* "empty" = não existe liturgia nesse dia · "failed" = vale tentar de novo */
+ liturgyErrorKind?: LiturgyErrorKind | null
  dateOffset: number
  setDateOffset: Dispatch<SetStateAction<number>>
  displayDateLabel: string
+ /* tenta de novo o mesmo dia (botão do erro "failed") */
+ reloadLiturgy?: () => void
 }
 
 export default function LiturgyCard({
  liturgy,
  loadingLiturgy,
  liturgyError,
+ liturgyErrorKind = null,
  dateOffset,
  setDateOffset,
- displayDateLabel
+ displayDateLabel,
+ reloadLiturgy
 }: Props){
+
+ const [pickerOpen,setPickerOpen] = useState(false)
+
+ // "Liturgia de hoje" fixo mentia quando a pessoa estava em outro dia.
+ const badge =
+  dateOffset === 0 ? "Liturgia de hoje" :
+  dateOffset === -1 ? "Liturgia de ontem" :
+  dateOffset === 1 ? "Liturgia de amanhã" :
+  "Liturgia do dia"
 
  const lit = getLiturgicalColor(liturgy?.cor)
 
@@ -58,7 +75,7 @@ export default function LiturgyCard({
    <div className={styles.liturgyHead}>
 
     <span className={styles.sectionBadge}>
-     Liturgia de hoje
+     {badge}
     </span>
 
     <div className={styles.liturgyHeadNav}>
@@ -71,12 +88,19 @@ export default function LiturgyCard({
       <ChevronLeft size={18}/>
      </button>
 
-     <span>{displayDateLabel}</span>
+     <button
+      className={styles.liturgyDateBtn}
+      onClick={()=>setPickerOpen(true)}
+      aria-label={`Escolher o dia da liturgia (mostrando: ${displayDateLabel})`}
+      aria-haspopup="dialog"
+     >
+      <CalendarDays size={14} aria-hidden="true"/>
+      <span>{displayDateLabel}</span>
+     </button>
 
      <button
       className={styles.liturgyNavBtn}
       onClick={()=>setDateOffset(o=>o+1)}
-      disabled={dateOffset >= 2}
       aria-label="Próximo dia"
      >
       <ChevronRight size={18}/>
@@ -125,8 +149,34 @@ export default function LiturgyCard({
      <p className={styles.heroInfo}>Carregando liturgia...</p>
     )}
 
-    {liturgyError && !liturgy && (
-     <p className={styles.heroInfo}>{liturgyError}</p>
+    {liturgyError && !liturgy && !loadingLiturgy && (
+     <div role="alert" className={styles.heroError}>
+
+      <p className={styles.heroInfo}>{liturgyError}</p>
+
+      <div className={styles.heroActions}>
+
+       {liturgyErrorKind === "empty" ? (
+        <button
+         type="button"
+         className={styles.heroActionBtn}
+         onClick={()=>setPickerOpen(true)}
+        >
+         Escolher outro dia
+        </button>
+       ) : reloadLiturgy && (
+        <button
+         type="button"
+         className={styles.heroActionBtn}
+         onClick={reloadLiturgy}
+        >
+         Tentar de novo
+        </button>
+       )}
+
+      </div>
+
+     </div>
     )}
 
     <LiturgyReadingButtons liturgy={liturgy} dateOffset={dateOffset} />
@@ -136,6 +186,13 @@ export default function LiturgyCard({
    {/* SANTO DO DIA (card próprio, abaixo do hero) */}
 
    <SaintOfDayCard liturgy={liturgy} dateOffset={dateOffset}/>
+
+   <LiturgyDatePicker
+    open={pickerOpen}
+    selectedOffset={dateOffset}
+    onSelect={setDateOffset}
+    onClose={()=>setPickerOpen(false)}
+   />
 
   </section>
 

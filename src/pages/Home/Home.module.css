@@ -1458,6 +1458,70 @@ LITURGIA — HERO (cor litúrgica)
  color:var(--oratio-text-dark);
 }
 
+/* o rótulo do dia agora é botão: abre o calendário */
+.liturgyDateBtn{
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ min-width:56px;
+ padding:6px 10px;
+ border-radius:999px;
+ border:1.5px solid var(--oratio-card-border);
+ background:var(--oratio-card-bg);
+ color:var(--oratio-text-dark);
+ font-family:inherit;
+ font-size:13px;
+ font-weight:700;
+ cursor:pointer;
+ -webkit-tap-highlight-color:transparent;
+}
+
+.liturgyDateBtn svg{
+ color:var(--oratio-primary);
+ flex-shrink:0;
+}
+
+.liturgyDateBtn:active{
+ background:var(--oratio-secondary);
+}
+
+.liturgyDateBtn:focus-visible{
+ outline:2px solid var(--oratio-primary);
+ outline-offset:2px;
+}
+
+/* erro/dia sem liturgia dentro do hero colorido */
+.heroError{
+ position:relative;
+ z-index:1;
+}
+
+.heroActions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:10px;
+}
+
+.heroActionBtn{
+ padding:7px 14px;
+ border-radius:999px;
+ border:1.5px solid currentColor;
+ background:transparent;
+ color:inherit;
+ font-family:inherit;
+ font-size:13px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.heroActionBtn:focus-visible{
+ outline:2px solid currentColor;
+ outline-offset:2px;
+}
+
 .liturgyTodayRow{
  padding:0 4px;
  margin-top:-4px;

@@ -15,7 +15,10 @@ const baseProps = {
   displayDateLabel: "Hoje",
 }
 
-beforeEach(() => vi.clearAllMocks())
+beforeEach(() => {
+  vi.clearAllMocks()
+  window.scrollTo = vi.fn() // useLockBodyScroll do calendário
+})
 
 describe("LiturgyCard", () => {
 
@@ -35,9 +38,82 @@ describe("LiturgyCard", () => {
     expect(setDateOffset).toHaveBeenCalledTimes(2)
   })
 
-  it("disables the forward arrow at the +2 day limit", () => {
-    render(<LiturgyCard {...baseProps} dateOffset={2} />)
-    expect(screen.getByRole("button", { name: "Próximo dia" })).toBeDisabled()
+  it("não trava mais a seta de avançar: qualquer data é possível", () => {
+    render(<LiturgyCard {...baseProps} dateOffset={40} />)
+    expect(screen.getByRole("button", { name: "Próximo dia" })).toBeEnabled()
+  })
+
+  it("o rótulo do dia abre o calendário e escolher uma data muda o dia", () => {
+    const setDateOffset = vi.fn()
+    render(<LiturgyCard {...baseProps} setDateOffset={setDateOffset} />)
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole("button", { name: /Escolher o dia da liturgia/ }))
+    expect(screen.getByRole("dialog", { name: "Escolher o dia da liturgia" })).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole("button", { name: "Ir para hoje" }))
+    expect(setDateOffset).toHaveBeenCalledWith(0)
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+  })
+
+  it("o selo acompanha o dia mostrado em vez de dizer sempre 'de hoje'", () => {
+    const { rerender } = render(<LiturgyCard {...baseProps} />)
+    expect(screen.getByText("Liturgia de hoje")).toBeInTheDocument()
+    rerender(<LiturgyCard {...baseProps} dateOffset={-1} />)
+    expect(screen.getByText("Liturgia de ontem")).toBeInTheDocument()
+    rerender(<LiturgyCard {...baseProps} dateOffset={9} />)
+    expect(screen.getByText("Liturgia do dia")).toBeInTheDocument()
+  })
+
+  it("dia sem liturgia: explica, oferece escolher outro dia e o atalho de voltar para hoje continua à mão", () => {
+    const setDateOffset = vi.fn()
+    render(
+      <LiturgyCard
+        {...baseProps}
+        liturgy={null}
+        liturgyError="Não encontramos a liturgia de 12/12/2030."
+        liturgyErrorKind="empty"
+        dateOffset={1500}
+        setDateOffset={setDateOffset}
+      />
+    )
+    expect(screen.getByRole("alert")).toHaveTextContent("Não encontramos a liturgia de 12/12/2030.")
+    expect(screen.queryByRole("button", { name: "Tentar de novo" })).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole("button", { name: "Voltar para hoje" }))
+    expect(setDateOffset).toHaveBeenCalledWith(0)
+
+    fireEvent.click(screen.getByRole("button", { name: "Escolher outro dia" }))
+    expect(screen.getByRole("dialog")).toBeInTheDocument()
+  })
+
+  it("falha de rede: oferece 'Tentar de novo' e ele recarrega o mesmo dia", () => {
+    const reloadLiturgy = vi.fn()
+    render(
+      <LiturgyCard
+        {...baseProps}
+        liturgy={null}
+        liturgyError="Não foi possível carregar a liturgia agora."
+        liturgyErrorKind="failed"
+        reloadLiturgy={reloadLiturgy}
+      />
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Tentar de novo" }))
+    expect(reloadLiturgy).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole("button", { name: "Escolher outro dia" })).not.toBeInTheDocument()
+  })
+
+  it("não mostra o erro enquanto ainda está carregando", () => {
+    render(
+      <LiturgyCard
+        {...baseProps}
+        liturgy={null}
+        loadingLiturgy
+        liturgyError="Falha"
+        liturgyErrorKind="failed"
+      />
+    )
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument()
   })
 
   it("offers a 'back to today' shortcut when viewing another day", () => {

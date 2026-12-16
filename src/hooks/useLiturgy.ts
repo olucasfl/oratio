@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { getLiturgia } from "../services/liturgiaService"
 
 export type LiturgyReading = {
@@ -25,6 +25,51 @@ export type LiturgyData = {
 const LITURGY_CACHE_KEY =
 "last_liturgy"
 
+/*
+Por que não há liturgia pra mostrar:
+- "empty":  o backend respondeu, mas não existe liturgia desse dia
+            (404/400/422, ou 200 sem celebração nem leituras).
+- "failed": não deu pra saber — sem internet, timeout, 5xx. Vale tentar de novo.
+*/
+export type LiturgyErrorKind = "empty" | "failed"
+
+function hasReadings(data: LiturgyData){
+
+ const l = data.leituras
+
+ if(!l) return false
+
+ return Object.values(l).some(
+  (group)=>Array.isArray(group) && group.length > 0
+ )
+
+}
+
+export function isEmptyLiturgy(data: unknown){
+
+ if(!data || typeof data !== "object") return true
+
+ const d = data as LiturgyData
+
+ return !d.liturgia && !hasReadings(d)
+
+}
+
+function httpStatus(err: unknown){
+
+ return (err as { response?: { status?: number } } | null)
+  ?.response?.status
+
+}
+
+function isNotFound(err: unknown){
+
+ const status = httpStatus(err)
+
+ return status === 404 || status === 400 || status === 422
+
+}
+
 export function useLiturgy(initialOffset = 0){
 
  const today = useMemo(
@@ -42,6 +87,16 @@ export function useLiturgy(initialOffset = 0){
 
  const [dateOffset,setDateOffset] =
   useState(initialOffset)
+
+ const [liturgyErrorKind,setLiturgyErrorKind] =
+  useState<LiturgyErrorKind | null>(null)
+
+ /*
+ Só a ÚLTIMA requisição pode escrever no estado. Sem isso, trocar de dia
+ rápido (ou escolher uma data no calendário enquanto a anterior ainda
+ carrega) deixava a resposta lenta do dia antigo sobrescrever a do novo.
+ */
+ const requestId = useRef(0)
 
  const displayDateStr = useMemo(()=>{
   const d = new Date()
@@ -63,7 +118,7 @@ export function useLiturgy(initialOffset = 0){
    LITURGY_CACHE_KEY
   )
 
-  if(!saved) return
+  if(!saved) return false
 
   try{
 
@@ -73,6 +128,8 @@ export function useLiturgy(initialOffset = 0){
    if(parsed?.date === today){
 
     setLiturgy(parsed.data)
+
+    return true
 
    }
 
@@ -84,13 +141,19 @@ export function useLiturgy(initialOffset = 0){
 
   }
 
+  return false
+
  }
 
  async function loadLiturgy(){
 
+  const myRequest = ++requestId.current
+
   setLoadingLiturgy(true)
 
   setLiturgyError(null)
+
+  setLiturgyErrorKind(null)
 
   const d = new Date()
   d.setDate(d.getDate() + dateOffset)
@@ -99,11 +162,29 @@ export function useLiturgy(initialOffset = 0){
   const mes = String(d.getMonth()+1).padStart(2,"0")
   const ano = d.getFullYear()
 
+  const dateStr = d.toLocaleDateString("pt-BR")
+
   try{
 
    const data = dateOffset === 0
     ? await getLiturgia()
     : await getLiturgia(dia, mes, ano)
+
+   if(myRequest !== requestId.current) return
+
+   if(isEmptyLiturgy(data)){
+
+    setLiturgy(null)
+
+    setLiturgyErrorKind("empty")
+
+    setLiturgyError(
+     `Não encontramos a liturgia de ${dateStr}.`
+    )
+
+    return
+
+   }
 
    setLiturgy(data)
 
@@ -114,15 +195,37 @@ export function useLiturgy(initialOffset = 0){
     )
    }
 
-  }catch{
+  }catch(err){
 
-   setLiturgyError(
-    "Não foi possível carregar a liturgia agora."
-   )
+   if(myRequest !== requestId.current) return
+
+   if(isNotFound(err)){
+
+    setLiturgy(null)
+
+    setLiturgyErrorKind("empty")
+
+    setLiturgyError(
+     `Não encontramos a liturgia de ${dateStr}.`
+    )
+
+   }else{
+
+    setLiturgyErrorKind("failed")
+
+    setLiturgyError(
+     navigator.onLine === false
+      ? "Você está sem internet. Conecte-se e tente de novo."
+      : "Não foi possível carregar a liturgia agora."
+    )
+
+   }
 
   }finally{
 
-   setLoadingLiturgy(false)
+   if(myRequest === requestId.current){
+    setLoadingLiturgy(false)
+   }
 
   }
 
@@ -130,9 +233,12 @@ export function useLiturgy(initialOffset = 0){
 
  useEffect(()=>{
 
-  if(dateOffset === 0){
-   loadLiturgyFromCache()
-  }else{
+  /*
+  Sem cache de hoje (ou em qualquer outro dia), limpa a liturgia anterior:
+  voltando de "amanhã" pra "hoje" com a rede falhando, a de amanhã ficava
+  na tela sob o rótulo "Hoje" e o erro nem aparecia.
+  */
+  if(dateOffset !== 0 || !loadLiturgyFromCache()){
    setLiturgy(null)
   }
 
@@ -144,9 +250,11 @@ export function useLiturgy(initialOffset = 0){
   liturgy,
   loadingLiturgy,
   liturgyError,
+  liturgyErrorKind,
   dateOffset,
   setDateOffset,
   displayDateLabel,
+  displayDateStr,
   reloadLiturgy: loadLiturgy
  }
 

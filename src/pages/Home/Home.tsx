@@ -161,6 +161,7 @@ export default function Home(){
   liturgy,
   loadingLiturgy,
   liturgyError,
+  liturgyErrorKind,
   dateOffset,
   setDateOffset,
   displayDateLabel,
@@ -471,6 +472,8 @@ export default function Home(){
     liturgy={liturgy}
     loadingLiturgy={loadingLiturgy}
     liturgyError={liturgyError}
+    liturgyErrorKind={liturgyErrorKind}
+    reloadLiturgy={reloadLiturgy}
     dateOffset={dateOffset}
     setDateOffset={setDateOffset}
     displayDateLabel={displayDateLabel}
