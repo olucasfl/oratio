@@ -150,4 +150,75 @@ describe("RosaryPage", () => {
     expect(await screen.findByText(/Não foi possível/)).toBeInTheDocument()
   })
 
+  describe("contas de uma oração repetida (Ave Maria 1/10…)", () => {
+
+    const AVES = [
+      { type: "mystery", title: "Primeiro Mistério", text: "A Anunciação" },
+      ...Array.from({ length: 10 }, (_, i) => ({
+        type: "prayer", title: `Ave Maria ${i + 1}/10`, text: `Ave Maria número ${i + 1}`,
+      })),
+      { type: "prayer", title: "Salve Rainha", text: "Salve, Rainha" },
+    ]
+
+    beforeEach(() => { m.get.mockResolvedValue(AVES) })
+
+    async function goToFirstAve() {
+      renderPage()
+      await screen.findByText("Primeiro Mistério")
+      fireEvent.click(screen.getByRole("button", { name: /Próximo/ }))
+      await screen.findByText("Ave Maria número 1")
+    }
+
+    it("pula direto para a conta tocada, sem apertar Próximo uma por uma", async () => {
+      await goToFirstAve()
+
+      fireEvent.click(screen.getByRole("button", { name: "Ave Maria 10 de 10" }))
+
+      expect(await screen.findByText("Ave Maria número 10")).toBeInTheDocument()
+      expect(screen.getByText("11 / 12")).toBeInTheDocument()
+    })
+
+    it("pula para uma conta do meio e também volta para uma anterior", async () => {
+      await goToFirstAve()
+
+      fireEvent.click(screen.getByRole("button", { name: "Ave Maria 5 de 10" }))
+      expect(await screen.findByText("Ave Maria número 5")).toBeInTheDocument()
+
+      fireEvent.click(screen.getByRole("button", { name: "Ave Maria 2 de 10" }))
+      expect(await screen.findByText("Ave Maria número 2")).toBeInTheDocument()
+    })
+
+    it("marca a conta atual com aria-current e preenche as anteriores", async () => {
+      await goToFirstAve()
+      fireEvent.click(screen.getByRole("button", { name: "Ave Maria 7 de 10" }))
+      await screen.findByText("Ave Maria número 7")
+
+      expect(screen.getByRole("button", { name: "Ave Maria 7 de 10" }))
+        .toHaveAttribute("aria-current", "step")
+      expect(screen.getByRole("button", { name: "Ave Maria 6 de 10" }))
+        .not.toHaveAttribute("aria-current")
+    })
+
+    it("grava o passo novo na sessão quando a pessoa está logada", async () => {
+      await goToFirstAve()
+      m.update.mockClear()
+
+      fireEvent.click(screen.getByRole("button", { name: "Ave Maria 10 de 10" }))
+      await screen.findByText("Ave Maria número 10")
+
+      await waitFor(() => expect(m.update).toHaveBeenCalledWith("gozosos", 10, expect.any(Number)))
+    })
+
+    it("visitante também pula, mas nada é gravado", async () => {
+      m.loggedIn.mockReturnValue(false)
+      await goToFirstAve()
+
+      fireEvent.click(screen.getByRole("button", { name: "Ave Maria 4 de 10" }))
+
+      expect(await screen.findByText("Ave Maria número 4")).toBeInTheDocument()
+      expect(m.update).not.toHaveBeenCalled()
+    })
+
+  })
+
 })

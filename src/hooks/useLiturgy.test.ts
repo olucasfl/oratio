@@ -115,4 +115,102 @@ describe("useLiturgy", () => {
     expect(result.current.displayDateLabel).not.toMatch(/^(Hoje|Ontem|Amanhã)$/)
   })
 
+  describe("dia sem liturgia e falhas", () => {
+
+    it("trata 404 como 'não existe liturgia nesse dia' (empty), com a data na mensagem", async () => {
+      mockedGetLiturgia.mockRejectedValue({ response: { status: 404 } })
+
+      const { result } = renderHook(() => useLiturgy(5))
+
+      await waitFor(() => expect(result.current.loadingLiturgy).toBe(false))
+
+      expect(result.current.liturgyErrorKind).toBe("empty")
+      expect(result.current.liturgyError).toBe(
+        `Não encontramos a liturgia de ${result.current.displayDateLabel}.`
+      )
+      expect(result.current.liturgy).toBeNull()
+    })
+
+    it("trata resposta 200 vazia ({}) como dia sem liturgia, e não guarda no cache", async () => {
+      mockedGetLiturgia.mockResolvedValue({})
+
+      const { result } = renderHook(() => useLiturgy())
+
+      await waitFor(() => expect(result.current.loadingLiturgy).toBe(false))
+
+      expect(result.current.liturgyErrorKind).toBe("empty")
+      expect(result.current.liturgy).toBeNull()
+      expect(localStorage.getItem(CACHE_KEY)).toBeNull()
+    })
+
+    it("aceita dia só com leituras (sem nome da celebração) como válido", async () => {
+      mockedGetLiturgia.mockResolvedValue({
+        leituras: { evangelho: [{ referencia: "Jo 1,1" }] },
+      })
+
+      const { result } = renderHook(() => useLiturgy())
+
+      await waitFor(() => expect(result.current.loadingLiturgy).toBe(false))
+
+      expect(result.current.liturgyErrorKind).toBeNull()
+      expect(result.current.liturgy).not.toBeNull()
+    })
+
+    it("trata erro de rede e 500 como 'failed' (vale tentar de novo), não como dia vazio", async () => {
+      mockedGetLiturgia.mockRejectedValueOnce({ response: { status: 500 } })
+
+      const { result } = renderHook(() => useLiturgy())
+      await waitFor(() => expect(result.current.loadingLiturgy).toBe(false))
+      expect(result.current.liturgyErrorKind).toBe("failed")
+
+      mockedGetLiturgia.mockResolvedValueOnce({ liturgia: "ok" })
+      await act(async () => { await result.current.reloadLiturgy() })
+
+      expect(result.current.liturgyErrorKind).toBeNull()
+      expect(result.current.liturgyError).toBeNull()
+      expect(result.current.liturgy).toEqual({ liturgia: "ok" })
+    })
+
+    it("avisa que está sem internet quando o navegador está offline", async () => {
+      const spy = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false)
+      mockedGetLiturgia.mockRejectedValue(new Error("Network Error"))
+
+      const { result } = renderHook(() => useLiturgy())
+      await waitFor(() => expect(result.current.loadingLiturgy).toBe(false))
+
+      expect(result.current.liturgyErrorKind).toBe("failed")
+      expect(result.current.liturgyError).toMatch(/sem internet/)
+      spy.mockRestore()
+    })
+
+    it("a resposta lenta do dia antigo não sobrescreve a do dia escolhido depois", async () => {
+      let resolveSlow!: (v: unknown) => void
+      mockedGetLiturgia.mockReturnValueOnce(new Promise((r) => { resolveSlow = r }))
+      mockedGetLiturgia.mockResolvedValueOnce({ liturgia: "dia novo" })
+
+      const { result } = renderHook(() => useLiturgy(1))
+
+      act(() => result.current.setDateOffset(30))
+      await waitFor(() => expect(result.current.liturgy).toEqual({ liturgia: "dia novo" }))
+
+      await act(async () => { resolveSlow({ liturgia: "dia velho" }) })
+
+      expect(result.current.liturgy).toEqual({ liturgia: "dia novo" })
+    })
+
+    it("voltando pra hoje sem cache e com a rede falhando, não deixa a liturgia de amanhã na tela", async () => {
+      mockedGetLiturgia.mockResolvedValueOnce({ liturgia: "amanhã" })
+
+      const { result } = renderHook(() => useLiturgy(1))
+      await waitFor(() => expect(result.current.liturgy).toEqual({ liturgia: "amanhã" }))
+
+      mockedGetLiturgia.mockRejectedValueOnce(new Error("rede"))
+      act(() => result.current.setDateOffset(0))
+
+      await waitFor(() => expect(result.current.liturgyErrorKind).toBe("failed"))
+      expect(result.current.liturgy).toBeNull()
+    })
+
+  })
+
 })

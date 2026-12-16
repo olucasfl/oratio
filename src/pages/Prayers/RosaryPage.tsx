@@ -546,7 +546,9 @@ export default function RosaryPage(){
 
     return {
       total,
-      index
+      index,
+      start,
+      baseTitle
     }
 
   }
@@ -581,6 +583,36 @@ export default function RosaryPage(){
       return newStep
 
     })
+
+  }
+
+  /*
+  Pula direto para um passo (toque numa conta do terço). Quem já rezou as
+  10 Ave-Marias toca na 10ª e não precisa apertar "Próximo" nove vezes.
+  Fora do updater do setCurrent de propósito: o sync de progresso lê
+  currentRef, então o ref tem que estar certo antes de chamar syncProgress.
+  */
+  function goTo(step:number){
+
+    if(
+      step < 0 ||
+      step > steps.length - 1 ||
+      step === currentRef.current
+    ){
+      return
+    }
+
+    setDirection(
+      step > currentRef.current
+      ? "next"
+      : "prev"
+    )
+
+    currentRef.current = step
+
+    setCurrent(step)
+
+    syncProgress()
 
   }
 
@@ -944,20 +976,27 @@ export default function RosaryPage(){
               const active =
                 i < group.index
 
+              const isCurrent =
+                i === group.index - 1
+
               return(
 
-                <span
+                <button
+                  type="button"
                   key={i}
                   className={
                     active
                     ? styles.beadActive
                     : styles.bead
                   }
+                  onClick={()=>goTo(group.start + i)}
+                  aria-label={`${group.baseTitle} ${i + 1} de ${group.total}`}
+                  aria-current={isCurrent ? "step" : undefined}
                 >
 
                   {i + 1}
 
-                </span>
+                </button>
 
               )
 

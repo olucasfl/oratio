@@ -18,10 +18,12 @@ vi.mock("../../services/consecrationService", () => ({
 }))
 vi.mock("../../services/profileService", () => ({ getProfile: vi.fn() }))
 vi.mock("../../services/homeService", () => ({ getHomeFeed: vi.fn() }))
+const { setDateOffsetMock } = vi.hoisted(() => ({ setDateOffsetMock: vi.fn() }))
+
 vi.mock("../../hooks/useLiturgy", () => ({
   useLiturgy: () => ({
     liturgy: null, loadingLiturgy: false, liturgyError: null,
-    dateOffset: 0, setDateOffset: vi.fn(), displayDateLabel: "Hoje", reloadLiturgy: vi.fn(),
+    dateOffset: 0, setDateOffset: setDateOffsetMock, displayDateLabel: "Hoje", reloadLiturgy: vi.fn(),
   }),
 }))
 
@@ -56,8 +58,8 @@ const getProgressMock = getProgress as unknown as ReturnType<typeof vi.fn>
 const getProfileMock = getProfile as unknown as ReturnType<typeof vi.fn>
 const getHomeFeedMock = getHomeFeed as unknown as ReturnType<typeof vi.fn>
 
-function renderHome() {
-  return render(<MemoryRouter><Home /></MemoryRouter>)
+function renderHome(path = "/") {
+  return render(<MemoryRouter initialEntries={[path]}><Home /></MemoryRouter>)
 }
 
 beforeEach(() => {
@@ -69,6 +71,19 @@ beforeEach(() => {
 })
 
 describe("Home", () => {
+
+  it("abre no dia do link compartilhado (?offset=N) quando N é um dia válido", () => {
+    renderHome("/?offset=-40")
+    expect(setDateOffsetMock).toHaveBeenCalledWith(-40)
+  })
+
+  it.each(["abc", "1.5", "1e9", "Infinity", "-99999999"])(
+    "ignora ?offset=%s em vez de quebrar o rótulo e pedir NaN ao backend",
+    (valor) => {
+      renderHome(`/?offset=${valor}`)
+      expect(setDateOffsetMock).not.toHaveBeenCalled()
+    }
+  )
 
   it("greets a guest with the welcome modal and shortcut gate", () => {
     isLoggedInMock.mockReturnValue(false)

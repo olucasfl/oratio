@@ -253,6 +253,32 @@ ROSARY BEADS
 
  transition:.25s ease;
 
+ /* agora é <button>: zera o visual nativo */
+ border:0;
+ padding:0;
+ font-family:inherit;
+ cursor:pointer;
+ position:relative;
+ -webkit-tap-highlight-color:transparent;
+
+}
+
+/* Área de toque maior que a conta (28px), sem invadir a vizinha (gap de 8px). */
+.bead::after,
+.beadActive::after{
+
+ content:"";
+ position:absolute;
+ inset:-4px;
+
+}
+
+.bead:focus-visible,
+.beadActive:focus-visible{
+
+ outline:2px solid #b0181a;
+ outline-offset:3px;
+
 }
 
 .bead{
