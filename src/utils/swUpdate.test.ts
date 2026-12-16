@@ -39,6 +39,7 @@ function fakeRegistration(opts: { waiting?: boolean; active?: boolean } = {}) {
 let swContainer: {
   register: ReturnType<typeof vi.fn>
   addEventListener: ReturnType<typeof vi.fn>
+  controller?: unknown
 }
 
 const flush = () => new Promise((r) => setTimeout(r, 0))
@@ -181,7 +182,8 @@ describe("applyUpdate", () => {
     expect(reg.waiting!.postMessage).toHaveBeenCalledWith({ type: "SKIP_WAITING" })
     expect(reload).not.toHaveBeenCalled()
 
-    const [type, handler] = swContainer.addEventListener.mock.calls[0]
+    // o último listener é o do applyUpdate (o primeiro é o global de outras abas)
+    const [type, handler] = swContainer.addEventListener.mock.calls.at(-1)!
     expect(type).toBe("controllerchange")
     handler()
     expect(reload).toHaveBeenCalledTimes(1)
@@ -215,6 +217,40 @@ describe("applyUpdate", () => {
     applyUpdate()
 
     expect(reg.waiting!.postMessage).toHaveBeenCalledTimes(1)
+  })
+
+})
+
+describe("outra aba aplicou a atualização", () => {
+
+  it("avisa esta aba quando o worker é trocado por outra aba", async () => {
+    swContainer.controller = {}
+    swContainer.register.mockResolvedValue(fakeRegistration())
+    const fn = vi.fn()
+    onUpdateReady(fn)
+    watchForUpdates()
+    await flush()
+    expect(fn).toHaveBeenLastCalledWith(false)
+
+    const [type, handler] = swContainer.addEventListener.mock.calls[0]
+    expect(type).toBe("controllerchange")
+    handler()
+
+    expect(fn).toHaveBeenLastCalledWith(true)
+  })
+
+  it("não avisa no controllerchange da primeira instalação (sem controller antes)", async () => {
+    swContainer.controller = null
+    swContainer.register.mockResolvedValue(fakeRegistration())
+    const fn = vi.fn()
+    onUpdateReady(fn)
+    watchForUpdates()
+    await flush()
+
+    const [, handler] = swContainer.addEventListener.mock.calls[0]
+    handler()
+
+    expect(fn).toHaveBeenLastCalledWith(false)
   })
 
 })

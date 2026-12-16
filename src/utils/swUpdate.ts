@@ -21,9 +21,13 @@ type Listener = (ready: boolean) => void
 let registration: ServiceWorkerRegistration | null = null
 let listener: Listener | null = null
 let applying = false
+/* Outra aba aplicou a atualização: esta continua com o JS antigo sob o SW novo. */
+let replacedElsewhere = false
 
 /* Há versão nova instalada, esperando pra entrar? */
 function isUpdateReady(reg: ServiceWorkerRegistration): boolean {
+  if (replacedElsewhere) return true
+
   /*
   `reg.active` junto de `reg.waiting` distingue "versão nova esperando" de
   "primeira instalação": numa instalação limpa não há worker ativo, o novo
@@ -84,6 +88,22 @@ export function applyUpdate(): void {
 
 function start() {
   /*
+  Várias abas abertas: o SKIP_WAITING de uma aba troca o worker de TODAS. As
+  outras ficam com o JS antigo sob o SW novo (o cache velho já foi apagado), e
+  um chunk lazy de hash antigo daria 404. Aqui elas passam a mostrar o mesmo
+  banner — o botão recarrega direto — sem recarregar à força no meio do uso.
+  Só vale se já havia worker controlando: na primeira instalação o `claim()`
+  também dispara `controllerchange` e não há nada pra atualizar.
+  */
+  const hadController = Boolean(navigator.serviceWorker.controller)
+
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || applying) return
+    replacedElsewhere = true
+    notify()
+  })
+
+  /*
   `updateViaCache: "none"`: o navegador NÃO pode servir o /sw.js do cache HTTP
   ao procurar versão nova. Sem isso, um Cache-Control generoso na hospedagem
   faz o `update()` reler a cópia velha e concluir que nada mudou.
@@ -139,4 +159,5 @@ export function __resetForTests(): void {
   registration = null
   listener = null
   applying = false
+  replacedElsewhere = false
 }
