@@ -9,6 +9,7 @@ import App from "./App";
 import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 import { applyStoredFontScale } from "./utils/fontScale";
 import "./utils/installPrompt";
+import { watchForUpdates } from "./utils/swUpdate";
 
 /* ============================= */
 /* TAMANHO DE FONTE (antes do 1º paint, evita flash) */
@@ -34,74 +35,8 @@ createRoot(document.getElementById("root")!).render(
 /* PWA SERVICE WORKER */
 /* ============================= */
 
-if ("serviceWorker" in navigator) {
-
-  window.addEventListener("load", async () => {
-
-    try {
-
-      const registration = await navigator.serviceWorker.register("/sw.js");
-
-      console.log("Service Worker registrado:", registration);
-
-      /* ============================= */
-      /* DETECTAR ATUALIZAÇÃO DO APP */
-      /* ============================= */
-
-      registration.onupdatefound = () => {
-
-        const newWorker = registration.installing;
-
-        if (!newWorker) return;
-
-        newWorker.onstatechange = () => {
-
-          if (newWorker.state === "installed") {
-
-            if (navigator.serviceWorker.controller) {
-
-              console.log("Nova versão do Oratio disponível");
-
-              const shouldUpdate = confirm(
-                "Uma nova versão do Oratio está disponível. Deseja atualizar?"
-              );
-
-              if (shouldUpdate) {
-
-                newWorker.postMessage({ type: "SKIP_WAITING" });
-
-              }
-
-            } else {
-
-              console.log("Oratio pronto para uso offline");
-
-            }
-
-          }
-
-        };
-
-      };
-
-      /* ============================= */
-      /* ATUALIZAR APP AUTOMATICAMENTE */
-      /* ============================= */
-
-      navigator.serviceWorker.addEventListener("controllerchange", () => {
-
-        console.log("Atualizando aplicação...");
-
-        window.location.reload();
-
-      });
-
-    } catch (error) {
-
-      console.error("Erro ao registrar Service Worker:", error);
-
-    }
-
-  });
-
-}
+/*
+Registro + vigia de versão nova em utils/swUpdate.ts. A atualização NÃO é mais
+automática: o <UpdateBanner/> (no App) avisa e a pessoa decide quando recarregar.
+*/
+watchForUpdates();
