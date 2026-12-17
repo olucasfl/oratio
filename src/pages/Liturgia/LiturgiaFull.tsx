@@ -1,11 +1,22 @@
 import { useEffect, useState } from "react"
-import type { ReactNode } from "react"
+import type { ReactNode, CSSProperties } from "react"
 import { useNavigate } from "react-router-dom"
 import styles from "./LiturgiaFull.module.css"
 import { ChevronLeft, ChevronRight, Calendar, RotateCcw } from "lucide-react"
 import { getLiturgiaFull } from "../../services/liturgiaService"
 import { useOffline } from "../../hooks/useOffline"
 import { usePullToRefresh } from "../../hooks/usePullToRefresh"
+import { getFerialColor } from "../../utils/liturgicalCelebration"
+
+/* cor do dia → degradê do herói (igual ao canvas: o folheto veste a cor litúrgica) */
+const HERO: Record<string,{ hero:string, deep:string, soft:string }> = {
+  roxo:     { hero:"#6a4c93", deep:"#35204f", soft:"#efe8f5" },
+  verde:    { hero:"#2f6b4b", deep:"#12301f", soft:"#e6f1ea" },
+  branco:   { hero:"#a47c22", deep:"#5a3f0c", soft:"#f6ecd2" },
+  dourado:  { hero:"#a47c22", deep:"#5a3f0c", soft:"#f6ecd2" },
+  vermelho: { hero:"#9a2846", deep:"#4a0f20", soft:"#fbe9ee" },
+  rosa:     { hero:"#b25f81", deep:"#6b2a45", soft:"#fbeef3" },
+}
 
 function cacheKey(date:Date){
 
@@ -139,9 +150,15 @@ export default function LiturgiaFull(){
     </div>
   )
 
+  const corNome = (missa.cor || getFerialColor(dataSelecionada) || "verde").toString().trim().toLowerCase()
+  const tema = HERO[corNome] || HERO.verde
+
   return(
     <>
-    <div className={`${styles.container} page-enter`}>
+    <div
+      className={`${styles.container} page-enter`}
+      style={{ "--hero":tema.hero, "--heroDeep":tema.deep, "--heroSoft":tema.soft } as CSSProperties}
+    >
 
       {/* BOTÃO VOLTAR */}
       <button className={styles.backButton} onClick={()=>navigate("/oratio/home")}>
@@ -155,37 +172,41 @@ export default function LiturgiaFull(){
         </div>
       )}
 
-      {/* HEADER */}
+      {/* CAPA — nome da celebração, data e cor do dia */}
       <div className={styles.header}>
 
-        <button
-          className={styles.navButton}
-          onClick={()=>changeDay(-1)}
-        >
-          <ChevronLeft size={22} />
-        </button>
+        <div className={styles.coverNav}>
+          <button
+            className={styles.navButton}
+            onClick={()=>changeDay(-1)}
+            aria-label="Dia anterior"
+          >
+            <ChevronLeft size={20} />
+          </button>
 
-        <div className={styles.headerCenter}>
+          <span className={styles.datePill}>
+            <Calendar size={16} />
+            {missa.data}
+          </span>
 
-          <h2>{missa.liturgia}</h2>
-
-          <div className={styles.headerInfo}>
-            <Calendar size={14} />
-            <span>{missa.data}</span>
-
-            <span className={`${styles.badge} ${missa.tipo === "domingo" ? styles.badgeDomingo : styles.badgeFerial}`}>
-              {missa.tipo === "domingo" ? "Dominical" : "Ferial"}
-            </span>
-          </div>
-
+          <button
+            className={styles.navButton}
+            onClick={()=>changeDay(1)}
+            aria-label="Próximo dia"
+          >
+            <ChevronRight size={20} />
+          </button>
         </div>
 
-        <button
-          className={styles.navButton}
-          onClick={()=>changeDay(1)}
-        >
-          <ChevronRight size={22} />
-        </button>
+        <div className={styles.eyebrow}>
+          Folheto da Missa · <span>{missa.tipo === "domingo" ? "Dominical" : "Ferial"}</span>
+        </div>
+
+        <h2 className={styles.coverTitle}>{missa.liturgia}</h2>
+
+        <span className={styles.corPill}>
+          <i/>Cor: {corNome}
+        </span>
 
       </div>
 
@@ -214,7 +235,7 @@ export default function LiturgiaFull(){
             aria-current={i === parte ? "step" : undefined}
           >
             <i/>
-            <span>{secao.titulo}</span>
+            <span className={styles.stepName}>{secao.titulo}</span><span className={styles.stepNum}>{i + 1}</span>
           </button>
         ))}
       </nav>
