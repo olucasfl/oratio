@@ -1529,6 +1529,7 @@ LITURGIA — HERO (cor litúrgica)
 
 .liturgyHero{
  position:relative;
+ z-index:1;
  overflow:hidden;
  border-radius:24px;
  padding:18px 18px 16px;
@@ -2095,10 +2096,7 @@ ATALHOS
 
 /* Desktop: 3 colunas (9 atalhos = 3x3 certinho, sem card órfão sozinho
    na última linha) e largura contida pros cards não esparramarem. */
-@media (min-width:769px){
- .shortcutsWrap{ max-width:760px; }
- .shortcutsGrid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
-}
+
 
 .shortcutsHead{
  margin:0 4px 12px;
@@ -2224,4 +2222,14 @@ ATALHOS
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:10px;
  }
+}
+
+/* Atalhos em largura total (novo design). Fica no FIM do arquivo para vencer
+   a regra base de .shortcutsGrid (4 colunas). */
+@media (min-width:769px){
+ .shortcutsGrid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (min-width:1100px){
+ .shortcutsGrid{ grid-template-columns:repeat(9,minmax(0,1fr)); gap:10px; }
+ .logoWrapper{ font-size:84px; }
 }

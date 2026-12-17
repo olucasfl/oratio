@@ -213,3 +213,17 @@ CHAMADA PARA DETALHES
   }
 
 }
+
+/* Novo design: o santo do dia "desliza" por baixo do cartão da liturgia,
+   formando um bloco único na cor do dia. */
+.card{
+  margin-top:-26px;
+  padding-top:38px;
+  border-top-left-radius:0;
+  border-top-right-radius:0;
+  border-bottom-left-radius:24px;
+  border-bottom-right-radius:24px;
+  z-index:0;
+  animation:oratio-rise-in var(--dur-slow,420ms) var(--ease-out,ease-out) both;
+  animation-delay:80ms;
+}
