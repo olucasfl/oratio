@@ -127,7 +127,9 @@ export async function fetchSaintPhoto(nome: string): Promise<string | null> {
         page.thumbnail?.source
       ) {
         // só https de upload.wikimedia.org (é o que a CSP libera)
-        const url = page.thumbnail.source
+        // a API devolve miniaturas em thumb.wikimedia.org ou upload.wikimedia.org;
+        // o caminho é o mesmo nos dois, e a CSP só libera upload.wikimedia.org
+        const url = page.thumbnail.source.replace(/^https:\/\/thumb\.wikimedia\.org\//, "https://upload.wikimedia.org/")
         if (url.startsWith("https://upload.wikimedia.org/")) return url
       }
     }

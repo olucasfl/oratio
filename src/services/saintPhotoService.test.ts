@@ -85,3 +85,24 @@ describe("nameVariants", () => {
     expect(titleMatches("São Paulo Miki e companheiros, mártires", "Paulo de Tarso")).toBe(false)
   })
 })
+
+describe("thumbnail host", () => {
+  beforeEach(() => _resetSaintPhotoCache())
+
+  it("rewrites thumb.wikimedia.org to upload.wikimedia.org (the only host the CSP allows)", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      headers: { get: () => null },
+      json: async () => ({ query: { pages: { 1: {
+        title: "Francisco de Assis",
+        extract: "Francisco de Assis foi um frade católico italiano.",
+        thumbnail: { source: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/X.jpg/500px-X.jpg" },
+      } } } }),
+    }))
+    expect(await fetchSaintPhoto("São Francisco de Assis")).toBe(
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/X.jpg/500px-X.jpg",
+    )
+    vi.unstubAllGlobals()
+  })
+})
