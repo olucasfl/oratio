@@ -3,7 +3,6 @@ import { ChevronLeft, BookOpen, Sparkles } from "lucide-react"
 
 import styles from "./SantoDoDia.module.css"
 
-import BottomNavbar from "../../components/BottomNavbar/BottomNavbar"
 
 import { useLiturgy } from "../../hooks/useLiturgy"
 import type { LiturgyData } from "../../hooks/useLiturgy"
@@ -158,8 +157,6 @@ export default function SantoDoDia(){
       </section>
 
       <div className={styles.pageSpacer}/>
-
-      <BottomNavbar/>
 
     </main>
 

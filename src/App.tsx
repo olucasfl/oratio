@@ -371,14 +371,7 @@ element={
 
 
 
-<Route
- path="/oratio/santo-do-dia"
- element={
-  <ProtectedRoute>
-   <SantoDoDia />
-  </ProtectedRoute>
- }
-/>
+
 
 <Route
  path="/oratio/vox"
@@ -534,6 +527,15 @@ element={
 />
 
 <Route path="/oratio/liturgia-completa" element={<LiturgiaFull />} />
+
+<Route
+ path="/oratio/santo-do-dia"
+ element={
+  <ProtectedRoute>
+   <SantoDoDia />
+  </ProtectedRoute>
+ }
+/>
 
 {/*SHELL_END*/}
 
