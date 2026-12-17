@@ -3,6 +3,7 @@ import type { Dispatch, SetStateAction } from "react"
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react"
 
 import LiturgyReadingButtons from "../LiturgyReadingButtons/LiturgyReadingButtons"
+import Skeleton from "../Skeleton/Skeleton"
 import SaintOfDayCard from "../SaintOfDayCard/SaintOfDayCard"
 import LiturgyDatePicker from "../LiturgyDatePicker/LiturgyDatePicker"
 import type { LiturgyData, LiturgyErrorKind } from "../../hooks/useLiturgy"
@@ -149,7 +150,13 @@ export default function LiturgyCard({
     )}
 
     {loadingLiturgy && !liturgy && (
-     <p className={styles.heroInfo}>Carregando liturgia...</p>
+     <>
+      <p className={styles.heroInfo}>Carregando liturgia...</p>
+      <div aria-hidden="true" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, margin:"12px 0" }}>
+       <Skeleton height={78} radius={14} />
+       <Skeleton height={78} radius={14} />
+      </div>
+     </>
     )}
 
     {liturgyError && !liturgy && !loadingLiturgy && (

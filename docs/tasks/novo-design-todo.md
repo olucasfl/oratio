@@ -46,7 +46,7 @@
 ## Fase 4 — Home
 - [ ] 4.1 Cabeçalho, saudação e sequência · [ ] 4.2 Frase do dia no alto
 - [x] 4.3 Cartão único liturgia + santo na cor do dia (abas, data, "Missa completa" → `/oratio/liturgia-completa`)
-- [ ] 4.4 Continue (anel da consagração) · [ ] 4.5 Bento de atalhos (6 e 12 colunas) com todas as áreas
+- [ ] 4.4 Continue (anel da consagração) · [x] 4.5 Bento de atalhos (6 e 12 colunas) com todas as áreas
 - [x] 4.6 Layout tablet · [x] 4.7 Layout PC · [ ] 4.8 Esqueleto e erro por bloco
 - [ ] 4.9 Visitante: `GuestGateModal` nas ações com identidade (mesmos casos de hoje)
 
