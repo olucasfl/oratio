@@ -25,8 +25,8 @@
 
 ## Fase 2 — Transições, carregamento e erros
 - [ ] 2.1 `PageTransition` (View Transitions + fallback) e teste do fallback
-- [ ] 2.2 `Suspense` com esqueleto por rota; remover `.oratio-loading`
-- [ ] 2.3 Kit de esqueletos (`SkeletonCard/Text/Liturgy/List`)
+- [x] 2.2 `Suspense` com esqueleto por rota; remover `.oratio-loading`
+- [~] 2.3 Kit de esqueletos (`SkeletonCard/Text/Liturgy/List`)
 - [ ] 2.4 `RosaryBeadsLoader`, `VoxTyping`, spinner de botão
 - [ ] 2.5 `ErrorState` (rede, servidor, sessão, não encontrado, vazio) + testes
 - [ ] 2.6 Erro por bloco com "Tentar de novo": Home (liturgia, santo, frase, continue)

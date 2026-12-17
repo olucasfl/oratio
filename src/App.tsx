@@ -4,6 +4,7 @@ import ScrollToTop from "./components/ScrollToTop"
 
 /* Sempre carregados (boot + guard) */
 import AppShell from "./components/AppShell/AppShell"
+import RouteFallback from "./components/RouteFallback/RouteFallback"
 import Splash from "./components/Splash/Splash"
 import ProtectedRoute from "./components/ProtectedRoute"
 import AdminRoute from "./components/AdminRoute"
@@ -239,7 +240,7 @@ ROTAS
 
 return(
 
-<Suspense fallback={<div className="oratio-loading" />}>
+<Suspense fallback={<RouteFallback />}>
 
 <OfflineBanner />
 
