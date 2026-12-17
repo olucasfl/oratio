@@ -566,3 +566,21 @@ MOVIMENTO REDUZIDO
  }
 
 }
+
+
+/* ===== MISSAL ILUMINADO — redesenho ===== */
+.back{ display:inline-flex; align-items:center; gap:6px; height:42px; padding:0 18px 0 12px; border-radius:21px; background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; font:700 16px/1 var(--oratio-font-text); box-shadow:0 6px 14px -8px rgba(92,12,14,.35); transition:transform .25s,border-color .2s; }
+.back:hover{ border-color:#d9b255; transform:translateX(-2px); }
+.back:active{ transform:scale(.96); }
+.container{ background:radial-gradient(120% 40% at 50% 0%,#fbf4e6 0%,transparent 70%); }
+.dayBadge{ background:linear-gradient(180deg,#f6e4b0,#d9b255 46%,#a47c22); border:0; color:#3a0709; font:700 12px var(--oratio-font-title); letter-spacing:.16em; text-transform:uppercase; }
+.headerStage{ font:700 11px var(--oratio-font-title); letter-spacing:.2em; text-transform:uppercase; color:#8a6a1f; }
+.dayTitle{ font:600 clamp(32px,9vw,42px)/1.02 var(--oratio-font-text); letter-spacing:-.01em; color:#3a0709; }
+.prayer{ border-radius:28px; background:#fffdf9; border:1px solid #eadfce; box-shadow:0 18px 34px -24px rgba(92,12,14,.5); }
+.prayerTitle{ font:600 28px/1.1 var(--oratio-font-text); color:#3a0709; border-bottom:1px solid #eadfce; }
+.prayerText{ font:400 21px/1.7 var(--oratio-font-text); color:#2b2b2b; }
+.nav{ border-radius:999px; padding:8px; background:rgba(255,253,249,.94); border:1px solid #eadfce; box-shadow:0 20px 40px -18px rgba(58,7,9,.4); }
+.primary,.secondary,.finish{ height:52px; border-radius:999px; font:700 13px var(--oratio-font-title); letter-spacing:.14em; text-transform:uppercase; }
+.primary{ background:linear-gradient(180deg,#8a1416,#3a0709); border:1px solid rgba(217,178,85,.45); color:#f6e4b0; box-shadow:0 14px 24px -14px rgba(58,7,9,.7); }
+.secondary{ background:#fffdf9; border:1px solid #d9b255; color:#7d1113; }
+.error{ border-radius:20px; }

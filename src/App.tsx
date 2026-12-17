@@ -15,6 +15,7 @@ import UpdateBanner from "./components/UpdateBanner/UpdateBanner"
 import PullToRefresh from "./components/PullToRefresh/PullToRefresh"
 import InstallAppNudge from "./components/InstallAppNudge/InstallAppNudge"
 import FlashToast from "./components/FlashToast/FlashToast"
+import { MotionConfig } from "motion/react"
 import AppToaster from "./components/AppToaster/AppToaster"
 import LegalTermsGate from "./components/LegalTermsGate/LegalTermsGate"
 import WelcomeGate from "./components/WelcomeGate/WelcomeGate"
@@ -246,7 +247,7 @@ ROTAS
 
 return(
 
-<>
+<MotionConfig reducedMotion="user">
 
 {!splashGone && <Splash leaving onDone={endSplash} />}
 
@@ -584,7 +585,7 @@ element={
 
 </Suspense>
 
-</>
+</MotionConfig>
 
 )
 

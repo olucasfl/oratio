@@ -1,6 +1,4 @@
-.page{
- animation:oratio-fade-in var(--dur-base,220ms) var(--ease-out,ease-out) both;
-}
+.page{ }
 
 /*
  Entrada em cascata dos blocos de cada página (stagger de ~60ms). O

@@ -1,4 +1,6 @@
 import { useEffect,useState } from "react"
+import { motion } from "motion/react"
+import { enterProps } from "../../components/Motion/enter"
 import {
   useParams,
   useNavigate
@@ -220,10 +222,9 @@ export default function CategoryPrayers(){
           )}
 
           {!loading &&
-          filteredPrayers.map(p=>(
+          filteredPrayers.map((p,i)=>(
 
-            <button
-              key={p.id}
+            <motion.button {...enterProps(i)} key={p.id}
               className={styles.card}
               onClick={()=>
                 navigate(
@@ -262,7 +263,7 @@ export default function CategoryPrayers(){
                 →
               </div>
 
-            </button>
+            </motion.button>
 
           ))}
 

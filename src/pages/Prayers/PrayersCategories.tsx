@@ -1,4 +1,6 @@
 import { useEffect,useState } from "react"
+import { motion } from "motion/react"
+import { enterProps } from "../../components/Motion/enter"
 import { useNavigate } from "react-router-dom"
 
 import {
@@ -181,10 +183,9 @@ export default function PrayersCategories(){
           )}
 
           {!loading &&
-          categories.map(cat=>(
+          categories.map((cat,i)=>(
 
-            <button
-              key={cat.id}
+            <motion.button {...enterProps(i)} key={cat.id}
               className={styles.card}
               onClick={()=>
                 handleNavigate(cat.slug)
@@ -221,7 +222,7 @@ export default function PrayersCategories(){
 
               </div>
 
-            </button>
+            </motion.button>
 
           ))}
 
