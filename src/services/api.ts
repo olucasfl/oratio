@@ -122,8 +122,13 @@ export function clearAuthHeader() {
   delete api.defaults.headers.Authorization;
 }
 
+/*
+ Sessão que existia e deixou de valer (refresh recusado): vai ao login COM um
+ aviso (`?expirou=1`), em vez de largar a pessoa na tela de entrada sem
+ explicação. O logout voluntário continua indo a /login puro (clearSession).
+*/
 function logout() {
-  clearSession();
+  clearSession("/login?expirou=1");
 }
 
 /*

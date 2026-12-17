@@ -22,6 +22,7 @@ export default function Login() {
 
   const resetToken = searchParams.get("resetToken");
   const redirect = searchParams.get("redirect");
+  const sessionExpired = searchParams.get("expirou") === "1";
   const destination = redirect || "/oratio/home";
 
   const [email, setEmail] = useState("");
@@ -158,6 +159,12 @@ export default function Login() {
         <p className={styles.subtitle}>
           Aplicativo de espiritualidade católica
         </p>
+
+        {sessionExpired && !error && (
+          <p className={styles.notice} role="status">
+            Sua sessão expirou. Entre novamente para continuar.
+          </p>
+        )}
 
         {error && (
           <p className={styles.errorMsg}>{error}</p>

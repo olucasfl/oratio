@@ -55,6 +55,16 @@ beforeEach(() => {
 
 describe("Login", () => {
 
+  it("?expirou=1 explica por que a pessoa voltou ao login", () => {
+    renderLogin("/login?expirou=1")
+    expect(screen.getByRole("status")).toHaveTextContent("Sua sessão expirou")
+  })
+
+  it("sem ?expirou não mostra o aviso", () => {
+    renderLogin()
+    expect(screen.queryByText(/Sua sessão expirou/)).toBeNull()
+  })
+
   it("redirects to the destination when already logged in", () => {
     localStorage.setItem("access_token", "tok")
     renderLogin("/login?redirect=/oratio/prayers")

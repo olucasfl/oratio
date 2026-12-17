@@ -374,3 +374,14 @@ padding:12px;
 }
 
 }
+.notice{
+ margin:0 0 var(--space-3,12px);
+ padding:var(--space-3,12px);
+ border:1px solid var(--oratio-gold-line,#d9c08a);
+ border-radius:var(--oratio-radius-md);
+ background:var(--oratio-surface-2,#faf5ea);
+ color:var(--oratio-primary-dark);
+ font-size:.95rem;
+ text-align:center;
+ animation:oratio-rise-in var(--dur-base,220ms) var(--ease-out,ease-out) both;
+}
