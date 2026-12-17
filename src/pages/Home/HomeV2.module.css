@@ -169,10 +169,11 @@
 .askEb{ color:#f6e4b0; }
 .askHint{ font:400 15.5px/1.4 var(--oratio-font-text); color:rgba(244,234,216,.85); }
 .askField{
- display:flex; align-items:center; gap:8px; height:46px; padding:0 6px 0 16px; border-radius:23px;
+ display:flex; align-items:flex-end; gap:8px; min-height:46px; padding:5px 6px 5px 16px; border-radius:23px;
  background:rgba(255,255,255,.07); border:1px solid rgba(217,178,85,.3);
 }
-.askInput{ flex:1; min-width:0; background:transparent; border:0; outline:0; color:#f4ead8; font:500 15px var(--oratio-font-text); cursor:pointer; }
+.askInput{ flex:1; min-width:0; resize:none; overflow-y:auto; max-height:180px; padding:8px 0; background:transparent; border:0; outline:0; color:#f4ead8; font:500 15.5px/1.4 var(--oratio-font-text); }
+.askField:focus-within{ border-color:#f6e4b0; box-shadow:0 0 0 3px rgba(217,178,85,.22); }
 .askInput::placeholder{ color:rgba(244,234,216,.55); }
 .askSend{
  flex:none; width:34px; height:34px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center;
@@ -192,3 +193,6 @@
  .head{ display:flex; }
  .head > .search{ margin-left:auto; }
 }
+
+.askSend:disabled{ opacity:.45; cursor:default; }
+.askField .askInput:focus,.askField .askInput:focus-visible{ outline:none; box-shadow:none; border:0; }

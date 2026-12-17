@@ -9,6 +9,7 @@ vi.mock("react-router-dom", async (importOriginal) => ({
   useNavigate: () => navigateMock,
 }))
 
+vi.mock("../../hooks/useBreakpoint", () => ({ useBreakpoint: () => "desktop" }))
 vi.mock("../../utils/isPwa", () => ({ isPWA: vi.fn(() => true) }))
 vi.mock("../../utils/auth", () => ({ isLoggedIn: vi.fn() }))
 vi.mock("../../services/authService", () => ({ logout: vi.fn() }))
@@ -131,4 +132,18 @@ describe("Home", () => {
   })
 
 
+
+  it("PC: a pergunta ao VoxAI abre uma conversa nova com o texto digitado", async () => {
+    isLoggedInMock.mockReturnValue(true)
+    getProfileMock.mockResolvedValue({ name: "Fulano de Tal" })
+    getHomeFeedMock.mockResolvedValue({ suggestions: [] })
+    getProgressMock.mockResolvedValue(null)
+    renderHome()
+    const box = screen.getByLabelText("Escreva sua dúvida ao VoxAI")
+    const send = screen.getByRole("button", { name: "Enviar para o VoxAI" })
+    expect(send).toBeDisabled()
+    fireEvent.change(box, { target: { value: "O que é a graça?" } })
+    fireEvent.click(send)
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/vox", { state: { ask: "O que é a graça?" } })
+  })
 })

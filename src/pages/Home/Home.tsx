@@ -1,7 +1,7 @@
 import styles from "./Home.module.css"
 import v from "./HomeV2.module.css"
 import { useNavigate, useSearchParams } from "react-router-dom"
-import { useEffect, useMemo, useCallback, useState } from "react"
+import { useEffect, useMemo, useCallback, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import type { ComponentType } from "react"
 
@@ -135,6 +135,8 @@ export default function Home(){
 
  const [userName, setUserName] = useState<string | null>(null)
  const desktop = useBreakpoint() === "desktop"
+ const [ask,setAsk] = useState("")
+ const askRef = useRef<HTMLTextAreaElement>(null)
 
  const [streak, setStreak] = useState<number | null>(null)
 
@@ -578,19 +580,37 @@ export default function Home(){
     {desktop && !guest && (
      <form
       className={`${v.askVox} ${v.right} o-r`}
-      onSubmit={(e)=>{ e.preventDefault(); navigate("/oratio/vox") }}
+      onSubmit={(e)=>{
+       e.preventDefault()
+       const text = ask.trim()
+       if(!text) return
+       navigate("/oratio/vox", { state:{ ask:text } })
+      }}
      >
       <span className={`o-eb ${v.askEb}`}>Pergunte ao VoxAI</span>
       <span className={v.askHint}>Converse e estude a fé com seu assistente católico.</span>
       <span className={v.askField}>
-       <input
+       <textarea
+        ref={askRef}
         className={v.askInput}
+        rows={1}
+        maxLength={1000}
         placeholder="Escreva sua dúvida…"
         aria-label="Escreva sua dúvida ao VoxAI"
-        onFocus={(e)=>{ e.currentTarget.blur(); navigate("/oratio/vox") }}
-        readOnly
+        value={ask}
+        onChange={(e)=>{
+         setAsk(e.target.value)
+         e.currentTarget.style.height = "auto"
+         e.currentTarget.style.height = Math.min(e.currentTarget.scrollHeight, 180) + "px"
+        }}
+        onKeyDown={(e)=>{
+         if(e.key === "Enter" && !e.shiftKey){
+          e.preventDefault()
+          e.currentTarget.form?.requestSubmit()
+         }
+        }}
        />
-       <button type="submit" className={`${v.askSend} o-press`} aria-label="Abrir o VoxAI">
+       <button type="submit" className={`${v.askSend} o-press`} aria-label="Enviar para o VoxAI" disabled={!ask.trim()}>
         <OIcon name="send" size={16}/>
        </button>
       </span>

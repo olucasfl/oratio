@@ -328,6 +328,23 @@ export default function Vox(){
 
  const initialized = useRef(false)
  const openConversationRequest = useRef(0)
+
+ /*
+  Pergunta vinda da Home (PC): abre uma conversa NOVA e já envia o texto.
+  Fica num ref porque o state da navegação é limpo logo no mount.
+ */
+ const askRef = useRef<string | null>(
+  ((location.state as { ask?: string } | null)?.ask || "").trim() || null
+ )
+ const [askToSend,setAskToSend] = useState<string | null>(null)
+ const [askArmed,setAskArmed] = useState(false)
+
+ useEffect(()=>{
+  if(askRef.current){
+   navigate(location.pathname, { replace:true, state:null })
+  }
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[])
  const sendingRef = useRef(false)
 
  /*
@@ -542,7 +559,17 @@ useEffect(()=>{
       setVoxProfileState(bootstrap.profile ?? null)
       setShowVoxIntro(bootstrap.showVoxIntro === true)
 
-      await openConversation(bootstrap.active.id)
+      const ask = askRef.current
+
+      if(ask){
+        askRef.current = null
+        const fresh = await createConversation()
+        if(!fresh?.id) throw new Error()
+        await openConversation(fresh.id)
+        setAskToSend(ask)
+      }else{
+        await openConversation(bootstrap.active.id)
+      }
 
     }catch{
       setError("Não foi possível carregar suas conversas.")
@@ -767,6 +794,23 @@ useEffect(()=>{
     textareaRef.current?.focus()
   }
  }
+
+ // 1) conversa nova pronta -> coloca o texto no campo
+ useEffect(()=>{
+  if(!askToSend || !conversationId || loadingConversation) return
+  setInput(askToSend)
+  setAskToSend(null)
+  setAskArmed(true)
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[askToSend, conversationId, loadingConversation])
+
+ // 2) campo já preenchido -> envia
+ useEffect(()=>{
+  if(!askArmed || !input.trim()) return
+  setAskArmed(false)
+  sendMessage()
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[askArmed, input])
 
  async function sendMessage(){
 

@@ -101,6 +101,20 @@ describe("Vox", () => {
     expect(navigateMock).toHaveBeenCalledWith("/oratio/vox", { replace: true, state: null })
   })
 
+  it("pergunta vinda da Home: cria conversa nova e envia o texto sozinha", async () => {
+    m.messages.mockResolvedValue([])
+    m.stream.mockResolvedValue({ reply: "ok" })
+    render(
+      <MemoryRouter initialEntries={[{ pathname: "/oratio/vox", state: { ask: "Quem foi Santo Agostinho?" } }]}>
+        <Vox />
+      </MemoryRouter>
+    )
+    await waitFor(() => expect(m.create).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(m.stream).toHaveBeenCalled())
+    expect(m.stream.mock.calls[0][0]).toBe("Quem foi Santo Agostinho?")
+    expect(m.stream.mock.calls[0][1]).toBe("c2")
+  })
+
   it("does not prefill anything when there is no draft", async () => {
     renderVox()
     await screen.findByText("O que é a graça?")
