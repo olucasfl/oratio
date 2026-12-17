@@ -209,8 +209,8 @@ describe("PoteLeader — estatísticas", () => {
     serve(leaderState("RESULT_1", [leaderPlayer({ round1: { status: "FINISHED", index: 19, total: 19, fill: 60, rocksIn: 3, rocksMissing: ["oracao", "missa"] } })], { stats }))
     renderLeader()
     expect(await screen.findByText("4 de 12 tiveram uma semana com Deus")).toBeInTheDocument()
-    expect(screen.getByText(/Pedra mais deixada de fora: Oração \(6 pessoas\)/)).toBeInTheDocument()
-    expect(screen.getByText(/fora: Oração, Missa/)).toBeInTheDocument()
+    expect(screen.getByText(/Pedra mais deixada de fora: Rezar \(6 pessoas\)/)).toBeInTheDocument()
+    expect(screen.getByText(/fora: Rezar, Ir à missa/)).toBeInTheDocument()
   })
 
   it("FINAL: comparativo de pedras rodada 1 × rodada 2 e classificações", async () => {

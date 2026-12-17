@@ -131,7 +131,7 @@ describe("rodada 2 — movimento e celebração", () => {
     renderPlayer()
 
     fireEvent.click(await screen.findByRole("tab", { name: /Cascalho/ }))
-    fireEvent.click(screen.getByRole("button", { name: /Rolê/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Ir para a PH/ }))
 
     const burst = await screen.findByTestId("combo-burst")
     expect(burst).toHaveTextContent("Turma reunida")
@@ -148,7 +148,7 @@ describe("rodada 2 — movimento e celebração", () => {
     renderPlayer()
 
     fireEvent.click(await screen.findByRole("tab", { name: /Areia/ }))
-    fireEvent.click(screen.getByRole("button", { name: /Série/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Ver série/ }))
     expect(await screen.findByText("Encaixou nos vãos")).toBeInTheDocument()
   })
 
@@ -157,7 +157,7 @@ describe("rodada 2 — movimento e celebração", () => {
     m.getRoom.mockResolvedValue(state)
     m.joinRoom.mockResolvedValue(state)
     renderPlayer()
-    const tile = await screen.findByRole("button", { name: /Oração/ })
+    const tile = await screen.findByRole("button", { name: /Rezar/ })
     expect(tile.querySelector('[class*="icon"]')).toBeTruthy()
     expect(tile.textContent).not.toMatch(/\p{Extended_Pictographic}/u)
   })
@@ -197,21 +197,21 @@ describe("rodada 2 — resposta imediata e carregamento", () => {
     m.round2Sync.mockReturnValue(slow.promise)
     renderPlayer()
 
-    const tile = await screen.findByRole("button", { name: /Oração/ })
+    const tile = await screen.findByRole("button", { name: /Rezar/ })
     expect(tile).toHaveAttribute("aria-pressed", "false")
     fireEvent.click(tile)
 
     // antes de o servidor responder: já está no pote, com indicador de salvando
-    expect(screen.getByRole("button", { name: /Oração/ })).toHaveAttribute("aria-pressed", "true")
-    expect(screen.getByRole("button", { name: /Oração/ })).toHaveAttribute("aria-busy", "true")
+    expect(screen.getByRole("button", { name: /Rezar/ })).toHaveAttribute("aria-pressed", "true")
+    expect(screen.getByRole("button", { name: /Rezar/ })).toHaveAttribute("aria-busy", "true")
     expect(screen.getByText("Salvando…")).toBeInTheDocument()
     expect(screen.getByText(/Pedras: 1\/5 · Espaço no pote: 88/)).toBeInTheDocument() // 20 - 8 de vão
 
     const confirmed = playerState("ROUND_2", { round2: round2({ placed: ["oracao"], free: 80, gaps: 8, rocksIn: 1 }) })
     slow.resolve({ ...confirmed, version: 2 })
     await waitFor(() => expect(screen.queryByText("Salvando…")).toBeNull())
-    expect(screen.getByRole("button", { name: /Oração/ })).toHaveAttribute("aria-busy", "false")
-    expect(screen.getByRole("button", { name: /Oração/ })).toHaveAttribute("aria-pressed", "true")
+    expect(screen.getByRole("button", { name: /Rezar/ })).toHaveAttribute("aria-busy", "false")
+    expect(screen.getByRole("button", { name: /Rezar/ })).toHaveAttribute("aria-pressed", "true")
   })
 
   it("o placar e o espaço acompanham o toque na hora", async () => {
@@ -223,7 +223,7 @@ describe("rodada 2 — resposta imediata e carregamento", () => {
 
     fireEvent.click(await screen.findByRole("tab", { name: /Cascalho/ }))
     expect(screen.getByText(/Espaço no pote: 40/)).toBeInTheDocument()
-    fireEvent.click(screen.getByRole("button", { name: /Amigos/ })) // tamanho 5, vida 5, diversão 15
+    fireEvent.click(screen.getByRole("button", { name: /Sair com amigos/ })) // tamanho 5, vida 5, diversão 15
     expect(screen.getByText(/Espaço no pote: 35/)).toBeInTheDocument()
     // Diversão 10 (Família) + 15 (Amigos) = 25; Vida 85 + 5 + 10 (Deus em primeiro lugar) = 100 — o placar rola até lá
     await waitFor(() => expect(screen.getByText("25")).toBeInTheDocument())
@@ -237,10 +237,10 @@ describe("rodada 2 — resposta imediata e carregamento", () => {
     m.round2Sync.mockRejectedValue({ response: { data: { message: "NAO_CABE" } } })
     renderPlayer()
 
-    fireEvent.click(await screen.findByRole("button", { name: /Oração/ }))
+    fireEvent.click(await screen.findByRole("button", { name: /Rezar/ }))
     expect(await screen.findByText("Pote cheio. Para colocar algo, tire outra coisa.")).toBeInTheDocument()
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: /Oração/ })).toHaveAttribute("aria-pressed", "false"),
+      expect(screen.getByRole("button", { name: /Rezar/ })).toHaveAttribute("aria-pressed", "false"),
     )
   })
 
@@ -253,8 +253,8 @@ describe("rodada 2 — resposta imediata e carregamento", () => {
     )
     renderPlayer()
 
-    fireEvent.click(await screen.findByRole("button", { name: /Oração/ }))
-    fireEvent.click(screen.getByRole("button", { name: /Missa/ }))
+    fireEvent.click(await screen.findByRole("button", { name: /Rezar/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Ir à missa/ }))
     await waitFor(() => expect(m.round2Sync).toHaveBeenCalledTimes(1))
     expect(m.round2Sync).toHaveBeenCalledWith("1234", ["oracao", "missa"])
   })
@@ -269,11 +269,11 @@ describe("rodada 2 — resposta imediata e carregamento", () => {
     )
     renderPlayer()
 
-    fireEvent.click(await screen.findByRole("button", { name: /Oração/ }))
+    fireEvent.click(await screen.findByRole("button", { name: /Rezar/ }))
     await waitFor(() => expect(m.round2Sync).toHaveBeenCalledTimes(1))
     expect(m.round2Sync).toHaveBeenLastCalledWith("1234", ["oracao"])
 
-    fireEvent.click(screen.getByRole("button", { name: /Missa/ })) // enquanto o 1º ainda não voltou
+    fireEvent.click(screen.getByRole("button", { name: /Ir à missa/ })) // enquanto o 1º ainda não voltou
     expect(m.round2Sync).toHaveBeenCalledTimes(1) // espera o 1º
 
     first.resolve(playerState("ROUND_2", { round2: round2({ placed: ["oracao"], free: 80, gaps: 8, rocksIn: 1 }) }))
@@ -288,11 +288,11 @@ describe("rodada 2 — resposta imediata e carregamento", () => {
     m.round2Sync.mockReturnValue(new Promise(() => {}))
     renderPlayer()
 
-    const tile = await screen.findByRole("button", { name: /Oração/ })
+    const tile = await screen.findByRole("button", { name: /Rezar/ })
     fireEvent.click(tile)
-    fireEvent.click(screen.getByRole("button", { name: /Oração/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Rezar/ }))
     await waitFor(() => expect(m.round2Sync).toHaveBeenCalledTimes(1))
-    fireEvent.click(screen.getByRole("button", { name: /Oração/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Rezar/ }))
     expect(m.round2Sync).toHaveBeenCalledTimes(1)
   })
 
@@ -303,7 +303,7 @@ describe("rodada 2 — resposta imediata e carregamento", () => {
     m.getRoom.mockResolvedValue(base)
     m.joinRoom.mockResolvedValue(base)
     renderPlayer()
-    fireEvent.click(await screen.findByRole("button", { name: /Oração/ }))
+    fireEvent.click(await screen.findByRole("button", { name: /Rezar/ }))
     expect(await screen.findByText("Pote cheio. Para colocar algo, tire outra coisa.")).toBeInTheDocument()
     expect(m.round2Sync).not.toHaveBeenCalled()
   })

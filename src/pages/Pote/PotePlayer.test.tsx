@@ -186,9 +186,9 @@ describe("PotePlayer — rodada 1", () => {
     serve(state)
     renderPlayer()
     const strip = await screen.findByTestId("left-out")
-    expect(strip).toHaveTextContent("Série")
-    expect(strip).toHaveTextContent("Amigos")
-    expect(strip).not.toHaveTextContent("Reels")
+    expect(strip).toHaveTextContent("Ver série")
+    expect(strip).toHaveTextContent("Sair com amigos")
+    expect(strip).not.toHaveTextContent("Ver reels")
   })
 
   it("terminou: tela de espera com o contador dos outros", async () => {
@@ -224,7 +224,7 @@ describe("PotePlayer — resultado, parábola e rodada 2", () => {
       }),
     )
     renderPlayer()
-    expect(await screen.findByText(/não coube: Oração, Missa/)).toBeInTheDocument()
+    expect(await screen.findByText(/não coube: Rezar, Ir à missa/)).toBeInTheDocument()
     expect(screen.getByTestId("penalty")).toHaveTextContent("−40")
   })
 
@@ -260,7 +260,7 @@ describe("PotePlayer — resultado, parábola e rodada 2", () => {
     serve(state)
     m.round2Sync.mockResolvedValue(state)
     renderPlayer()
-    fireEvent.click(await screen.findByRole("button", { name: /Oração/ }))
+    fireEvent.click(await screen.findByRole("button", { name: /Rezar/ }))
     await waitFor(() => expect(m.round2Sync).toHaveBeenCalledWith("1234", ["oracao"]))
   })
 
@@ -277,7 +277,7 @@ describe("PotePlayer — resultado, parábola e rodada 2", () => {
 
     expect(await screen.findByText(/Espaço no pote: 35/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole("tab", { name: /Cascalho/ }))
-    const amigos = screen.getByRole("button", { name: /Amigos/ })
+    const amigos = screen.getByRole("button", { name: /Sair com amigos/ })
     expect(amigos).toHaveAttribute("aria-pressed", "true")
     fireEvent.click(amigos)
     await waitFor(() =>
@@ -295,7 +295,7 @@ describe("PotePlayer — resultado, parábola e rodada 2", () => {
     )
     renderPlayer()
     fireEvent.click(await screen.findByRole("tab", { name: /Areia/ }))
-    fireEvent.click(screen.getByRole("button", { name: /Reels/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Ver reels/ }))
     expect(await screen.findByText("Pote cheio. Para colocar algo, tire outra coisa.")).toBeInTheDocument()
     expect(m.round2Sync).not.toHaveBeenCalled()
   })
