@@ -34,6 +34,7 @@ import {
 
 import { isLoggedIn } from "../../utils/auth"
 
+import RosaryMap, { RosaryMini } from "./RosaryMap"
 import Skeleton from "../../components/Skeleton/Skeleton"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 import GuestGateModal from "../../components/GuestGateModal/GuestGateModal"
@@ -76,6 +77,9 @@ export default function RosaryPage(){
 
   const [loading,setLoading] =
     useState(true)
+
+  const [mapOpen,setMapOpen] =
+    useState(false)
 
   const [finished,setFinished] =
     useState(false)
@@ -910,81 +914,40 @@ export default function RosaryPage(){
         </div>
 
         {/* =========================
-        PROGRESS BAR
+        PROGRESSO — barra + terço em miniatura (abre o mapa)
         ========================= */}
 
-        <div
-          className={
-            styles.progressWrapper
-          }
+        <button
+          type="button"
+          className={styles.progressCard}
+          onClick={()=>setMapOpen(true)}
+          aria-label="Abrir o mapa do terço"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress)}
         >
-
-          <div
-            className={
-              styles.progressTop
-            }
-          >
-
-            <span>
-              Progresso
+          <RosaryMini steps={steps} current={current}/>
+          <span className={styles.progressBody}>
+            <span className={styles.progressTop}>
+              <span>Progresso</span>
+              <b>{current + 1}{" / "}{steps.length}</b>
             </span>
-
-            <span>
-              {current + 1}
-              {" / "}
-              {steps.length}
+            <span className={styles.progressBar}>
+              <span className={styles.progressFill} style={{ width:`${progress}%` }}/>
             </span>
+            <small>Toque para ver o terço e ir a qualquer conta</small>
+          </span>
+        </button>
 
-          </div>
-
-          <div
-            className={
-              styles.progressBar
-            }
-          >
-
-            <div
-              className={
-                styles.progressFill
-              }
-              style={{
-                width:`${progress}%`
-              }}
-            />
-
-          </div>
-
-        </div>
-
-        {/* =========================
-        MEDALHÃO — anel de contas
-        ========================= */}
-
-        <div className={styles.medal} aria-hidden="true">
-          <svg viewBox="0 0 300 300" className={styles.medalSvg}>
-            {Array.from({ length:Math.min(steps.length,59) }).map((_,i)=>{
-              const n = Math.min(steps.length,59)
-              const a = -Math.PI/2 + 2*Math.PI*i/n
-              const doneTo = Math.floor(current*n/steps.length)
-              return (
-                <circle
-                  key={i}
-                  cx={150 + 136*Math.cos(a)}
-                  cy={150 + 136*Math.sin(a)}
-                  r={i % 11 === 0 ? 8 : 5}
-                  fill={i < doneTo ? "#d9b255" : i === doneTo ? "#fff" : "rgba(255,255,255,.28)"}
-                  stroke={i === doneTo ? "#fff" : "none"}
-                  strokeWidth={i === doneTo ? 3 : 0}
-                />
-              )
-            })}
-          </svg>
-          <div className={styles.medalCenter}>
-            <span>Passo</span>
-            <strong>{current + 1}</strong>
-            <em>de {steps.length}</em>
-          </div>
-        </div>
+        {mapOpen && (
+          <RosaryMap
+            steps={steps}
+            current={current}
+            onPick={goTo}
+            onClose={()=>setMapOpen(false)}
+          />
+        )}
 
         {/* =========================
         ROSARY GROUP
