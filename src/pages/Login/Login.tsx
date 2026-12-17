@@ -11,6 +11,8 @@ import { withRedirect } from "../../utils/authRedirect";
 
 import ForgotPasswordModal from "../../components/ForgotPasswordModal/ForgotPasswordModal";
 import ResetPasswordModal from "../../components/ResetPasswordModal/ResetPasswordModal";
+import Logo from "../../components/Logo/Logo";
+import AuthBrandPanel from "../../components/AuthBrandPanel/AuthBrandPanel";
 import GoogleSignInButton from "../../components/GoogleSignInButton/GoogleSignInButton";
 
 import styles from "./Login.module.css";
@@ -143,6 +145,8 @@ export default function Login() {
 
     <div className={`${styles.wrapper} page-enter`}>
 
+      <AuthBrandPanel />
+
       <div className={styles.card}>
 
         <button
@@ -153,6 +157,8 @@ export default function Login() {
           <ChevronLeft size={18} />
           Continuar sem conta
         </button>
+
+        <Logo size={56} animated className={styles.mark} />
 
         <h1 className={styles.logo}>ORATIO</h1>
 

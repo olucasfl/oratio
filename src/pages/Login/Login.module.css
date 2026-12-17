@@ -385,3 +385,10 @@ padding:12px;
  text-align:center;
  animation:oratio-rise-in var(--dur-base,220ms) var(--ease-out,ease-out) both;
 }
+
+/* PC: o painel de marca ocupa a metade esquerda; o cartão centraliza na direita. */
+@media (min-width:1100px){
+ .wrapper{ padding-left:calc(50% + 20px); }
+}
+
+.mark{ margin:0 auto 6px; }

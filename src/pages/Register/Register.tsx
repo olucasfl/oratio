@@ -8,6 +8,8 @@ import { getAuthErrorMessage } from "../../utils/authErrors";
 import { withRedirect } from "../../utils/authRedirect";
 import VerifyEmailModal from "../../components/VerifyEmailModal/VerifyEmailModal";
 import AlertModal from "../../components/AlertModal/AlertModal";
+import Logo from "../../components/Logo/Logo";
+import AuthBrandPanel from "../../components/AuthBrandPanel/AuthBrandPanel";
 import GoogleSignInButton from "../../components/GoogleSignInButton/GoogleSignInButton";
 import LegalConsentGate from "../../components/LegalConsentGate/LegalConsentGate";
 import styles from "./Register.module.css";
@@ -138,6 +140,8 @@ return(
 
 <div className={`${styles.wrapper} page-enter`}>
 
+<AuthBrandPanel />
+
 <div className={styles.card}>
 
 <button
@@ -148,6 +152,8 @@ onClick={()=>navigate("/oratio/home")}
 <ChevronLeft size={18} />
 Continuar sem conta
 </button>
+
+<Logo size={56} animated className={styles.mark} />
 
 <h1 className={styles.logo}>ORATIO</h1>
 
