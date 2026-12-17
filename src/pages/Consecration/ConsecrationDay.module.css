@@ -606,3 +606,12 @@ MOVIMENTO REDUZIDO
 .card,.prayer{ border:1px solid #d9e6e6; box-shadow:0 24px 44px -30px rgba(12,39,51,.5); }
 .prayerTitle,.dayTitle{ color:#0c2733; }
 .celebrateBanner{ background:linear-gradient(145deg,#2d6b82,#0c2733); color:#e6f3f6; }
+
+/* ===== NOVO DESIGN (canvas) — Dia: cartão central e navegação sob o cartão ===== */
+@media (min-width:900px){
+ .prayer{ max-width:680px; margin-left:auto; margin-right:auto; }
+ .prayerTitle{ font-size:36px; }
+ .prayerText{ font-size:24px; }
+ .nav{ position:static; transform:none; width:auto; max-width:none; margin:18px auto 0; padding:0; background:none; border:0; box-shadow:none; justify-content:center; gap:12px; }
+ .nav > *{ flex:0 0 auto; min-width:150px; padding:0 26px; }
+}
