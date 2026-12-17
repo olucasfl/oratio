@@ -65,37 +65,62 @@ export async function fetchSaintPhoto(nome: string): Promise<string | null> {
   } catch { /* sessionStorage indisponível */ }
 
   const first = nome.split(/[,(]/)[0].trim()
-  const params = new URLSearchParams({
+  /* variantes do título: com e sem "São/Santa" (o artigo costuma ser "Francisco de Assis") */
+  const bare = first.replace(/^(são|santo|santa|beato|beata|venerável)\s+/i, "").trim()
+  const titles = Array.from(new Set([first, bare].filter(Boolean))).join("|")
+
+  const base = {
     action: "query",
-    titles: first,
     prop: "pageimages|extracts",
     format: "json",
     pithumbsize: "480",
-    redirects: "1",
     exintro: "1",
     explaintext: "1",
-    exchars: "400",
+    exchars: "600",
     origin: "*",
-  })
+  }
+
+  async function query(extra: Record<string, string>): Promise<WikiPage[]> {
+    const res = await fetch(`${API}?${new URLSearchParams({ ...base, ...extra })}`)
+    if (!res.ok) throw new Error("http " + res.status)
+    const data = await res.json() as { query?: { pages?: Record<string, WikiPage> } }
+    return Object.values(data.query?.pages ?? {})
+  }
+
+  function accept(pages: WikiPage[]): string | null {
+    for (const page of pages) {
+      if (
+        page && !page.missing && page.title &&
+        titleMatches(nome, page.title) &&
+        SAINT_WORDS.test(page.extract ?? "") &&
+        page.thumbnail?.source
+      ) {
+        // só https de upload.wikimedia.org (é o que a CSP libera)
+        const url = page.thumbnail.source
+        if (url.startsWith("https://upload.wikimedia.org/")) return url
+      }
+    }
+    return null
+  }
 
   let result: string | null = null
   try {
-    const res = await fetch(`${API}?${params}`)
-    if (!res.ok) return null
-    const data = await res.json() as { query?: { pages?: Record<string, WikiPage> } }
-    const page = Object.values(data.query?.pages ?? {})[0]
-    if (
-      page && !page.missing && page.title &&
-      titleMatches(nome, page.title) &&
-      SAINT_WORDS.test(page.extract ?? "") &&
-      page.thumbnail?.source
-    ) {
-      // só https de upload.wikimedia.org (é o que a CSP libera)
-      const url = page.thumbnail.source
-      result = url.startsWith("https://upload.wikimedia.org/") ? url : null
+    // 1) título direto (com redirecionamentos)
+    result = accept(await query({ titles, redirects: "1" }))
+    // 2) busca — pega santos cujo artigo tem outro título ("Ambrósio de Milão")
+    if (!result) {
+      const core = coreTokens(nome).join(" ")
+      if (core) {
+        result = accept(await query({
+          generator: "search",
+          gsrsearch: `${core} santo católico`,
+          gsrlimit: "4",
+          gsrnamespace: "0",
+        }))
+      }
     }
   } catch {
-    return null // rede/CSP: não cacheia
+    return null // rede/CSP/limite: não cacheia
   }
 
   memory.set(key, result)

@@ -47,7 +47,21 @@ describe("saintPhotoService", () => {
     mockWiki({ title: "Santa Luzia", extract: "Santa mártir" })
     expect(await fetchSaintPhoto("Santa Luzia")).toBeNull()
     await fetchSaintPhoto("Santa Luzia")
-    expect(globalThis.fetch).toHaveBeenCalledTimes(1)
+    // 2 chamadas na 1ª vez (título + busca); a 2ª sai do cache
+    expect(globalThis.fetch).toHaveBeenCalledTimes(2)
+  })
+
+  it("usa a busca quando o título direto não existe", async () => {
+    const calls: string[] = []
+    globalThis.fetch = vi.fn().mockImplementation(async (url: string) => {
+      calls.push(url)
+      const page = url.includes("generator=search")
+        ? { title: "Ambrósio de Milão", extract: "Bispo de Milão e doutor da Igreja", thumbnail: { source: IMG } }
+        : { title: "Santo Ambrósio", missing: "" }
+      return { ok: true, json: async () => ({ query: { pages: { "1": page } } }) }
+    }) as unknown as typeof fetch
+    expect(await fetchSaintPhoto("Santo Ambrósio, bispo e doutor da Igreja")).toBe(IMG)
+    expect(calls).toHaveLength(2)
   })
 
   it("falha de rede devolve null e não cacheia", async () => {
