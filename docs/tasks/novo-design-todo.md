@@ -34,7 +34,7 @@
 - [ ] 2.8 Animações de entrada/saída: `FlashToast`, `OfflineBanner`, `UpdateBanner`, modais e folhas
 - [ ] 2.9 Formulários: erro inline com `aria-live`, estado "enviando", sem envio duplo (Login, Register, modais de conta)
 - [ ] 2.10 Redirecionamentos sem piscar: login→home, gates, `AdminRoute`, 401 final → `/login?expirou=1`
-- [ ] 2.11 Tela "Página não encontrada" (se aprovada) e `ErrorBoundary` re-estilizado
+- [x] 2.11 Tela "Página não encontrada" (se aprovada) e `ErrorBoundary` re-estilizado (404 pronta; ErrorBoundary restyle pendente)
 - [ ] **Checkpoint 2:** rede cortada + API falhando → nenhuma tela em branco ou presa em spinner
 
 ## Fase 3 — Porta de entrada

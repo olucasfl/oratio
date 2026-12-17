@@ -4,6 +4,7 @@ import ScrollToTop from "./components/ScrollToTop"
 
 /* Sempre carregados (boot + guard) */
 import AppShell from "./components/AppShell/AppShell"
+import NotFound from "./pages/NotFound/NotFound"
 import RouteFallback from "./components/RouteFallback/RouteFallback"
 import Splash from "./components/Splash/Splash"
 import ProtectedRoute from "./components/ProtectedRoute"
@@ -554,7 +555,7 @@ element={
 
 </Route>
 
-<Route path="*" element={<Navigate to="/login" replace />} />
+<Route path="*" element={<NotFound />} />
 
 </Routes>
 
