@@ -27,7 +27,6 @@ import {
 
 import styles from "./Quaresma.module.css"
 
-import BottomNavbar from "../../components/BottomNavbar/BottomNavbar"
 
 import {
   QUARESMA_ABOUT,
@@ -826,8 +825,6 @@ export default function Quaresma() {
       )}
 
       <div className={styles.pageSpacer} />
-
-      <BottomNavbar />
 
     </div>
 

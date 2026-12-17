@@ -20,7 +20,7 @@
 - [x] 1.7 `AppShell` (barra de baixo / trilho / menu lateral) como rota de layout + testes por modo
 - [ ] 1.8 Migrar páginas para o shell, **uma por commit** (remover `BottomNavbar`/`MenuDrawer` locais):
   - [x] Home · [x] Prayers · [x] PrayersCategories · [x] CategoryPrayers · [x] RosaryHome · [ ] RosaryPage
-  - [x] ConsecrationHome · [ ] ConsecrationDay · [x] ConsecrationFinal · [ ] Quaresma · [ ] QuaresmaDia
+  - [x] ConsecrationHome · [ ] ConsecrationDay · [x] ConsecrationFinal · [x] Quaresma · [ ] QuaresmaDia
   - [ ] Confissão · [ ] Catecismo · [ ] Vox · [ ] Profile · [ ] LiturgiaFull · [ ] Biblia (casca) · [ ] demais que importarem a barra (`grep -rl "<BottomNavbar" src/pages`)
 
 ## Fase 2 — Transições, carregamento e erros
@@ -55,7 +55,7 @@
 - [ ] 5.5 Perfil (celular) · [ ] 5.6 Perfil (PC) · [ ] 5.7 Itens de admin só para admin
 
 ## Fase 6 — Demais telas (casca, tokens, esqueleto, erro; sem mudar texto devocional)
-- [ ] Orações · [ ] Terço/Rosário · [ ] Liturgia completa · [ ] Consagração (3 telas) · [ ] Vox · [ ] Quaresma
+- [ ] Orações · [ ] Terço/Rosário · [ ] Liturgia completa · [ ] Consagração (3 telas) · [ ] Vox · [x] Quaresma
 - [ ] Confissão · [ ] Catecismo · [ ] Santo do dia · [ ] Pote · [ ] Admin · [ ] Bíblia (só casca)
 - [ ] `git diff origin/main -- src/data` vazio em todo PR
 

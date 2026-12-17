@@ -472,14 +472,7 @@ element={
  }
 />
 
-<Route
- path="/oratio/quaresma"
- element={
-  <ProtectedRoute>
-   <Quaresma/>
-  </ProtectedRoute>
- }
-/>
+
 
 <Route
  path="/oratio/quaresma/dia/:day"
@@ -527,6 +520,15 @@ element={
       <ConsecrationFinal />
     </ProtectedRoute>
   }
+/>
+
+<Route
+ path="/oratio/quaresma"
+ element={
+  <ProtectedRoute>
+   <Quaresma/>
+  </ProtectedRoute>
+ }
 />
 
 {/*SHELL_END*/}
