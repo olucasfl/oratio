@@ -44,14 +44,10 @@ describe("MenuDrawer", () => {
     expect(screen.getByLabelText("Menu do aplicativo")).toHaveAttribute("aria-hidden", "true")
   })
 
-  it("closes on backdrop click", () => {
+  it("closes with Escape", () => {
     renderDrawer()
     openDrawer()
-
-    const overlay = document.querySelector('div[class*="overlay"]')
-    expect(overlay).not.toBeNull()
-    fireEvent.click(overlay as Element)
-
+    fireEvent.keyDown(window, { key: "Escape" })
     expect(screen.getByLabelText("Menu do aplicativo")).toHaveAttribute("aria-hidden", "true")
   })
 
@@ -59,7 +55,7 @@ describe("MenuDrawer", () => {
     renderDrawer()
     openDrawer()
 
-    fireEvent.click(screen.getByText("Terço & Rosário"))
+    fireEvent.click(screen.getByRole("button", { name: "Terço e Rosário" }))
 
     expect(screen.getByTestId("location").textContent).toBe("/oratio/rosary")
     expect(screen.getByLabelText("Menu do aplicativo")).toHaveAttribute("aria-hidden", "true")
@@ -69,7 +65,7 @@ describe("MenuDrawer", () => {
     renderDrawer()
     openDrawer()
 
-    fireEvent.click(screen.getByText("Consagração · 33 dias"))
+    fireEvent.click(screen.getByRole("button", { name: "Consagração" }))
 
     expect(screen.getByText(/iniciar a Consagração/)).toBeInTheDocument()
     // não navegou nem fechou o drawer -- só o gate apareceu por cima
@@ -82,7 +78,7 @@ describe("MenuDrawer", () => {
     renderDrawer()
     openDrawer()
 
-    fireEvent.click(screen.getByText("Consagração · 33 dias"))
+    fireEvent.click(screen.getByRole("button", { name: "Consagração" }))
 
     expect(screen.getByTestId("location").textContent).toBe("/oratio/consecration")
   })
@@ -91,7 +87,7 @@ describe("MenuDrawer", () => {
     renderDrawer()
     openDrawer()
 
-    fireEvent.click(screen.getByText("VoxAI"))
+    fireEvent.click(screen.getByRole("button", { name: "VoxAI" }))
 
     expect(screen.getByText(/conversar com o VoxAI/)).toBeInTheDocument()
   })

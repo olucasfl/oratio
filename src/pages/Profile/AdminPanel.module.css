@@ -1900,3 +1900,45 @@ div.tile{ cursor:default; }
  .listCols{ grid-column:1 / -1; }
 }
 .flatTitle{ margin:0; font-weight:600; }
+
+/* ===== abas Usuários / Gráficos / Sistema ===== */
+.heroStatic{ cursor:default; }
+.heroState{ font-family:"Cormorant Garamond",serif; font-weight:600; font-size:40px; line-height:1;
+ background:linear-gradient(180deg,#f6e4b0,#d9b255 46%,#a47c22); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.tileSmall{ font-family:"Cormorant Garamond",serif; font-size:24px; line-height:1.1; font-weight:700; color:#3a0709; overflow-wrap:anywhere; }
+.flat + *, .section > .flatHead{ margin-bottom:12px; }
+.summary{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin:0 0 14px; font-size:16px; font-style:italic; color:#6b6258; }
+.summary strong{ font-family:"Cormorant Garamond",serif; font-style:normal; font-size:22px; color:#3a0709; margin-right:2px; }
+.summary i{ width:4px; height:4px; border-radius:50%; background:#d9b255; }
+
+/* busca em pílula e filtros */
+.searchWrapper{ border-radius:26px; background:#fffdf9; border:1px solid #eadfce; }
+.searchWrapper:focus-within{ border-color:#d9b255; box-shadow:0 0 0 3px rgba(217,178,85,.25); }
+.filterBtn{ border-radius:26px; background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; }
+.filterBtnOn{ background:#7d1113; color:#f6e4b0; border-color:#7d1113; }
+.sortBar{ overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; }
+.sortBar::-webkit-scrollbar{ display:none; }
+.sortBtn{ border-radius:999px; background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; white-space:nowrap; }
+.sortBtnActive{ background:#7d1113; color:#f6e4b0; border-color:#7d1113; }
+.subHeader{ font-style:italic; color:#6b6258; }
+
+/* lista de usuários: um único cartão com linhas separadas (não vários cartões soltos) */
+.userList{ gap:0; background:#fffdf9; border:1px solid #eadfce; border-radius:22px; overflow:hidden; box-shadow:0 10px 22px -18px rgba(92,12,14,.5); }
+.userList .userCard, .userList .compactRow{ border:0; border-radius:0; box-shadow:none; background:transparent; }
+.userList .userCard + .userCard, .userList .compactRow + .compactRow{ border-top:1px solid #eadfce; }
+.userList .userCardAdmin{ background:linear-gradient(90deg,rgba(217,178,85,.14),transparent); }
+.userList .emptyState{ padding:30px 16px; }
+
+/* gráficos */
+.metricChip, .rangeChip, .chartViewBtn{ border-radius:999px; }
+.chartCard{ border-radius:24px; padding:18px 16px 8px; box-shadow:0 10px 22px -18px rgba(92,12,14,.5); }
+.chartViewToggle{ background:#efe5d2; border-radius:999px; padding:4px; }
+.chartViewBtn{ color:#5c0c0e; }
+
+/* sistema / erros */
+.errorLogList{ background:#fffdf9; border:1px solid #eadfce; border-radius:22px; overflow:hidden; gap:0; }
+.errorLogItem{ border:0; border-radius:0; background:transparent; }
+.errorLogItem + .errorLogItem{ border-top:1px solid #eadfce; }
+.errorLogHeader{ margin-top:18px; }
+.errorLogHeader h3{ font-family:"Cinzel",serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#8a6a1f; font-weight:600; }
+.heroStatic + .tileGrid{ margin-top:12px; }

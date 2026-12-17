@@ -7,6 +7,7 @@ import Wordmark from "../Wordmark/Wordmark"
 import Logo from "../Logo/Logo"
 import GuestGateModal from "../GuestGateModal/GuestGateModal"
 import { isLoggedIn } from "../../utils/auth"
+import { logout } from "../../services/authService"
 import styles from "./SideRail.module.css"
 
 interface Item {
@@ -66,17 +67,26 @@ function cachedIsAdmin(): boolean {
  teclado) ela se abre por cima do conteúdo, com os nomes e os grupos. Mesma
  lista do menu do celular, na ordem do canvas. Não empurra a página.
 */
-export default function SideRail() {
+interface RailProps {
+  /** Versão do celular: gaveta que desliza da esquerda, já aberta por dentro (com nomes). */
+  drawer?: boolean
+  open?: boolean
+  onClose?: () => void
+}
+
+export default function SideRail({ drawer = false, open = false, onClose }: RailProps = {}) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const [gate, setGate] = useState<string | null>(null)
   const admin = cachedIsAdmin()
+  const logged = isLoggedIn()
 
   function go(item: Item) {
     if (item.gate && !isLoggedIn()) {
       setGate(item.gate)
       return
     }
+    onClose?.()
     navigate(item.path)
   }
 
@@ -84,11 +94,23 @@ export default function SideRail() {
 
   return (
     <>
-      <nav className={styles.rail} aria-label="Navegação principal">
-        <button type="button" className={styles.brand} onClick={() => navigate("/oratio/home")} aria-label="Ir para o início">
-          <Logo size={34} className={styles.emblem} />
-          <span className={styles.word}><Wordmark size={20} tone="light"/></span>
-        </button>
+      {drawer && <div className={`${styles.scrim} ${open ? styles.scrimOpen : ""}`} onClick={onClose} aria-hidden="true" />}
+      <nav
+        className={`${styles.rail} ${drawer ? `${styles.drawer} ${open ? styles.drawerOpen : ""}` : ""}`}
+        aria-label={drawer ? "Menu do aplicativo" : "Navegação principal"}
+        aria-hidden={drawer ? !open : undefined}
+      >
+        <div className={styles.brandRow}>
+          <button type="button" className={styles.brand} onClick={() => { onClose?.(); navigate("/oratio/home") }} aria-label="Ir para o início">
+            <Logo size={34} className={styles.emblem} />
+            <span className={styles.word}><Wordmark size={20} tone="light"/></span>
+          </button>
+          {drawer && (
+            <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Fechar menu">
+              <OIcon name="x" size={20} />
+            </button>
+          )}
+        </div>
 
         <div className={styles.scroll}>
           {GROUPS.map((g) => {
@@ -116,6 +138,20 @@ export default function SideRail() {
               </div>
             )
           })}
+
+          {logged && (
+            <div className={styles.group}>
+              <button
+                type="button"
+                className={`${styles.item} ${styles.exit}`}
+                aria-label="Sair"
+                onClick={() => { onClose?.(); logout() }}
+              >
+                <span className={styles.icon}><OIcon name="out" size={22} gold="#e8a0a0" /></span>
+                <span className={styles.label}>Sair</span>
+              </button>
+            </div>
+          )}
         </div>
       </nav>
 

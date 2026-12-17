@@ -29,6 +29,7 @@
 .heroBody{ position:relative; z-index:3; margin-top:auto; padding-top:60px; display:flex; flex-direction:column; align-items:center; animation:o-rise .7s var(--ease-out) both; }
 .monogram{
  width:104px; height:104px; border-radius:50%; font-size:52px; margin-bottom:16px;
+ display:grid; place-items:center; line-height:1; padding-top:.06em; box-sizing:border-box;
  box-shadow:0 0 0 4px #4a080a, 0 0 0 5px #d9b255, 0 18px 34px -10px rgba(0,0,0,.6);
 }
 .badge{ padding:6px 14px; border-radius:999px; font-family:"Cinzel",serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; box-shadow:0 6px 16px -8px rgba(0,0,0,.5); }

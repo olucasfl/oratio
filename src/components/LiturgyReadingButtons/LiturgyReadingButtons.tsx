@@ -3,6 +3,7 @@ import type { ReactNode } from "react"
 import { createPortal } from "react-dom"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { ArrowRight } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import type { LiturgyData, LiturgyReading } from "../../hooks/useLiturgy"
@@ -86,13 +87,6 @@ export function formatVerses(text:string): ReactNode[]{
 
 }
 
-/* trecho curto (sem números de versículo) para o cartão da leitura */
-function excerpt(text:string, max = 150): string {
- const clean = (text || "").replace(/(\d+)(?=[A-Za-zÀ-ÿ“])/g, "").replace(/\s+/g, " ").trim()
- if(clean.length <= max) return clean
- return clean.slice(0, max).replace(/\s+\S*$/, "") + "…"
-}
-
 export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props){
 
  const navigate = useNavigate()
@@ -114,6 +108,8 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
  const [showGate,setShowGate] = useState(false)
 
  const [tab,setTab] = useState<ReadingType>("evangelho")
+ const [dir,setDir] = useState(1)
+ const reduce = useReducedMotion()
 
  useLockBodyScroll(!!(modal || selector))
 
@@ -314,9 +310,19 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
       aria-disabled={t.disabled || undefined}
       disabled={t.disabled}
       className={`${h.tab} ${active === t.type ? h.tabOn : ""} ${t.disabled ? h.tabOff : ""}`}
-      onClick={()=>setTab(t.type)}
+      onClick={()=>{
+       setDir(tabs.findIndex(x=>x.type === t.type) >= tabs.findIndex(x=>x.type === active) ? 1 : -1)
+       setTab(t.type)
+      }}
      >
       {t.label}
+      {active === t.type && (
+       <motion.span
+        layoutId="reading-tab-underline"
+        className={h.tabLine}
+        transition={reduce ? { duration:0 } : { type:"spring", stiffness:520, damping:40 }}
+       />
+      )}
      </button>
     ))}
 
@@ -329,9 +335,14 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
      active === "segunda" ? L?.segundaLeitura?.[0] :
      active === "salmo" ? L?.salmo?.[0] :
      L?.evangelho?.[0]
-    const extra = active === "salmo" ? reading?.refrao : reading?.texto
     return(
-     <div className={h.card} key={active}>
+     <motion.div
+      className={h.card}
+      key={active}
+      initial={reduce ? false : { opacity:0, x:dir*28 }}
+      animate={{ opacity:1, x:0 }}
+      transition={{ duration:0.38, ease:[0.16,1,0.3,1] }}
+     >
       {activeTab.disabled ? (
        <p className={h.cardOff}>Não há {activeTab.label.toLowerCase()} hoje — só aos domingos e solenidades.</p>
       ) : (
@@ -352,10 +363,9 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
           Ler<ArrowRight size={16}/>
          </button>
         </div>
-        {extra && <p className={h.cardText}>{excerpt(extra, 110)}</p>}
        </>
       )}
-     </div>
+     </motion.div>
     )
    })()}
 

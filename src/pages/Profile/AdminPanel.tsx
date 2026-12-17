@@ -10,7 +10,7 @@ import {
   BookHeart, ChevronDown, ChevronUp, ArrowUpDown, CalendarDays,
   SortAsc, Bot, LogIn, Gem, Heart, Pin, Check, AlertCircle,
   Loader2, Cross, RotateCcw, LayoutGrid, List, SlidersHorizontal,
-  BarChart3, Terminal, Cpu, Database, Clock, AlertTriangle, Bell,
+  BarChart3, Terminal, Cpu, Database, AlertTriangle, Bell,
   Mail, Chrome
 } from "lucide-react"
 
@@ -806,11 +806,8 @@ export default function AdminPanel() {
         {activeTab === "users" && (
           <section className={styles.section}>
 
-            <div className={styles.usersHeader}>
-              <div className={styles.sectionTitle}>
-                <Users size={17}/>
-                <h2>Usuários</h2>
-              </div>
+            <div className={styles.flatHead}>
+              <h2 className={`o-eb ${styles.flatTitle}`}>Usuários</h2>
               <div className={styles.viewToggle}>
                 <button
                   className={`${styles.viewBtn} ${viewMode === "cards" ? styles.viewBtnActive : ""}`}
@@ -830,6 +827,16 @@ export default function AdminPanel() {
                 </button>
               </div>
             </div>
+
+            {stats && (
+              <div className={styles.summary}>
+                <span><strong>{stats.totalUsers}</strong> contas</span>
+                <i aria-hidden="true"/>
+                <span><strong>{stats.totalVerified}</strong> verificadas</span>
+                <i aria-hidden="true"/>
+                <span><strong>{stats.thisWeek?.newUsers ?? 0}</strong> novas na semana</span>
+              </div>
+            )}
 
             {/* SEARCH + FILTROS */}
             <div className={styles.searchRow}>
@@ -911,9 +918,8 @@ export default function AdminPanel() {
         {/* ── GRÁFICOS ── */}
         {activeTab === "charts" && (
           <section className={styles.section}>
-            <div className={styles.sectionTitle}>
-              <BarChart3 size={17}/>
-              <h2>Gráficos</h2>
+            <div className={styles.flatHead}>
+              <h2 className={`o-eb ${styles.flatTitle}`}>Gráficos</h2>
             </div>
             <p className={styles.sectionHint}>
               {chartView === "evolution"
@@ -997,9 +1003,8 @@ export default function AdminPanel() {
 
         {activeTab === "system" && (
           <section className={styles.section}>
-            <div className={styles.sectionTitle}>
-              <Terminal size={17}/>
-              <h2>Sistema</h2>
+            <div className={styles.flatHead}>
+              <h2 className={`o-eb ${styles.flatTitle}`}>Sistema</h2>
             </div>
             <p className={styles.sectionHint}>
               Informações técnicas do backend — só pra quem for mexer no código.
@@ -1012,24 +1017,20 @@ export default function AdminPanel() {
               </div>
             ) : systemStatus ? (
               <>
-                <div className={styles.systemGrid}>
-                  <div className={styles.systemCard}>
-                    <Database size={16}/>
-                    <span>Banco de dados</span>
-                    <strong className={systemStatus.database === "up" ? styles.systemOk : styles.systemDown}>
-                      {systemStatus.database === "up" ? "Conectado" : "Indisponível"}
-                    </strong>
-                  </div>
-                  <div className={styles.systemCard}>
-                    <Clock size={16}/>
-                    <span>No ar há</span>
-                    <strong>{fmtUptime(systemStatus.uptimeSeconds)}</strong>
-                  </div>
-                  <div className={styles.systemCard}>
-                    <Cpu size={16}/>
-                    <span>Memória (RSS)</span>
+                <div className={`${styles.hero} ${styles.heroStatic}`}>
+                  <span className="o-eb"><Database size={13}/> Banco de dados</span>
+                  <strong className={styles.heroState}>
+                    {systemStatus.database === "up" ? "Conectado" : "Indisponível"}
+                  </strong>
+                  <span className={styles.heroFoot}>No ar há {fmtUptime(systemStatus.uptimeSeconds)}</span>
+                </div>
+
+                <div className={styles.tileGrid}>
+                  <div className={styles.tile}>
+                    <span className={styles.tileIcon}><Cpu size={17}/></span>
+                    <span className={styles.tileLabel}>Memória (RSS)</span>
                     <div className={styles.systemMemoryRow}>
-                      <strong>{systemStatus.memory?.rssMB} MB</strong>
+                      <strong className={styles.tileSmall}>{systemStatus.memory?.rssMB} MB</strong>
                       {(() => {
                         const sev = memorySeverity(systemStatus.memory?.rssMB || 0)
                         const title = sev === "good" ? "Tranquilo" : sev === "warn" ? "Acompanhar" : "Alto"
@@ -1046,10 +1047,10 @@ export default function AdminPanel() {
                       heap {systemStatus.memory?.heapUsedMB} / {systemStatus.memory?.heapTotalMB} MB
                     </span>
                   </div>
-                  <div className={styles.systemCard}>
-                    <Terminal size={16}/>
-                    <span>Node / ambiente</span>
-                    <strong className={styles.systemSmall}>
+                  <div className={styles.tile}>
+                    <span className={styles.tileIcon}><Terminal size={17}/></span>
+                    <span className={styles.tileLabel}>Node / ambiente</span>
+                    <strong className={styles.tileSmall}>
                       {systemStatus.nodeVersion} · {systemStatus.environment}
                     </strong>
                   </div>
