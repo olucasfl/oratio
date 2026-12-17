@@ -1556,3 +1556,11 @@ MOVIMENTO REDUZIDO
 .linkCardIcon,.milestoneIcon,.aboutIcon,.tipIcon{ color:#1d4a5c; }
 .stageDescription{ color:#6b8791; }
 @media (min-width:960px){ .container{ max-width:1180px; } }
+
+/* ===== NOVO DESIGN (canvas) — anel de progresso no topo ===== */
+.heroRing{ position:relative; width:112px; height:112px; margin:0 auto 6px; }
+.heroRing svg{ width:100%; height:100%; }
+.heroRing circle:nth-child(2){ transition:stroke-dashoffset .8s cubic-bezier(.16,1,.3,1); }
+.heroRing span{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#e6f3f6; }
+.heroRing strong{ font:600 38px/1 var(--oratio-font-text); }
+.heroRing small{ font:700 9px var(--oratio-font-title); letter-spacing:.16em; text-transform:uppercase; color:#9fd3e0; margin-top:2px; }

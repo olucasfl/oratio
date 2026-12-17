@@ -23,11 +23,19 @@ export default function LiturgiaFull(){
   const [dataSelecionada, setDataSelecionada] = useState(new Date())
   const [showAviso, setShowAviso] = useState(true)
   const [erro, setErro] = useState(false)
+  const [parte, setParte] = useState(0)
 
   const isOffline = useOffline()
   const navigate = useNavigate()
 
+  function irParaParte(i:number){
+    setParte(i)
+    window.scrollTo({ top:0, behavior:"smooth" })
+  }
+
   async function loadMissa(date: Date){
+
+    setParte(0)
 
     setErro(false)
 
@@ -195,20 +203,57 @@ export default function LiturgiaFull(){
         </div>
       )}
 
-      {/* SEÇÕES */}
-      {missa.secoes.map((secao:any, i:number)=>(
-        <div key={i} className={styles.section}>
+      {/* ACOMPANHAMENTO — em que parte da Missa estamos */}
+      <nav className={styles.stepper} aria-label="Partes da Missa">
+        {missa.secoes.map((secao:any, i:number)=>(
+          <button
+            key={i}
+            type="button"
+            className={`${styles.step} ${i <= parte ? styles.stepOn : ""} ${i === parte ? styles.stepNow : ""}`}
+            onClick={()=>irParaParte(i)}
+            aria-current={i === parte ? "step" : undefined}
+          >
+            <i/>
+            <span>{secao.titulo}</span>
+          </button>
+        ))}
+      </nav>
+
+      {/* FOLHA DA PARTE ATUAL */}
+      {missa.secoes[parte] && (
+        <div key={parte} className={styles.section}>
+
+          <span className={styles.partEyebrow}>
+            Parte {parte + 1} de {missa.secoes.length}
+          </span>
 
           <h3 className={styles.sectionTitle}>
-            {secao.titulo}
+            {missa.secoes[parte].titulo}
           </h3>
 
           <div className={styles.sectionContent}>
-            {renderConteudo(secao.conteudo, secao.titulo)}
+            {renderConteudo(missa.secoes[parte].conteudo, missa.secoes[parte].titulo)}
           </div>
 
         </div>
-      ))}
+      )}
+
+      <div className={styles.partNav}>
+        {parte > 0 && (
+          <button type="button" className={styles.partPrev} onClick={()=>irParaParte(parte - 1)}>
+            <ChevronLeft size={18}/> Parte anterior
+          </button>
+        )}
+        {parte < missa.secoes.length - 1 ? (
+          <button type="button" className={styles.partNext} onClick={()=>irParaParte(parte + 1)}>
+            {missa.secoes[parte + 1].titulo} <ChevronRight size={18}/>
+          </button>
+        ) : (
+          <button type="button" className={styles.partNext} onClick={()=>irParaParte(0)}>
+            Voltar ao início da Missa
+          </button>
+        )}
+      </div>
 
     <div className={styles.pageSpacer}></div>
     </div>

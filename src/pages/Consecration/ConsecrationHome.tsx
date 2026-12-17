@@ -345,7 +345,26 @@ export default function ConsecrationHome() {
       {/* HERO */}
 
       <header className={styles.hero}>
-        <div className={styles.heroIcon}><Crown size={28} /></div>
+        {started && !finished ? (
+          <div
+            className={styles.heroRing}
+            role="img"
+            aria-label={`${completedCount} de ${TOTAL_DAYS} dias concluídos`}
+          >
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(246,228,176,.22)" strokeWidth="8"/>
+              <circle
+                cx="60" cy="60" r="52" fill="none" stroke="#d9b255" strokeWidth="8" strokeLinecap="round"
+                strokeDasharray={2 * Math.PI * 52}
+                strokeDashoffset={2 * Math.PI * 52 * (1 - percent / 100)}
+                transform="rotate(-90 60 60)"
+              />
+            </svg>
+            <span><strong>{completedCount}</strong><small>de {TOTAL_DAYS}</small></span>
+          </div>
+        ) : (
+          <div className={styles.heroIcon}><Crown size={28} /></div>
+        )}
         <span className={styles.heroBadge}>{TOTAL_DAYS} dias</span>
         <h1 className={styles.heroTitle}>Consagração a Nossa Senhora</h1>
         <p className={styles.heroSub}>
