@@ -2,16 +2,24 @@ import Logo from "../Logo/Logo"
 import styles from "./AuthBrandPanel.module.css"
 
 /*
- Painel de marca das telas de entrada (Login, Cadastro) — só aparece no PC
- (≥1100px), à esquerda; em telas menores a página fica como sempre foi.
- O texto é a frase de produto já usada na abertura do app, não conteúdo
+ Painel de marca das telas de entrada (Login, Cadastro) — só no PC (≥1100px),
+ à esquerda. Vinho com textura de linhas, anéis dourados que pulsam e giram
+ atrás do emblema, wordmark dourado e a frase de produto. Não é conteúdo
  doutrinário.
 */
 export default function AuthBrandPanel() {
   return (
-    <aside className={styles.panel} aria-hidden="true">
-      <Logo variant="lockup-vertical" tone="wine" size={220} animated />
-      <p className={styles.tagline}>Reze. Medite. Caminhe diariamente com Cristo.</p>
+    <aside className={`${styles.panel} o-tx`} aria-hidden="true">
+      <div className={styles.ringA} />
+      <div className={styles.ringB} />
+      <div className={styles.center}>
+        <Logo size={210} animated className={styles.emblem} />
+        <div className={`o-cz o-gt ${styles.word}`}>ORATIO</div>
+      </div>
+      <p className={styles.tagline}>
+        Oração · Estudo · Caminho
+        <span className={`o-eb ${styles.tiny}`}>Um dia de cada vez</span>
+      </p>
     </aside>
   )
 }

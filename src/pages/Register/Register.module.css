@@ -290,5 +290,5 @@ padding:12px;
 .mark{ margin:0 auto 6px; }
 
 @media (min-width:1100px){
- .wrapper{ padding-left:calc(50% + 20px); }
+ .wrapper{ padding-left:calc(44% + 20px); }
 }

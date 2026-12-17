@@ -158,12 +158,14 @@ export default function Login() {
           Continuar sem conta
         </button>
 
-        <Logo size={56} animated className={styles.mark} />
+        <Logo size={64} animated className={styles.mark} />
 
-        <h1 className={styles.logo}>ORATIO</h1>
+        <p className={`o-eb ${styles.eyebrow}`}>Bem-vindo de volta</p>
+
+        <h1 className={`o-dp ${styles.title}`}>Entre para rezar</h1>
 
         <p className={styles.subtitle}>
-          Aplicativo de espiritualidade católica
+          Seu terço, sua consagração e seus estudos continuam de onde você parou.
         </p>
 
         {sessionExpired && !error && (
@@ -184,7 +186,9 @@ export default function Login() {
 
         <form onSubmit={handleSubmit} className={styles.form}>
 
+          <label className={`o-eb ${styles.label}`} htmlFor="login-email">E-mail</label>
           <input
+            id="login-email"
             className={styles.input}
             type="email"
             placeholder="Email"
@@ -193,7 +197,9 @@ export default function Login() {
             required
           />
 
+          <label className={`o-eb ${styles.label}`} htmlFor="login-password">Senha</label>
           <input
+            id="login-password"
             className={styles.input}
             type="password"
             placeholder="Senha"
@@ -201,6 +207,14 @@ export default function Login() {
             onChange={(e) => { setPassword(e.target.value); setError(null) }}
             required
           />
+
+          <button
+            type="button"
+            className={styles.forgot}
+            onClick={() => setForgotOpen(true)}
+          >
+            Esqueci minha senha
+          </button>
 
           <button
             className={styles.button}
@@ -216,15 +230,8 @@ export default function Login() {
 
         <GoogleSignInButton onCredential={handleGoogleCredential} disabled={loading} />
 
-        <div
-          className={styles.forgot}
-          onClick={() => setForgotOpen(true)}
-        >
-          Esqueci minha senha
-        </div>
-
         <p className={styles.switch}>
-          Não possui conta?
+          Novo por aqui?{" "}
           <span onClick={() => navigate(redirect ? withRedirect("/register", redirect) : "/register")}>
             Criar conta
           </span>
