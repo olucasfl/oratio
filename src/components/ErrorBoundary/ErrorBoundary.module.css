@@ -27,6 +27,8 @@ max-width:420px;
 
 text-align:center;
 
+animation:oratio-rise-in var(--dur-slow,420ms) var(--ease-out,ease-out) both;
+
 }
 
 .title{
@@ -60,3 +62,5 @@ font-size:15px;
 cursor:pointer;
 
 }
+
+.logo{ margin:0 auto 16px; }
