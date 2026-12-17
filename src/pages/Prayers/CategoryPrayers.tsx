@@ -10,8 +10,7 @@ import {
 import {
   ChevronLeft,
   Search,
-  BookOpen,
-  Sparkles
+  BookOpen
 } from "lucide-react"
 
 import styles from "./CategoryPrayers.module.css"
@@ -45,6 +44,10 @@ function normalizeText(
 export default function CategoryPrayers(){
 
   const { slug } = useParams()
+  const categoryTitle =
+    slug && /^[a-z-]+$/.test(slug)
+      ? slug.replace(/-/g, " ").replace(/^./, (c)=>c.toUpperCase())
+      : "Orações"
 
   const navigate = useNavigate()
 
@@ -146,25 +149,13 @@ export default function CategoryPrayers(){
 
         <div className={styles.header}>
 
-          <div className={styles.badge}>
-
-            <Sparkles size={17}/>
-
-            <span>
-              Biblioteca Católica
-            </span>
-
-          </div>
+          <span className={styles.eyebrow}>
+            Categoria
+          </span>
 
           <h1>
-            Orações
+            {categoryTitle}
           </h1>
-
-          <p>
-            Explore orações,
-            devoções e momentos
-            de espiritualidade.
-          </p>
 
         </div>
 

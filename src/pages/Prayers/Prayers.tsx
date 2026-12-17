@@ -233,17 +233,20 @@ export default function Prayers(){
 
           </div>
 
-        </div>
+          <div className={styles.shareWrap}>
+            <ShareReadingButton
+              compact
+              label="oração"
+              buildText={()=>
+                buildPrayerShareText(
+                  prayer.title,
+                  `${window.location.origin}/oratio/prayer/${encodeURIComponent(id!)}`
+                )
+              }
+            />
+          </div>
 
-        <ShareReadingButton
-          label="oração"
-          buildText={()=>
-            buildPrayerShareText(
-              prayer.title,
-              `${window.location.origin}/oratio/prayer/${encodeURIComponent(id!)}`
-            )
-          }
-        />
+        </div>
 
         {/* =========================
         PRAYER

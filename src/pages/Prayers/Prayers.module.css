@@ -569,3 +569,18 @@ VERY SMALL DEVICES
 .errorBox p{ margin:0; font:600 24px/1.15 var(--oratio-font-text); color:#3a1226; }
 .errorRetry{ min-height:44px; padding:0 22px; border-radius:22px; border:0; background:linear-gradient(180deg,#a04a68,#7a3550); color:#fff; font:700 12px var(--oratio-font-title); letter-spacing:.14em; text-transform:uppercase; cursor:pointer; box-shadow:0 14px 24px -14px rgba(58,18,38,.7); transition:transform .2s; }
 .errorRetry:active{ transform:scale(.96); }
+
+/* ===== Canvas: título + compartilhar redondo à direita, cartão, botão Concluir ===== */
+.container{ width:100%; max-width:720px; margin:0 auto; display:flex; flex-direction:column; gap:16px; padding:8px 4px 0; }
+.header{ display:flex; align-items:center; gap:14px; margin:6px 0 4px; }
+.header > div:nth-child(2){ flex:1; min-width:0; }
+.header h1{ margin:0; }
+.shareWrap{ flex-shrink:0; margin-left:auto; }
+.shareWrap button{ width:46px; height:46px; margin:0; padding:0; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid #ecd2db; background:#fffdf9; color:#7a3550; box-shadow:0 8px 16px -10px rgba(58,18,38,.5); transition:transform .2s, background .2s; }
+.shareWrap button:hover{ transform:translateY(-2px); background:#f7e6ec; }
+.prayerBox{ padding:30px 28px; }
+.text{ white-space:pre-wrap; word-break:break-word; margin:0; font-family:var(--oratio-font-text); }
+.completeButton{ width:100%; display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; transition:transform .2s, box-shadow .2s; }
+.completeButton:hover:not(:disabled){ transform:translateY(-2px); }
+.completeButton:active:not(:disabled){ transform:scale(.985); }
+@media (max-width:480px){ .prayerBox{ padding:22px 18px; } .header{ gap:10px; } }
