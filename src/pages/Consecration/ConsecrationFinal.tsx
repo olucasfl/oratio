@@ -12,7 +12,6 @@ import {
 } from "../../services/consecrationService"
 import type { ConsecrationProgress } from "../../services/consecrationService"
 import { useOffline } from "../../hooks/useOffline"
-import BottomNavbar from "../../components/BottomNavbar/BottomNavbar"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 
 const TOTAL_DAYS = 33
@@ -206,8 +205,6 @@ export default function ConsecrationFinal() {
       )}
 
       <div className={styles.spacer} />
-      <BottomNavbar />
-
     </div>
 
   )

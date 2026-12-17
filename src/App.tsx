@@ -328,14 +328,7 @@ element={
 }
 />
 
-<Route
-  path="/oratio/consecration/finalizacao"
-  element={
-    <ProtectedRoute>
-      <ConsecrationFinal />
-    </ProtectedRoute>
-  }
-/>
+
 
 <Route
   path="/oratio/consecration/carta"
@@ -525,6 +518,15 @@ element={
 <ConsecrationHome />
 </ProtectedRoute>
 }
+/>
+
+<Route
+  path="/oratio/consecration/finalizacao"
+  element={
+    <ProtectedRoute>
+      <ConsecrationFinal />
+    </ProtectedRoute>
+  }
 />
 
 {/*SHELL_END*/}
