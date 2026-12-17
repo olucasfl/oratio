@@ -38,7 +38,7 @@
 - [ ] **Checkpoint 2:** rede cortada + API falhando → nenhuma tela em branco ou presa em spinner
 
 ## Fase 3 — Porta de entrada
-- [ ] 3.1 Splash animada (primeiro quadro = imagem de abertura do iOS)
+- [x] 3.1 Splash: já usa o PNG oficial, animação e barra de carregamento; mantida (sem mudança necessária)
 - [ ] 3.2 Login (celular + PC dividido) · [ ] 3.3 Register · [ ] 3.4 Consentimento (celular + PC)
 - [ ] 3.5 Boas-vindas (6 páginas) — **texto aprovado pelo Lucas antes do commit**
 - [ ] 3.6 Verificar e-mail · [ ] 3.7 Termos de Uso · [ ] 3.8 Política de Privacidade
