@@ -1,3 +1,4 @@
+import { toast } from "sonner"
 import { useEffect,useState } from "react"
 
 import {
@@ -76,6 +77,8 @@ export default function Prayers(){
         "Erro ao carregar oração"
       )
 
+      toast.error("Não foi possível carregar a oração.")
+
     }finally{
 
       setLoading(false)
@@ -104,6 +107,8 @@ export default function Prayers(){
       console.log(
         "Erro ao registrar oração"
       )
+
+      toast.error("Não foi possível registrar a oração. Tente de novo.")
 
     }finally{
 
@@ -167,6 +172,14 @@ export default function Prayers(){
           <p>
             Oração não encontrada
           </p>
+
+          <button
+            type="button"
+            className={styles.errorRetry}
+            onClick={()=>{ if(id){ setLoading(true); loadPrayer(id) } }}
+          >
+            Tentar novamente
+          </button>
 
         </div>
 

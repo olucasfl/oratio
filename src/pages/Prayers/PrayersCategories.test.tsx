@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react"
+import { render, screen, fireEvent, waitFor } from "@testing-library/react"
 import { MemoryRouter } from "react-router-dom"
 import { describe, it, expect, vi, beforeEach } from "vitest"
 
@@ -35,6 +35,14 @@ describe("PrayersCategories", () => {
     getPrayerCategoriesMock.mockReturnValue(new Promise(() => {}))
     const { container } = renderPage()
     expect(container.querySelector(".skeleton")).toBeInTheDocument()
+  })
+
+  it("shows an error with retry when the categories fail to load", async () => {
+    getPrayerCategoriesMock.mockRejectedValueOnce(new Error("rede"))
+    renderPage()
+    expect(await screen.findByRole("alert")).toHaveTextContent(/Não foi possível/)
+    fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" }))
+    await waitFor(() => expect(getPrayerCategoriesMock).toHaveBeenCalledTimes(2))
   })
 
   it("lists the categories once loaded", async () => {

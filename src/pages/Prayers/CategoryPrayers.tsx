@@ -1,3 +1,4 @@
+import { toast } from "sonner"
 import { useEffect,useState } from "react"
 import { motion } from "motion/react"
 import { enterProps } from "../../components/Motion/enter"
@@ -53,6 +54,9 @@ export default function CategoryPrayers(){
   const [loading,setLoading] =
     useState(true)
 
+  const [failed,setFailed] =
+    useState(false)
+
   const [search,setSearch] =
     useState("")
 
@@ -70,6 +74,8 @@ export default function CategoryPrayers(){
       return
     }
 
+    setFailed(false)
+
     try{
 
       const data =
@@ -82,6 +88,9 @@ export default function CategoryPrayers(){
       console.log(
         "Erro ao carregar orações"
       )
+
+      setFailed(true)
+      toast.error("Não foi possível carregar as orações.")
 
     }finally{
 
@@ -206,6 +215,31 @@ export default function CategoryPrayers(){
           )}
 
           {!loading &&
+          failed && (
+
+            <div className={styles.errorBox} role="alert">
+
+              <BookOpen size={34}/>
+
+              <p>
+                Não foi possível
+                carregar as orações.
+              </p>
+
+              <button
+                type="button"
+                className={styles.errorRetry}
+                onClick={()=>{ setLoading(true); load() }}
+              >
+                Tentar novamente
+              </button>
+
+            </div>
+
+          )}
+
+          {!loading &&
+          !failed &&
           filteredPrayers.length === 0 && (
 
             <div className={styles.empty}>

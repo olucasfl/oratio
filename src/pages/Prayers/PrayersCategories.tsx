@@ -1,3 +1,4 @@
+import { toast } from "sonner"
 import { useEffect,useState } from "react"
 import { motion } from "motion/react"
 import { enterProps } from "../../components/Motion/enter"
@@ -38,6 +39,9 @@ export default function PrayersCategories(){
   const [loading,setLoading] =
     useState(true)
 
+  const [failed,setFailed] =
+    useState(false)
+
   useEffect(()=>{
 
     loadCategories()
@@ -47,6 +51,8 @@ export default function PrayersCategories(){
   usePullToRefresh(loadCategories)
 
   async function loadCategories(){
+
+    setFailed(false)
 
     try{
 
@@ -60,6 +66,9 @@ export default function PrayersCategories(){
       console.log(
         "Erro ao carregar categorias"
       )
+
+      setFailed(true)
+      toast.error("Não foi possível carregar as orações.")
 
     }finally{
 
@@ -167,6 +176,31 @@ export default function PrayersCategories(){
           )}
 
           {!loading &&
+          failed && (
+
+            <div className={styles.errorBox} role="alert">
+
+              <BookOpen size={34}/>
+
+              <p>
+                Não foi possível
+                carregar as orações.
+              </p>
+
+              <button
+                type="button"
+                className={styles.errorRetry}
+                onClick={()=>{ setLoading(true); loadCategories() }}
+              >
+                Tentar novamente
+              </button>
+
+            </div>
+
+          )}
+
+          {!loading &&
+          !failed &&
           categories.length === 0 && (
 
             <div className={styles.empty}>
