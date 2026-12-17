@@ -552,3 +552,14 @@ VERY SMALL DEVICES
 .prayerBox{ background:#fffdf9; border:1px solid #eadfce; border-radius:26px; box-shadow:0 14px 30px -22px rgba(92,12,14,.45); }
 .text{ font:400 1.35rem/1.75 var(--oratio-font-text); color:#2b2420; }
 .completeButton{ min-height:54px; border-radius:27px; border:0; background:linear-gradient(145deg,#b0181a,#6f0e10); color:#fff; font:700 15px var(--oratio-font-title); letter-spacing:.14em; text-transform:uppercase; box-shadow:0 12px 22px -10px rgba(125,17,19,.6); }
+
+/* ===== NOVO DESIGN — rosa: página da oração ===== */
+@keyframes novoRise{ from{ opacity:0; transform:translateY(14px) } to{ opacity:1; transform:none } }
+.page{ background:linear-gradient(180deg,#fbf3f5 0%,#f5e8ec 100%); }
+.backButton{ color:#3a1226; border-color:#ecd2db; }
+.iconBox{ background:#f7e6ec; color:#7a3550; }
+.header h1,.header h2{ color:#3a1226; }
+.header p{ color:#a0788a; }
+.prayerBox{ border:1px solid #ecd2db; box-shadow:0 24px 44px -30px rgba(58,18,38,.6); animation:novoRise .6s cubic-bezier(.16,1,.3,1) both; }
+.completeButton{ background:linear-gradient(145deg,#a04a68,#3a1226); box-shadow:0 12px 22px -10px rgba(58,18,38,.6); }
+@media (prefers-reduced-motion:reduce){ .prayerBox{ animation:none } }
