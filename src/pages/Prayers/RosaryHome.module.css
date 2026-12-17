@@ -768,3 +768,11 @@ VERY SMALL DEVICES
 .card:nth-of-type(5){ animation-delay:.2s } .card:nth-of-type(6){ animation-delay:.25s } .card:nth-of-type(n+7){ animation-delay:.3s }
 @media (prefers-reduced-motion:reduce){ .header,.card{ animation:none } }
 .resumeBadge{ background:#f7e6ec; color:#7a3550; border-color:#ecd2db; }
+
+/* ===== NOVO DESIGN (canvas) — cartões do terço: ícone discreto, título menor ===== */
+.cardRight > button{ background:transparent !important; box-shadow:none !important; color:#7a3550 !important; border:0 !important; width:40px; height:40px; }
+.cardRight > button svg{ color:#7a3550; }
+.cardInfo strong{ font-size:25px; line-height:1.08; }
+.cardInfo strong::after{ display:none !important; }
+.cardInfo{ min-width:0; }
+.card{ min-height:96px; }

@@ -543,17 +543,12 @@ export default function BibliaHome(){
             }
           >
 
-            <div className={styles.bookLeft}>
+            <i className={styles.spine} aria-hidden="true"/>
 
-              <div className={styles.bookIcon}>
-                <BookOpen size={16}/>
-              </div>
-
-              <span>{book.nome}</span>
-
-            </div>
-
-            <ChevronRight size={18}/>
+            <span className={styles.bookText}>
+              <strong>{book.nome}</strong>
+              {book.capitulos && <small>{book.capitulos.length} capítulos</small>}
+            </span>
 
           </button>
 
@@ -600,17 +595,12 @@ export default function BibliaHome(){
             }
           >
 
-            <div className={styles.bookLeft}>
+            <i className={styles.spine} aria-hidden="true"/>
 
-              <div className={styles.bookIcon}>
-                <BookOpen size={16}/>
-              </div>
-
-              <span>{book.nome}</span>
-
-            </div>
-
-            <ChevronRight size={18}/>
+            <span className={styles.bookText}>
+              <strong>{book.nome}</strong>
+              {book.capitulos && <small>{book.capitulos.length} capítulos</small>}
+            </span>
 
           </button>
 

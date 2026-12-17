@@ -957,6 +957,36 @@ export default function RosaryPage(){
         </div>
 
         {/* =========================
+        MEDALHÃO — anel de contas
+        ========================= */}
+
+        <div className={styles.medal} aria-hidden="true">
+          <svg viewBox="0 0 300 300" className={styles.medalSvg}>
+            {Array.from({ length:Math.min(steps.length,59) }).map((_,i)=>{
+              const n = Math.min(steps.length,59)
+              const a = -Math.PI/2 + 2*Math.PI*i/n
+              const doneTo = Math.floor(current*n/steps.length)
+              return (
+                <circle
+                  key={i}
+                  cx={150 + 136*Math.cos(a)}
+                  cy={150 + 136*Math.sin(a)}
+                  r={i % 11 === 0 ? 8 : 5}
+                  fill={i < doneTo ? "#d9b255" : i === doneTo ? "#fff" : "rgba(255,255,255,.28)"}
+                  stroke={i === doneTo ? "#fff" : "none"}
+                  strokeWidth={i === doneTo ? 3 : 0}
+                />
+              )
+            })}
+          </svg>
+          <div className={styles.medalCenter}>
+            <span>Passo</span>
+            <strong>{current + 1}</strong>
+            <em>de {steps.length}</em>
+          </div>
+        </div>
+
+        {/* =========================
         ROSARY GROUP
         ========================= */}
 
