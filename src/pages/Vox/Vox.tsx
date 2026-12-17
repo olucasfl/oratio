@@ -1455,6 +1455,8 @@ useEffect(()=>{
         <span></span>
       </div>
       <small className={styles.typingLabel}>Vox está refletindo...</small>
+      <span className={`o-sk ${styles.typingLine}`} aria-hidden="true" />
+      <span className={`o-sk ${styles.typingLine} ${styles.typingShort}`} aria-hidden="true" />
      </div>
 
     )}

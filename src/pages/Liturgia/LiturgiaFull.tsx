@@ -123,8 +123,11 @@ export default function LiturgiaFull(){
   }
 
   if(!missa) return (
-    <div className={styles.loading}>
-      📖 Carregando liturgia...
+    <div className={styles.loading} role="status" aria-label="Carregando liturgia">
+      <span className="o-sk" style={{ display:"block", height:18, width:"42%", margin:"0 auto 16px" }} />
+      <span className="o-sk" style={{ display:"block", height:46, width:"88%", margin:"0 auto 12px", borderRadius:16 }} />
+      <span className="o-sk" style={{ display:"block", height:14, width:"70%", margin:"0 auto 22px" }} />
+      <span className="o-sk" style={{ display:"block", height:120, width:"88%", margin:"0 auto", borderRadius:22 }} />
     </div>
   )
 

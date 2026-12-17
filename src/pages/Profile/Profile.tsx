@@ -583,7 +583,7 @@ export default function Profile(){
         animate={{ opacity:1, scale:1 }}
         transition={{ type:"spring", stiffness:300, damping:22, delay:.25 + i*.06 }}
        >
-        <i className={d.on ? p.dotOn : p.dotOff}>{d.on && <OIcon name="check" size={16} stroke={2.4} gold="#4b3410"/>}</i>
+        <i className={d.on ? p.dotOn : p.dotOff}>{d.on && <OIcon name="check" size={18} stroke={2.6} gold="#7d1113"/>}</i>
         {d.label}
        </motion.span>
       ))}

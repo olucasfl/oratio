@@ -38,6 +38,7 @@
  background:radial-gradient(circle at 92% 0,rgba(246,228,176,.28),transparent 50%),linear-gradient(150deg,#8e1315,#3a0709);
  box-shadow:inset 0 0 0 1px rgba(246,228,176,.32),0 22px 36px -24px rgba(58,7,9,.7);
 }
+.wine::before{ content:""; position:absolute; inset:0; pointer-events:none; background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px); }
 .wine > *{ position:relative; }
 .wineHead{ display:flex; justify-content:space-between; align-items:center; }
 .wineHead :global(.o-eb){ color:#f6e4b0; }
@@ -48,7 +49,7 @@
 .week{ margin-top:18px; display:flex; justify-content:space-between; gap:6px; }
 .day{ display:flex; flex-direction:column; align-items:center; gap:6px; font-family:"Cinzel",serif; font-weight:700; font-size:13px; color:#e8d5a8; }
 .day i{ width:clamp(30px,9vw,38px); height:clamp(30px,9vw,38px); border-radius:50%; display:flex; align-items:center; justify-content:center; font-style:normal; }
-.dotOn{ background:linear-gradient(180deg,#f6e4b0,#c39a35); }
+.dotOn{ background:linear-gradient(180deg,#f6e4b0,#c39a35); color:#7d1113; }
 .dotOff{ box-shadow:inset 0 0 0 1.5px rgba(246,228,176,.5); }
 .wineFoot{ margin:14px 0 0; font-size:16px; color:#e8d5a8; }
 

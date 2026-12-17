@@ -1486,3 +1486,7 @@ em vez de cair sozinho colado à esquerda da 2ª linha.
  font-family:var(--oratio-font-title);
  letter-spacing:0.03em;
 }
+
+.typingLine{ display:block; height:12px; margin-top:8px; width:100%; min-width:180px; border-radius:6px; }
+.typingShort{ width:62%; }
+.typing span{ background:linear-gradient(145deg,#d9b255,#a47c22); }

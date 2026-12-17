@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { WifiOff, Wifi } from "lucide-react"
+import OIcon from "../OIcon/OIcon"
 
 import { useOffline } from "../../hooks/useOffline"
 
@@ -33,12 +33,26 @@ export default function OfflineBanner(){
 
  return(
 
-  <div className={`${styles.banner} ${isOffline ? styles.offline : styles.online}`}>
+  <div
+   className={`${styles.banner} ${isOffline ? styles.offline : styles.online}`}
+   role="status"
+   aria-live="polite"
+  >
+
+   <OIcon name={isOffline ? "wifi" : "check"} size={22}/>
 
    {isOffline ? (
-    <><WifiOff size={15}/> Você está offline</>
+    <>
+     <span className={styles.text}>
+      <strong>Você está sem internet</strong>
+      <small>O que você já abriu continua disponível.</small>
+     </span>
+     <button type="button" className={styles.retry} onClick={()=>window.location.reload()}>
+      Tentar
+     </button>
+    </>
    ) : (
-    <><Wifi size={15}/> Conexão restabelecida</>
+    <span className={styles.text}><strong>Conexão restabelecida</strong></span>
    )}
 
   </div>

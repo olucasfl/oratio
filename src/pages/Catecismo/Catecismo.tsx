@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react"
+import OpeningState from "../../components/OpeningState/OpeningState"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
@@ -270,10 +271,7 @@ export default function Catecismo() {
             file="/catecismo.pdf"
             onLoadSuccess={onLoadSuccess}
             loading={
-              <div className={styles.pdfLoading}>
-                <div className={styles.spinner} />
-                <span>Carregando catecismo...</span>
-              </div>
+              <OpeningState label="Abrindo o Catecismo…" />
             }
             error={<div className={styles.pdfError}>Erro ao carregar o PDF.</div>}
           >

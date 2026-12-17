@@ -24,7 +24,8 @@ describe("OfflineBanner", () => {
   it("shows the offline message while offline", () => {
     useOfflineMock.mockReturnValue(true)
     render(<OfflineBanner />)
-    expect(screen.getByText("Você está offline")).toBeInTheDocument()
+    expect(screen.getByText("Você está sem internet")).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Tentar" })).toBeInTheDocument()
   })
 
   it("flashes 'Conexão restabelecida' after coming back online, then hides it", () => {
