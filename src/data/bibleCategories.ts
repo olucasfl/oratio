@@ -35,3 +35,11 @@ export function bookCategory(nome:string): BibleCategory {
   return BIBLE_CATEGORIES.find(c=>c.id===id)!
 }
 
+
+/* Antigo ou Novo Testamento (só para o rótulo da tela do livro). */
+export function bookTestament(nome:string): "Antigo Testamento" | "Novo Testamento" {
+  const id = bookCategory(nome).id
+  return id === "evangelhos" || id === "cartas" || nome === "Atos dos Apóstolos"
+    ? "Novo Testamento"
+    : "Antigo Testamento"
+}
