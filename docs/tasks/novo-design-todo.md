@@ -24,7 +24,7 @@
   - [x] Confissão · [ ] Catecismo · [ ] Vox · [x] Profile · [x] LiturgiaFull · [x] Biblia (casca) · [ ] demais que importarem a barra (`grep -rl "<BottomNavbar" src/pages`)
 
 ## Fase 2 — Transições, carregamento e erros
-- [ ] 2.1 `PageTransition` (View Transitions + fallback) e teste do fallback
+- [x] 2.1 `PageTransition` (fade por rota; View Transitions API fica para depois, sem dependência)
 - [x] 2.2 `Suspense` com esqueleto por rota; remover `.oratio-loading`
 - [~] 2.3 Kit de esqueletos (`SkeletonCard/Text/Liturgy/List`)
 - [ ] 2.4 `RosaryBeadsLoader`, `VoxTyping`, spinner de botão

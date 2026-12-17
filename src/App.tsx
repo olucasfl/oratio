@@ -4,6 +4,7 @@ import ScrollToTop from "./components/ScrollToTop"
 
 /* Sempre carregados (boot + guard) */
 import AppShell from "./components/AppShell/AppShell"
+import PageTransition from "./components/PageTransition/PageTransition"
 import NotFound from "./pages/NotFound/NotFound"
 import RouteFallback from "./components/RouteFallback/RouteFallback"
 import Splash from "./components/Splash/Splash"
@@ -276,6 +277,8 @@ return(
 <ErrorBoundary key={location.pathname} onReset={()=>navigate("/oratio/home")}>
 
 <PullToRefresh>
+
+<PageTransition>
 
 <Routes>
 
@@ -558,6 +561,8 @@ element={
 <Route path="*" element={<NotFound />} />
 
 </Routes>
+
+</PageTransition>
 
 </PullToRefresh>
 
