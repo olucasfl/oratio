@@ -588,3 +588,7 @@
 .refrao{ color:#7d1113; font-style:italic; }
 @media (max-width:600px){ .section{ padding:26px 18px 10px; } }
 @media (prefers-reduced-motion:reduce){ .header,.section{ animation:none } }
+.headerInfo,.headerInfo span,.headerInfo svg{ color:rgba(246,228,176,.92); }
+.header .badge{ background:rgba(255,255,255,.16); color:#fff; }
+.navButton{ color:#f6e4b0; background:rgba(255,255,255,.14); }
+.navButton svg{ color:#f6e4b0; }
