@@ -86,6 +86,13 @@ export function formatVerses(text:string): ReactNode[]{
 
 }
 
+/* trecho curto (sem números de versículo) para o cartão da leitura */
+function excerpt(text:string, max = 150): string {
+ const clean = (text || "").replace(/(\d+)(?=[A-Za-zÀ-ÿ“])/g, "").replace(/\s+/g, " ").trim()
+ if(clean.length <= max) return clean
+ return clean.slice(0, max).replace(/\s+\S*$/, "") + "…"
+}
+
 export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props){
 
  const navigate = useNavigate()
@@ -315,18 +322,36 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
 
    </div>
 
-   <button
-    className={h.preview}
-    onClick={()=>openModal(active)}
-    disabled={activeTab.disabled}
-    aria-label={`Ler ${activeTab.label}`}
-    key={active}
-   >
-    <span>{activeTab.disabled ? "— só domingos" : (activeTab.ref || "Abrir")}</span>
-    {!activeTab.disabled && (
-     <span className={h.previewGo}>Ler<ArrowRight size={18}/></span>
-    )}
-   </button>
+   {(()=>{
+    const reading =
+     active === "extra" ? L?.extras?.[0] :
+     active === "primeira" ? L?.primeiraLeitura?.[0] :
+     active === "segunda" ? L?.segundaLeitura?.[0] :
+     active === "salmo" ? L?.salmo?.[0] :
+     L?.evangelho?.[0]
+    const extra = active === "salmo" ? reading?.refrao : reading?.texto
+    return(
+     <div className={h.card} key={active}>
+      {activeTab.disabled ? (
+       <p className={h.cardOff}>Não há {activeTab.label.toLowerCase()} hoje — só aos domingos e solenidades.</p>
+      ) : (
+       <>
+        <span className={`o-eb ${h.cardEb}`}>{activeTab.label}</span>
+        {reading?.titulo && reading.titulo.trim().toLowerCase() !== activeTab.label.toLowerCase() && <span className={h.cardBook}>{reading.titulo}</span>}
+        <span className={`o-dp ${h.cardRef}`}>{activeTab.ref || "Abrir"}</span>
+        {extra && <p className={h.cardText}>{excerpt(extra)}</p>}
+        <button
+         className={`${h.readBtn} o-press`}
+         onClick={()=>openModal(active)}
+         aria-label={`Ler ${activeTab.label}`}
+        >
+         Ler agora<ArrowRight size={18}/>
+        </button>
+       </>
+      )}
+     </div>
+    )
+   })()}
 
    <button
     className={`${h.mass} o-press`}
@@ -441,117 +466,89 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
 
    )}
 
-   {/* MODAL */}
+   {/* MODAL (folha de leitura) */}
 
    {modal && createPortal(
 
-    <div
-     className={styles.modalOverlay}
-     onClick={()=>
-      setModal(null)
-     }
-    >
+    <div className={h.readerOverlay} onClick={()=>setModal(null)}>
 
      <div
-      className={styles.modal}
-      onClick={(e)=>
-       e.stopPropagation()
-      }
+      className={h.reader}
+      role="dialog"
+      aria-modal="true"
+      aria-label={modal.titulo || modal.referencia || "Leitura"}
+      onClick={(e)=>e.stopPropagation()}
      >
 
-      <h2 className={styles.modalTitle}>
-       {modal.titulo ||
-        modal.referencia}
-      </h2>
+      <header className={h.readerHead}>
 
-      <p className={styles.modalReference}>
-       {modal.referencia}
-      </p>
+       <span className={h.readerRingA} aria-hidden="true"/>
 
-      {modal.tipoLeitura &&
-       modal.texto !== "Hoje não há leitura disponível" && (
-
-        <ShareReadingButton
-         label={
-          TIPO_LABEL[modal.tipoLeitura] || "Leitura"
-         }
-         buildText={()=>
-          buildQuickReadingShareText(
-           TIPO_LABEL[modal.tipoLeitura!] || "Leitura",
-           modal,
-           getRespostaFinal(modal.tipoLeitura),
-           `${window.location.origin}/oratio/home?leitura=${encodeURIComponent(modal.tipoLeitura!)}${dateOffset ? `&offset=${encodeURIComponent(String(dateOffset))}` : ""}`
-          )
-         }
-        />
-
+       {modal.tipoLeitura && (
+        <span className={`o-eb ${h.readerEb}`}>{TIPO_LABEL[modal.tipoLeitura] || "Leitura"}</span>
        )}
 
-      {modal.refrao && (
+       <h2 className={`o-dp ${h.readerTitle}`}>
+        {modal.titulo || modal.referencia}
+       </h2>
 
-       <p className={styles.modalRefrao}>
-        {modal.refrao}
-       </p>
+       {modal.referencia && (
+        <p className={h.readerRef}>{modal.referencia}</p>
+       )}
 
-      )}
+      </header>
 
-      <div className={styles.modalText}>
-       {formatVerses(modal.texto || "")}
+      <div className={h.readerBody}>
+
+       {modal.tipoLeitura &&
+        modal.texto !== "Hoje não há leitura disponível" && (
+
+         <div className={h.readerShare}>
+          <ShareReadingButton
+           label={TIPO_LABEL[modal.tipoLeitura] || "Leitura"}
+           buildText={()=>
+            buildQuickReadingShareText(
+             TIPO_LABEL[modal.tipoLeitura!] || "Leitura",
+             modal,
+             getRespostaFinal(modal.tipoLeitura),
+             `${window.location.origin}/oratio/home?leitura=${encodeURIComponent(modal.tipoLeitura!)}${dateOffset ? `&offset=${encodeURIComponent(String(dateOffset))}` : ""}`
+            )
+           }
+          />
+         </div>
+
+        )}
+
+       {modal.refrao && (
+        <p className={h.readerRefrao}>{modal.refrao}</p>
+       )}
+
+       <div className={`${styles.modalText} ${h.readerText}`}>
+        {formatVerses(modal.texto || "")}
+       </div>
+
+       {(() => {
+
+        const resposta = getRespostaFinal(modal.tipoLeitura)
+
+        if(!resposta) return null
+
+        return(
+         <div className={h.readerResponse}>
+          <p><strong>P.</strong> {resposta.padre}</p>
+          <p className={h.readerAmen}><strong>R.</strong> {resposta.assembleia}</p>
+         </div>
+        )
+
+       })()}
+
       </div>
 
-      {(() => {
-
-       const resposta =
-       getRespostaFinal(
-        modal.tipoLeitura
-       )
-
-       if(!resposta) return null
-
-       return(
-
-        <div
-         className={
-          styles.responseBox
-         }
-        >
-
-         <p>
-
-          <strong>P.</strong>
-          {" "}
-          {resposta.padre}
-
-         </p>
-
-         <p
-          className={
-           styles.responseText
-          }
-         >
-
-          <strong>R.</strong>
-          {" "}
-          {resposta.assembleia}
-
-         </p>
-
-        </div>
-
-       )
-
-      })()}
-
-      <button
-       className={styles.closeButton}
-       onClick={()=>
-        setModal(null)
-       }
-      >
-
-       Fechar
-
-      </button>
+      <footer className={h.readerFoot}>
+       <button className={h.readerClose} onClick={()=>setModal(null)}>
+        Fechar
+       </button>
+      </footer>
 
      </div>
 
