@@ -552,3 +552,20 @@
 @media (prefers-reduced-motion:reduce){
  .drawer,.overlay,.fab{ transition:none; }
 }
+
+/* Novo design: ao abrir, itens entram em sequência. Movimento reduzido é zerado em motion.css. */
+.drawerOpen .voxFeature,
+.drawerOpen .item,
+.drawerOpen .user{
+ animation:oratio-rise-in var(--dur-slow,420ms) var(--ease-out,ease-out) both;
+}
+.drawerOpen .voxFeature{ animation-delay:60ms; }
+.drawerOpen .group:nth-child(1) .item:nth-child(n){ animation-delay:110ms; }
+.drawerOpen .group:nth-child(2) .item:nth-child(n){ animation-delay:170ms; }
+.drawerOpen .group:nth-child(3) .item:nth-child(n){ animation-delay:230ms; }
+.drawerOpen .user{ animation-delay:290ms; }
+.item:focus-visible,
+.voxFeature:focus-visible,
+.user:focus-visible,
+.close:focus-visible,
+.fab:focus-visible{ outline:none; box-shadow:var(--oratio-focus-ring); }

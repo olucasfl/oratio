@@ -51,7 +51,7 @@
 - [ ] 4.9 Visitante: `GuestGateModal` nas ações com identidade (mesmos casos de hoje)
 
 ## Fase 5 — Menu e Perfil
-- [ ] 5.1 Menu em tela cheia (celular) · [ ] 5.2 Painel (tablet) · [ ] 5.3 Lateral fixa (PC) · [ ] 5.4 Busca local no menu
+- [x] 5.1 Menu em tela cheia (celular) · [x] 5.2 Painel (tablet) · [x] 5.3 Lateral fixa (PC) (gaveta única, conferida nos 3 tamanhos; entrada animada) · [ ] 5.4 Busca local no menu
 - [ ] 5.5 Perfil (celular) · [ ] 5.6 Perfil (PC) · [ ] 5.7 Itens de admin só para admin
 
 ## Fase 6 — Demais telas (casca, tokens, esqueleto, erro; sem mudar texto devocional)
