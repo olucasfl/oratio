@@ -126,6 +126,14 @@ Liturgia completa, Vox (digitando, erro de envio com "reenviar"), Pote, Admin, B
 primeiro (Orações → Terço → Liturgia completa → Consagração → Vox → o resto). Uma tela por commit.
 Telas que contêm texto devocional **não têm o texto alterado** (`RULES.md` §3, `doutrina-guardrail`).
 
+### Fase 6c — Administração remodelada (pedido do Lucas, 2026-12-17)
+- Mesmo desenho do app (tokens, animações, esqueletos, `ErrorState`), mas organizado para quem administra:
+  - **Celular:** abas fixas no topo com ícone e contagem; cada aba entra com animação.
+  - **PC/tablet:** trilho lateral com as 5 seções (Visão geral · Usuários · Gráficos · Sistema · Notificações), conteúdo em grade de cartões e tabela de usuários com filtros fixos.
+  - Indicadores da Visão geral como cartões clicáveis (levam ao gráfico), com esqueleto e erro por bloco com "Tentar de novo".
+- Passo 1: só visual (CSS e a barra de abas), sem mexer na lógica. Passo 2: quebrar `AdminPanel.tsx` (1309 linhas) em um componente por aba, cada um com seu teste. Passo 3: layout PC.
+- Só frontend: usa os mesmos endpoints `/admin/*` de hoje; nada novo no back. Testes sempre com `./api` mockado e dados sintéticos; nunca chamar a API de produção.
+
 ### Fase 7 — Logos e PWA (S, mas arriscada) — **só com aprovação explícita**
 Favicon (SVG adaptativo + PNG), `apple-touch-icon`, ícones do `manifest.json` (incl. maskable), `theme-color` claro/escuro,
 imagens de abertura do iOS claro/escuro (script no padrão `gen-assets.mjs` do Weekly), troca do Material Symbols pelo novo

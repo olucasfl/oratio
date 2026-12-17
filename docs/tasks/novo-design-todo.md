@@ -81,3 +81,10 @@
 
 ## Decisões registradas
 - [x] 404 logado com redirecionamento · entrega por partes · Boas-vindas aprovada · logos a partir do PNG oficial · modo escuro incluído · Perfil só com `prayerStreak`
+
+## Fase 6c — Administração remodelada
+- [ ] 6c.1 Barra de abas nova (ícones, fixa, animada) + entrada animada por aba + tokens nos cartões
+- [ ] 6c.2 Esqueleto e `ErrorState` por bloco (Visão geral, Usuários, Gráficos, Sistema)
+- [ ] 6c.3 Quebrar `AdminPanel.tsx` em um componente por aba (com testes)
+- [ ] 6c.4 Layout PC/tablet: trilho lateral + grade de cartões + tabela de usuários
+- [ ] 6c.5 Notificações (`AdminNotifications`) no mesmo padrão
