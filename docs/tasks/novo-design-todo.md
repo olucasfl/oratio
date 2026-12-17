@@ -13,7 +13,7 @@
 ## Fase 1 — Fundação
 - [x] 1.1 Tokens novos em `variables.css` (cores, raios, espaçamento, movimento)
 - [x] 1.2 `motion.css` (keyframes unificados + movimento reduzido global) importado em `main.tsx`
-- [ ] 1.3 Fontes: Cormorant 700 + itálico no `index.html` (conferir que o host não muda; CSP intacta)
+- [x] 1.3 Fontes: Cormorant 700 + itálico no `index.html` (conferir que o host não muda; CSP intacta)
 - [x] 1.4 `useBreakpoint` + teste
 - [ ] 1.5 Conjunto de ícones duotone atrás da API atual do `Icon` + teste de fallback
 - [ ] 1.6 `<Logo/>` + teste da variante `auto`
