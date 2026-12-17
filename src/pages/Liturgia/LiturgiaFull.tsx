@@ -127,6 +127,28 @@ export default function LiturgiaFull(){
 
   usePullToRefresh(() => loadMissa(dataSelecionada), !isOffline)
 
+  const dateInputRef = useRef<HTMLInputElement>(null)
+
+  function toISODate(d:Date){
+    const m = String(d.getMonth() + 1).padStart(2, "0")
+    const day = String(d.getDate()).padStart(2, "0")
+    return `${d.getFullYear()}-${m}-${day}`
+  }
+
+  function openCalendar(){
+    const el = dateInputRef.current
+    if(!el) return
+    try{ el.showPicker() }catch{ el.focus(); el.click() }
+  }
+
+  function pickDate(e:React.ChangeEvent<HTMLInputElement>){
+    const [y, m, d] = e.target.value.split("-").map(Number)
+    if(!y || !m || !d) return
+    setParte(0)
+    window.scrollTo({ top:0 })
+    setDataSelecionada(new Date(y, m - 1, d))
+  }
+
   function changeDay(offset:number){
     const newDate = new Date(dataSelecionada)
     newDate.setDate(newDate.getDate() + offset)
@@ -219,10 +241,24 @@ export default function LiturgiaFull(){
             <ChevronLeft size={20} />
           </button>
 
-          <span className={styles.datePill}>
+          <button
+            type="button"
+            className={styles.datePill}
+            onClick={openCalendar}
+            aria-label="Escolher outro dia no calendário"
+          >
             <Calendar size={16} />
             {missa.data}
-          </span>
+            <input
+              ref={dateInputRef}
+              type="date"
+              className={styles.dateInput}
+              value={toISODate(dataSelecionada)}
+              onChange={pickDate}
+              tabIndex={-1}
+              aria-hidden="true"
+            />
+          </button>
 
           <button
             className={styles.navButton}

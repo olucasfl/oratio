@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
 
-import { fetchSaintPhoto, titleMatches, coreTokens, _resetSaintPhotoCache } from "./saintPhotoService"
+import { fetchSaintPhoto, titleMatches, nameVariants, coreTokens, _resetSaintPhotoCache } from "./saintPhotoService"
 
 function mockWiki(page: object) {
   globalThis.fetch = vi.fn().mockResolvedValue({
@@ -69,5 +69,19 @@ describe("saintPhotoService", () => {
     expect(await fetchSaintPhoto("Santa Luzia")).toBeNull()
     mockWiki({ title: "Santa Luzia", extract: "Santa mártir", thumbnail: { source: IMG } })
     expect(await fetchSaintPhoto("Santa Luzia")).toBe(IMG)
+  })
+})
+
+describe("nameVariants", () => {
+  it("drops 'e companheiros', 'Martírio de' and keeps the parenthetical alias", () => {
+    expect(nameVariants("São Paulo Miki e companheiros, mártires")).toContain("São Paulo Miki")
+    expect(nameVariants("Martírio de São João Batista")[0]).toBe("São João Batista")
+    expect(nameVariants("Beato João de Fiesole (Fra Angélico)")).toContain("Fra Angélico")
+  })
+
+  it("matches the article title through any variant, still requiring every word", () => {
+    expect(titleMatches("São Paulo Miki e companheiros, mártires", "Paulo Miki")).toBe(true)
+    expect(titleMatches("Beato João de Fiesole (Fra Angélico)", "Fra Angélico")).toBe(true)
+    expect(titleMatches("São Paulo Miki e companheiros, mártires", "Paulo de Tarso")).toBe(false)
   })
 })

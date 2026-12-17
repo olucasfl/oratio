@@ -21,7 +21,7 @@ const HONORIFICS = new Set([
   "santo","santa","sao","beato","beata","venerável","veneravel","nossa","senhora","de","da","do","das","dos","e","a","o",
 ])
 
-const SAINT_WORDS = /\b(beato|beata|mártir|martir|papa|bispo|presbítero|presbitero|diácono|diacono|diaconisa|virgem|doutor da igreja|padroeiro|padroeira|canonizad|venerad|igreja|cristã|cristão|católic|ortodox|teólog|monge|monja|freira|religios|apóstolo|apostolo|evangelista|profeta)/i
+const SAINT_WORDS = /\b(santo|santa|santidade|cristianismo|cristão|mariana|mãe de deus|aparições|beato|beata|mártir|martir|papa|bispo|presbítero|presbitero|diácono|diacono|diaconisa|virgem|doutor da igreja|padroeiro|padroeira|canonizad|venerad|igreja|cristã|cristão|católic|ortodox|teólog|monge|monja|freira|religios|apóstolo|apostolo|evangelista|profeta)/i
 
 const memory = new Map<string, string | null>()
 
@@ -31,17 +31,38 @@ export function normalize(s: string): string {
 
 /** "São Francisco de Assis, presbítero" → "Francisco Assis" (palavras que identificam). */
 export function coreTokens(nome: string): string[] {
-  const base = nome.split(/[,(–—-]/)[0]
+  const base = nome.split(/[,(–—-]/)[0].replace(/\s+e\s+(seus\s+)?(companheir[oa]s?|outros?|outras?)\b.*$/i, "")
   return normalize(base)
     .split(/[^a-z0-9]+/)
     .filter((t) => t && !HONORIFICS.has(t))
 }
 
 export function titleMatches(nome: string, title: string): boolean {
-  const core = coreTokens(nome)
-  if (core.length === 0) return false
-  const t = normalize(title)
-  return core.every((tok) => t.includes(tok))
+  return nameVariants(nome).some((v) => {
+    const core = coreTokens(v)
+    if (core.length === 0) return false
+    const t = normalize(title)
+    return core.every((tok) => t.includes(tok))
+  })
+}
+
+/*
+ Variantes do nome para procurar o artigo: o nome do calendário traz
+ complementos que o artigo não tem ("e companheiros", "Martírio de…")
+ e, às vezes, o nome pelo qual a pessoa é conhecida entre parênteses
+ ("Beato João de Fiesole (Fra Angélico)"). Cada variante continua
+ exigindo TODAS as suas palavras no título — não afrouxa a checagem.
+*/
+export function nameVariants(nome: string): string[] {
+  const out: string[] = []
+  const paren = nome.match(/\(([^)]+)\)/)
+  let base = nome.split(/[,(]/)[0].trim()
+  base = base.replace(/^(martírio|martirio|memória|festa|solenidade)\s+d[eao]s?\s+/i, "").trim()
+  const noCompanions = base.replace(/\s+e\s+(seus\s+)?(companheir[oa]s?|outros?|outras?)\b.*$/i, "").trim()
+  for (const v of [base, noCompanions, paren?.[1]?.trim()]) {
+    if (v && !out.includes(v)) out.push(v)
+  }
+  return out
 }
 
 interface WikiPage {
@@ -64,10 +85,13 @@ export async function fetchSaintPhoto(nome: string): Promise<string | null> {
     }
   } catch { /* sessionStorage indisponível */ }
 
-  const first = nome.split(/[,(]/)[0].trim()
   /* variantes do título: com e sem "São/Santa" (o artigo costuma ser "Francisco de Assis") */
-  const bare = first.replace(/^(são|santo|santa|beato|beata|venerável)\s+/i, "").trim()
-  const titles = Array.from(new Set([first, bare].filter(Boolean))).join("|")
+  const titleList: string[] = []
+  for (const v of nameVariants(nome)) {
+    const bare = v.replace(/^(são|santo|santa|beato|beata|venerável)\s+/i, "").trim()
+    for (const t of [v, bare]) if (t && !titleList.includes(t)) titleList.push(t)
+  }
+  const titles = titleList.slice(0, 6).join("|")
 
   const base = {
     action: "query",
@@ -81,7 +105,14 @@ export async function fetchSaintPhoto(nome: string): Promise<string | null> {
   }
 
   async function query(extra: Record<string, string>): Promise<WikiPage[]> {
-    const res = await fetch(`${API}?${new URLSearchParams({ ...base, ...extra })}`)
+    const url = `${API}?${new URLSearchParams({ ...base, ...extra })}`
+    let res = await fetch(url)
+    // limite da Wikipédia (429): espera o tempo pedido e tenta de novo, até 3 vezes
+    for (let attempt = 0; res.status === 429 && attempt < 3; attempt++) {
+      const wait = Math.min(Number(res.headers.get("retry-after")) || 2, 6)
+      await new Promise((r) => setTimeout(r, wait * 1000 + attempt * 500))
+      res = await fetch(url)
+    }
     if (!res.ok) throw new Error("http " + res.status)
     const data = await res.json() as { query?: { pages?: Record<string, WikiPage> } }
     return Object.values(data.query?.pages ?? {})
@@ -109,7 +140,7 @@ export async function fetchSaintPhoto(nome: string): Promise<string | null> {
     result = accept(await query({ titles, redirects: "1" }))
     // 2) busca — pega santos cujo artigo tem outro título ("Ambrósio de Milão")
     if (!result) {
-      const core = coreTokens(nome).join(" ")
+      const core = coreTokens(nameVariants(nome)[0]).join(" ")
       if (core) {
         result = accept(await query({
           generator: "search",
