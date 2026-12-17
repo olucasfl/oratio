@@ -4,15 +4,18 @@ import { createPortal } from "react-dom"
 
 import {
  ChevronLeft,
+ ChevronRight,
  Search,
  BookOpen,
- Cross,
- Sparkles,
  Type,
- Heart,
+ SlidersHorizontal,
+ Pencil,
+ Bookmark,
+ MoreHorizontal,
  NotebookPen,
  BookMarked
 } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { getChapter }
 from "../../services/bibliaService"
@@ -31,7 +34,7 @@ import {
 import { isLoggedIn }
 from "../../utils/auth"
 
-import { useReadingPrefs }
+import { useReadingPrefs, FONT_MIN, FONT_MAX, FONT_STEP, type ReadingTheme }
 from "../../hooks/useReadingPrefs"
 
 import ReadingPanel
@@ -65,6 +68,21 @@ interface Verse { versiculo:number; texto:string }
 // já filtrada no livro/aba do que acabou de ser marcado)
 interface Toast { text:string; action?: { label:string; onClick:()=>void } }
 
+const GATE_MSG = "Crie uma conta para grifar, favoritar e anotar versículos."
+
+const THEME_DOTS: { value:ReadingTheme; label:string }[] = [
+ { value:"claro",  label:"claro" },
+ { value:"sepia",  label:"sépia" },
+ { value:"escuro", label:"escuro" }
+]
+
+const DOCK_COLORS: { value:HighlightColor; label:string }[] = [
+ { value:"amber", label:"amarelo" },
+ { value:"green", label:"verde" },
+ { value:"pink",  label:"rosa" },
+ { value:"blue",  label:"azul" }
+]
+
 export default function BibliaChapter(){
 
  const { book,chapter } = useParams()
@@ -87,6 +105,11 @@ export default function BibliaChapter(){
  /* marcações do capítulo (grifo / favorito / nota), por número de versículo */
  const [marks,setMarks] = useState<Record<number,BibleMark>>({})
 
+ const reduce = useReducedMotion()
+ const [selected,setSelected] = useState<number | null>(null)
+ const hasPrev = chapterNum > 1
+ const hasNext = !!getChapter(book!, chapterNum + 1)
+
  const [sheetVerse,setSheetVerse] = useState<number | null>(null)
  const [noteVerse,setNoteVerse]   = useState<number | null>(null)
  const [collVerse,setCollVerse]   = useState<number | null>(null)
@@ -99,10 +122,12 @@ export default function BibliaChapter(){
 
  /* scroll to top apenas quando não tem versículo alvo */
  useEffect(()=>{
+  setSelected(null)
   if(!targetVerse){
    window.scrollTo({ top:0, behavior:"instant" })
   }
- },[])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[book,chapter])
 
  /* salva "onde parou" na Bíblia (best-effort) — alimenta a seção
     "Para você hoje" da Home. Só grava capítulo válido e só quem tem conta. */
@@ -279,9 +304,22 @@ export default function BibliaChapter(){
 
  },[book,chapter,chapterNum,capitulo,marks,buildReference])
 
+ function goChapter(n:number){
+  navigate(`/oratio/biblia/${encodeURIComponent(book!)}/${n}`)
+ }
+
+ /* as ações da barra flutuante valem para o versículo selecionado */
+ function withSelected(fn:(verse:number)=>void){
+  if(selected === null){
+   setToast({ text:"Toque num versículo para marcá-lo." })
+   return
+  }
+  fn(selected)
+ }
+
  function openSheet(verseNum:number){
   if(!isLoggedIn()){
-   setGateMsg("Crie uma conta para grifar, favoritar e anotar versículos.")
+   setGateMsg(GATE_MSG)
    return
   }
   setSheetVerse(verseNum)
@@ -333,6 +371,7 @@ export default function BibliaChapter(){
 
  }
 
+ const selectedMark = selected !== null ? marks[selected] : undefined
  const sheetMark = sheetVerse !== null ? marks[sheetVerse] : undefined
  const noteMark  = noteVerse  !== null ? marks[noteVerse]  : undefined
 
@@ -342,123 +381,121 @@ export default function BibliaChapter(){
 
    <div className={styles.glow}></div>
 
-   {/* HEADER */}
+   {/* BARRA DE TOPO */}
 
-   <div className={styles.hero}>
+   <div className={styles.topBar}>
 
-    <div className={styles.heroTopRow}>
+    <button
+      className={styles.backButton}
+      onClick={()=>navigate(`/oratio/biblia/${book}`)}
+    >
+      <ChevronLeft size={18}/>
+      Voltar
+    </button>
 
-      <button
-        className={styles.backButton}
-        onClick={()=>navigate(`/oratio/biblia/${book}`)}
-      >
-        <ChevronLeft size={18}/>
-        Voltar
-      </button>
-
-      {/* atalho pra Minha Bíblia — evidente (ícone + texto), no mesmo
-          nível do "Voltar", do lado direito. Leva o livro/capítulo atual
-          no state, pra Minha Bíblia poder oferecer "Voltar para X Y". */}
-      <button
-        className={styles.minhaBibliaLink}
-        onClick={()=>navigate("/oratio/biblia/minha", { state: readingState })}
-      >
-        <BookMarked size={17}/>
-        Minha Bíblia
-      </button>
-
-    </div>
-
-    <div className={styles.heroIcon}>
-      <BookOpen size={34}/>
-    </div>
-
-    <span className={styles.badge}>
-      Palavra de Deus
+    <span className={styles.topTitle}>
+      <BookOpen size={18}/>
+      {book}
     </span>
 
-    <h1 className={styles.title}>
-      {book}
-    </h1>
-
-    <div className={styles.chapterBadge}>
-      Capítulo {chapter}
-    </div>
+    {/* atalho pra Minha Bíblia — leva o livro/capítulo atual no state,
+        pra Minha Bíblia poder oferecer "Voltar para X Y". */}
+    <button
+      className={styles.minhaBibliaLink}
+      onClick={()=>navigate("/oratio/biblia/minha", { state: readingState })}
+    >
+      <BookMarked size={17}/>
+      Minha Bíblia
+    </button>
 
    </div>
 
-   {/* SEARCH + TAMANHO */}
+   {/* FERRAMENTAS DE LEITURA */}
 
-   <div className={styles.searchCard}>
+   <div className={styles.tools}>
 
-    <div className={styles.searchHeader}>
+    <button
+      className={styles.toolPill}
+      onClick={()=>goChapter(chapterNum - 1)}
+      disabled={!hasPrev}
+    >
+      <ChevronLeft size={16}/>
+      Anterior
+    </button>
 
-      <Sparkles size={16}/>
-
-      <span>
-        Buscar versículo
-      </span>
-
+    <div className={styles.toolPill}>
+      <Type size={15}/>
       <button
-       className={styles.readingBtn}
-       onClick={()=>setPanelOpen(true)}
-       aria-label="Ajustes de leitura"
-      >
-       <Type size={15}/>
-       Leitura
-      </button>
+        className={styles.toolIcon}
+        aria-label="Diminuir letra"
+        onClick={()=>update({ fontSize: Math.max(FONT_MIN, prefs.fontSize - FONT_STEP) })}
+      >A−</button>
+      <button
+        className={styles.toolIcon}
+        aria-label="Aumentar letra"
+        onClick={()=>update({ fontSize: Math.min(FONT_MAX, prefs.fontSize + FONT_STEP) })}
+      >A+</button>
+    </div>
 
-      <ShareReadingButton
-       compact
-       label={`${book} ${chapter}`}
-       buildText={()=>
-        buildBibleChapterShareText(
-         book!,
-         chapter!,
-         `${window.location.origin}/oratio/biblia/${encodeURIComponent(book!)}/${encodeURIComponent(chapter!)}`
-        )
-       }
+    <div className={styles.toolPill} role="group" aria-label="Fundo da leitura">
+      {THEME_DOTS.map((t)=>(
+        <button
+          key={t.value}
+          className={`${styles.themeDot} ${prefs.theme === t.value ? styles.themeDotOn : ""}`}
+          data-dot={t.value}
+          aria-label={`Fundo ${t.label}`}
+          aria-pressed={prefs.theme === t.value}
+          onClick={()=>update({ theme: t.value })}
+        />
+      ))}
+    </div>
+
+    <button
+      className={styles.toolPill}
+      onClick={()=>setPanelOpen(true)}
+      aria-label="Ajustes de leitura"
+    >
+      <SlidersHorizontal size={15}/>
+    </button>
+
+    <form
+      className={styles.toolPill}
+      onSubmit={(e)=>{ e.preventDefault(); goToVerse() }}
+    >
+      <Search size={15}/>
+      <input
+        type="text"
+        inputMode="numeric"
+        placeholder="Versículo"
+        aria-label="Número do versículo"
+        value={search}
+        onChange={(e)=>setSearch(e.target.value)}
+        className={styles.toolInput}
       />
+      <button type="submit" className={styles.toolIcon}>Ir</button>
+    </form>
 
-    </div>
-
-    <div className={styles.searchBox}>
-
-      <div className={styles.searchInputWrapper}>
-
-        <Search
-          size={18}
-          className={styles.searchIcon}
-        />
-
-        <input
-          type="text"
-          inputMode="numeric"
-          placeholder="Número do versículo"
-          value={search}
-          onChange={(e)=>setSearch(e.target.value)}
-          className={styles.searchInput}
-        />
-
-      </div>
-
-      <button
-        className={styles.searchButton}
-        onClick={goToVerse}
-      >
-        Ir
-      </button>
-
-    </div>
+    <button
+      className={styles.toolPill}
+      onClick={()=>goChapter(chapterNum + 1)}
+      disabled={!hasNext}
+    >
+      Próximo
+      <ChevronRight size={16}/>
+    </button>
 
    </div>
 
    {/* TEXTO */}
 
-   <div
+   <motion.div
+     key={`${book}-${chapter}`}
      className={styles.textCard}
      data-reading-theme={prefs.theme}
      data-reading-width={prefs.width}
+     initial={reduce ? false : { opacity:0, y:18 }}
+     animate={{ opacity:1, y:0 }}
+     transition={{ duration:.5, ease:[.16,1,.3,1] }}
      style={{
        "--reading-font": `${prefs.fontSize}px`,
        "--reading-line": String(lineHeight),
@@ -467,19 +504,15 @@ export default function BibliaChapter(){
    >
 
     <div className={styles.chapterHeader}>
-
-      <Cross size={16}/>
-
-      <span>
-        {book} {chapter}
-      </span>
-
+      <span className={styles.eyebrow}>{book}</span>
+      <h1 className={styles.chapterTitle}>Capítulo {chapter}</h1>
+      <span className={styles.rule} />
     </div>
 
-    {capitulo.versiculos.map((v:Verse,index:number)=>{
+    {capitulo.versiculos.map((v:Verse)=>{
 
       const mark = marks[v.versiculo]
-      const isDrop = index === 0
+      const isSel = selected === v.versiculo
 
       return(
 
@@ -488,30 +521,21 @@ export default function BibliaChapter(){
           ref={(el)=>{
             verseRefs.current[v.versiculo] = el
           }}
-          className={styles.verse}
-          onClick={()=>openSheet(v.versiculo)}
+          className={`${styles.verse} ${isSel ? styles.verseSel : ""}`}
+          aria-selected={isSel}
+          onClick={()=>setSelected(isSel ? null : v.versiculo)}
         >
 
-          {isDrop ? (
-            <>
-              <span className={styles.capitular}>{v.texto.charAt(0)}</span>
-              <span
-                className={mark?.highlighted ? styles.hl : undefined}
-                data-hl-color={mark?.highlighted ? (mark.highlightColor ?? "amber") : undefined}
-              >
-                {v.texto.slice(1)}
-              </span>
-            </>
-          ) : (
-            <>
-              <span className={styles.number}>{v.versiculo}</span>
-              <span
-                className={mark?.highlighted ? styles.hl : undefined}
-                data-hl-color={mark?.highlighted ? (mark.highlightColor ?? "amber") : undefined}
-              >
-                {v.texto}
-              </span>
-            </>
+          <span className={styles.number}>{v.versiculo}</span>
+          <span
+            className={mark?.highlighted ? styles.hl : undefined}
+            data-hl-color={mark?.highlighted ? (mark.highlightColor ?? "amber") : undefined}
+          >
+            {v.texto}
+          </span>
+
+          {mark?.favorite && (
+            <Bookmark size={13} fill="currentColor" className={styles.favFlag} aria-label="Versículo favoritado" />
           )}
 
           {mark?.note && (
@@ -522,21 +546,76 @@ export default function BibliaChapter(){
             />
           )}
 
-          <button
-            className={`${styles.favBtn} ${mark?.favorite ? styles.favBtnOn : ""}`}
-            onClick={(e)=>{ e.stopPropagation(); toggleFavoriteQuick(v.versiculo) }}
-            aria-label={mark?.favorite ? "Desfavoritar versículo" : "Favoritar versículo"}
-          >
-            <Heart size={14} fill={mark?.favorite ? "currentColor" : "none"} />
-          </button>
-
         </p>
 
       )
 
     })}
 
-   </div>
+   </motion.div>
+
+   {/* BARRA FLUTUANTE: age no versículo selecionado */}
+
+   <motion.div
+     className={styles.dock}
+     role="toolbar"
+     aria-label="Ações do versículo"
+     initial={reduce ? false : { opacity:0, y:30 }}
+     animate={{ opacity:1, y:0 }}
+     transition={{ duration:.5, delay:.25, ease:[.16,1,.3,1] }}
+   >
+     <button
+       className={styles.dockBtn}
+       aria-label="Anotar versículo"
+       onClick={()=>withSelected((v)=>{ if(isLoggedIn()) setNoteVerse(v); else setGateMsg(GATE_MSG) })}
+     ><Pencil size={17}/></button>
+
+     <button
+       className={`${styles.dockBtn} ${selectedMark?.favorite ? styles.dockBtnOn : ""}`}
+       aria-label={selectedMark?.favorite ? "Desfavoritar versículo" : "Favoritar versículo"}
+       onClick={()=>withSelected((v)=>toggleFavoriteQuick(v))}
+     ><Bookmark size={17} fill={selectedMark?.favorite ? "currentColor" : "none"}/></button>
+
+     <ShareReadingButton
+       compact
+       label={`${book} ${chapter}`}
+       buildText={()=>
+        buildBibleChapterShareText(
+         book!,
+         chapter!,
+         `${window.location.origin}/oratio/biblia/${encodeURIComponent(book!)}/${encodeURIComponent(chapter!)}`
+        )
+       }
+     />
+
+     <button
+       className={styles.dockBtn}
+       aria-label="Mais ações do versículo"
+       onClick={()=>withSelected((v)=>openSheet(v))}
+     ><MoreHorizontal size={17}/></button>
+
+     <span className={styles.dockSep} />
+
+     {DOCK_COLORS.map((c)=>(
+       <button
+         key={c.value}
+         className={`${styles.dockColor} ${selectedMark?.highlighted && selectedMark.highlightColor === c.value ? styles.dockColorOn : ""}`}
+         data-c={c.value}
+         aria-label={`Grifar de ${c.label}`}
+         onClick={()=>withSelected((v)=>{
+           const same = selectedMark?.highlighted && selectedMark.highlightColor === c.value
+           applyMark(v, same ? { highlighted:false } : { highlighted:true, highlightColor:c.value }).then((ok)=>{
+             if(ok && !same){
+               setToast({
+                 text:"Grifo salvo",
+                 action:{ label:"Ver", onClick:()=>navigate(minhaBibliaLink("grifados"), { state: readingState }) }
+               })
+             }
+           })
+         })}
+       />
+     ))}
+   </motion.div>
 
    <div className={styles.pageSpacer}></div>
 

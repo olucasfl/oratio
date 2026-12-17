@@ -964,3 +964,21 @@
 .bookText{ flex:1; align-items:flex-start; text-align:left; }
 .searchInput{ border:0 !important; background:transparent !important; box-shadow:none !important; outline:0; }
 .searchRow .searchWrapper{ border-radius:999px; }
+
+/* ===== Correção: Voltar no fluxo (não sobre o banner) e tudo centralizado ===== */
+.backButton{ position:static; top:auto; left:auto; align-self:flex-start; margin:0 0 16px; width:100%; max-width:1100px; background:none; border:0; box-shadow:none; padding:0; height:auto; min-height:0; justify-content:flex-start; }
+.backButton:hover{ transform:none; }
+@media (min-width:960px){
+ .container{ max-width:1180px; align-items:center; }
+ .hero{ width:100%; max-width:1100px; display:flex; flex-direction:column; align-items:center; text-align:center; margin:0 auto 26px; padding:30px 40px; }
+ .heroIcon{ grid-row:auto; margin:0 0 12px; }
+ .hero > :not(.heroIcon){ grid-column:auto; text-align:center; justify-self:auto; }
+ .title{ text-align:center; }
+ .subtitle{ margin:0 auto; text-align:center; }
+ .stats{ justify-content:center; }
+ .searchTabs{ align-self:center; }
+ .searchWrapper{ max-width:620px; }
+ .section{ width:100%; max-width:1100px; margin-inline:auto; }
+ .booksGrid{ width:100%; max-width:1100px; margin-inline:auto; }
+}
+@media (min-width:960px){ .searchRow,.filterPanel{ max-width:720px; margin-inline:auto; } .verseSearchLink{ align-self:center; } }

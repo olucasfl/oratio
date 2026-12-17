@@ -247,25 +247,45 @@ export default function MinhaBiblia() {
 
       <div className={styles.glow} />
 
-      <button className={styles.backButton} onClick={handleBack}>
-        <ChevronLeft size={18} />
-        {selectedChapter !== null ? "Capítulos" : selectedBook ? "Livros" : "Voltar"}
-      </button>
+      <div className={styles.wrap}>
 
-      <div className={styles.hero}>
-        <h1 className={styles.title}>
-          {selectedChapter !== null
-            ? `${selectedBook} ${selectedChapter}`
-            : selectedBook ?? "Minha Bíblia"}
-        </h1>
-        <p className={styles.subtitle}>
-          {selectedChapter !== null
-            ? `${versesOfSelectedChapter.length} versículo${versesOfSelectedChapter.length === 1 ? "" : "s"}`
-            : selectedBook
-              ? `${versesOfSelectedBook.length} versículo${versesOfSelectedBook.length === 1 ? "" : "s"}`
-              : "Seus versículos grifados, favoritos, anotados e suas coleções."}
-        </p>
-      </div>
+      <header className={styles.banner}>
+        <button className={styles.backButton} onClick={handleBack}>
+          <ChevronLeft size={18} />
+          {selectedChapter !== null ? "Capítulos" : selectedBook ? "Livros" : "Voltar"}
+        </button>
+        <div className={styles.hero}>
+          <h1 className={styles.title}>
+            {selectedChapter !== null
+              ? `${selectedBook} ${selectedChapter}`
+              : selectedBook ?? "Minha Bíblia"}
+          </h1>
+          <p className={styles.subtitle}>
+            {selectedChapter !== null
+              ? `${versesOfSelectedChapter.length} versículo${versesOfSelectedChapter.length === 1 ? "" : "s"}`
+              : selectedBook
+                ? `${versesOfSelectedBook.length} versículo${versesOfSelectedBook.length === 1 ? "" : "s"}`
+                : "Seus versículos grifados, favoritos, anotados e suas coleções."}
+          </p>
+        </div>
+      </header>
+
+      {!selectedBook && !loading && isLoggedIn() && (
+        <div className={styles.stats}>
+          <button className={`${styles.stat} ${styles.statGreen}`} onClick={() => changeTab("grifados")}>
+            <span className={styles.statLabel}>Grifos</span>
+            <strong className={styles.statNum}>{marks.filter((m) => m.highlighted).length}</strong>
+          </button>
+          <button className={`${styles.stat} ${styles.statWine}`} onClick={() => changeTab("anotacoes")}>
+            <span className={styles.statLabel}>Notas</span>
+            <strong className={styles.statNum}>{marks.filter((m) => !!m.note).length}</strong>
+          </button>
+          <button className={`${styles.stat} ${styles.statGold}`} onClick={() => changeTab("colecoes")}>
+            <span className={styles.statLabel}>Pastas</span>
+            <strong className={styles.statNum}>{collections.length}</strong>
+          </button>
+        </div>
+      )}
 
       {readingState?.readingBook && readingState.readingChapter && (
         <button
@@ -411,6 +431,8 @@ export default function MinhaBiblia() {
           ))}
         </div>
       )}
+
+      </div>
 
       <div className={styles.pageSpacer} />
 

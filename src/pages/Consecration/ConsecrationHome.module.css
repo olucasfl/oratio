@@ -1617,3 +1617,25 @@ MOVIMENTO REDUZIDO
 @keyframes ctaGlow{ 0%,100%{ box-shadow:0 0 0 0 rgba(159,211,224,.0) } 50%{ box-shadow:0 0 0 7px rgba(159,211,224,.18) } }
 .heroActions .cta{ animation:ctaGlow 2.8s ease-in-out infinite; }
 @media (prefers-reduced-motion:reduce){ .heroActions .cta{ animation:none; } }
+
+/* ===== Canvas: tudo em azul-petróleo (nada de vermelho), conteúdo centralizado ===== */
+.container{ --marian-primary:#2d6b82; --marian-primary-deep:#1d4a5c; --marian-light:#cfe3ea; }
+.aurora{ background:radial-gradient(70% 100% at 50% 0%, rgba(45,107,130,.12) 0%, transparent 70%); }
+.startCard{ border:0; background:radial-gradient(120% 130% at 30% 0,#2d6b82 0,#1d4a5c 55%,#0c2733 100%); box-shadow:0 22px 40px -24px rgba(12,39,51,.8); }
+.startCard h3{ font-family:var(--oratio-font-text); font-size:24px; font-weight:600; }
+.startHint,.startInfo{ color:rgba(230,243,246,.82); }
+.startInfo strong{ color:#fff; }
+.startCard .primary{ background:#fffdf6; color:#1d4a5c; border:0; box-shadow:0 14px 26px -14px rgba(0,0,0,.5); }
+.finishedBanner{ border-color:rgba(45,107,130,.3); background:linear-gradient(135deg,rgba(45,107,130,.12),rgba(45,107,130,.03)); }
+.finishedAction{ border-color:rgba(45,107,130,.3); }
+.dateBarIcon{ background:linear-gradient(150deg,rgba(45,107,130,.14),rgba(45,107,130,.05)); }
+.countdown{ border-color:rgba(45,107,130,.28); }
+.linkCardReady{ border-color:rgba(45,107,130,.32); background:linear-gradient(135deg,rgba(45,107,130,.08),var(--oratio-card-bg) 60%); }
+.milestoneIcon{ border-color:rgba(45,107,130,.3); }
+.milestoneLine{ background:linear-gradient(90deg,transparent,rgba(45,107,130,.4) 50%,transparent); }
+.motto{ border-color:rgba(45,107,130,.26); background:radial-gradient(110% 130% at 50% -20%,rgba(45,107,130,.18) 0%,transparent 62%),var(--oratio-card-bg); }
+.tipIcon{ border-color:rgba(45,107,130,.26); }
+.dateBarEdit:hover{ border-color:rgba(45,107,130,.4); }
+@keyframes ringPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(45,107,130,.5); opacity:1 } 50%{ box-shadow:0 0 0 7px rgba(45,107,130,0); opacity:.75 } }
+.back{ color:#1d4a5c; }
+@media (min-width:960px){ .container{ max-width:none; width:100%; padding-inline:max(24px,calc((100% - 1100px)/2)); } }
