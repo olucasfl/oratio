@@ -21,7 +21,7 @@
 - [ ] 1.8 Migrar páginas para o shell, **uma por commit** (remover `BottomNavbar`/`MenuDrawer` locais):
   - [x] Home · [x] Prayers · [x] PrayersCategories · [x] CategoryPrayers · [x] RosaryHome · [ ] RosaryPage
   - [x] ConsecrationHome · [ ] ConsecrationDay · [x] ConsecrationFinal · [x] Quaresma · [ ] QuaresmaDia
-  - [ ] Confissão · [ ] Catecismo · [ ] Vox · [ ] Profile · [ ] LiturgiaFull · [ ] Biblia (casca) · [ ] demais que importarem a barra (`grep -rl "<BottomNavbar" src/pages`)
+  - [x] Confissão · [ ] Catecismo · [ ] Vox · [ ] Profile · [ ] LiturgiaFull · [ ] Biblia (casca) · [ ] demais que importarem a barra (`grep -rl "<BottomNavbar" src/pages`)
 
 ## Fase 2 — Transições, carregamento e erros
 - [ ] 2.1 `PageTransition` (View Transitions + fallback) e teste do fallback
@@ -56,7 +56,7 @@
 
 ## Fase 6 — Demais telas (casca, tokens, esqueleto, erro; sem mudar texto devocional)
 - [ ] Orações · [ ] Terço/Rosário · [ ] Liturgia completa · [ ] Consagração (3 telas) · [ ] Vox · [x] Quaresma
-- [ ] Confissão · [ ] Catecismo · [ ] Santo do dia · [ ] Pote · [ ] Admin · [ ] Bíblia (só casca)
+- [x] Confissão · [ ] Catecismo · [ ] Santo do dia · [ ] Pote · [ ] Admin · [ ] Bíblia (só casca)
 - [ ] `git diff origin/main -- src/data` vazio em todo PR
 
 ## Fase 7 — Logos e PWA (**só com aprovação explícita**)

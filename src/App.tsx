@@ -463,14 +463,7 @@ element={
  }
 />
 
-<Route
- path="/oratio/confissao"
- element={
-  <ProtectedRoute>
-   <Confissao/>
-  </ProtectedRoute>
- }
-/>
+
 
 
 
@@ -527,6 +520,15 @@ element={
  element={
   <ProtectedRoute>
    <Quaresma/>
+  </ProtectedRoute>
+ }
+/>
+
+<Route
+ path="/oratio/confissao"
+ element={
+  <ProtectedRoute>
+   <Confissao/>
   </ProtectedRoute>
  }
 />
