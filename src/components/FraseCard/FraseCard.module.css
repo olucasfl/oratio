@@ -1,19 +1,21 @@
 .card{
- position:relative;
- overflow:hidden;
- margin:0;
- padding:14px 18px;
- border-radius:24px;
- background:var(--o-cream,#f4ead8);
- border:0;
- text-align:left;
- width:100%;
- display:block;
- animation-delay:.1s;
+ position:relative; overflow:hidden; border-radius:24px; width:100%;
+ background:var(--o-cream,#f4ead8); border:1px solid #eadfce;
+ animation-delay:.1s; transition:box-shadow .3s, border-color .3s;
 }
-.quote{ position:absolute; right:14px; top:-16px; font-size:80px; line-height:1; }
+.open{ border-color:#d9b255; box-shadow:0 14px 28px -20px rgba(92,12,14,.45); }
+.head{
+ width:100%; display:flex; align-items:center; gap:12px; padding:12px 16px; border:0; background:transparent; cursor:pointer; text-align:left; font:inherit; color:inherit;
+}
+.icon{ width:36px; height:36px; border-radius:12px; display:grid; place-items:center; flex:0 0 auto; background:linear-gradient(180deg,#7d1113,#3a0709); color:#f6e4b0; box-shadow:inset 0 0 0 1px rgba(246,228,176,.3); }
+.headText{ display:flex; flex-direction:column; flex:1; min-width:0; }
 .eb{ display:block; color:var(--o-gold-ink,#8a6a1f); }
-.text{ position:relative; margin:6px 0 0; font-size:22px; font-style:italic; font-weight:500; line-height:1.25; color:var(--o-wine-ink,#3a0709); }
-.author{ position:relative; display:block; margin-top:6px; font-size:17px; color:var(--o-gold-ink,#8a6a1f); }
-.locked{ cursor:pointer; }
-.locked .text{ font-style:normal; font-size:20px; }
+.hint{ font-size:16px; font-style:italic; color:#6b6258; }
+.dot{ width:9px; height:9px; border-radius:50%; background:#c0392b; box-shadow:0 0 0 3px rgba(192,57,43,.2); animation:o-glow 2s ease-in-out infinite; }
+.chev{ color:#8a6a1f; display:grid; transition:transform .3s var(--ease-out); transform:rotate(90deg); }
+.chevOpen{ transform:rotate(-90deg); }
+.body{ overflow:hidden; }
+.inner{ position:relative; padding:2px 18px 16px; }
+.quote{ position:absolute; right:14px; top:-22px; font-size:80px; line-height:1; }
+.text{ position:relative; margin:0; font-size:23px; font-style:italic; font-weight:500; line-height:1.25; color:var(--o-wine-ink,#3a0709); }
+.author{ position:relative; display:block; margin-top:8px; font-size:17px; color:var(--o-gold-ink,#8a6a1f); }

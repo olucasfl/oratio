@@ -424,6 +424,59 @@ export default function Home(){
       setDateOffset={setDateOffset}
       displayDateLabel={displayDateLabel}
      />
+
+    {/* ATALHOS (bento) */}
+
+    <div className={v.shortcuts}>
+
+     <div className={v.sectionHead}>
+      <span className={`o-eb ${v.sectionEb}`}>Atalhos</span>
+      <button className={v.seeAll} onClick={openMenu}>
+       Ver tudo<ChevronRight size={18}/>
+      </button>
+     </div>
+
+     <div className={v.bento} style={{ marginTop:10 }}>
+
+      {TILES.map((t,k)=>(
+       <button
+        key={t.label}
+        className={`${v.tile} ${v[t.tone]} ${v[t.cols]} ${t.tall ? v.r2 : ""} o-r o-press`}
+        style={{ animationDelay:`${0.3 + k*0.05}s` }}
+        onClick={()=>handleShortcut(t)}
+        aria-label={t.label}
+       >
+        {t.art === "stars" && (
+         <span className={v.stars} aria-hidden="true">
+          {[[62,12],[78,28],[88,10],[70,40],[92,36],[55,26],[84,52]].map(([x,y],n)=>(
+           <i key={n} style={{ left:`${x}%`, top:`${y}%`, animationDelay:`${n*0.4}s` }}/>
+          ))}
+         </span>
+        )}
+        {t.art === "beads" && (
+         <svg className={v.beadArt} viewBox="0 0 120 60" width="112" height="56" aria-hidden="true">
+          <path d="M4 56C30 52 70 34 116 6" fill="none" stroke="rgba(246,228,176,.35)" strokeWidth="1.4"/>
+          {Array.from({ length:10 }).map((_,n)=>{
+           const x = n/9
+           return <circle key={n} cx={4 + x*112} cy={56 - x*50 + x*(1-x)*14} r={n%5 ? 4 : 6} fill="#e6c36c"/>
+          })}
+         </svg>
+        )}
+        <span className={v.tIcon}><OIcon name={t.icon} size={t.tall ? 26 : 24} gold={t.tone === "tPaper" || t.tone === "tGold" ? "#c39a35" : "#f6e4b0"}/></span>
+        <span className={v.tText}>
+         <span className={`o-dp ${v.tName}`}>{t.label}</span>
+         {t.sub && <span className={v.tSub}>{t.sub}</span>}
+        </span>
+       </button>
+      ))}
+
+     </div>
+
+     <button className={`${v.all} o-press`} onClick={openMenu}>
+      <OIcon name="menu" size={22}/>Ver tudo no Oratio
+     </button>
+
+    </div>
     </div>
 
     {/* CONTINUAR DE ONDE PAROU */}
@@ -508,59 +561,6 @@ export default function Home(){
      </div>
 
     )}
-
-    {/* ATALHOS (bento) */}
-
-    <div className={v.right}>
-
-     <div className={v.sectionHead}>
-      <span className={`o-eb ${v.sectionEb}`}>Atalhos</span>
-      <button className={v.seeAll} onClick={openMenu}>
-       Ver tudo<ChevronRight size={18}/>
-      </button>
-     </div>
-
-     <div className={v.bento} style={{ marginTop:10 }}>
-
-      {TILES.map((t,k)=>(
-       <button
-        key={t.label}
-        className={`${v.tile} ${v[t.tone]} ${v[t.cols]} ${t.tall ? v.r2 : ""} o-r o-press`}
-        style={{ animationDelay:`${0.3 + k*0.05}s` }}
-        onClick={()=>handleShortcut(t)}
-        aria-label={t.label}
-       >
-        {t.art === "stars" && (
-         <span className={v.stars} aria-hidden="true">
-          {[[62,12],[78,28],[88,10],[70,40],[92,36],[55,26],[84,52]].map(([x,y],n)=>(
-           <i key={n} style={{ left:`${x}%`, top:`${y}%`, animationDelay:`${n*0.4}s` }}/>
-          ))}
-         </span>
-        )}
-        {t.art === "beads" && (
-         <svg className={v.beadArt} viewBox="0 0 120 60" width="112" height="56" aria-hidden="true">
-          <path d="M4 56C30 52 70 34 116 6" fill="none" stroke="rgba(246,228,176,.35)" strokeWidth="1.4"/>
-          {Array.from({ length:10 }).map((_,n)=>{
-           const x = n/9
-           return <circle key={n} cx={4 + x*112} cy={56 - x*50 + x*(1-x)*14} r={n%5 ? 4 : 6} fill="#e6c36c"/>
-          })}
-         </svg>
-        )}
-        <span className={v.tIcon}><OIcon name={t.icon} size={t.tall ? 26 : 24} gold={t.tone === "tPaper" || t.tone === "tGold" ? "#c39a35" : "#f6e4b0"}/></span>
-        <span className={v.tText}>
-         <span className={`o-dp ${v.tName}`}>{t.label}</span>
-         {t.sub && <span className={v.tSub}>{t.sub}</span>}
-        </span>
-       </button>
-      ))}
-
-     </div>
-
-     <button className={`${v.all} o-press`} onClick={openMenu}>
-      <OIcon name="menu" size={22}/>Ver tudo no Oratio
-     </button>
-
-    </div>
 
    </div>
 

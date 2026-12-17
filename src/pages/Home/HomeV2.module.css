@@ -9,6 +9,9 @@
 }
 
 .col{ display:flex; flex-direction:column; gap:12px; max-width:560px; margin:0 auto; }
+/* celular/tablet: a coluna esquerda se dissolve e os atalhos voltam para o fim */
+.left{ display:contents; }
+.shortcuts{ order:99; }
 
 /* ===== cabeçalho ===== */
 .head{ display:flex; align-items:center; justify-content:space-between; height:48px; }
@@ -113,8 +116,9 @@
   column-gap:28px; row-gap:14px; align-items:start;
  }
  .full{ grid-column:1 / -1; }
- .left{ grid-column:1; grid-row:3 / span 8; align-self:start; position:sticky; top:20px; }
+ .left{ display:flex; grid-column:1; grid-row:3 / span 8; align-self:start; flex-direction:column; gap:26px; }
  .right{ grid-column:2; }
+ .shortcuts{ order:0; }
  .bento{ grid-auto-rows:120px; }
 }
 
@@ -124,3 +128,5 @@
 
 .tWine .tName{ font-size:17px; }
 @media (max-width:420px){ .tWine .tName{ font-size:16px; } .tWine{ padding:12px; } }
+
+.shortcuts{ display:flex; flex-direction:column; }

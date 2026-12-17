@@ -2,6 +2,7 @@ import { Outlet, useLocation } from "react-router-dom"
 
 import MenuDrawer from "../MenuDrawer/MenuDrawer"
 import BottomNavbar from "../BottomNavbar/BottomNavbar"
+import SideRail from "../SideRail/SideRail"
 
 /**
  * Casca única das telas internas (docs/specs/novo-design.md, critério 3).
@@ -18,11 +19,14 @@ const MENU_FAB_PATHS = ["/oratio/home"]
 
 export default function AppShell() {
   const { pathname } = useLocation()
+  /* telas que já têm a própria navegação (painel admin) ou são projetadas (telão) ficam sem a barra */
+  const noRail = pathname.startsWith("/oratio/admin") || pathname.endsWith("/telao")
   return (
-    <>
+    <div className={noRail ? undefined : "o-with-rail"}>
+      {!noRail && <SideRail />}
       {MENU_FAB_PATHS.includes(pathname) && <MenuDrawer />}
       <Outlet />
       <BottomNavbar />
-    </>
+    </div>
   )
 }

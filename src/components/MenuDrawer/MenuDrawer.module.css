@@ -581,3 +581,6 @@
  box-shadow:0 6px 18px rgba(92,12,14,.08);
  backdrop-filter:none;
 }
+
+/* PC: a barra lateral substitui o botão flutuante */
+@media (min-width:1100px){ .fab{ display:none; } }
