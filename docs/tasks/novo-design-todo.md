@@ -89,3 +89,6 @@
 - [ ] 6c.3 Quebrar `AdminPanel.tsx` em um componente por aba (com testes)
 - [ ] 6c.4 Layout PC/tablet: trilho lateral + grade de cartões + tabela de usuários
 - [ ] 6c.5 Notificações (`AdminNotifications`) no mesmo padrão
+
+## Aprovações do Lucas (2026-12-17)
+CSP do `vercel.json` (`upload.wikimedia.org` em `img-src`, `pt.wikipedia.org` em `connect-src`) **aprovada** — verificar na Vercel depois do deploy (Home logada: foto do santo aparece, console sem "Refused to connect"). Dependências `motion`, `sonner`, `react-error-boundary` **aprovadas**.

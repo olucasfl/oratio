@@ -127,3 +127,6 @@
 - [ ] 27/fev — São Gabriel da Virgem Dolorosa
 - [ ] 28/fev — São Romão, Abade
 - [ ] Aceito pelo Lucas · [ ] commit do lote
+
+## Conferência das trocas de calendário (2026-12-17)
+Lucas decidiu: vale o que a Igreja manda para cada dia. Conferido contra o Calendário Romano Geral (en.wikipedia "General Roman Calendar", que cita os decretos da Santa Sé): 7/jan = São Raimundo de Penyafort (memória facultativa) · 23/dez = São João de Kęty (memória facultativa) · São Charbel = 24/**jul** (não 24/dez) · 29/dez = São Tomás Becket (facultativa) · 30/dez = dia da Oitava do Natal (a Sagrada Família é o domingo da oitava; só cai em 30/dez se não houver domingo). 24/dez = Vigília do Natal (sem santo). Aceite humano das biografias dos Lotes 12–17: registrado por Lucas ("biografias está tudo certo"). Lote 18+ (13/jan → 28/fev): retomar depois do lançamento. Observação: 24/jul no app traz Santa Cristina; o calendário geral traz São Charbel (facultativa) — a conferir quando o Lucas quiser.
