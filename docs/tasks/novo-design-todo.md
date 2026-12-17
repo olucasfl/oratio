@@ -5,8 +5,8 @@
 > Loop por tarefa: `npx vitest run <arquivo>` → `npx vitest run` → `npx tsc -b --noEmit` → `npx eslint <arquivos>` → `npm run test:cov` → `npm run build`.
 
 ## Fase 0 — Preparação
-- [ ] 0.1 Resolver os ⚠️ da §6 do plano com o Lucas e mudar a spec para "aprovada"
-- [ ] 0.2 `git cherry-pick 894b272` (logos em `public/brand/`, `scripts/brand/`, `docs/brand/`)
+- [x] 0.1 Decisões da §6 respondidas (2026-12-17); spec segue "rascunho" até o fim da Fase 1
+- [x] 0.2 `git cherry-pick 894b272` (logos em `public/brand/`, `scripts/brand/`, `docs/brand/`)
 - [ ] 0.3 Registrar a linha de base: testes ___ · cobertura ___% · eslint ___ problemas · tamanho dos chunks ___
 - [ ] 0.4 Capturas "antes" (Playwright, 390/820/1440) das telas: Login, Consentimento, Boas-vindas, Home, Menu, Perfil
 
@@ -72,3 +72,12 @@
 - [ ] 8.4 Cobertura ≥ 80/70 e lint sem erro novo
 - [ ] 8.5 Playwright: fluxos da spec + capturas "depois"
 - [ ] 8.6 `/review-pr` · `/qa-verify` · `/docs-sync` (ARCHITECTURE §3/§6/§8, INDEX, CLAUDE.md)
+
+## Fase 6b — Modo escuro (decisão 5)
+- [ ] Tokens escuros + override `data-theme`
+- [ ] `useTheme` + chave `ui_theme` (decidir `KEEP_ON_LOGOUT`/varredura)
+- [ ] `theme-color` dinâmico e seletor no Perfil
+- [ ] Revisão de contraste AA por tela
+
+## Decisões registradas
+- [x] 404 logado com redirecionamento · entrega por partes · Boas-vindas aprovada · logos a partir do PNG oficial · modo escuro incluído · Perfil só com `prayerStreak`

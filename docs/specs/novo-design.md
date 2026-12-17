@@ -100,7 +100,7 @@ Loop por tarefa: `npx vitest run <arquivo>` → `npx vitest run` → `npx tsc -b
 
 ## Fora de escopo
 
-- Leitura da Bíblia (conteúdo e layout) · modo escuro do app · textos devocionais novos (todo texto de
+- Leitura da Bíblia (conteúdo e layout) · textos devocionais novos (todo texto de
   oração/santo/Bíblia continua o que está em `src/data/**`; os textos do quadro são marcadores).
 - Mudança de backend, de rotas existentes (exceto a 404, ⚠️), de regras de visitante ou de consentimento.
 - Passos de processo (não são critério de aceite): bump de `APP_VERSION`/`CACHE_NAME`, atualização de

@@ -151,14 +151,21 @@ conjunto de ícones no `index.html`. Obrigatório: `/bump-version` (`APP_VERSION
   ⚠️ decisão do Lucas (veja §6).
 - Um commit por tarefa concluída, com o porquê; a tarefa é marcada `[x]` no `novo-design-todo.md` no mesmo commit.
 
-## 6. Decisões que dependem do Lucas (⚠️)
+## 6. Decisões do Lucas (respondidas em 2026-12-17)
 
-1. **Rota inexistente logado:** hoje cai em `/login`. Proposta: tela "Página não encontrada" para logado, e `/login` só para deslogado.
-2. **Publicar por partes (variável de ambiente) ou trocar tudo de uma vez?** Recomendo por partes (menor risco). Criar a variável na Vercel é com você.
-3. **Texto das Boas-vindas** (Fase 3): aprovar o rascunho antes de ir para o código.
-4. **Arquivo oficial das logos:** hoje são um redesenho em vetor. Se quiser o desenho idêntico ao `icon-noBack-512.png`, preciso da sua aprovação para usá-lo como base.
-5. **Modo escuro do app:** fora de escopo agora (só as logos e a abertura do iOS acompanham o tema do aparelho). Confirmar.
-6. **Dados do Perfil** (sequência de dias e semana): confirmar de qual endpoint já vem; se não existir, o cartão mostra só o que há hoje.
+1. **Rota inexistente logado:** tela "Página não encontrada" **com redirecionamento** (botão "Ir para o início" + contagem regressiva que leva a `/oratio/home`). Deslogado continua indo a `/login`.
+2. **Entrega por partes**, um commit por tarefa na `feat/novo-design`. Sem variável de ambiente nova.
+3. **Texto das Boas-vindas:** aprovado como rascunho de texto de produto (nada doutrinário).
+4. **Logos:** usar o `public/icon-noBack-512.png` oficial como base de ícones, abertura e logo (uso local no repositório; não vai para o serviço de artefatos).
+5. **Modo escuro do app: DENTRO do escopo** (nova Fase 6b). `prefers-color-scheme` + override `data-theme`; chave nova no `localStorage` sem "oratio", "stage_" ou "consecration" no nome.
+6. **Perfil:** usar só `profile.spiritualProgress?.prayerStreak`, que já existe. Sem pontos por dia da semana (a API não devolve) — não inventar dado.
+
+**Fato registrado:** `origin/develop` está 10 commits atrás de `origin/main` (não tem nada que a `main` não tenha); por isso a branch nasceu da `main`.
+
+### Fase 6b — Modo escuro (M)
+- Tokens escuros em `tokens.css` (`@media (prefers-color-scheme: dark)` + `[data-theme="dark"|"light"]`).
+- Hook `useTheme` (auto/claro/escuro), chave `ui_theme`; decidir `KEEP_ON_LOGOUT` (mantém) e conferir o varredor de `APP_VERSION`.
+- `theme-color` dinâmico; revisar contraste (AA) de cada tela; seletor no Perfil → Configurações.
 
 ## 7. Riscos e como evitá-los
 
