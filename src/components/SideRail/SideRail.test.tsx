@@ -41,4 +41,32 @@ describe("SideRail", () => {
     expect(screen.getByText(/Catecismo completo/)).toBeInTheDocument()
     expect(navigateMock).not.toHaveBeenCalled()
   })
+
+  it("gaveta (PC): fecha ao tirar o mouse depois de passar por cima; sem passar, fica aberta", () => {
+    isLoggedIn.mockReturnValue(true)
+    const onClose = vi.fn()
+    render(
+      <MemoryRouter initialEntries={["/oratio/home"]}>
+        <SideRail drawer open onClose={onClose} />
+      </MemoryRouter>,
+    )
+    const nav = screen.getByLabelText("Menu do aplicativo")
+    fireEvent.pointerLeave(nav, { pointerType: "mouse" })
+    expect(onClose).not.toHaveBeenCalled()
+    fireEvent.pointerEnter(nav, { pointerType: "mouse" })
+    fireEvent.pointerLeave(nav, { pointerType: "mouse" })
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it("gaveta: clicar fora fecha", () => {
+    isLoggedIn.mockReturnValue(true)
+    const onClose = vi.fn()
+    render(
+      <MemoryRouter initialEntries={["/oratio/home"]}>
+        <SideRail drawer open onClose={onClose} />
+      </MemoryRouter>,
+    )
+    fireEvent.pointerDown(document.body)
+    expect(onClose).toHaveBeenCalled()
+  })
 })

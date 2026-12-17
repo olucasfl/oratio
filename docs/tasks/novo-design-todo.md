@@ -40,7 +40,7 @@
 ## Fase 3 — Porta de entrada
 - [x] 3.1 Splash: já usa o PNG oficial, animação e barra de carregamento; mantida (sem mudança necessária)
 - [x] 3.2 Login (celular + PC dividido) · [x] 3.3 Register · [x] 3.4 Consentimento (celular: folha creme; PC: cartão central)
-- [~] 3.5 Boas-vindas — visual do canvas já aplicado nas 3 páginas atuais; as **6 páginas do canvas exigem texto novo aprovado pelo Lucas** (pendente, não alterado)
+- [x] 3.5 Boas-vindas — 6 páginas do canvas (textos do canvas, aprovados pelo Lucas em 2026-12-17; sem Pote e sem Quaresma, que estão fora do app; segue só para frente, sem "Pular")
 - [x] 3.6 Verificar e-mail (BrandScreen) · [x] 3.7 Termos de Uso · [x] 3.8 Política de Privacidade (cabeçalho vinho, tipografia do canvas; conferidos 390/1280)
 
 ## Fase 4 — Home
@@ -55,7 +55,7 @@
 - [x] 5.5 Perfil (celular) · [x] 5.6 Perfil (PC, 2 colunas; só prayerStreak) · [ ] 5.7 Itens de admin só para admin
 
 ## Fase 6 — Demais telas (casca, tokens, esqueleto, erro; sem mudar texto devocional)
-- [x] Orações · [x] Terço/Rosário (mapa por estrutura de passos) · [x] Liturgia completa (calendário na capa) · [x] Consagração (tema azul-petróleo; falta conferir as 3 telas em tablet) · [x] Vox (layout do Canvas; falta erro com "Copiar pergunta" e ações refazer/curtir) · [x] Quaresma
+- [x] Orações · [x] Terço/Rosário (mapa por estrutura de passos) · [x] Liturgia completa (calendário na capa) · [x] Consagração (tema azul-petróleo; falta conferir as 3 telas em tablet) · [x] Vox (layout do Canvas; erro com "Copiar pergunta" e "Refazer resposta" feitos; "curtir" depende de endpoint no backend) · [x] Quaresma
 - [x] Confissão · [ ] Catecismo · [x] Santo do dia (foto: corrigido filtro `thumb.wikimedia.org`) · Pote (removido do app em 2026-12-17) · [x] Admin (esqueleto e erro com retry já existentes) · [x] Bíblia (leitura, Minha Bíblia, Estante, 10 categorias)
 - [ ] `git diff origin/main -- src/data` vazio em todo PR
 
@@ -69,9 +69,10 @@
 - [ ] 8.1 Matriz de tamanhos (320…1920 + paisagem) com escala de fonte máxima
 - [ ] 8.2 Acessibilidade (foco, contraste AA, alvos 44 px, leitor de tela, movimento reduzido)
 - [ ] 8.3 Desempenho (chunks ≤ linha de base, CPU 4×, rede 3G, CLS)
-- [ ] 8.4 Cobertura ≥ 80/70 e lint sem erro novo
+- [x] 8.4 Cobertura 81,99 linhas / 74,94 branches / 74,81 funções (thresholds passam); lint = 26 erros (mesmos de antes, nenhum novo)
+- [x] 8.1b Varredura 320/390/768/1024/1440 px em 17 rotas: sem rolagem horizontal e sem acúmulo de alvos < 36 px (2026-12-17)
 - [ ] 8.5 Playwright: fluxos da spec + capturas "depois"
-- [ ] 8.6 `/review-pr` · `/qa-verify` · `/docs-sync` (ARCHITECTURE §3/§6/§8, INDEX, CLAUDE.md)
+- [~] 8.6 `/review-pr` rodado em 2026-12-17 (achados na conversa); `/qa-verify` e Playwright completo ainda não
 
 ## Fase 6b — Modo escuro (decisão 5) — ❌ CANCELADO pelo Lucas (2026-12-17): não fazer
 - [ ] Tokens escuros + override `data-theme`

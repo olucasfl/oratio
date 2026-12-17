@@ -111,6 +111,18 @@ export default function SideRail({ drawer = false, open = false, onClose }: Rail
     navigate(item.path)
   }
 
+  // Gaveta no PC (mouse): se o ponteiro entrou na gaveta e saiu, ela fecha; se
+  // nunca entrou, fica aberta. Clicar fora também fecha (além do scrim).
+  const hoveredRef = useRef(false)
+  useEffect(() => {
+    hoveredRef.current = false
+    if (!drawer || !open) return
+    function onDown(e: PointerEvent) {
+      if (!navRef.current?.contains(e.target as Node)) onClose?.()
+    }
+    document.addEventListener("pointerdown", onDown)
+    return () => document.removeEventListener("pointerdown", onDown)
+  }, [drawer, open, onClose])
   const active = (p: string) => pathname === p || pathname.startsWith(p + "/")
 
   return (
@@ -121,6 +133,8 @@ export default function SideRail({ drawer = false, open = false, onClose }: Rail
         className={`${styles.rail} ${expanded ? styles.railOpen : ""} ${drawer ? `${styles.drawer} ${open ? styles.drawerOpen : ""}` : ""}`}
         aria-label={drawer ? "Menu do aplicativo" : "Navegação principal"}
         aria-hidden={drawer ? !open : undefined}
+        onPointerEnter={drawer ? (e) => { if (e.pointerType === "mouse") hoveredRef.current = true } : undefined}
+        onPointerLeave={drawer ? (e) => { if (e.pointerType === "mouse" && hoveredRef.current && open) onClose?.() } : undefined}
       >
         <div className={styles.brandRow}>
           <button type="button" className={styles.brand} onClick={onBrand} aria-label="Ir para o início" aria-expanded={drawer ? undefined : expanded}>

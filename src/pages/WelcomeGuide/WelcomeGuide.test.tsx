@@ -14,22 +14,16 @@ import WelcomeGuide from "./WelcomeGuide"
 
 const markMock = markWelcomeSeen as unknown as ReturnType<typeof vi.fn>
 
-const P1_INTRO = "O essencial de cada dia, sempre à mão."
+const P1_INTRO = "Um lugar para rezar, estudar a fé e caminhar um dia de cada vez. Vamos conhecer o que você encontra aqui."
 
-// Os 3 capítulos e seus itens — precisam bater com o PAGES de WelcomeGuide.tsx.
+// Os 6 capítulos e seus itens — precisam bater com o PAGES de WelcomeGuide.tsx.
 const CHAPTERS = [
-  {
-    title: "Oração diária",
-    items: ["Liturgia do dia", "Santo do dia", "Terço & Rosário", "Orações e Ladainhas"],
-  },
-  {
-    title: "Caminhos",
-    items: ["Consagração de 33 dias", "Guia de Confissão", "Uma Home que acompanha o dia"],
-  },
-  {
-    title: "Estudo e conversa",
-    items: ["Bíblia de Estudo", "Catecismo", "Vox", "Perfil e progresso"],
-  },
+  { title: "Bem-vindo ao Oratio", items: ["Liturgia", "Terço", "Bíblia", "VoxAI"] },
+  { title: "Oração diária", items: ["Escolha qualquer dia", "Santo do dia"] },
+  { title: "Terço e orações", items: ["Mistérios", "Orações", "Retomar de onde parou"] },
+  { title: "Caminhos", items: ["Dia a dia", "Exame de consciência"] },
+  { title: "Estudo e conversa", items: ["Bíblia", "Catecismo", "VoxAI"] },
+  { title: "Sua jornada começa", items: ["Dias seguidos", "Perfil e progresso"] },
 ]
 
 function setReducedMotion(on: boolean){
@@ -76,14 +70,14 @@ afterEach(() => {
 
 describe("WelcomeGuide", () => {
 
-  it("avança os 3 capítulos, cada um com seus itens; a última carimba e navega pra Home", async () => {
+  it("avança os 6 capítulos, cada um com seus itens; a última carimba e navega pra Home", async () => {
     setReducedMotion(true)  // vai direto ao estado final de cada tela
     renderGuide()
 
     const btn = () => screen.getByRole("button")
 
     for (let c = 0; c < CHAPTERS.length; c++) {
-      expect(screen.getByRole("group")).toHaveAccessibleName(`Página ${c + 1} de 3`)
+      expect(screen.getByRole("group")).toHaveAccessibleName(`Página ${c + 1} de 6`)
       expect(screen.getByRole("dialog")).toHaveAccessibleName(CHAPTERS[c].title)
 
       const items = accessibleItems()
@@ -110,8 +104,7 @@ describe("WelcomeGuide", () => {
     markMock.mockRejectedValue(new Error("rede"))
     renderGuide()
 
-    fireEvent.click(screen.getByRole("button"))
-    fireEvent.click(screen.getByRole("button"))
+    for (let i = 0; i < 5; i++) fireEvent.click(screen.getByRole("button"))
     await act(async () => { fireEvent.click(screen.getByRole("button")) })
 
     expect(markMock).toHaveBeenCalledTimes(1)
@@ -124,7 +117,7 @@ describe("WelcomeGuide", () => {
 
     // sem fake timers e sem avançar: se dependesse do typewriter estaria vazio
     expect(animatedIntro()).toBe(P1_INTRO)
-    expect(animatedTitleEl()?.textContent).toBe("Oração diária")
+    expect(animatedTitleEl()?.textContent).toBe("Bem-vindo ao Oratio")
     expect(animatedTitleEl()?.children.length).toBe(0)  // sem caret
     expect(accessibleItems()).toHaveLength(4)
   })
@@ -152,11 +145,11 @@ describe("WelcomeGuide", () => {
     fireEvent.click(screen.getByRole("button"))
     act(() => { vi.advanceTimersByTime(0) })
     expect(screen.getAllByRole("heading")).toHaveLength(1)  // só a que entra é <h1>
+    expect(screen.getByRole("dialog")).toHaveTextContent("Bem-vindo ao Oratio")
     expect(screen.getByRole("dialog")).toHaveTextContent("Oração diária")
-    expect(screen.getByRole("dialog")).toHaveTextContent("Caminhos")
 
     act(() => { vi.advanceTimersByTime(600) })
-    expect(screen.getByRole("dialog")).not.toHaveTextContent("Oração diária")
+    expect(screen.getByRole("dialog")).not.toHaveTextContent("Bem-vindo ao Oratio")
   })
 
   it("tocar na tela completa o texto e a lista em curso", () => {
@@ -181,11 +174,11 @@ describe("WelcomeGuide", () => {
 
     fireEvent.touchStart(stage, { touches: [{ clientX: 100 }] })
     fireEvent.touchEnd(stage, { changedTouches: [{ clientX: 300 }] })
-    expect(screen.getByRole("group")).toHaveAccessibleName("Página 1 de 3")
+    expect(screen.getByRole("group")).toHaveAccessibleName("Página 1 de 6")
 
     fireEvent.touchStart(stage, { touches: [{ clientX: 300 }] })
     fireEvent.touchEnd(stage, { changedTouches: [{ clientX: 100 }] })
-    expect(screen.getByRole("group")).toHaveAccessibleName("Página 2 de 3")
+    expect(screen.getByRole("group")).toHaveAccessibleName("Página 2 de 6")
   })
 
   it("não tem controle de pular nem de sair — só o avanço", () => {

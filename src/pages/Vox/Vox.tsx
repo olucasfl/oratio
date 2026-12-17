@@ -395,6 +395,21 @@ export default function Vox(){
   return null
  },[messages])
 
+ // "Refazer": só a última resposta da IA, e só se ela veio depois da última
+ // pergunta — refazer uma resposta antiga não faria sentido.
+ const lastAssistantId = useMemo(()=>{
+  const last = messages[messages.length - 1]
+  return last && last.role === "assistant" ? last.id : null
+ },[messages])
+
+ // última pergunta que falhou (para "Copiar pergunta" no aviso de erro)
+ const failedQuestion = useMemo(()=>{
+  for(let i = messages.length - 1; i >= 0; i--){
+   if(messages[i].role === "user") return messages[i].status === "failed" ? messages[i].content : null
+  }
+  return null
+ },[messages])
+
  const liturgySuggestion: Suggestion = useMemo(()=>{
   const nome = liturgy?.liturgia?.trim()
   return {
@@ -866,6 +881,43 @@ useEffect(()=>{
   await deliverMessage(userMessage)
  }
 
+ // Refaz a resposta: reenvia a última pergunta como uma nova mensagem. Não
+ // há endpoint de "regenerar" no backend — a pergunta repetida fica no
+ // histórico, como se a pessoa a tivesse enviado de novo.
+ async function regenerateAnswer(){
+
+  if(loading || loadingConversation || !conversationId || sendingRef.current) return
+
+  const lastUser = [...messages].reverse().find(m => m.role === "user")
+  if(!lastUser) return
+
+  sendingRef.current = true
+
+  const userMessage:Message = {
+   id:crypto.randomUUID(),
+   role:"user",
+   content:lastUser.content,
+   createdAt:new Date().toISOString(),
+   status:"sending"
+  }
+
+  setMessages(prev => [...prev,userMessage])
+  scrollToBottom()
+
+  await deliverMessage(userMessage)
+ }
+
+ async function copyFailedQuestion(){
+  if(!failedQuestion) return
+  try{
+   await navigator.clipboard.writeText(failedQuestion)
+   setCopiedId("failed-question")
+   setTimeout(()=> setCopiedId(null), 2000)
+  }catch{
+   /* sem permissão de área de transferência: o texto segue na conversa */
+  }
+ }
+
  async function retryMessage(id:string){
 
   if(loading || sendingRef.current) return
@@ -1294,6 +1346,15 @@ useEffect(()=>{
     <div className={styles.errorBox} role="status" aria-live="polite">
      <errorCopy.icon size={16} className={styles.errorIcon} />
      <span>{error}</span>
+     {failedQuestion && (
+      <button
+       type="button"
+       className={styles.retryButton}
+       onClick={()=>void copyFailedQuestion()}
+      >
+       {copiedId === "failed-question" ? "Pergunta copiada" : "Copiar pergunta"}
+      </button>
+     )}
      {errorCode !== "LIMIT_EXCEEDED" && errorCode !== "INVALID_CONVERSATION" && errorCode !== "MESSAGE_TOO_LONG" && errorCode !== "EMPTY_MESSAGE" && (
       <button
        className={styles.retryButton}
@@ -1502,6 +1563,17 @@ useEffect(()=>{
           <small className={styles.messageTime}>
             {formatTime(msg.createdAt)}
           </small>
+
+          {msg.id === lastAssistantId && !loading && (
+            <button
+              type="button"
+              className={styles.regenButton}
+              onClick={()=>void regenerateAnswer()}
+            >
+              <RotateCcw size={12} />
+              Refazer resposta
+            </button>
+          )}
 
         </>
 

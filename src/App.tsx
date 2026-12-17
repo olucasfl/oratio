@@ -13,6 +13,7 @@ import ProtectedRoute from "./components/ProtectedRoute"
 import AdminRoute from "./components/AdminRoute"
 import OfflineBanner from "./components/OfflineBanner/OfflineBanner"
 import UpdateBanner from "./components/UpdateBanner/UpdateBanner"
+import NewDesignNotice from "./components/NewDesignNotice/NewDesignNotice"
 import PullToRefresh from "./components/PullToRefresh/PullToRefresh"
 import InstallAppNudge from "./components/InstallAppNudge/InstallAppNudge"
 import FlashToast from "./components/FlashToast/FlashToast"
@@ -266,6 +267,8 @@ return(
 <LegalTermsGate>
 {(cleared)=>(
 <>
+
+{cleared && <NewDesignNotice />}
 
 {cleared && <InstallAppNudge />}
 

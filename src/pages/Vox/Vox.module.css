@@ -1435,6 +1435,26 @@ em vez de cair sozinho colado à esquerda da 2ª linha.
  opacity:1;
 }
 
+.regenButton{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ margin-top:8px;
+ min-height:36px;
+ padding:0 12px;
+ border:1px solid rgba(125,17,19,.25);
+ border-radius:999px;
+ background:transparent;
+ color:var(--oratio-primary);
+ font-size:12.5px;
+ font-weight:600;
+ cursor:pointer;
+}
+
+.regenButton:hover{
+ background:rgba(125,17,19,.08);
+}
+
 .messageTime{
  display:block;
  font-size:11px;
