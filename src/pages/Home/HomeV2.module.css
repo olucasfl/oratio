@@ -234,3 +234,13 @@
 .tCat .tIcon{ background:#fff; box-shadow:0 6px 14px -8px rgba(47,93,98,.6); }
 .tCat::after{ right:-18px; bottom:-18px; width:84px; height:84px; border-radius:50%; background:radial-gradient(circle,rgba(47,93,98,.2),transparent 70%); animation:tilePulse 5.5s ease-in-out infinite; }
 @media (prefers-reduced-motion:reduce){ .tile::after,.beadArt{ animation:none } .tIcon{ transition:none } }
+
+/* terço: arte das contas só no canto superior direito, nunca sobre o texto */
+.beadArt{ top:12px; right:12px; width:84px; height:40px; opacity:.85; }
+.tTerco .tText{ z-index:1; }
+@media (min-width:700px){ .beadArt{ width:104px; height:50px; } }
+.bento{ grid-auto-rows:112px; }
+.tConsag .tName{ font-size:15px; line-height:1.08; }
+.tConsag .stars{ position:absolute; inset:0; clip-path:inset(0 0 58% 0); pointer-events:none; }
+@media (min-width:700px){ .bento{ grid-auto-rows:116px; } .tConsag .tName{ font-size:17px; } }
+@media (min-width:960px){ .bento{ grid-auto-rows:128px; } }
