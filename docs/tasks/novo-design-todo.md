@@ -66,12 +66,12 @@
 - [x] 7.6 só `CACHE_NAME` v28→v29 (mudaram só assets; `APP_VERSION` ficou em v10 de propósito, para não varrer o `localStorage`) + `pwa-cache-guardrail`
 
 ## Fase 8 — Qualidade e fechamento
-- [ ] 8.1 Matriz de tamanhos (320…1920 + paisagem) com escala de fonte máxima
-- [ ] 8.2 Acessibilidade (foco, contraste AA, alvos 44 px, leitor de tela, movimento reduzido)
-- [ ] 8.3 Desempenho (chunks ≤ linha de base, CPU 4×, rede 3G, CLS)
+- [x] 8.1 Matriz de tamanhos (320…1920 + paisagem) com escala de fonte máxima
+- [~] 8.2 Acessibilidade (axe wcag2a/aa em 15 rotas × 390/1280: 0 violações exceto 1 contraste residual e `meta-viewport` — o zoom está bloqueado de propósito, ver index.html) (foco, contraste AA, alvos 44 px, leitor de tela, movimento reduzido)
+- [~] 8.3 Desempenho (3G + CPU 4×: Home pronta em 6,2 s, CLS 0,04, movimento reduzido sem conteúdo oculto; chunk `index` 427 kB vs 268 kB da linha de base por causa de motion/sonner/react-error-boundary — Home 80 kB ≈ 78 kB) (chunks ≤ linha de base, CPU 4×, rede 3G, CLS)
 - [x] 8.4 Cobertura 81,99 linhas / 74,94 branches / 74,81 funções (thresholds passam); lint = 26 erros (mesmos de antes, nenhum novo)
 - [x] 8.1b Varredura 320/390/768/1024/1440 px em 17 rotas: sem rolagem horizontal e sem acúmulo de alvos < 36 px (2026-12-17)
-- [ ] 8.5 Playwright: fluxos da spec + capturas "depois"
+- [~] 8.5 Playwright (fluxos conferidos por script local: visitante→login, consentimento, boas-vindas 6 pág→Home, 404, gaveta, offline; sem suíte versionada): fluxos da spec + capturas "depois"
 - [~] 8.6 `/review-pr` rodado em 2026-12-17 (achados na conversa); `/qa-verify` e Playwright completo ainda não
 
 ## Fase 6b — Modo escuro (decisão 5) — ❌ CANCELADO pelo Lucas (2026-12-17): não fazer

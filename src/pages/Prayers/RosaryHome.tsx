@@ -281,19 +281,24 @@ export default function RosaryHome(){
             <div
               key={r.slug}
               className={styles.card}
-              role="button"
-              tabIndex={0}
               onClick={()=>
                 goToRosary(r.slug)
               }
-              onKeyDown={(e)=>{
-                if(e.key === "Enter" || e.key === " "){
-                  goToRosary(r.slug)
-                }
-              }}
             >
 
-              <div className={styles.cardLeft}>
+              {/* o controle acessível é só a parte esquerda: o botão de compartilhar
+                  fica ao lado, não dentro de outro botão */}
+              <div
+                className={styles.cardLeft}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e)=>{
+                  if(e.key === "Enter" || e.key === " "){
+                    e.preventDefault()
+                    goToRosary(r.slug)
+                  }
+                }}
+              >
 
                 <div
                   className={styles.iconBox}

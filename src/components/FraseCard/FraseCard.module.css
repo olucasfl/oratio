@@ -5,7 +5,7 @@
 .grow{ flex:1; min-width:0; }
 .linkTitle{ display:block; font-size:21px; line-height:1.05; color:var(--o-wine-ink,#3a0709); }
 .linkSub{ display:block; margin-top:3px; font-size:15.5px; color:#6b6258; }
-.tag{ flex:none; font:700 10px var(--oratio-font-title); letter-spacing:.14em; text-transform:uppercase; color:#8a6a1f; background:rgba(195,154,53,.16); padding:5px 9px; border-radius:12px; }
+.tag{ flex:none; font:700 10px var(--oratio-font-title); letter-spacing:.14em; text-transform:uppercase; color:#6b4f12; background:rgba(195,154,53,.16); padding:5px 9px; border-radius:12px; }
 .link:focus-visible{ outline:2px solid #7d1113; outline-offset:3px; }
 .dot{ width:7px; height:7px; border-radius:50%; background:#c0392b; animation:o-glow 2s ease-in-out infinite; }
 

@@ -17,7 +17,7 @@
  /* --vox-gold só passa em WCAG (3:1) sobre fundo escuro. Sobre fundo
     claro (ícones/texto dourado em cards, círculos brancos) usar este
     tom mais escuro, que mantém 4.5:1+ mesmo em texto pequeno. */
- --vox-gold-ink:#8a6a1f;
+ --vox-gold-ink:#6b4f12;
  --vox-frame:linear-gradient(165deg, var(--oratio-primary-dark), #2b0607 90%);
  --vox-ease:cubic-bezier(.22,.61,.36,1);
 
@@ -1553,7 +1553,7 @@ em vez de cair sozinho colado à esquerda da 2ª linha.
 .sidebar{ background:#f7efe0; color:#3a0709; border-right:1px solid #eadfce; box-shadow:none; }
 .sidebarHeader button{ border:0; border-radius:999px; min-height:48px; color:#f6e4b0; background:linear-gradient(180deg,#8a1416,#4a080a); box-shadow:0 14px 24px -12px rgba(92,12,14,.6); font-family:var(--oratio-font-title); letter-spacing:.06em; }
 .sidebarHeader button:hover{ filter:none; transform:translateY(-2px); box-shadow:0 18px 28px -12px rgba(92,12,14,.65); }
-.sidebarTitle,.groupLabel{ color:#8a6a1f; }
+.sidebarTitle,.groupLabel{ color:#6b4f12; }
 .searchBox{ background:#fffdf9; border:1px solid #eadfce; border-radius:999px; color:#3a0709; }
 .searchBox input{ color:#3a0709; }
 .searchBox input::placeholder{ color:#a89a8a; }
@@ -1570,7 +1570,7 @@ em vez de cair sozinho colado à esquerda da 2ª linha.
 .header h1{ justify-content:flex-start; gap:12px; color:#3a0709; font-weight:600; letter-spacing:.02em; }
 .titleStack{ display:flex; flex-direction:column; min-width:0; line-height:1.1; text-align:left; }
 .titleText{ font:600 24px/1.05 var(--oratio-font-text); letter-spacing:0; }
-.titleSub{ font:400 12.5px var(--oratio-font-text); color:#8a7a6a; letter-spacing:0; display:inline-flex; align-items:center; gap:6px; }
+.titleSub{ font:400 12.5px var(--oratio-font-text); color:#6b5d4d; letter-spacing:0; display:inline-flex; align-items:center; gap:6px; }
 .titleSub::before{ content:""; width:7px; height:7px; border-radius:50%; background:#3f9a5f; display:inline-block; }
 .titleBadge{ width:36px; height:36px; background:linear-gradient(145deg,#8a1416,#4a080a); border:0; }
 .titleIcon{ color:#f6e4b0; filter:none; }

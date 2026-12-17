@@ -12,7 +12,7 @@
 .input::placeholder{ color:#a89878; }
 .input::-webkit-search-cancel-button{ display:none; }
 .kbd{
- flex:none; font:600 11px var(--oratio-font-text); color:#a89878; letter-spacing:.04em;
+ flex:none; font:600 11px var(--oratio-font-text); color:#6f6040; letter-spacing:.04em;
  padding:3px 7px; border-radius:7px; border:1px solid #eadfce; background:#f6efe2;
 }
 .field:focus-within .kbd{ display:none; }

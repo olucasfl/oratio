@@ -406,7 +406,7 @@ CARD
 
 .cardInfo span{
 
-  color:#8b7c6b;
+  color:#6b5d4d;
 
   font-size:14px;
 
@@ -759,7 +759,7 @@ VERY SMALL DEVICES
 .card:hover{ border-color:#a04a68; box-shadow:0 18px 32px -20px rgba(58,18,38,.6); }
 .iconBox{ background:#f7e6ec; color:#7a3550; }
 .cardInfo strong{ color:#3a1226; }
-.cardInfo span{ color:#a0788a; }
+.cardInfo span{ color:#7a4a5e; }
 .arrow{ color:#7a3550; }
 .searchBox{ border-color:#ecd2db; }
 .searchBox:focus-within{ border-color:#a04a68; box-shadow:0 0 0 3px rgba(160,74,104,.22); }
