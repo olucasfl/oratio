@@ -1564,3 +1564,48 @@ MOVIMENTO REDUZIDO
 .heroRing span{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#e6f3f6; }
 .heroRing strong{ font:600 38px/1 var(--oratio-font-text); }
 .heroRing small{ font:700 9px var(--oratio-font-title); letter-spacing:.16em; text-transform:uppercase; color:#9fd3e0; margin-top:2px; }
+
+/* ===== NOVO DESIGN (canvas) — Jornada: capa com anel + data + ações; etapas soltas em 2 colunas ===== */
+.srOnly{ position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+@media (min-width:900px){ .container{ --content-max:1100px; } }
+.hero.heroRow{ display:flex; flex-direction:column; align-items:center; gap:14px; padding:24px 20px; text-align:center; }
+.heroRow .heroRing{ margin:0; width:120px; height:120px; flex:none; }
+.heroInfo{ display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; }
+.heroLabel{ font:700 10px var(--oratio-font-title); letter-spacing:.2em; text-transform:uppercase; color:#9fd3e0; }
+.heroDate{ font:600 clamp(28px,7vw,44px)/1.05 var(--oratio-font-text); letter-spacing:-.01em; color:#e6f3f6; text-transform:none; }
+.heroActions{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:12px; }
+.heroActions .cta{ width:auto; min-height:48px; padding:0 20px; border-radius:24px; background:rgba(6,22,29,.55); border:1px solid rgba(159,211,224,.5); color:#e6f3f6; box-shadow:none; }
+.heroActions .cta:hover{ background:rgba(6,22,29,.75); }
+.heroEdit{ display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 18px; border-radius:24px; background:rgba(255,255,255,.14); color:#e6f3f6; border:0; font:700 17px/1 var(--oratio-font-text); cursor:pointer; transition:background .2s, transform .2s; }
+.heroEdit:hover{ background:rgba(255,255,255,.22); }
+.heroEdit:active{ transform:scale(.96); }
+.dateBar{ background:#fffdf9; }
+@media (min-width:700px){
+ .hero.heroRow{ flex-direction:row; text-align:left; gap:32px; padding:30px 40px; }
+ .heroRow .heroRing{ width:150px; height:150px; }
+ .heroInfo{ align-items:flex-start; }
+ .heroActions{ justify-content:flex-start; }
+}
+
+.progressBox{ background:none; border:0; box-shadow:none; padding:0 4px; }
+.stages{ width:100%; display:grid; grid-template-columns:1fr; gap:26px 36px; }
+@media (min-width:900px){ .stages{ grid-template-columns:1fr 1fr; } }
+.gridWrap{ padding:0; border:0; border-radius:0; background:none; box-shadow:none; }
+.gridHead h3{ font:600 28px/1.05 var(--oratio-font-text); letter-spacing:-.01em; text-transform:none; color:#0c2733; }
+.gridHead span{ font:700 10px var(--oratio-font-title); letter-spacing:.16em; text-transform:uppercase; color:#6b8791; }
+.stageDescription{ font:400 18px/1.3 var(--oratio-font-text); color:#6b8791; margin:2px 0 12px; }
+.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(46px,1fr)); gap:8px; }
+.dayCell{ border-radius:14px; min-height:46px; }
+.cellNum{ font:600 22px/1 var(--oratio-font-text); }
+.cellCheck{ display:none; }
+.done .cellNum{ color:#fff; }
+.locked{ background:rgba(45,107,130,.06); border-color:rgba(45,107,130,.14); }
+.locked .cellNum{ color:#9db4bb; }
+.cellLock{ display:none; }
+.legend{ width:100%; font:400 17px var(--oratio-font-text); color:#4a5f68; }
+.linkCard{ background:#fffdf9; border:1px solid #d9e6e6; }
+.linkCardIcon{ background:#dff0f4; color:#1d4a5c; }
+.linkCardBody strong{ font:700 11px var(--oratio-font-title); letter-spacing:.16em; text-transform:uppercase; color:#6b8791; }
+.linkCardBody span{ font:600 20px/1.2 var(--oratio-font-text); color:#0c2733; }
+.ring{ border-color:#2d6b82 !important; box-shadow:0 0 0 3px rgba(45,107,130,.28); }
+@media (min-width:900px){ .grid{ grid-template-columns:repeat(auto-fit,minmax(34px,1fr)); gap:6px; } .cellNum{ font-size:20px; } }
