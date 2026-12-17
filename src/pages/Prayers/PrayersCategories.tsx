@@ -17,8 +17,6 @@ from "../../services/prayersService"
 import { usePullToRefresh }
 from "../../hooks/usePullToRefresh"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
 type Category = {
 
@@ -232,8 +230,6 @@ export default function PrayersCategories(){
       </section>
 
       <div className={styles.pageSpacer}/>
-
-      <BottomNavbar/>
 
     </main>
 
