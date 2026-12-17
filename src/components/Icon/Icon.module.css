@@ -28,3 +28,13 @@
 .filled{
  font-variation-settings:"FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
 }
+
+/* Duotone: glifo cheio sobre disco suave (a cor do disco vem da cor do texto). */
+.duotone{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:50%;
+ background:color-mix(in srgb, currentColor 12%, transparent);
+ overflow:visible;
+}

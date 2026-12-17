@@ -10,6 +10,11 @@ interface Props {
   className?: string
   /** Se informado, o ícone é lido por leitor de tela; senão é decorativo. */
   label?: string
+  /**
+   * `duotone`: o glifo preenchido sobre um disco suave na cor do ícone
+   * (novo design). Padrão `plain` = como sempre foi.
+   */
+  tone?: "plain" | "duotone"
 }
 
 /*
@@ -22,12 +27,15 @@ interface Props {
  Cinzel/Cormorant vêm de lá), e o service worker deixa terceiros passarem
  direto — nenhuma mudança de infra.
 */
-export default function Icon({ name, size = 24, filled = false, className, label }: Props) {
-  const cls = [styles.icon, filled ? styles.filled : "", className ?? ""].filter(Boolean).join(" ")
+export default function Icon({ name, size = 24, filled = false, className, label, tone = "plain" }: Props) {
+  const duo = tone === "duotone"
+  const cls = [styles.icon, filled || duo ? styles.filled : "", duo ? styles.duotone : "", className ?? ""]
+    .filter(Boolean)
+    .join(" ")
   return (
     <span
       className={cls}
-      style={{ fontSize: size, width: size, height: size }}
+      style={duo ? { fontSize: size, width: size * 1.7, height: size * 1.7 } : { fontSize: size, width: size, height: size }}
       aria-hidden={label ? undefined : true}
       role={label ? "img" : undefined}
       aria-label={label}

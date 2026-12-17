@@ -15,7 +15,7 @@
 - [x] 1.2 `motion.css` (keyframes unificados + movimento reduzido global) importado em `main.tsx`
 - [x] 1.3 Fontes: Cormorant 700 + itálico no `index.html` (conferir que o host não muda; CSP intacta)
 - [x] 1.4 `useBreakpoint` + teste
-- [ ] 1.5 Conjunto de ícones duotone atrás da API atual do `Icon` + teste de fallback
+- [x] 1.5 Conjunto de ícones duotone atrás da API atual do `Icon` + teste de fallback
 - [ ] 1.6 `<Logo/>` + teste da variante `auto`
 - [x] 1.7 `AppShell` (barra de baixo / trilho / menu lateral) como rota de layout + testes por modo
 - [ ] 1.8 Migrar páginas para o shell, **uma por commit** (remover `BottomNavbar`/`MenuDrawer` locais):
