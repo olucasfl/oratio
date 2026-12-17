@@ -651,3 +651,17 @@
 .header .datePill{ color:#fff; font-size:18px; }
 .header .corPill{ color:#fff; font-size:10px; }
 .header .eyebrow span{ color:inherit; font-size:inherit; }
+
+/* ===== NOVO DESIGN — folheto numa folha só; barra de progresso fixa no topo ===== */
+.stepper{ position:sticky; top:0; z-index:20; max-width:780px; margin:6px auto 0; padding:10px 14px 8px; border-radius:18px; background:rgba(251,246,238,.94); backdrop-filter:blur(8px); box-shadow:0 10px 20px -16px rgba(58,7,9,.55); }
+.step{ cursor:pointer; padding:2px 0; transition:transform .2s; }
+.step:hover i{ filter:brightness(1.1); }
+.step:active{ transform:scale(.97); }
+.stepNow .stepName,.stepNow .stepNum{ color:var(--hero,#3a0709); }
+.folheto{ display:flex; flex-direction:column; gap:22px; width:100%; }
+.folheto .section{ scroll-margin-top:86px; margin-top:0; animation:none; }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+.step i{ position:relative; overflow:hidden; }
+.step i b{ position:absolute; inset:0; display:block; background:var(--hero,#7d1113); transform-origin:left center; border-radius:3px; }
+.stepOn i{ background:#e3d3b2; }

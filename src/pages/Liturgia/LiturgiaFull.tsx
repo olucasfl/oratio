@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import type { ReactNode, CSSProperties } from "react"
 import { useNavigate } from "react-router-dom"
+import { motion, useReducedMotion } from "motion/react"
+import { toast } from "sonner"
 import styles from "./LiturgiaFull.module.css"
 import { ChevronLeft, ChevronRight, Calendar, RotateCcw } from "lucide-react"
 import { getLiturgiaFull } from "../../services/liturgiaService"
@@ -36,17 +38,38 @@ export default function LiturgiaFull(){
   const [erro, setErro] = useState(false)
   const [parte, setParte] = useState(0)
 
+  const reduce = useReducedMotion()
   const isOffline = useOffline()
   const navigate = useNavigate()
 
+  const secoesRef = useRef<(HTMLElement | null)[]>([])
+
+  /* clique na barra: rola até a parte escolhida */
   function irParaParte(i:number){
     setParte(i)
-    window.scrollTo({ top:0, behavior:"smooth" })
+    secoesRef.current[i]?.scrollIntoView({ behavior:"smooth", block:"start" })
   }
 
-  async function loadMissa(date: Date){
+  /* ao rolar, a barra acompanha em que parte da Missa a pessoa está */
+  useEffect(()=>{
+    const total = missa?.secoes?.length ?? 0
+    if(!total) return
+    function onScroll(){
+      const marca = Math.min(260, window.innerHeight * 0.4)
+      let atual = 0
+      secoesRef.current.forEach((el, i)=>{
+        if(el && el.getBoundingClientRect().top <= marca) atual = i
+      })
+      // no fim da página a última parte pode não alcançar o topo: conta como atual
+      if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) atual = total - 1
+      setParte(atual)
+    }
+    window.addEventListener("scroll", onScroll, { passive:true })
+    onScroll()
+    return ()=>window.removeEventListener("scroll", onScroll)
+  },[missa])
 
-    setParte(0)
+  async function loadMissa(date: Date){
 
     setErro(false)
 
@@ -88,6 +111,8 @@ export default function LiturgiaFull(){
 
       if(!cached){
         setErro(true)
+      }else{
+        toast.error("Não foi possível atualizar. Mostrando a última liturgia salva.")
       }
 
     }
@@ -95,6 +120,8 @@ export default function LiturgiaFull(){
   }
 
   useEffect(() => {
+    // carrega ao trocar de dia (busca de dados; o setState acontece após o cache/rede)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadMissa(dataSelecionada)
   }, [dataSelecionada])
 
@@ -103,6 +130,8 @@ export default function LiturgiaFull(){
   function changeDay(offset:number){
     const newDate = new Date(dataSelecionada)
     newDate.setDate(newDate.getDate() + offset)
+    setParte(0)
+    window.scrollTo({ top:0 })
     setDataSelecionada(newDate)
   }
 
@@ -173,7 +202,13 @@ export default function LiturgiaFull(){
       )}
 
       {/* CAPA — nome da celebração, data e cor do dia */}
-      <div className={styles.header}>
+      <motion.div
+        className={styles.header}
+        key={`capa-${missa.data}`}
+        initial={reduce ? false : { opacity:0, y:22, scale:.985 }}
+        animate={{ opacity:1, y:0, scale:1 }}
+        transition={{ duration:.6, ease:[.16,1,.3,1] }}
+      >
 
         <div className={styles.coverNav}>
           <button
@@ -208,7 +243,7 @@ export default function LiturgiaFull(){
           <i/>Cor: {corNome}
         </span>
 
-      </div>
+      </motion.div>
 
       {/* 🔥 AVISO */}
       {showAviso && (
@@ -234,46 +269,45 @@ export default function LiturgiaFull(){
             onClick={()=>irParaParte(i)}
             aria-current={i === parte ? "step" : undefined}
           >
-            <i/>
+            <i>
+              <motion.b
+                initial={false}
+                animate={{ scaleX: i <= parte ? 1 : 0 }}
+                transition={reduce ? { duration:0 } : { type:"spring", stiffness:220, damping:26 }}
+              />
+            </i>
             <span className={styles.stepName}>{secao.titulo}</span><span className={styles.stepNum}>{i + 1}</span>
           </button>
         ))}
       </nav>
 
-      {/* FOLHA DA PARTE ATUAL */}
-      {missa.secoes[parte] && (
-        <div key={parte} className={styles.section}>
+      {/* FOLHETO — todas as partes numa folha só, com rolagem */}
+      <div className={styles.folheto}>
+        {missa.secoes.map((secao:any, i:number)=>(
+          <motion.section
+            key={i}
+            ref={(el:HTMLElement | null)=>{ secoesRef.current[i] = el }}
+            className={styles.section}
+            initial={reduce ? false : { opacity:0, y:28 }}
+            whileInView={{ opacity:1, y:0 }}
+            viewport={{ once:true, margin:"0px 0px -12% 0px" }}
+            transition={{ duration:.55, ease:[.16,1,.3,1] }}
+          >
 
-          <span className={styles.partEyebrow}>
-            Parte {parte + 1} de {missa.secoes.length}
-          </span>
+            <span className={styles.partEyebrow}>
+              Parte {i + 1} de {missa.secoes.length}
+            </span>
 
-          <h3 className={styles.sectionTitle}>
-            {missa.secoes[parte].titulo}
-          </h3>
+            <h3 className={styles.sectionTitle}>
+              {secao.titulo}
+            </h3>
 
-          <div className={styles.sectionContent}>
-            {renderConteudo(missa.secoes[parte].conteudo, missa.secoes[parte].titulo)}
-          </div>
+            <div className={styles.sectionContent}>
+              {renderConteudo(secao.conteudo, secao.titulo)}
+            </div>
 
-        </div>
-      )}
-
-      <div className={styles.partNav}>
-        {parte > 0 && (
-          <button type="button" className={styles.partPrev} onClick={()=>irParaParte(parte - 1)}>
-            <ChevronLeft size={18}/> Parte anterior
-          </button>
-        )}
-        {parte < missa.secoes.length - 1 ? (
-          <button type="button" className={styles.partNext} onClick={()=>irParaParte(parte + 1)}>
-            {missa.secoes[parte + 1].titulo} <ChevronRight size={18}/>
-          </button>
-        ) : (
-          <button type="button" className={styles.partNext} onClick={()=>irParaParte(0)}>
-            Voltar ao início da Missa
-          </button>
-        )}
+          </motion.section>
+        ))}
       </div>
 
     <div className={styles.pageSpacer}></div>
