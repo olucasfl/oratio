@@ -352,11 +352,11 @@ element={
  element={<RosaryPage/>}
 />
 
-<Route path="/oratio/biblia" element={<BibliaHome/>}/>
-<Route path="/oratio/biblia/minha" element={<MinhaBiblia/>}/>
-<Route path="/oratio/biblia/colecao/:id" element={<CollectionDetail/>}/>
-<Route path="/oratio/biblia/:book" element={<BibliaBook/>}/>
-<Route path="/oratio/biblia/:book/:chapter" element={<BibliaChapter/>}/>
+
+
+
+
+
 
 <Route
  path="/oratio/catecismo"
@@ -538,6 +538,16 @@ element={
   </ProtectedRoute>
  }
 />
+
+<Route path="/oratio/biblia" element={<BibliaHome/>}/>
+
+<Route path="/oratio/biblia/minha" element={<MinhaBiblia/>}/>
+
+<Route path="/oratio/biblia/colecao/:id" element={<CollectionDetail/>}/>
+
+<Route path="/oratio/biblia/:book" element={<BibliaBook/>}/>
+
+<Route path="/oratio/biblia/:book/:chapter" element={<BibliaChapter/>}/>
 
 {/*SHELL_END*/}
 

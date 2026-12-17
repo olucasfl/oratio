@@ -13,7 +13,6 @@ import {
   Loader2,
 } from "lucide-react"
 
-import BottomNavbar from "../../components/BottomNavbar/BottomNavbar"
 import GuestGateModal from "../../components/GuestGateModal/GuestGateModal"
 import PromptModal from "../../components/PromptModal/PromptModal"
 import NoteViewerModal from "../../components/NoteViewerModal/NoteViewerModal"
@@ -409,8 +408,6 @@ export default function MinhaBiblia() {
       )}
 
       <div className={styles.pageSpacer} />
-
-      <BottomNavbar />
 
       <GuestGateModal
         open={gate}

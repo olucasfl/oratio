@@ -11,7 +11,6 @@ import {
   BookOpen,
 } from "lucide-react"
 
-import BottomNavbar from "../../components/BottomNavbar/BottomNavbar"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 import PromptModal from "../../components/PromptModal/PromptModal"
 import NoteViewerModal from "../../components/NoteViewerModal/NoteViewerModal"
@@ -178,7 +177,6 @@ export default function CollectionDetail() {
             ? "Você está sem conexão. Reconecte para ver esta coleção."
             : "Coleção não encontrada."}
         </div>
-        <BottomNavbar />
       </div>
     )
   }
@@ -308,8 +306,6 @@ export default function CollectionDetail() {
       )}
 
       <div className={styles.pageSpacer} />
-
-      <BottomNavbar />
 
       <ConfirmModal
         open={confirmDelete}

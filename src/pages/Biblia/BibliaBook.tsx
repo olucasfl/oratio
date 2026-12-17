@@ -15,8 +15,6 @@ import {
 } from "../../services/bibliaService"
 import type { BibleChapter } from "../../services/bibliaService"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
 import {
  ChevronLeft,
@@ -209,8 +207,6 @@ export default function BibliaBook(){
     </div>
 
     <div className={styles.pageSpacer}></div>
-
-    <BottomNavbar/>
 
   </div>
 

@@ -16,8 +16,6 @@ import type { BibleBook } from "../../services/bibliaService"
 
 import { BIBLE_TOPICS, type BibleTopic } from "../../data/bibleTopics"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
 import GuestGateModal
 from "../../components/GuestGateModal/GuestGateModal"
@@ -600,8 +598,6 @@ export default function BibliaHome(){
    )}
 
    <div className={styles.pageSpacer}></div>
-
-   <BottomNavbar/>
 
    <GuestGateModal
     open={gateMessage !== null}

@@ -49,8 +49,6 @@ from "../../components/AddToCollectionSheet/AddToCollectionSheet"
 import GuestGateModal
 from "../../components/GuestGateModal/GuestGateModal"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
 import ShareReadingButton
 from "../../components/ShareReadingButton/ShareReadingButton"
@@ -541,8 +539,6 @@ export default function BibliaChapter(){
    </div>
 
    <div className={styles.pageSpacer}></div>
-
-   <BottomNavbar/>
 
    <ReadingPanel
      open={panelOpen}
