@@ -49,20 +49,21 @@ export default function SaintOfDayCard({ liturgy, dateOffset }: Props){
     <>
 
     <button
-      className={styles.card}
-      style={{ ["--accent" as string]:info.corHex }}
+      className={`${styles.row} o-press`}
       onClick={handleClick}
     >
 
-      <span className={styles.dot} aria-hidden="true"/>
+      <span className={`o-cz ${styles.badge}`} aria-hidden="true">
+        {info.nome.trim().charAt(0).toUpperCase()}
+      </span>
 
-      <div className={styles.body}>
+      <span className={styles.body}>
 
-        <span className={styles.eyebrow}>
+        <span className={`o-eb ${styles.eb}`}>
           {intro}
         </span>
 
-        <strong className={styles.nome}>
+        <strong className={`o-dp ${styles.nome}`}>
           {info.nome}
         </strong>
 
@@ -70,11 +71,11 @@ export default function SaintOfDayCard({ liturgy, dateOffset }: Props){
           {info.grau}{corLabel ? ` · ${corLabel}` : ""}
         </span>
 
-      </div>
+      </span>
 
-      <span className={styles.hint}>
-        <span className={styles.hintText}>Ver detalhes</span>
-        <ChevronRight size={14} className={styles.chevron}/>
+      <span className={styles.go}>
+        <span className={styles.goText}>Ver detalhes</span>
+        <ChevronRight size={18}/>
       </span>
 
     </button>

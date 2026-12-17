@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { createPortal } from "react-dom"
 import { useNavigate } from "react-router-dom"
 import type { ComponentType } from "react"
@@ -100,6 +100,13 @@ export default function MenuDrawer(){
   const [gateMessage,setGateMessage] = useState<string | null>(null)
 
   useLockBodyScroll(open)
+
+  /* "Ver tudo" na Home e outros pontos abrem a mesma gaveta. */
+  useEffect(()=>{
+    const openIt = ()=>setOpen(true)
+    window.addEventListener("oratio:open-menu", openIt)
+    return ()=>window.removeEventListener("oratio:open-menu", openIt)
+  },[])
 
   function go(item:{ path:string; locked?:boolean; gateMessage?:string }){
 

@@ -7,7 +7,7 @@
  position:fixed;
 
  top:calc(16px + env(safe-area-inset-top));
- left:18px;
+ left:16px;
 
  width:46px;
  height:46px;
@@ -569,3 +569,15 @@
 .user:focus-visible,
 .close:focus-visible,
 .fab:focus-visible{ outline:none; box-shadow:var(--oratio-focus-ring); }
+
+/* Botão do menu no visual do canvas: círculo de papel com contorno quente. */
+.fab{
+ width:48px;
+ height:48px;
+ border-radius:24px;
+ border:1px solid var(--o-paper-line,#eadfce);
+ background:var(--o-paper,#fffdf9);
+ color:var(--o-wine-deep,#5c0c0e);
+ box-shadow:0 6px 18px rgba(92,12,14,.08);
+ backdrop-filter:none;
+}

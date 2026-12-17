@@ -2,16 +2,18 @@ import { useEffect, useRef, useState } from "react"
 import type { ReactNode } from "react"
 import { createPortal } from "react-dom"
 import { useNavigate, useSearchParams } from "react-router-dom"
-import { BookOpen, ChevronRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import type { LiturgyData, LiturgyReading } from "../../hooks/useLiturgy"
 import { buildQuickReadingShareText } from "../../utils/liturgyShareText"
 import { isLoggedIn } from "../../utils/auth"
 import GuestGateModal from "../GuestGateModal/GuestGateModal"
+import OIcon from "../OIcon/OIcon"
 import ShareReadingButton from "../ShareReadingButton/ShareReadingButton"
 
 import styles from "../../pages/Home/Home.module.css"
+import h from "../LiturgyCard/LiturgyHero.module.css"
 
 const TIPO_LABEL: Record<string, string> = {
  primeira: "1ª Leitura",
@@ -103,6 +105,8 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
   useState<ReadingType | null>(null)
 
  const [showGate,setShowGate] = useState(false)
+
+ const [tab,setTab] = useState<ReadingType>("evangelho")
 
  useLockBodyScroll(!!(modal || selector))
 
@@ -275,110 +279,73 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
 
  if(!liturgy) return null
 
+ const L = liturgy.leituras
+ const tabs: { type:ReadingType; label:string; ref?:string; disabled?:boolean }[] = [
+  ...((L?.extras?.length ?? 0) > 0
+   ? [{ type:"extra" as ReadingType, label:"Extra", ref:L?.extras?.[0]?.referencia }]
+   : []),
+  { type:"primeira", label:"1ª Leitura", ref:L?.primeiraLeitura?.[0]?.referencia },
+  { type:"segunda", label:"2ª Leitura", ref:L?.segundaLeitura?.[0]?.referencia,
+    disabled:(L?.segundaLeitura?.length ?? 0) === 0 },
+  { type:"salmo", label:"Salmo", ref:L?.salmo?.[0]?.referencia },
+  { type:"evangelho", label:"Evangelho", ref:L?.evangelho?.[0]?.referencia }
+ ]
+ const activeTab = tabs.find((t)=>t.type === tab && !t.disabled) ?? tabs[tabs.length - 1]
+ const active = activeTab.type
+
  return(
 
   <>
 
-   <div className={styles.readingsGrid}>
+   <div className={h.tabs} role="tablist" aria-label="Leituras">
 
-    {(liturgy.leituras?.extras?.length ?? 0) > 0 && (
-
+    {tabs.map((t)=>(
      <button
-      className={`${styles.readingCard} ${styles.readingCardWide}`}
-      onClick={()=>openModal("extra")}
+      key={t.type}
+      role="tab"
+      aria-selected={active === t.type}
+      aria-disabled={t.disabled || undefined}
+      disabled={t.disabled}
+      className={`${h.tab} ${active === t.type ? h.tabOn : ""} ${t.disabled ? h.tabOff : ""}`}
+      onClick={()=>setTab(t.type)}
      >
-      <span className={styles.readingLabel}>Leitura extra</span>
-      <span className={styles.readingRef}>
-       {liturgy.leituras?.extras?.[0]?.referencia || "Abrir"}
-      </span>
-      <span className={styles.readingCta}>
-       Ler <ChevronRight size={12}/>
-      </span>
+      {t.label}
      </button>
-
-    )}
-
-    <button
-     className={styles.readingCard}
-     onClick={()=>openModal("primeira")}
-    >
-     <span className={styles.readingLabel}>1ª Leitura</span>
-     <span className={styles.readingRef}>
-      {liturgy.leituras?.primeiraLeitura?.[0]?.referencia || "Abrir"}
-     </span>
-     <span className={styles.readingCta}>
-      Ler <ChevronRight size={12}/>
-     </span>
-    </button>
-
-    <button
-     className={styles.readingCard}
-     onClick={()=>openModal("salmo")}
-    >
-     <span className={styles.readingLabel}>Salmo</span>
-     <span className={styles.readingRef}>
-      {liturgy.leituras?.salmo?.[0]?.referencia || "Abrir"}
-     </span>
-     <span className={styles.readingCta}>
-      Ler <ChevronRight size={12}/>
-     </span>
-    </button>
-
-    {(liturgy.leituras?.segundaLeitura?.length ?? 0) > 0 ? (
-
-     <button
-      className={styles.readingCard}
-      onClick={()=>openModal("segunda")}
-     >
-      <span className={styles.readingLabel}>2ª Leitura</span>
-      <span className={styles.readingRef}>
-       {liturgy.leituras?.segundaLeitura?.[0]?.referencia || "Abrir"}
-      </span>
-      <span className={styles.readingCta}>
-       Ler <ChevronRight size={12}/>
-      </span>
-     </button>
-
-    ) : (
-
-     <div
-      className={`${styles.readingCard} ${styles.readingCardDisabled}`}
-      aria-hidden="true"
-     >
-      <span className={styles.readingLabel}>2ª Leitura</span>
-      <span className={styles.readingRef}>— só domingos</span>
-     </div>
-
-    )}
-
-    <button
-     className={styles.readingCard}
-     onClick={()=>openModal("evangelho")}
-    >
-     <span className={styles.readingLabel}>Evangelho</span>
-     <span className={styles.readingRef}>
-      {liturgy.leituras?.evangelho?.[0]?.referencia || "Abrir"}
-     </span>
-     <span className={styles.readingCta}>
-      Ler <ChevronRight size={12}/>
-     </span>
-    </button>
-
-    <button
-     className={styles.massButton}
-     onClick={()=>{
-      if(!isLoggedIn()){
-       setShowGate(true)
-       return
-      }
-      navigate("/oratio/liturgia-completa")
-     }}
-    >
-     <BookOpen size={17}/>
-     Ler a Missa completa
-    </button>
+    ))}
 
    </div>
+
+   <button
+    className={h.preview}
+    onClick={()=>openModal(active)}
+    disabled={activeTab.disabled}
+    aria-label={`Ler ${activeTab.label}`}
+    key={active}
+   >
+    <span>{activeTab.disabled ? "— só domingos" : (activeTab.ref || "Abrir")}</span>
+    {!activeTab.disabled && (
+     <span className={h.previewGo}>Ler<ArrowRight size={18}/></span>
+    )}
+   </button>
+
+   <button
+    className={`${h.mass} o-press`}
+    aria-label="Ler a Missa completa"
+    onClick={()=>{
+     if(!isLoggedIn()){
+      setShowGate(true)
+      return
+     }
+     navigate("/oratio/liturgia-completa")
+    }}
+   >
+    <span className={h.massIcon}><OIcon name="lit" size={20} gold="currentColor"/></span>
+    <span className={h.massText}>
+     <span className={`o-eb ${h.massEb}`}>Do início ao fim</span>
+     <span className={`o-dp ${h.massTitle}`}>Missa completa do dia</span>
+    </span>
+    <span className={h.massGo}><ArrowRight size={20}/></span>
+   </button>
 
    {/* SELECTOR */}
 

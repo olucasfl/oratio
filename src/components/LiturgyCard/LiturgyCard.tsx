@@ -3,14 +3,13 @@ import type { Dispatch, SetStateAction } from "react"
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react"
 
 import LiturgyReadingButtons from "../LiturgyReadingButtons/LiturgyReadingButtons"
-import Skeleton from "../Skeleton/Skeleton"
 import SaintOfDayCard from "../SaintOfDayCard/SaintOfDayCard"
 import LiturgyDatePicker from "../LiturgyDatePicker/LiturgyDatePicker"
 import type { LiturgyData, LiturgyErrorKind } from "../../hooks/useLiturgy"
 import { getLiturgicalColor, parseCelebration } from "../../utils/liturgicalCelebration"
 import { isValidOffset } from "../../utils/liturgyDate"
 
-import styles from "../../pages/Home/Home.module.css"
+import h from "./LiturgyHero.module.css"
 
 interface Props {
  liturgy: LiturgyData | null
@@ -66,136 +65,123 @@ export default function LiturgyCard({
  // Semana do Tempo Comum"); parseCelebration separa nome e grau quando há.
  const celeb = parseCelebration(liturgy?.liturgia)
  const celebNome = celeb?.nome || liturgy?.liturgia || "Liturgia do dia"
- const grau = celeb?.grau || "Féria"
 
  return(
 
-  <section className={styles.liturgyWrap}>
-
-   {/* CABEÇALHO + NAVEGAÇÃO DE DIA */}
-
-   <div className={styles.liturgyHead}>
-
-    <span className={styles.sectionBadge}>
-     {badge}
-    </span>
-
-    <div className={styles.liturgyHeadNav}>
-
-     <button
-      className={styles.liturgyNavBtn}
-      onClick={()=>setDateOffset(o=>o-1)}
-      disabled={!isValidOffset(dateOffset - 1)}
-      aria-label="Dia anterior"
-     >
-      <ChevronLeft size={18}/>
-     </button>
-
-     <button
-      className={styles.liturgyDateBtn}
-      onClick={()=>setPickerOpen(true)}
-      aria-label={`Escolher o dia da liturgia (mostrando: ${displayDateLabel})`}
-      aria-haspopup="dialog"
-     >
-      <CalendarDays size={14} aria-hidden="true"/>
-      <span>{displayDateLabel}</span>
-     </button>
-
-     <button
-      className={styles.liturgyNavBtn}
-      onClick={()=>setDateOffset(o=>o+1)}
-      disabled={!isValidOffset(dateOffset + 1)}
-      aria-label="Próximo dia"
-     >
-      <ChevronRight size={18}/>
-     </button>
-
-    </div>
-
-   </div>
-
-   {dateOffset !== 0 && (
-    <div className={styles.liturgyTodayRow}>
-     <button
-      className={styles.liturgyTodayBtn}
-      onClick={()=>setDateOffset(0)}
-     >
-      Voltar para hoje
-     </button>
-    </div>
-   )}
-
-   {/* HERO NA COR LITÚRGICA */}
+  <section className={h.wrap}>
 
    <div
-    className={`${styles.liturgyHero} ${isLight ? styles.liturgyHeroLight : ""}`}
+    className={`${h.hero} ${isLight ? h.light : ""} o-r`}
     style={{ ["--lit" as string]: lit.hex }}
    >
 
-    <div className={styles.heroSeason}>
-     <span className={styles.heroDot} aria-hidden="true"/>
-     {corLabel ? `Tempo litúrgico · ${corLabel}` : "Liturgia do dia"}
+    <div className={`${h.tx} o-tx`} aria-hidden="true"/>
+    <div className={h.shine} aria-hidden="true"/>
+
+    <div className={h.inner}>
+
+     {/* CABEÇALHO + NAVEGAÇÃO DE DIA */}
+
+     <div className={h.top}>
+
+      <span className={`o-eb ${h.badge}`}>{badge}</span>
+
+      <div className={h.nav}>
+
+       <button
+        className={h.navBtn}
+        onClick={()=>setDateOffset(o=>o-1)}
+        disabled={!isValidOffset(dateOffset - 1)}
+        aria-label="Dia anterior"
+       >
+        <ChevronLeft size={18}/>
+       </button>
+
+       <button
+        className={h.dateBtn}
+        onClick={()=>setPickerOpen(true)}
+        aria-label={`Escolher o dia da liturgia (mostrando: ${displayDateLabel})`}
+        aria-haspopup="dialog"
+       >
+        <CalendarDays size={16} aria-hidden="true"/>
+        <span>{displayDateLabel}</span>
+       </button>
+
+       <button
+        className={h.navBtn}
+        onClick={()=>setDateOffset(o=>o+1)}
+        disabled={!isValidOffset(dateOffset + 1)}
+        aria-label="Próximo dia"
+       >
+        <ChevronRight size={18}/>
+       </button>
+
+      </div>
+
+     </div>
+
+     {dateOffset !== 0 && (
+      <button className={h.today} onClick={()=>setDateOffset(0)}>
+       Voltar para hoje
+      </button>
+     )}
+
+     <h2 className={`o-dp ${h.title}`}>{celebNome}</h2>
+
+     <div className={h.sub}>
+      {corLabel ? `Tempo litúrgico · ${corLabel}` : "Liturgia do dia"}
+     </div>
+
+     {loadingLiturgy && !liturgy && (
+      <>
+       <p className={h.info}>Carregando liturgia...</p>
+       <div className={h.skels} aria-hidden="true">
+        <i/><i/><i/>
+       </div>
+      </>
+     )}
+
+     {liturgyError && !liturgy && !loadingLiturgy && (
+      <div role="alert" className={h.error}>
+
+       <p className={h.info} style={{ margin:0 }}>{liturgyError}</p>
+
+       <div className={h.errorActions}>
+
+        {liturgyErrorKind === "empty" ? (
+         <button
+          type="button"
+          className={h.errorBtn}
+          onClick={()=>setPickerOpen(true)}
+         >
+          Escolher outro dia
+         </button>
+        ) : reloadLiturgy && (
+         <button
+          type="button"
+          className={h.errorBtn}
+          onClick={reloadLiturgy}
+         >
+          Tentar de novo
+         </button>
+        )}
+
+       </div>
+
+      </div>
+     )}
+
+     <LiturgyReadingButtons liturgy={liturgy} dateOffset={dateOffset} />
+
     </div>
 
-    <h2 className={styles.heroTitle}>{celebNome}</h2>
+    <div className={h.orn} aria-hidden="true"><i/><i/><i/></div>
 
-    <div className={styles.heroGrau}>{grau}</div>
+    {/* SANTO DO DIA (dentro do mesmo cartão) */}
 
-    {corLabel && (
-     <div className={styles.heroColorLine}>
-      Cor litúrgica
-      <span className={styles.heroSwatch} aria-hidden="true"/>
-      {corLabel}
-     </div>
-    )}
-
-    {loadingLiturgy && !liturgy && (
-     <>
-      <p className={styles.heroInfo}>Carregando liturgia...</p>
-      <div aria-hidden="true" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, margin:"12px 0" }}>
-       <Skeleton height={78} radius={14} />
-       <Skeleton height={78} radius={14} />
-      </div>
-     </>
-    )}
-
-    {liturgyError && !liturgy && !loadingLiturgy && (
-     <div role="alert" className={styles.heroError}>
-
-      <p className={styles.heroInfo}>{liturgyError}</p>
-
-      <div className={styles.heroActions}>
-
-       {liturgyErrorKind === "empty" ? (
-        <button
-         type="button"
-         className={styles.heroActionBtn}
-         onClick={()=>setPickerOpen(true)}
-        >
-         Escolher outro dia
-        </button>
-       ) : reloadLiturgy && (
-        <button
-         type="button"
-         className={styles.heroActionBtn}
-         onClick={reloadLiturgy}
-        >
-         Tentar de novo
-        </button>
-       )}
-
-      </div>
-
-     </div>
-    )}
-
-    <LiturgyReadingButtons liturgy={liturgy} dateOffset={dateOffset} />
+    <SaintOfDayCard liturgy={liturgy} dateOffset={dateOffset}/>
 
    </div>
-
-   {/* SANTO DO DIA (card próprio, abaixo do hero) */}
-
-   <SaintOfDayCard liturgy={liturgy} dateOffset={dateOffset}/>
 
    <LiturgyDatePicker
     open={pickerOpen}

@@ -1,0 +1,19 @@
+.card{
+ position:relative;
+ overflow:hidden;
+ margin:0;
+ padding:14px 18px;
+ border-radius:24px;
+ background:var(--o-cream,#f4ead8);
+ border:0;
+ text-align:left;
+ width:100%;
+ display:block;
+ animation-delay:.1s;
+}
+.quote{ position:absolute; right:14px; top:-16px; font-size:80px; line-height:1; }
+.eb{ display:block; color:var(--o-gold-ink,#8a6a1f); }
+.text{ position:relative; margin:6px 0 0; font-size:22px; font-style:italic; font-weight:500; line-height:1.25; color:var(--o-wine-ink,#3a0709); }
+.author{ position:relative; display:block; margin-top:6px; font-size:17px; color:var(--o-gold-ink,#8a6a1f); }
+.locked{ cursor:pointer; }
+.locked .text{ font-style:normal; font-size:20px; }
