@@ -382,14 +382,7 @@ element={
  }
 />
 
-<Route
- path="/oratio/profile"
- element={
-  <ProtectedRoute>
-   <Profile/>
-  </ProtectedRoute>
- }
-/>
+
 
 <Route
  path="/oratio/profile/settings"
@@ -533,6 +526,15 @@ element={
  element={
   <ProtectedRoute>
    <SantoDoDia />
+  </ProtectedRoute>
+ }
+/>
+
+<Route
+ path="/oratio/profile"
+ element={
+  <ProtectedRoute>
+   <Profile/>
   </ProtectedRoute>
  }
 />

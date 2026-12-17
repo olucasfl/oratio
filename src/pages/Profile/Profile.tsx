@@ -11,7 +11,6 @@ import type { UserProfile } from "../../services/profileService"
 import { logout as authLogout } from "../../services/authService"
 import { FONT_SCALE_OPTIONS, getStoredFontScale, setFontScale } from "../../utils/fontScale"
 
-import BottomNavbar from "../../components/BottomNavbar/BottomNavbar"
 import Portal from "../../components/Portal/Portal"
 import Icon from "../../components/Icon/Icon"
 import DeleteAccountModal from "../../components/DeleteAccountModal/DeleteAccountModal"
@@ -988,8 +987,6 @@ export default function Profile(){
     </button>
 
    </div>
-
-   <BottomNavbar/>
 
    <DeleteAccountModal
     open={deleteAccountOpen}
