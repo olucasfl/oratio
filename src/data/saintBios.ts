@@ -296,6 +296,17 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "sao-charbel-makhlouf": {
+    titulo: "São Charbel Makhlouf",
+    resumo: "Monge e eremita maronita do Líbano, conhecido como o \"Padre Pio do Líbano\", padroeiro do país.",
+    texto: [
+      "Youssef Antoun Makhlouf nasceu em 8 de maio de 1828, em Bekaa Kafra, no Monte Líbano. Atraído pela vida de oração desde pequeno, aos 23 anos deixou a casa dos pais para entrar na Ordem Maronita Libanesa, no mosteiro de Nossa Senhora de Mayfouq, seguindo depois para o de Annaya. Ao fazer os votos de pobreza, castidade e obediência, tomou o nome de Charbel, um mártir do século II.",
+      "Foi ordenado sacerdote em 1859 e viveu no mosteiro de Annaya, conhecido por sua humildade e por nunca se queixar da vida comunitária. Em 1875, obteve licença para viver como eremita, dedicando-se ao silêncio, à oração, à penitência e ao trabalho no campo.",
+      "Em 16 de dezembro de 1898, ao rezar na Missa as palavras \"Pai da verdade, eis o vosso Filho, vítima do vosso agrado\", foi atingido por uma paralisia, e morreu na véspera de Natal, 24 de dezembro, em Annaya. Após a sua morte, foram-lhe atribuídas muitas graças, sobretudo curas.",
+      "Foi beatificado em 5 de dezembro de 1965 e canonizado em 9 de outubro de 1977, ambos pelo Papa Paulo VI. É padroeiro do Líbano, e sua memória facultativa é celebrada em 24 de julho."
+    ]
+  },
+
   "sao-tiago-maior": {
     titulo: "São Tiago Maior",
     resumo: "Apóstolo de Jesus, filho de Zebedeu, o primeiro dos Doze a ser martirizado.",

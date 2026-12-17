@@ -280,7 +280,7 @@ export const SAINTS_OF_THE_DAY: SaintOfDayEntry[] = [
   { dia:21, mes:7, nome:"São Lourenço de Brindisi, presbítero e doutor da Igreja", match:["lourenco de brindisi"], bioId:"sao-lourenco-brindisi" },
   { dia:22, mes:7, nome:"Santa Maria Madalena, discípula do Senhor", match:["maria madalena, discipula"], bioId:"santa-maria-madalena" },
   { dia:23, mes:7, nome:"Santa Brígida da Suécia, religiosa", match:["brigida da suecia","santa brigida"], bioId:"santa-brigida-suecia" },
-  { dia:24, mes:7, nome:"Santa Cristina, virgem e mártir", match:["cristina, virgem"], bioId:"santa-cristina-bolsena" },
+  { dia:24, mes:7, nome:"São Charbel Makhlouf, presbítero", match:["charbel","sarbelio","sarbel"], bioId:"sao-charbel-makhlouf", opcional:true },
   { dia:25, mes:7, nome:"São Tiago Maior, Apóstolo", match:["tiago maior"], bioId:"sao-tiago-maior" },
   { dia:26, mes:7, nome:"São Joaquim e Santa Ana, pais de Nossa Senhora", match:["joaquim e santa ana","joaquim e ana"], bioId:"sao-joaquim-santa-ana" },
   { dia:27, mes:7, nome:"São Celestino I, Papa", match:["celestino i","celestino, papa"], bioId:"sao-celestino-i" },
