@@ -563,3 +563,28 @@
 .backButton:hover{ border-color:#d9b255; transform:translateX(-2px); }
 .backButton:active{ transform:scale(.96); }
 .backButton span{ display:inline; }
+
+/* ===== NOVO DESIGN — Folheto da Missa (acompanhamento) ===== */
+@keyframes folRise{ from{ opacity:0; transform:translateY(16px) } to{ opacity:1; transform:none } }
+.container{ counter-reset:parte; background:radial-gradient(120% 40% at 50% 0%,#fbf4e6 0%,#f4ead8 70%); }
+.backButton{ color:#3a0709; }
+.header{ border:0; border-radius:28px; color:#fff; background:repeating-linear-gradient(135deg,rgba(246,228,176,.05) 0 1px,transparent 1px 9px),radial-gradient(120% 130% at 30% 0,#7d1113 0,#3a0709 100%); box-shadow:0 24px 44px -24px rgba(58,7,9,.7); animation:folRise .6s cubic-bezier(.16,1,.3,1) both; }
+.header h2{ color:#f6e4b0; }
+.section{ position:relative; counter-increment:parte; counter-reset:item; margin:22px auto 0; max-width:780px; width:100%; padding:30px 26px 14px; border-radius:24px; background:#fffdf9; border:1px solid #eadfce; box-shadow:0 24px 44px -32px rgba(92,12,14,.5); animation:folRise .6s cubic-bezier(.16,1,.3,1) both; }
+.section::before{ content:""; position:absolute; inset:9px; border-radius:17px; border:1px solid rgba(195,154,53,.45); pointer-events:none; }
+.section:nth-of-type(2){ animation-delay:.06s } .section:nth-of-type(3){ animation-delay:.12s } .section:nth-of-type(4){ animation-delay:.18s }
+.sectionTitle{ text-align:center; color:#3a0709; }
+.sectionTitle::before{ content:"Parte " counter(parte) " de 4"; display:block; margin-bottom:6px; font:700 10px var(--oratio-font-title); letter-spacing:.22em; text-transform:uppercase; color:#8a6a1f; }
+.block,.blockLeitura,.blockEvangelho{ counter-increment:item; background:transparent; border:0; border-radius:0; box-shadow:none; border-bottom:1px solid #eadfce; padding:18px 0; }
+.block:hover{ transform:none; box-shadow:none; }
+.block:last-child,.blockEvangelho:last-child{ border-bottom:0; }
+.blockTitle{ display:flex; align-items:center; gap:12px; font:700 12px var(--oratio-font-title); letter-spacing:.16em; text-transform:uppercase; color:#3a0709; }
+.blockTitle::before{ content:counter(item); flex:none; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 30% 20%,#a82a2c,#7d1113); color:#fff; font:700 13px var(--oratio-font-title); letter-spacing:0; }
+.text{ font-family:var(--oratio-font-text); color:#2e2620; }
+.padre,.assembleia,.todos{ font:700 12px var(--oratio-font-title); letter-spacing:.1em; text-transform:uppercase; }
+.padre{ color:#b0181a; }
+.assembleia{ color:#3a0709; }
+.todos{ color:#8a6a1f; }
+.refrao{ color:#7d1113; font-style:italic; }
+@media (max-width:600px){ .section{ padding:26px 18px 10px; } }
+@media (prefers-reduced-motion:reduce){ .header,.section{ animation:none } }
