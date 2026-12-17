@@ -16,7 +16,7 @@
 - [x] 1.3 Fontes: Cormorant 700 + itálico no `index.html` (conferir que o host não muda; CSP intacta)
 - [x] 1.4 `useBreakpoint` + teste
 - [x] 1.5 Conjunto de ícones duotone atrás da API atual do `Icon` + teste de fallback
-- [ ] 1.6 `<Logo/>` + teste da variante `auto`
+- [x] 1.6 `<Logo/>` + teste da variante `auto`
 - [x] 1.7 `AppShell` (barra de baixo / trilho / menu lateral) como rota de layout + testes por modo
 - [ ] 1.8 Migrar páginas para o shell, **uma por commit** (remover `BottomNavbar`/`MenuDrawer` locais):
   - [x] Home · [x] Prayers · [x] PrayersCategories · [x] CategoryPrayers · [x] RosaryHome · [ ] RosaryPage
