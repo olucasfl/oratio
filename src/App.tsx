@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom"
-import { useState, useEffect, lazy, Suspense } from "react"
+import { useState, useEffect, useCallback, lazy, Suspense } from "react"
 import ScrollToTop from "./components/ScrollToTop"
 
 /* Sempre carregados (boot + guard) */
@@ -83,6 +83,9 @@ function LoginGate(){
 function App(){
 
 const [loading,setLoading] = useState(true)
+/* a cortina do splash continua sobre o app já montado até terminar de subir */
+const [splashGone,setSplashGone] = useState(false)
+const endSplash = useCallback(()=>setSplashGone(true),[])
 const location = useLocation()
 const navigate = useNavigate()
 
@@ -241,6 +244,10 @@ ROTAS
 ================================= */
 
 return(
+
+<>
+
+{!splashGone && <Splash leaving onDone={endSplash} />}
 
 <Suspense fallback={<RouteFallback />}>
 
@@ -573,6 +580,8 @@ element={
 </LegalTermsGate>
 
 </Suspense>
+
+</>
 
 )
 
