@@ -1,3 +1,4 @@
+import { toast } from "sonner"
 import {
   useState,
   useEffect
@@ -97,6 +98,8 @@ export default function RosaryHome(){
       console.log(
         "Erro ao carregar progresso dos terços"
       )
+
+      toast.error("Não foi possível carregar o seu progresso nos terços.")
 
     }
 

@@ -10,6 +10,8 @@ import {
   useSearchParams
 } from "react-router-dom"
 
+import { motion, useReducedMotion } from "motion/react"
+import { toast } from "sonner"
 import styles from "./RosaryPage.module.css"
 
 import {
@@ -81,6 +83,11 @@ export default function RosaryPage(){
   const [mapOpen,setMapOpen] =
     useState(false)
 
+  const [loadFailed,setLoadFailed] =
+    useState(false)
+
+  const reduce = useReducedMotion()
+
   const [finished,setFinished] =
     useState(false)
 
@@ -142,6 +149,8 @@ export default function RosaryPage(){
   async function loadRosary(
     rosaryType:string
   ){
+
+    setLoadFailed(false)
 
     try{
 
@@ -255,6 +264,9 @@ export default function RosaryPage(){
         "Erro ao carregar terço",
         err
       )
+
+      setLoadFailed(true)
+      toast.error("Não foi possível carregar o terço.")
 
     }finally{
 
@@ -731,10 +743,47 @@ export default function RosaryPage(){
 
       <div className={styles.loading}>
 
-        <p>
-          Não foi possível
-          carregar o terço.
-        </p>
+        <motion.div
+          className={styles.errorCard}
+          role="alert"
+          initial={reduce ? false : { opacity:0, y:18 }}
+          animate={{ opacity:1, y:0 }}
+          transition={{ duration:.5, ease:[.16,1,.3,1] }}
+        >
+
+          <p>
+            Não foi possível
+            carregar o terço.
+          </p>
+
+          {loadFailed && (
+            <small>
+              Verifique a conexão e tente de novo.
+            </small>
+          )}
+
+          <div className={styles.errorActions}>
+            <button
+              type="button"
+              className={styles.errorRetry}
+              onClick={()=>{
+                if(!type) return
+                setLoading(true)
+                loadRosary(type)
+              }}
+            >
+              Tentar novamente
+            </button>
+            <button
+              type="button"
+              className={styles.errorBack}
+              onClick={()=>navigate("/oratio/rosary")}
+            >
+              Voltar
+            </button>
+          </div>
+
+        </motion.div>
 
       </div>
 
@@ -934,7 +983,12 @@ export default function RosaryPage(){
               <b>{current + 1}{" / "}{steps.length}</b>
             </span>
             <span className={styles.progressBar}>
-              <span className={styles.progressFill} style={{ width:`${progress}%` }}/>
+              <motion.span
+                className={styles.progressFill}
+                initial={false}
+                animate={{ width:`${progress}%` }}
+                transition={reduce ? { duration:0 } : { type:"spring", stiffness:140, damping:22 }}
+              />
             </span>
             <small>Toque para ver o terço e ir a qualquer conta</small>
           </span>

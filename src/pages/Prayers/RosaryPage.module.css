@@ -1038,3 +1038,13 @@ botões. */
 .medalCenter strong{ font-size:44px; }
 @media (min-width:960px){ .medal{ grid-row:2 / span 3; } }
 .progressCard{ margin-bottom:14px; }
+
+/* ===== erro ao carregar o terço ===== */
+.errorCard{ width:100%; max-width:420px; margin:48px auto 0; padding:28px 22px; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; border-radius:24px; background:#fffdf9; border:1px solid #ecd2db; box-shadow:0 24px 44px -30px rgba(58,18,38,.5); }
+.errorCard p{ margin:0; font:600 26px/1.15 var(--oratio-font-text); color:#3a1226; }
+.errorCard small{ font:400 19px/1.4 var(--oratio-font-text); color:#a0788a; }
+.errorActions{ display:flex; gap:10px; margin-top:8px; flex-wrap:wrap; justify-content:center; }
+.errorRetry,.errorBack{ min-height:46px; padding:0 22px; border-radius:23px; font:700 12px var(--oratio-font-title); letter-spacing:.14em; text-transform:uppercase; cursor:pointer; transition:transform .2s; }
+.errorRetry:active,.errorBack:active{ transform:scale(.96); }
+.errorRetry{ background:linear-gradient(180deg,#a04a68,#7a3550); color:#fff; border:0; box-shadow:0 14px 24px -14px rgba(58,18,38,.7); }
+.errorBack{ background:#fffdf9; color:#7a3550; border:1px solid #ecd2db; }
