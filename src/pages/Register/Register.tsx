@@ -155,7 +155,11 @@ Continuar sem conta
 
 <Logo size={56} animated className={styles.mark} />
 
-<h1 className={styles.logo}>ORATIO</h1>
+<p className={`o-eb ${styles.eyebrow}`}>Comece sua caminhada</p>
+
+<h1 className={`o-dp ${styles.title}`}>Crie sua conta</h1>
+
+<p className={styles.subtitle}>Guarde seu terço, sua consagração e seus estudos em um só lugar.</p>
 
 <form onSubmit={handleSubmit} className={styles.form}>
 
@@ -221,7 +225,7 @@ required
 </div>
 
 <p className={styles.switch}>
-Já possui conta?
+Já possui conta?{" "}
 <span onClick={()=>navigate(loginDestination)}>
 Entrar
 </span>

@@ -208,3 +208,21 @@
 .buttonPrimary:not(:disabled):active{ transform: scale(.97); }
 .buttonSecondary{ background: #fffdf9; border: 1px solid #dccdb4; color: #5c0c0e; }
 @media (prefers-reduced-motion: reduce){ .overlay, .card{ animation: none; } }
+
+.overlay{ flex-direction:column; gap:22px; overflow-y:auto; }
+.brand{ display:flex; align-items:center; gap:14px; animation:o-rise .6s var(--ease-out) both; }
+.brandWord{ font-size:30px; letter-spacing:.1em; font-weight:600; }
+.eyebrow{ margin:0 0 6px; color:#8a6a1f; }
+.docs{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 14px; }
+@media (max-width:560px){ .docs{ grid-template-columns:1fr; } }
+.doc{
+  display:flex; align-items:center; gap:14px; padding:16px 18px; min-height:76px; text-align:left;
+  background:#fffdf9; border:1px solid #eadfce; border-radius:24px; cursor:pointer; color:#7d1113; font:inherit;
+  transition:transform .35s var(--ease-out), box-shadow .35s;
+}
+.doc:hover{ transform:translateY(-2px); box-shadow:0 12px 24px -12px rgba(92,12,14,.35); }
+.doc:active{ transform:scale(.97); }
+.docIcon{ flex:none; width:48px; height:48px; border-radius:24px; background:#f4ead8; display:flex; align-items:center; justify-content:center; }
+.docText{ flex:1; display:flex; flex-direction:column; gap:2px; }
+.docText strong{ font-family:"Cormorant Garamond",serif; font-size:22px; line-height:1.1; color:#3a0709; font-weight:600; }
+.docText small{ font-size:16px; color:#6b6258; }

@@ -8,6 +8,7 @@
  }
 }
 
+.panel::before{ content:""; position:absolute; inset:0; background:repeating-linear-gradient(135deg,rgba(255,255,255,.075) 0 1px,transparent 1px 5px); pointer-events:none; }
 .ringA,.ringB{ position:absolute; left:50%; top:42%; border-radius:50%; transform:translate(-50%,-50%); }
 .ringA{ width:460px; height:460px; border:1px solid rgba(246,228,176,.22); animation:o-glow 3.4s ease-in-out infinite; }
 .ringB{ width:370px; height:370px; border:1px dashed rgba(246,228,176,.25); animation:o-spin 40s linear infinite; }

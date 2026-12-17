@@ -437,3 +437,5 @@ padding:12px;
 @media (min-width:1100px){
  .wrapper{ padding-left:44%; }
 }
+
+@media (min-width:1100px){ .card .mark{ display:none; } }
