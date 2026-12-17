@@ -86,7 +86,7 @@ type Tile = {
  sub?:string
  path:string
  icon:OIconName
- tone:"tVox" | "tTerco" | "tPaper" | "tGold" | "tWine"
+ tone:"tVox" | "tTerco" | "tOracao" | "tBiblia" | "tConsag" | "tConf" | "tCat"
  cols:"s2" | "s3" | "s4"
  tall?:boolean
  art?:"stars" | "beads"
@@ -94,17 +94,23 @@ type Tile = {
  gateMessage?:string
 }
 
+/* cor do ícone de cada atalho — a mesma do tema da funcionalidade */
+const TONE_ICON:Record<Tile["tone"],string> = {
+ tVox:"#f6e4b0", tTerco:"#f6e4b0", tOracao:"#7a3550", tBiblia:"#1f4a39",
+ tConsag:"#f6e4b0", tConf:"#5f3d82", tCat:"#2f5d62"
+}
+
 const TILES:Tile[] = [
  { label:"VoxAI", sub:"Converse e estude a fé", path:"/oratio/vox", icon:"vox", tone:"tVox", cols:"s3", tall:true, art:"stars", locked:true,
    gateMessage:"Crie uma conta para conversar com o VoxAI, seu assistente espiritual católico." },
  { label:"Terços", sub:"Reze com as contas", path:"/oratio/rosary", icon:"terco", tone:"tTerco", cols:"s3", art:"beads" },
- { label:"Orações", path:"/oratio/prayers", icon:"oracoes", tone:"tPaper", cols:"s3" },
- { label:"Bíblia", sub:"Antigo e Novo Testamento", path:"/oratio/biblia", icon:"biblia", tone:"tGold", cols:"s4" },
- { label:"Consagração a Nossa Senhora", path:"/oratio/consecration", icon:"consagracao", tone:"tWine", cols:"s2", locked:true,
+ { label:"Orações", path:"/oratio/prayers", icon:"oracoes", tone:"tOracao", cols:"s3" },
+ { label:"Bíblia", sub:"Antigo e Novo Testamento", path:"/oratio/biblia", icon:"biblia", tone:"tBiblia", cols:"s4" },
+ { label:"Consagração a Nossa Senhora", path:"/oratio/consecration", icon:"consagracao", tone:"tConsag", cols:"s2", art:"stars", locked:true,
    gateMessage:"Crie uma conta para iniciar a Consagração de 33 dias e acompanhar seu progresso." },
- { label:"Guia de Confissão", path:"/oratio/confissao", icon:"confissao", tone:"tPaper", cols:"s3", locked:true,
+ { label:"Guia de Confissão", path:"/oratio/confissao", icon:"confissao", tone:"tConf", cols:"s3", locked:true,
    gateMessage:"Crie uma conta para acessar o Guia de Confissão." },
- { label:"Catecismo", path:"/oratio/catecismo", icon:"catecismo", tone:"tPaper", cols:"s3", locked:true,
+ { label:"Catecismo", path:"/oratio/catecismo", icon:"catecismo", tone:"tCat", cols:"s3", locked:true,
    gateMessage:"Crie uma conta para acessar o Catecismo completo." }
 ]
 
@@ -505,7 +511,7 @@ export default function Home(){
           })}
          </svg>
         )}
-        <span className={v.tIcon}><OIcon name={t.icon} size={t.tall ? 26 : 24} gold={t.tone === "tPaper" || t.tone === "tGold" ? "#c39a35" : "#f6e4b0"}/></span>
+        <span className={v.tIcon}><OIcon name={t.icon} size={t.tall ? 26 : 24} gold={TONE_ICON[t.tone]}/></span>
         <span className={v.tText}>
          <span className={`o-dp ${v.tName}`}>{t.label}</span>
          {t.sub && <span className={v.tSub}>{t.sub}</span>}

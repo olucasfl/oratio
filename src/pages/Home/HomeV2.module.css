@@ -200,3 +200,37 @@
 
 .askSend:disabled{ opacity:.45; cursor:default; }
 .askField .askInput:focus,.askField .askInput:focus-visible{ outline:none; box-shadow:none; border:0; }
+
+
+/* ===== NOVO DESIGN — atalhos com a cor de cada funcionalidade ===== */
+@keyframes tileFloat{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-5px) } }
+@keyframes tileSweep{ from{ transform:translateX(-120%) } to{ transform:translateX(220%) } }
+@keyframes tilePulse{ 0%,100%{ opacity:.5; transform:scale(1) } 50%{ opacity:1; transform:scale(1.12) } }
+.tile::after{ content:""; position:absolute; pointer-events:none; }
+.tile:hover .tIcon{ transform:scale(1.08) rotate(-4deg); }
+.tIcon{ transition:transform .35s cubic-bezier(.16,1,.3,1); }
+/* Vox — vinho (mantém) */
+.tTerco{ background:radial-gradient(circle at 88% 6%,rgba(246,215,224,.28),transparent 48%),linear-gradient(150deg,#a04a68,#3a1226); color:#fbeaf0; }
+.tTerco .tIcon{ background:rgba(255,255,255,.16); }
+.beadArt{ animation:tileFloat 6s ease-in-out infinite; }
+/* Orações — rosa claro */
+.tOracao{ color:#3a1226; background:linear-gradient(150deg,#fbf3f5,#f2d9e2); border:1px solid #ecd2db; }
+.tOracao .tIcon{ background:#fff; box-shadow:0 6px 14px -8px rgba(122,53,80,.6); }
+.tOracao::after{ right:-22px; top:-22px; width:96px; height:96px; border-radius:50%; border:1px solid rgba(160,74,104,.35); box-shadow:0 0 0 14px rgba(160,74,104,.07),0 0 0 30px rgba(160,74,104,.04); animation:tilePulse 4.5s ease-in-out infinite; }
+/* Bíblia — verde */
+.tBiblia{ color:#e9f3ec; background:radial-gradient(circle at 12% 0,rgba(246,228,176,.2),transparent 50%),linear-gradient(150deg,#1f4a39,#0d2219); border:0; }
+.tBiblia .tIcon{ background:rgba(246,228,176,.16); }
+.tBiblia::after{ top:0; left:0; width:38%; height:100%; background:linear-gradient(100deg,transparent,rgba(246,228,176,.16),transparent); animation:tileSweep 5.5s ease-in-out infinite; }
+/* Consagração — azul-petróleo com estrelas */
+.tConsag{ color:#e6f3f6; background:radial-gradient(circle at 85% 6%,rgba(159,211,224,.25),transparent 46%),linear-gradient(150deg,#2d6b82,#0c2733); }
+.tConsag .tIcon{ background:rgba(246,228,176,.14); }
+.tConsag .tName{ font-size:17px; }
+/* Confissão — violeta */
+.tConf{ color:#2a1a40; background:linear-gradient(150deg,#f5f0fa,#e3d8f0); border:1px solid #d8c9e8; }
+.tConf .tIcon{ background:#fff; box-shadow:0 6px 14px -8px rgba(95,61,130,.6); }
+.tConf::after{ right:-18px; bottom:-18px; width:84px; height:84px; border-radius:50%; background:radial-gradient(circle,rgba(95,61,130,.22),transparent 70%); animation:tilePulse 5s ease-in-out infinite; }
+/* Catecismo — azul-esverdeado */
+.tCat{ color:#0f2e31; background:linear-gradient(150deg,#eef6f6,#d3e6e6); border:1px solid #bcd6d6; }
+.tCat .tIcon{ background:#fff; box-shadow:0 6px 14px -8px rgba(47,93,98,.6); }
+.tCat::after{ right:-18px; bottom:-18px; width:84px; height:84px; border-radius:50%; background:radial-gradient(circle,rgba(47,93,98,.2),transparent 70%); animation:tilePulse 5.5s ease-in-out infinite; }
+@media (prefers-reduced-motion:reduce){ .tile::after,.beadArt{ animation:none } .tIcon{ transition:none } }
