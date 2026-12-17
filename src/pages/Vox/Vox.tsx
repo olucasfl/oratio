@@ -301,6 +301,14 @@ export default function Vox(){
 
  const [error,setError] = useState<string | null>(null)
  const [errorCode,setErrorCode] = useState<string | null>(null)
+ const [offline,setOffline] = useState<boolean>(() => typeof navigator !== "undefined" && navigator.onLine === false)
+ useEffect(()=>{
+  const on=()=>setOffline(false)
+  const off=()=>setOffline(true)
+  window.addEventListener("online",on)
+  window.addEventListener("offline",off)
+  return ()=>{ window.removeEventListener("online",on); window.removeEventListener("offline",off) }
+ },[])
 
  const [copiedId,setCopiedId] = useState<string | null>(null)
 
@@ -1274,6 +1282,12 @@ useEffect(()=>{
     </>
    )}
 
+   {offline && (
+    <div className={styles.offlineNotice} role="status">
+     Você está sem conexão. As conversas já abertas continuam aqui; novas perguntas precisam de internet.
+    </div>
+   )}
+
    {error && (
     <div className={styles.errorBox} role="status" aria-live="polite">
      <errorCopy.icon size={16} className={styles.errorIcon} />
@@ -1561,6 +1575,8 @@ useEffect(()=>{
      </button>
 
     </div>
+
+    <p className={styles.disclaimer}>O Vox pode errar. Confira sempre nas fontes da Igreja.</p>
 
    </div>
 
