@@ -307,3 +307,8 @@ transition-duration:0.001ms !important;
 scroll-behavior:auto !important;
 }
 }
+/* títulos e controles não recebem cursor de texto nem seleção — só o texto de leitura (orações, versículos, leituras) */
+:where(h1,h2,h3,button,nav,header,label,[role="tab"],[role="button"]){
+  -webkit-user-select:none;
+  user-select:none;
+}
