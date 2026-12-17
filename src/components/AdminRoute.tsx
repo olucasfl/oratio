@@ -1,17 +1,9 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { getProfile } from "../services/profileService";
-import { canSeePote } from "../config/features";
 import RouteFallback from "./RouteFallback/RouteFallback";
 
-export default function AdminRoute({
-  children,
-  poteOnly = false,
-}: {
-  children: React.ReactNode;
-  /** Além de admin, exige o e-mail liberado para o Pote (config/features). */
-  poteOnly?: boolean;
-}) {
+export default function AdminRoute({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<"loading" | "allowed" | "denied">(
     "loading",
   );
@@ -22,11 +14,7 @@ export default function AdminRoute({
     getProfile()
       .then((profile) => {
         if (active)
-          setStatus(
-            profile?.isAdmin && (!poteOnly || canSeePote(profile.email))
-              ? "allowed"
-              : "denied",
-          );
+          setStatus(profile?.isAdmin ? "allowed" : "denied");
       })
       .catch(() => {
         if (active) setStatus("denied");
@@ -35,7 +23,7 @@ export default function AdminRoute({
     return () => {
       active = false;
     };
-  }, [poteOnly]);
+  }, []);
 
   if (status === "loading") {
     return <RouteFallback />;

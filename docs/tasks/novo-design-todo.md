@@ -7,7 +7,7 @@
 ## Fase 0 — Preparação
 - [x] 0.1 Decisões da §6 respondidas (2026-12-17); spec segue "rascunho" até o fim da Fase 1
 - [x] 0.2 `git cherry-pick 894b272` (logos em `public/brand/`, `scripts/brand/`, `docs/brand/`)
-- [x] 0.3 Linha de base (main @ 5a0db59): testes 1056 ok · **16 falhas já existentes, todas em `src/pages/Pote/*` (não tocar)** · eslint 47 (26 erros/21 avisos) · build ok, maior chunk `bibliaService` 5,44 MB, `index` 268 kB, `Home` 78 kB
+- [x] 0.3 Linha de base (main @ 5a0db59): testes 1056 ok · 16 falhas já existentes, todas em `src/pages/Pote/*` (jogo depois removido) · eslint 47 (26 erros/21 avisos) · build ok, maior chunk `bibliaService` 5,44 MB, `index` 268 kB, `Home` 78 kB
 - [ ] 0.4 Capturas "antes" (Playwright, 390/820/1440) das telas: Login, Consentimento, Boas-vindas, Home, Menu, Perfil
 
 ## Fase 1 — Fundação
@@ -30,7 +30,7 @@
 - [ ] 2.4 `RosaryBeadsLoader`, `VoxTyping`, spinner de botão
 - [x] 2.5 `ErrorState` (rede, servidor, sessão, não encontrado, vazio) + testes
 - [~] 2.6 Erro por bloco na Home: liturgia já tem erro + tentar de novo; santo/frase/continue refeitos na Fase 4.8
-- [ ] 2.7 Erro por bloco: Perfil, Orações, Consagração, Vox, Pote, Admin
+- [ ] 2.7 Erro por bloco: Perfil, Orações, Consagração, Vox, Admin
 - [x] 2.8 Entrada animada: modais (Confirm, Alert, GuestGate, Prompt); FlashToast, OfflineBanner e UpdateBanner já tinham
 - [x] 2.9 Formulários: Login com erro `role=alert` e botão travado ao enviar; Register já usa AlertModal e trava o envio (modais de conta ficam para a Fase 6)
 - [x] 2.10 Redirecionamentos sem piscar: AdminRoute com esqueleto; sessão que expira vai a `/login?expirou=1` com aviso no Login
@@ -56,7 +56,7 @@
 
 ## Fase 6 — Demais telas (casca, tokens, esqueleto, erro; sem mudar texto devocional)
 - [x] Orações · [x] Terço/Rosário (mapa por estrutura de passos) · [x] Liturgia completa (calendário na capa) · [x] Consagração (tema azul-petróleo; falta conferir as 3 telas em tablet) · [x] Vox (layout do Canvas; falta erro com "Copiar pergunta" e ações refazer/curtir) · [x] Quaresma
-- [x] Confissão · [ ] Catecismo · [x] Santo do dia (foto: corrigido filtro `thumb.wikimedia.org`) · [x] Pote (só admin/dinâmicas: testes corrigidos; telas ainda não vistas por mim) · [x] Admin (esqueleto e erro com retry já existentes) · [x] Bíblia (leitura, Minha Bíblia, Estante, 10 categorias)
+- [x] Confissão · [ ] Catecismo · [x] Santo do dia (foto: corrigido filtro `thumb.wikimedia.org`) · Pote (removido do app em 2026-12-17) · [x] Admin (esqueleto e erro com retry já existentes) · [x] Bíblia (leitura, Minha Bíblia, Estante, 10 categorias)
 - [ ] `git diff origin/main -- src/data` vazio em todo PR
 
 ## Fase 7 — Logos e PWA (**só com aprovação explícita**)

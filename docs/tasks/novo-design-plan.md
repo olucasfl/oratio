@@ -118,11 +118,11 @@ mesma lógica (inclui calendário e `?offset=` do PR #10).
 ### Fase 5 — Menu e Perfil (M)
 Menu dos 3 tracinhos em tela cheia (celular), painel no tablet, lateral fixa no PC; grupos Oração diária · Caminhos ·
 Estudo e conversa · Comunidade · Conta; busca **só nos itens do menu** (filtro local, sem backend). Perfil: cartão de
-sequência com a semana, atalhos de Consagração e Pote, linhas de conta; PC em duas colunas. Itens de admin só para admin (como hoje).
+sequência com a semana, atalhos de Consagração, linhas de conta; PC em duas colunas. Itens de admin só para admin (como hoje).
 
 ### Fase 6 — Demais telas: casca, tokens, esqueleto e erro (L)
 Orações, Terço/Rosário (usa o loader de contas), Consagração (3 telas), Quaresma, Confissão, Catecismo, Santo do dia,
-Liturgia completa, Vox (digitando, erro de envio com "reenviar"), Pote, Admin, Bíblia (**só casca**). Ordem: mais usadas
+Liturgia completa, Vox (digitando, erro de envio com "reenviar"), Admin, Bíblia (**só casca**). Ordem: mais usadas
 primeiro (Orações → Terço → Liturgia completa → Consagração → Vox → o resto). Uma tela por commit.
 Telas que contêm texto devocional **não têm o texto alterado** (`RULES.md` §3, `doutrina-guardrail`).
 

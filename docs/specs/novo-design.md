@@ -53,7 +53,7 @@ Consentimento, Home, Menu, Perfil, Estados de carregamento/erro. Em celular, tab
 
 Telas que recebem **casca nova, tokens, esqueleto e estados de erro**, mas **não** redesenho de conteúdo:
 Orações, Terço/Rosário, Consagração, Quaresma, Confissão, Catecismo, Santo do dia, Liturgia completa, Vox,
-Pote, Admin, Verificar e-mail, Termos, Política. **Leitura da Bíblia fica fora** (pedido do Lucas): só
+Admin, Verificar e-mail, Termos, Política. **Leitura da Bíblia fica fora** (pedido do Lucas): só
 herda a casca, os tokens e os estados de erro.
 
 ## Critérios de aceite (testáveis, em BDD)
@@ -78,7 +78,7 @@ herda a casca, os tokens e os estados de erro.
   `/login` com um aviso "sua sessão acabou", sem piscar a Home.
 - [ ] **Dado** `prefers-reduced-motion: reduce`, **quando** navego pelo app, **então** nenhuma animação roda e
   nenhum conteúdo fica escondido ou em opacidade 0.
-- [ ] **Dado** um visitante deslogado, **quando** toco em uma ação que exige conta (ex.: Pote, Consagração),
+- [ ] **Dado** um visitante deslogado, **quando** toco em uma ação que exige conta (ex.: Consagração),
   **então** abre o `GuestGateModal`, igual a hoje.
 - [ ] **Dado** qualquer tela nos tamanhos 320, 390, 768, 1024 e 1440 px, **quando** abro, **então** não há
   rolagem horizontal, nenhum texto cortado e todo alvo de toque tem ≥ 44 px.

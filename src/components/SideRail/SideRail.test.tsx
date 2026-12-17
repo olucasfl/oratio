@@ -41,15 +41,4 @@ describe("SideRail", () => {
     expect(screen.getByText(/Catecismo completo/)).toBeInTheDocument()
     expect(navigateMock).not.toHaveBeenCalled()
   })
-
-  it("Pote só aparece para a conta liberada", () => {
-    vi.stubEnv("VITE_POTE_EMAIL", "usuario@exemplo.com")
-    isLoggedIn.mockReturnValue(true)
-    const { unmount } = renderRail()
-    expect(screen.queryByRole("button", { name: /Pote/ })).toBeNull()
-    unmount()
-    localStorage.setItem("oratio-profile", JSON.stringify({ isAdmin: true, email: "usuario@exemplo.com" }))
-    renderRail()
-    expect(screen.getByRole("button", { name: /Pote/ })).toBeInTheDocument()
-  })
 })

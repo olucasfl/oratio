@@ -80,7 +80,11 @@ function renderAppAt(path: string) {
 // podia disparar depois do afterEach já ter removido o stub, derrubando o
 // teste seguinte por uma corrida de teste, não por bug de produção.
 if (!window.matchMedia) {
-  window.matchMedia = (() => ({ matches: false })) as typeof window.matchMedia
+  window.matchMedia = (() => ({
+    matches: false,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  })) as unknown as typeof window.matchMedia
 }
 
 beforeEach(() => {

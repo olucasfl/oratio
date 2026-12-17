@@ -1,5 +1,4 @@
 import { asApiError } from "../../utils/authErrors"
-import { canSeePote } from "../../config/features"
 import { useEffect,useState,useRef } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { useOffline } from "../../hooks/useOffline"
@@ -632,13 +631,6 @@ export default function Profile(){
         <span className={`o-dp ${p.tName}`}>Consagração</span>
         <span className={p.tSub}>{consecrationStarted ? (days > 0 ? `Dia ${days} de 33` : "Começou hoje") : `Começa em ${startLabel}`}</span>
         <span className={p.bar}><i style={{ width:`${progress}%` }}/></span>
-       </button>
-      )}
-      {profile.isAdmin && canSeePote(profile.email) && (
-       <button className={`${p.tile} ${p.tNavy}`} onClick={()=>navigate("/oratio/dinamicas")}>
-        <OIcon name="pote" size={26}/>
-        <span className={`o-dp ${p.tName}`}>Dinâmicas · Pote</span>
-        <span className={p.tSub}>Jogos em grupo</span>
        </button>
       )}
      </div>

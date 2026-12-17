@@ -123,28 +123,6 @@ describe("Profile", () => {
     expect(await screen.findByRole("button", { name: /Painel administrador/i })).toBeInTheDocument()
   })
 
-  it("shows the Dinâmicas entry only for admins, as its own tile", async () => {
-    vi.stubEnv("VITE_POTE_EMAIL", BASE_PROFILE.email)
-    getProfileMock.mockResolvedValue({ ...BASE_PROFILE, isAdmin: true })
-    renderProfile()
-    const dynamics = await screen.findByRole("button", { name: /Dinâmicas/ })
-    fireEvent.click(dynamics)
-    expect(navigateMock).toHaveBeenCalledWith("/oratio/dinamicas")
-  })
-
-  it("hides Dinâmicas from admins whose e-mail is not released", async () => {
-    getProfileMock.mockResolvedValue({ ...BASE_PROFILE, isAdmin: true })
-    renderProfile()
-    await screen.findByText("Ana Maria")
-    expect(screen.queryByRole("button", { name: /Dinâmicas/ })).toBeNull()
-  })
-
-  it("hides Dinâmicas from non-admins", async () => {
-    renderProfile()
-    await screen.findByText("Ana Maria")
-    expect(screen.queryByRole("button", { name: /Dinâmicas/ })).toBeNull()
-  })
-
   it("labels the prayer streak band from the streak count", async () => {
     getProfileMock.mockResolvedValue({
       ...BASE_PROFILE,
