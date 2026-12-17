@@ -818,3 +818,18 @@
 .searchInput{ border-radius:999px; }
 .searchButton{ border-radius:999px; background:linear-gradient(145deg,#b0181a,#6f0e10); color:#fff; border:0; }
 .verse{ font-family:var(--oratio-font-text); }
+
+/* ===== NOVO DESIGN (canvas) — Bíblia em verde: cabeçalho compacto, folha de leitura que entra suave ===== */
+@keyframes bibRise{ from{ opacity:0; transform:translateY(18px) } to{ opacity:1; transform:none } }
+.container{ background:radial-gradient(120% 40% at 50% 0%,#eef4ee 0%,#f3ece0 70%); }
+.backButton{ color:#1f4a39; }
+.hero{ padding:18px 18px 20px; border:0; background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 1px,transparent 1px 9px),radial-gradient(120% 130% at 30% 0,#2d6a52 0,#1f4a39 55%,#0d2219 100%); box-shadow:0 22px 44px -24px rgba(13,34,25,.7); animation:bibRise .6s cubic-bezier(.16,1,.3,1) both; }
+.heroIcon{ display:none; }
+.badge{ color:#cfe3d6; }
+.title{ margin:2px 0 6px; font-size:clamp(30px,8vw,40px); background:none; -webkit-text-fill-color:#fff; color:#fff; }
+.chapterBadge{ background:rgba(255,255,255,.16); border:0; color:#fff; font:700 14px var(--oratio-font-text); letter-spacing:.08em; text-transform:uppercase; }
+.minhaBibliaLink{ color:#1f4a39; }
+.searchCard,.textCard{ border-color:#e6e0d2; box-shadow:0 14px 30px -22px rgba(13,34,25,.45); animation:bibRise .6s .08s cubic-bezier(.16,1,.3,1) both; }
+.searchButton{ background:linear-gradient(145deg,#2d6a52,#1f4a39); }
+.textCard{ animation-delay:.14s; }
+@media (prefers-reduced-motion:reduce){ .hero,.searchCard,.textCard{ animation:none } }

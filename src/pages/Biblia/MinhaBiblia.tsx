@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import Spinner from "../../components/Spinner/Spinner"
+import { toast } from "sonner"
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom"
 import {
   ChevronLeft,
@@ -104,6 +105,10 @@ export default function MinhaBiblia() {
       setMarks(m)
       setCollections(c)
       setLoading(false)
+    }).catch(() => {
+      if (!alive) return
+      setLoading(false)
+      toast.error("Não foi possível carregar a sua Bíblia. Verifique a conexão.")
     })
     return () => { alive = false }
   }, [])
@@ -185,7 +190,7 @@ export default function MinhaBiblia() {
       await createCollection(name)
       refreshCollections()
     } catch {
-      /* ignora — o usuário tenta de novo */
+      toast.error("Não foi possível criar a coleção. Tente de novo.")
     } finally {
       setCreating(false)
     }

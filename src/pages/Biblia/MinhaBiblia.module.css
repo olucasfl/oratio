@@ -364,3 +364,20 @@
 .backButton:hover{ border-color:#d9b255; transform:translateX(-2px); }
 .backButton:active{ transform:scale(.96); }
 .backButton span{ display:inline; }
+
+/* ===== NOVO DESIGN (canvas) — Minha Bíblia em verde, itens entram em sequência ===== */
+@keyframes mbRise{ from{ opacity:0; transform:translateY(14px) } to{ opacity:1; transform:none } }
+.container{ background:radial-gradient(120% 40% at 50% 0%,#eef4ee 0%,#f3ece0 70%); }
+.backButton{ color:#1f4a39; }
+.title{ color:#1f4a39; }
+.tabActive{ background:linear-gradient(180deg,#2d6a52,#1f4a39) !important; border-color:#1f4a39 !important; color:#fff !important; box-shadow:0 10px 18px -12px rgba(31,74,57,.8); }
+.tab{ transition:background .25s,color .25s,transform .2s; }
+.tab:active{ transform:scale(.96); }
+.testamentHeader{ color:#1f4a39; }
+.collectionCard,.card{ border-color:#e6e0d2; animation:mbRise .5s cubic-bezier(.16,1,.3,1) both; }
+.collectionCard:hover{ border-color:#1f4a39; }
+.collectionArrow{ color:#1f4a39; }
+.list > :nth-child(2){ animation-delay:.04s } .list > :nth-child(3){ animation-delay:.08s } .list > :nth-child(4){ animation-delay:.12s }
+.list > :nth-child(5){ animation-delay:.16s } .list > :nth-child(6){ animation-delay:.2s } .list > :nth-child(n+7){ animation-delay:.24s }
+.empty{ animation:mbRise .5s cubic-bezier(.16,1,.3,1) both; }
+@media (prefers-reduced-motion:reduce){ .collectionCard,.card,.empty{ animation:none } }
