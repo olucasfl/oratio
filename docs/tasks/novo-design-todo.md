@@ -60,10 +60,10 @@
 - [ ] `git diff origin/main -- src/data` vazio em todo PR
 
 ## Fase 7 — Logos e PWA (**só com aprovação explícita**)
-- [ ] 7.1 Favicon SVG adaptativo + PNG · [ ] 7.2 `apple-touch-icon` + ícones do `manifest.json` (maskable)
+- [x] 7.1 Favicon SVG + PNG · [x] 7.2 `apple-touch-icon` + ícones do `manifest.json` (any + maskable separados)
 - [ ] 7.3 `theme-color` claro/escuro · [ ] 7.4 Imagens de abertura do iOS (claro/escuro) por script
 - [ ] 7.5 Remover Material Symbols do `index.html` quando nenhum ícone depender dele
-- [ ] 7.6 `/bump-version` (`APP_VERSION` + `CACHE_NAME`) + `pwa-cache-guardrail`
+- [x] 7.6 só `CACHE_NAME` v28→v29 (mudaram só assets; `APP_VERSION` ficou em v10 de propósito, para não varrer o `localStorage`) + `pwa-cache-guardrail`
 
 ## Fase 8 — Qualidade e fechamento
 - [ ] 8.1 Matriz de tamanhos (320…1920 + paisagem) com escala de fonte máxima
@@ -73,7 +73,7 @@
 - [ ] 8.5 Playwright: fluxos da spec + capturas "depois"
 - [ ] 8.6 `/review-pr` · `/qa-verify` · `/docs-sync` (ARCHITECTURE §3/§6/§8, INDEX, CLAUDE.md)
 
-## Fase 6b — Modo escuro (decisão 5)
+## Fase 6b — Modo escuro (decisão 5) — ❌ CANCELADO pelo Lucas (2026-12-17): não fazer
 - [ ] Tokens escuros + override `data-theme`
 - [ ] `useTheme` + chave `ui_theme` (decidir `KEEP_ON_LOGOUT`/varredura)
 - [ ] `theme-color` dinâmico e seletor no Perfil
