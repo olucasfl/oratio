@@ -19,7 +19,7 @@
 - [ ] 1.6 `<Logo/>` + teste da variante `auto`
 - [x] 1.7 `AppShell` (barra de baixo / trilho / menu lateral) como rota de layout + testes por modo
 - [ ] 1.8 Migrar páginas para o shell, **uma por commit** (remover `BottomNavbar`/`MenuDrawer` locais):
-  - [x] Home · [x] Prayers · [x] PrayersCategories · [x] CategoryPrayers · [ ] RosaryHome · [ ] RosaryPage
+  - [x] Home · [x] Prayers · [x] PrayersCategories · [x] CategoryPrayers · [x] RosaryHome · [ ] RosaryPage
   - [ ] ConsecrationHome · [ ] ConsecrationDay · [ ] ConsecrationFinal · [ ] Quaresma · [ ] QuaresmaDia
   - [ ] Confissão · [ ] Catecismo · [ ] Vox · [ ] Profile · [ ] LiturgiaFull · [ ] Biblia (casca) · [ ] demais que importarem a barra (`grep -rl "<BottomNavbar" src/pages`)
 

@@ -21,8 +21,6 @@ import {
   RotateCcw
 } from "lucide-react"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
 import { ROSARY_DAYS }
 from "../../utils/rosaryDays"
@@ -364,8 +362,6 @@ export default function RosaryHome(){
       </section>
 
       <div className={styles.pageSpacer}/>
-
-      <BottomNavbar/>
 
     </main>
 
