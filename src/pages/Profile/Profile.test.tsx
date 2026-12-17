@@ -160,6 +160,29 @@ describe("Profile", () => {
     expect(await screen.findByLabelText("Últimos 7 dias: 0 com oração")).toBeInTheDocument()
   })
 
+  it("mostra a Consagração só depois de iniciada (ou agendada)", async () => {
+    getProfileMock.mockResolvedValue({
+      ...BASE_PROFILE,
+      spiritualProgress: { ...BASE_PROFILE.spiritualProgress, consecrationStarted: false, daysCompleted: 0 },
+    })
+    renderProfile()
+    await screen.findByText("Ana Maria")
+    expect(screen.queryByRole("button", { name: /Consagração/ })).toBeNull()
+  })
+
+  it("mostra o cartão único de Consagração quando já iniciada", async () => {
+    getProfileMock.mockResolvedValue({
+      ...BASE_PROFILE,
+      spiritualProgress: { ...BASE_PROFILE.spiritualProgress, consecrationStarted: true, daysCompleted: 12 },
+    })
+    renderProfile()
+    const tile = await screen.findByRole("button", { name: /Consagração/ })
+    expect(tile).toHaveTextContent("Dia 12 de 33")
+    expect(screen.getAllByText("Consagração")).toHaveLength(1)
+    fireEvent.click(tile)
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/consecration")
+  })
+
   it("persists a new font scale when an option is picked", async () => {
     renderProfile()
     await screen.findByText("Ana Maria")

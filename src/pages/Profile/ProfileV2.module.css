@@ -54,11 +54,34 @@
 .wineFoot{ margin:14px 0 0; font-size:16px; color:#e8d5a8; }
 
 .stats{
- display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+ display:grid; grid-template-columns:repeat(2,1fr); gap:10px;
 }
-.stats div{ background:#fffdf9; border:1px solid #eadfce; border-radius:20px; padding:12px 14px; display:flex; flex-direction:column; }
-.stats strong{ font-family:"Cormorant Garamond",serif; font-size:30px; line-height:1; color:#3a0709; font-weight:700; }
-.stats span{ font-size:14px; color:#6b6258; margin-top:4px; }
+.stats div{
+ position:relative; overflow:hidden; display:flex; flex-direction:column;
+ padding:14px 16px 14px; border-radius:22px; border:1px solid #eadfce;
+ background:
+  radial-gradient(120px 90px at 100% 0%, rgba(217,178,85,.22), transparent 70%),
+  linear-gradient(180deg,#fffdf9,#f8efdf);
+ box-shadow:0 1px 0 #fff inset, 0 8px 20px -12px rgba(92,12,14,.28);
+}
+.stats div::before{
+ content:""; position:absolute; left:16px; right:16px; top:0; height:2px; border-radius:0 0 2px 2px;
+ background:linear-gradient(90deg,transparent,#d9b255,transparent);
+}
+.stats div::after{
+ content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+ background:repeating-linear-gradient(135deg, rgba(138,106,31,.06) 0 1px, transparent 1px 9px);
+}
+.statIcon{
+ width:34px; height:34px; border-radius:12px; margin-bottom:10px; display:grid; place-items:center;
+ background:linear-gradient(180deg,#7d1113,#3a0709); color:#f6e4b0;
+ box-shadow:0 6px 12px -6px rgba(58,7,9,.6), inset 0 0 0 1px rgba(246,228,176,.35);
+}
+.stats strong{
+ font-family:"Cormorant Garamond",serif; font-size:40px; line-height:.95; font-weight:700; letter-spacing:-.01em;
+ background:linear-gradient(180deg,#7d1113,#3a0709); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.statLabel{ font-family:"Cinzel",serif; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#8a6a1f; margin-top:6px; }
 
 .tiles{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 .tiles:has(> :only-child){ grid-template-columns:1fr; }

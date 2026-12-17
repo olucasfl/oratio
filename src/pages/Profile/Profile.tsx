@@ -357,6 +357,9 @@ export default function Profile(){
  const streak =
   profile.spiritualProgress?.prayerStreak || 0
 
+ /* só aparece depois de iniciar (ou de agendar a data de início) */
+ const consecrationStarted = profile.spiritualProgress?.consecrationStarted === true
+
  const progress =
   Math.min((days / 33) * 100,100)
 
@@ -595,28 +598,35 @@ export default function Profile(){
     </section>
 
     <div className={`${p.stats} ${p.rise}`} style={{ animationDelay:".14s" }}>
-     <div><strong>{prayers}</strong><span>Orações</span></div>
-     <div><strong>{rosaries}</strong><span>Terços</span></div>
-     <div><strong>{days}/33</strong><span>Consagração</span></div>
+     <div>
+      <span className={p.statIcon}><OIcon name="oracoes" size={20}/></span>
+      <strong>{prayers}</strong><span className={p.statLabel}>Orações</span>
+     </div>
+     <div>
+      <span className={p.statIcon}><OIcon name="terco" size={20}/></span>
+      <strong>{rosaries}</strong><span className={p.statLabel}>Terços</span>
+     </div>
     </div>
 
-    <div className={`${p.tiles} ${p.rise}`} style={{ animationDelay:".2s" }}>
-     <button className={`${p.tile} ${p.tPaper}`} onClick={()=>navigate("/oratio/consecration")}>
-      <OIcon name="consagracao" size={26}/>
-      <span className={`o-dp ${p.tName}`}>Consagração</span>
-      <span className={p.tSub}>
-       {profile.spiritualProgress?.consecrationStarted ? `Dia ${days} de 33` : "Ainda não iniciada"}
-      </span>
-      <span className={p.bar}><i style={{ width:`${progress}%` }}/></span>
-     </button>
-     {profile.isAdmin && (
-      <button className={`${p.tile} ${p.tNavy}`} onClick={()=>navigate("/oratio/dinamicas")}>
-       <OIcon name="pote" size={26}/>
-       <span className={`o-dp ${p.tName}`}>Dinâmicas · Pote</span>
-       <span className={p.tSub}>Jogos em grupo</span>
-      </button>
-     )}
-    </div>
+    {(consecrationStarted || profile.isAdmin) && (
+     <div className={`${p.tiles} ${p.rise}`} style={{ animationDelay:".2s" }}>
+      {consecrationStarted && (
+       <button className={`${p.tile} ${p.tPaper}`} onClick={()=>navigate("/oratio/consecration")}>
+        <OIcon name="consagracao" size={26}/>
+        <span className={`o-dp ${p.tName}`}>Consagração</span>
+        <span className={p.tSub}>{days > 0 ? `Dia ${days} de 33` : "Começa em breve"}</span>
+        <span className={p.bar}><i style={{ width:`${progress}%` }}/></span>
+       </button>
+      )}
+      {profile.isAdmin && (
+       <button className={`${p.tile} ${p.tNavy}`} onClick={()=>navigate("/oratio/dinamicas")}>
+        <OIcon name="pote" size={26}/>
+        <span className={`o-dp ${p.tName}`}>Dinâmicas · Pote</span>
+        <span className={p.tSub}>Jogos em grupo</span>
+       </button>
+      )}
+     </div>
+    )}
 
     <div className={`o-eb ${p.section}`}>Conta</div>
 
