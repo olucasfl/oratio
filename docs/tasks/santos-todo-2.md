@@ -43,13 +43,13 @@
 - [x] 07/jan — NOVO `sao-raimundo-de-penaforte` (memória facultativa). **Índice corrigido:** trazia Beata Lindalva (7/jan é só a data do batismo dela; morreu em 9/abr/1993, beatificada 2/dez/2007) — substituída por Raimundo de Penyafort (calendário BR 2026 + Vatican News). Lindalva: verificar se tem entrada em 9/abr. Fontes: vaticannews.va, en.wikipedia. Cofundação dos Mercedários escrita como "a tradição" (en: tradição tardia).
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 17 — 08/jan a 12/jan  ⬜
-- [ ] 08/jan — São Severino
-- [ ] 09/jan — Santo André Corsini
-- [ ] 10/jan — Frei Gonçalo de Amarante
-- [ ] 11/jan — Santo Hígino, Papa
-- [ ] 12/jan — São Bernardo de Corleone
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 17 — 08/jan a 12/jan  ✅ (escrito em 2026-12-17; revisão do Lucas pendente)
+- [x] 08/jan — NOVO `sao-severino-do-norico`. Fontes: en.wikipedia, es.wikipedia. Vatican News sem artigo.
+- [x] 09/jan — NOVO `santo-andre-corsini`. Fontes: en.wikipedia, pt.wikipedia. **Data litúrgica NÃO confirmada** (índice diz 9/jan; as fontes dão a morte em 6/jan e a festa tradicional em 4/fev) — o texto não afirma a data da memória; **conferir no Martirológio/calendário carmelita**. Omitidos por divergência: ano de nascimento (en 1302 × pt 1301), data exata da canonização (en 22/abr × pt 29/abr).
+- [x] 10/jan — NOVO `frei-goncalo-de-amarante` (beato, nunca canonizado formalmente). Fontes: pt.wikipedia, es.wikipedia. Omitidos por divergência: anos de nascimento/morte (pt 1187–1262 × es 1186–1260), ano da beatificação (1561 × 1560); estadia de 14 anos em Jerusalém (só pt).
+- [x] 11/jan — NOVO `santo-higino-papa`. Fontes: en.wikipedia, pt.wikipedia. Anos do pontificado omitidos (en c.138–142 × pt 136–140); martírio apresentado como incerto.
+- [x] 12/jan — NOVO `sao-bernardo-de-corleone`. Fontes: en.wikipedia, es.wikipedia. Vatican News lista Antônio Maria Pucci em 12/jan — não escrito (índice mantido).
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 18 — 13/jan a 17/jan  ⬜
 - [ ] 13/jan — Santo Hilário de Poitiers

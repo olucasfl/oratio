@@ -2026,6 +2026,58 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "sao-severino-do-norico": {
+    titulo: "São Severino do Nórico, monge",
+    resumo: "Monge e apóstolo do Danúbio no século V, que cuidou dos famintos e cativos nos anos de queda do Império Romano do Ocidente.",
+    texto: [
+      "Severino nasceu por volta de 410; sua origem é incerta, e o próprio Severino não falava de seu passado. Viveu primeiro como asceta no Oriente, no espírito dos monges do deserto. Depois da morte de Átila, em 453, apareceu na região do Danúbio, na província romana do Nórico, entre a atual Baviera e a Hungria.",
+      "Em tempos de invasões, quando o Império do Ocidente se desfazia, dedicou-se a socorrer as populações da fronteira: conseguiu alimento para os famintos, resgatou cativos e fundou mosteiros, entre eles os de Passau e Favianis. Chamava os habitantes à penitência e a mudar de vida, e dizia-se que as suas advertências se cumpriam.",
+      "Sua vida foi escrita por seu discípulo Eugípio, em 511, na obra Commemoratorium vitae s. Severini, que é a fonte quase única de informações sobre ele. Morreu em 8 de janeiro de 482. É conhecido como “apóstolo do Nórico”, e sua memória é lembrada em 8 de janeiro."
+    ]
+  },
+
+  "santo-andre-corsini": {
+    titulo: "Santo André Corsini, bispo",
+    resumo: "Frade carmelita de Florença que, depois de uma juventude desregrada, foi bispo de Fiesole e pai dos pobres.",
+    texto: [
+      "André nasceu em Florença, em 30 de novembro, numa família nobre, os Corsini; seus pais o consagraram a Deus ainda antes do nascimento. Na juventude levou uma vida desregrada, que muito afligia sua mãe. Repreendido por seus pais, resolveu mudar de vida, foi ao convento carmelita de Santa Maria del Carmine e decidiu entrar para a Ordem do Carmo, apesar do protesto de seus antigos amigos.",
+      "Foi ordenado padre e passou a pregar em Florença, o que lhe valeu o título de “apóstolo de Florença”. Estudou em Paris e em Avinhão, foi prior do convento de Florença e provincial dos carmelitas da Toscana.",
+      "Em 13 de outubro de 1349, o Papa Clemente VI o nomeou bispo de Fiesole. Relutante, procurou se esconder, mas aceitou o cargo e, para isso, impôs-se maiores mortificações, dedicando-se com zelo e amor aos pobres.",
+      "Morreu em 6 de janeiro, no ano de 1374 (algumas fontes dizem 1373). Foram muitos os milagres relatados em seu túmulo, e ele foi canonizado em 1629 pelo Papa Urbano VIII."
+    ]
+  },
+
+  "frei-goncalo-de-amarante": {
+    titulo: "Beato Gonçalo de Amarante, presbítero",
+    resumo: "Sacerdote dominicano português, venerado como Frei Gonçalo, que se recolheu em Amarante para pregar e viver na solidão.",
+    texto: [
+      "Gonçalo, da Ordem dos Pregadores (dominicanos), nasceu em Portugal, numa família nobre, e foi acolhido pelo arcebispo de Braga, que cuidou de sua formação para o sacerdócio. Ordenado padre, tornou-se pároco de São Paio de Vizela.",
+      "Desejoso de visitar os túmulos dos apóstolos e os Lugares Santos, deixou sua paróquia aos cuidados de um sobrinho e partiu em peregrinação a Roma e à Terra Santa. De volta a Portugal, as dificuldades com o sobrinho, que não o reconheceu como pároco, o levaram a deixar a paróquia.",
+      "Retirou-se então para Amarante, junto ao rio Tâmega, onde, segundo a tradição, construiu uma pequena ermida dedicada a Nossa Senhora da Assunção e viveu em solidão e oração, evangelizando.",
+      "Morreu em Amarante em 10 de janeiro. Foi beatificado pelo Papa Pio IV, no século XVI, e é muito amado como “São Gonçalo de Amarante”. Sua festa é celebrada em 10 de janeiro."
+    ]
+  },
+
+  "santo-higino-papa": {
+    titulo: "Santo Higino, papa",
+    resumo: "Papa dos primeiros séculos, nascido na Grécia, que a tradição liga à organização da hierarquia da Igreja e aos padrinhos de batismo.",
+    texto: [
+      "Higino foi bispo de Roma em meados do século II. Segundo o Liber Pontificalis, era grego de nascimento.",
+      "A tradição lhe atribui a organização do clero e da hierarquia eclesiástica, com a distribuição dos graus de ordem, e a instituição dos padrinhos no batismo, para auxiliar o batizado na vida cristã. Seu tempo foi marcado pelo avanço do gnosticismo: Valentim e Cerdão estiveram em Roma durante seu pontificado.",
+      "Segundo as fontes antigas, foi sepultado na colina do Vaticano, perto do túmulo de São Pedro. Diz-se que morreu mártir, mas não há registros antigos que o comprovem. Sua festa é celebrada em 11 de janeiro."
+    ]
+  },
+
+  "sao-bernardo-de-corleone": {
+    titulo: "São Bernardo de Corleone, religioso",
+    resumo: "Sapateiro e soldado siciliano de gênio violento, que se converteu e viveu como irmão capuchinho em Palermo.",
+    texto: [
+      "Filippo Latini nasceu em Corleone, na Sicília, em 6 de fevereiro de 1605, filho de um sapateiro, ofício que aprendeu com o pai. Ele se tornou soldado e manejava tão bem a espada que ficou conhecido como a melhor lâmina da Sicília. Tinha um gênio violento e desafiava para o duelo quem o ofendesse, mas defendia os idosos e indefesos.",
+      "Em 1624, um duelo em que feriu gravemente seu adversário abalou-o profundamente. Para escapar dos parentes do ferido, refugiou-se com os frades capuchinhos de Palermo e, ali, começou a se arrepender da vida de ira e violência. Pediu para entrar na Ordem e recebeu o nome religioso de Bernardo.",
+      "Viveu como irmão capuchinho, entre orações e penitências, e passou grande parte da vida no convento de Palermo, onde morreu em 12 de janeiro de 1667, com fama de santidade. Foi beatificado em 1768 por Clemente XIII e canonizado por João Paulo II em 2001. Sua memória é lembrada em 12 de janeiro."
+    ]
+  },
+
 }
 
 export type MovableFeast = {
