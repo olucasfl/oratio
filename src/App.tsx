@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom"
+import { QUARESMA_ENABLED } from "./config/features"
 import { useState, useEffect, useCallback, lazy, Suspense } from "react"
 import ScrollToTop from "./components/ScrollToTop"
 
@@ -430,7 +431,7 @@ element={
  path="/oratio/dinamicas"
  element={
   <ProtectedRoute>
-   <AdminRoute>
+   <AdminRoute poteOnly>
     <PoteHome/>
    </AdminRoute>
   </ProtectedRoute>
@@ -448,7 +449,7 @@ element={
  path="/oratio/dinamicas/pote/:code/lider"
  element={
   <ProtectedRoute>
-   <AdminRoute>
+   <AdminRoute poteOnly>
     <PoteLeader/>
    </AdminRoute>
   </ProtectedRoute>
@@ -458,7 +459,7 @@ element={
  path="/oratio/dinamicas/pote/:code/telao"
  element={
   <ProtectedRoute>
-   <AdminRoute>
+   <AdminRoute poteOnly>
     <PoteScreen/>
    </AdminRoute>
   </ProtectedRoute>
@@ -472,9 +473,9 @@ element={
 <Route
  path="/oratio/quaresma/dia/:day"
  element={
-  <ProtectedRoute>
-   <QuaresmaDia/>
-  </ProtectedRoute>
+  QUARESMA_ENABLED
+   ? <ProtectedRoute><QuaresmaDia/></ProtectedRoute>
+   : <Navigate to="/oratio/home" replace/>
  }
 />
 
@@ -520,9 +521,9 @@ element={
 <Route
  path="/oratio/quaresma"
  element={
-  <ProtectedRoute>
-   <Quaresma/>
-  </ProtectedRoute>
+  QUARESMA_ENABLED
+   ? <ProtectedRoute><Quaresma/></ProtectedRoute>
+   : <Navigate to="/oratio/home" replace/>
  }
 />
 

@@ -896,3 +896,20 @@
 .backButton:hover{ border-color:#d9b255; transform:translateX(-2px); }
 .backButton:active{ transform:scale(.96); }
 .backButton span{ display:inline; }
+
+
+/* ===== MISSAL ILUMINADO — layout de tablet/PC ===== */
+@media (min-width:960px){
+ .container{ max-width:1240px; margin:0 auto; padding:40px 40px 24px; align-items:stretch; overflow:visible; }
+ .hero{ max-width:none; margin:0 0 26px; padding:30px 40px; display:grid; grid-template-columns:auto 1fr; column-gap:26px; align-items:center; text-align:left; }
+ .heroIcon{ grid-row:1 / span 4; width:84px; height:84px; margin:0; }
+ .hero > :not(.heroIcon){ grid-column:2; text-align:left; justify-self:start; }
+ .title{ font-size:54px; text-align:left; }
+ .subtitle{ max-width:60ch; margin:0; font-size:1.3rem; }
+ .stats{ justify-content:flex-start; }
+ .searchTabs{ align-self:flex-start; }
+ .searchWrapper{ max-width:620px; }
+ .booksGrid{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+ .section{ max-width:none; }
+}
+@media (min-width:1280px){ .booksGrid{ grid-template-columns:repeat(5,minmax(0,1fr)); } }

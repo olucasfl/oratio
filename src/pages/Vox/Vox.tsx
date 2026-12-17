@@ -1232,14 +1232,6 @@ useEffect(()=>{
       <ChevronLeft size={20}/>
      </button>
 
-     <button
-      className={styles.menuButton}
-      onClick={()=>setMenuOpen(prev => !prev)}
-      aria-label="Abrir menu de conversas"
-     >
-      <Menu size={32} strokeWidth={3} />
-     </button>
-
     </div>
 
     <h1>
@@ -1258,6 +1250,15 @@ useEffect(()=>{
     </button>
 
    </header>
+
+   <button
+    className={styles.menuButton}
+    onClick={()=>setMenuOpen(prev => !prev)}
+    aria-label="Abrir menu de conversas"
+    aria-expanded={menuOpen}
+   >
+    <Menu size={24} strokeWidth={2.4} />
+   </button>
 
    {gearHint && (
     <>

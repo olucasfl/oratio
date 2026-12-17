@@ -35,7 +35,6 @@ const PAGES: { label: string; path: string; icon: OIconName; extra?: string }[] 
   { label: "Terço e Rosário", path: "/oratio/rosary", icon: "terco", extra: "misterios" },
   { label: "Orações", path: "/oratio/prayers", icon: "oracoes", extra: "rezar" },
   { label: "Consagração", path: "/oratio/consecration", icon: "consagracao", extra: "33 dias" },
-  { label: "Quaresma", path: "/oratio/quaresma", icon: "quaresma" },
   { label: "Confissão", path: "/oratio/confissao", icon: "confissao", extra: "exame de consciencia" },
   { label: "Bíblia de Estudo", path: "/oratio/biblia", icon: "biblia" },
   { label: "Catecismo", path: "/oratio/catecismo", icon: "catecismo" },

@@ -75,7 +75,7 @@
 .tName{ display:block; font-size:20px; line-height:1.05; font-weight:700; }
 .tSub{ display:block; font-size:16px; opacity:.82; margin-top:3px; line-height:1.15; }
 .s3{ grid-column:span 3 } .s2{ grid-column:span 2 } .s4{ grid-column:span 4 } .r2{ grid-row:span 2 }
-.tVox{ color:#f5eede; background:radial-gradient(circle at 85% 8%,rgba(246,228,176,.22),transparent 46%),linear-gradient(160deg,#17284d,#070e1c); }
+.tVox{ color:#f5eede; background:radial-gradient(circle at 85% 8%,rgba(246,228,176,.22),transparent 46%),linear-gradient(160deg,#7d1113,#2a0405); }
 .tVox .tIcon{ background:rgba(246,228,176,.14); color:#f6e4b0; }
 .tVox .tName{ font-size:22px; }
 .tTerco{ color:#fff; background:linear-gradient(150deg,#b0181a,#6a0d0f); }
@@ -117,8 +117,9 @@
  .full{ grid-column:1 / -1; }
  .left{ display:flex; grid-column:1; grid-row:3 / span 8; align-self:start; flex-direction:column; gap:26px; }
  .right{ grid-column:2; }
- .shortcuts{ order:0; }
- .bento{ grid-auto-rows:120px; }
+ .shortcuts{ order:0; grid-column:1 / -1; grid-row:11; margin-top:10px; }
+ .bento{ grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:128px; }
+ .bento .s2,.bento .s3,.bento .s4{ grid-column:span 1; }
 }
 @media (min-width:1100px){
  .page{ padding:32px 48px 56px; }

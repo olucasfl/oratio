@@ -18,7 +18,7 @@ function renderRail(path = "/oratio/home") {
 }
 
 describe("SideRail", () => {
-  beforeEach(() => { navigateMock.mockClear(); localStorage.clear() })
+  beforeEach(() => { navigateMock.mockClear(); localStorage.clear(); vi.unstubAllEnvs() })
 
   it("lista os grupos do canvas e navega ao tocar", () => {
     isLoggedIn.mockReturnValue(true)
@@ -30,8 +30,8 @@ describe("SideRail", () => {
 
   it("marca a página atual", () => {
     isLoggedIn.mockReturnValue(true)
-    renderRail("/oratio/quaresma/dia/3")
-    expect(screen.getByRole("button", { name: "Quaresma" })).toHaveAttribute("aria-current", "page")
+    renderRail("/oratio/biblia")
+    expect(screen.getByRole("button", { name: "Bíblia de Estudo" })).toHaveAttribute("aria-current", "page")
   })
 
   it("visitante: item protegido abre o aviso em vez de navegar", () => {
@@ -42,12 +42,13 @@ describe("SideRail", () => {
     expect(navigateMock).not.toHaveBeenCalled()
   })
 
-  it("Pote só aparece para admin", () => {
+  it("Pote só aparece para a conta liberada", () => {
+    vi.stubEnv("VITE_POTE_EMAIL", "usuario@exemplo.com")
     isLoggedIn.mockReturnValue(true)
     const { unmount } = renderRail()
     expect(screen.queryByRole("button", { name: /Pote/ })).toBeNull()
     unmount()
-    localStorage.setItem("oratio-profile", JSON.stringify({ isAdmin: true }))
+    localStorage.setItem("oratio-profile", JSON.stringify({ isAdmin: true, email: "usuario@exemplo.com" }))
     renderRail()
     expect(screen.getByRole("button", { name: /Pote/ })).toBeInTheDocument()
   })

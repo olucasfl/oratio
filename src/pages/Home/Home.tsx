@@ -1,4 +1,5 @@
 import styles from "./Home.module.css"
+import { QUARESMA_ENABLED } from "../../config/features"
 import v from "./HomeV2.module.css"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { useEffect, useMemo, useCallback, useRef, useState } from "react"
@@ -375,10 +376,12 @@ export default function Home(){
     onClose={()=>setGateMessage(null)}
    />
 
-   <QuaresmaNudge
-    guest={guest}
-    blocked={showWelcome || gateMessage !== null}
-   />
+   {QUARESMA_ENABLED && (
+    <QuaresmaNudge
+     guest={guest}
+     blocked={showWelcome || gateMessage !== null}
+    />
+   )}
 
    <div className={v.col}>
 
@@ -434,12 +437,14 @@ export default function Home(){
      )}
     </div>
 
-    <QuaresmaCard
-     guest={guest}
-     onGuestClick={()=>setGateMessage(
-      "Crie uma conta para acompanhar a Quaresma de São Miguel — os dias, suas penitências e seu progresso ficam salvos."
-     )}
-    />
+    {QUARESMA_ENABLED && (
+     <QuaresmaCard
+      guest={guest}
+      onGuestClick={()=>setGateMessage(
+       "Crie uma conta para acompanhar a Quaresma de São Miguel — os dias, suas penitências e seu progresso ficam salvos."
+      )}
+     />
+    )}
 
     {/* LITURGIA + SANTO DO DIA */}
 
@@ -461,7 +466,9 @@ export default function Home(){
       displayDateLabel={displayDateLabel}
      />
 
-    {/* ATALHOS (bento) */}
+    </div>
+
+    {/* ATALHOS (bento) — fora da coluna esquerda: no PC ocupa a largura toda */}
 
     <div className={v.shortcuts}>
 
@@ -512,7 +519,6 @@ export default function Home(){
       <OIcon name="menu" size={22}/>Ver tudo no Oratio
      </button>
 
-    </div>
     </div>
 
     {/* CONTINUAR DE ONDE PAROU */}

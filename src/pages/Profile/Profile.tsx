@@ -1,4 +1,5 @@
 import { asApiError } from "../../utils/authErrors"
+import { canSeePote } from "../../config/features"
 import { useEffect,useState,useRef } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { useOffline } from "../../hooks/useOffline"
@@ -633,7 +634,7 @@ export default function Profile(){
         <span className={p.bar}><i style={{ width:`${progress}%` }}/></span>
        </button>
       )}
-      {profile.isAdmin && (
+      {profile.isAdmin && canSeePote(profile.email) && (
        <button className={`${p.tile} ${p.tNavy}`} onClick={()=>navigate("/oratio/dinamicas")}>
         <OIcon name="pote" size={26}/>
         <span className={`o-dp ${p.tName}`}>Dinâmicas · Pote</span>
@@ -781,13 +782,23 @@ export default function Profile(){
      </p>
     )}
 
-    <button className={p.logout} onClick={logout} disabled={loggingOut}>
-     {loggingOut ? (<><span className={styles.logoutSpinner}/>Saindo...</>) : "Sair"}
-    </button>
+    <div className={p.account}>
 
-    <button className={p.delete} onClick={()=>setDeleteAccountOpen(true)}>
-     Excluir minha conta
-    </button>
+     <span className={`o-eb ${p.accountEb}`}>Conta</span>
+
+     <div className={p.accountRow}>
+
+      <button className={p.logout} onClick={logout} disabled={loggingOut}>
+       {loggingOut ? (<><span className={styles.logoutSpinner}/>Saindo...</>) : (<><OIcon name="out" size={18}/>Sair</>)}
+      </button>
+
+      <button className={p.delete} onClick={()=>setDeleteAccountOpen(true)}>
+       Excluir minha conta
+      </button>
+
+     </div>
+
+    </div>
 
    </div>
 

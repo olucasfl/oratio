@@ -1958,3 +1958,22 @@ div.tile{ cursor:default; }
 .pwdInput:focus{ border-color:#c39a35; box-shadow:0 0 0 3px rgba(195,154,53,.22); }
 .closeBtn{ background:rgba(246,228,176,.14); color:#f6e4b0; z-index:2; }
 .closeBtn:hover{ background:rgba(246,228,176,.26); }
+
+
+/* ===== MISSAL ILUMINADO — layout de tablet/PC ===== */
+@media (min-width:1100px){
+ .container{ max-width:1640px; margin:0 auto; padding:36px 48px; }
+ .flat > .hero, .flat > .heroStatic{ align-self:stretch; display:flex; flex-direction:column; justify-content:center; }
+ .heroNum{ font-size:96px; }
+ .flat .tileGrid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+ .tile{ padding:22px 24px; }
+ .tileNum{ font-size:48px; }
+ .tileLabel{ font-size:12px; }
+ .tileIcon{ width:38px; height:38px; }
+ .rows .row{ padding:16px 22px; }
+ .rowInfo strong{ font-size:22px; }
+}
+@media (min-width:1500px){
+ .flat{ grid-template-columns:minmax(0,1fr) minmax(0,2.4fr); }
+ .flat .tileGrid{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+}

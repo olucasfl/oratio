@@ -674,3 +674,23 @@ VERY SMALL DEVICES
 .backButton:hover{ border-color:#d9b255; transform:translateX(-2px); }
 .backButton:active{ transform:scale(.96); }
 .backButton span{ display:inline; }
+
+
+/* ===== MISSAL ILUMINADO — layout de tablet/PC ===== */
+@media (min-width:700px){
+.header{ position:relative; margin-bottom:6px; padding:30px 36px; border-radius:30px; border:1px solid rgba(217,178,85,.4);
+ background:repeating-linear-gradient(135deg,rgba(246,228,176,.05) 0 1px,transparent 1px 9px),radial-gradient(120% 80% at 50% 0%,#7d1113 0,#4a080a 70%,#2a0405 100%); box-shadow:0 22px 44px -24px rgba(58,7,9,.65); }
+.header h1{ color:#f6e4b0; }
+.header p{ max-width:60ch; color:rgba(244,234,216,.85); font-size:1.25rem; }
+.badge,.badge svg{ color:#d9b255; }
+}
+@media (min-width:960px){
+ .container{ max-width:1180px; margin:0 auto; padding:40px 32px 24px; }
+ .header{ padding:36px 44px; }
+ .header h1{ font-size:60px; }
+ .searchBox{ max-width:560px; }
+ .list{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:stretch; }
+ .list > .card, .list > .skeletonItem{ min-height:112px; }
+ .list > :not(.card):not(.skeletonItem){ grid-column:1 / -1; }
+}
+@media (min-width:1280px){ .list{ grid-template-columns:repeat(3,minmax(0,1fr)); } }

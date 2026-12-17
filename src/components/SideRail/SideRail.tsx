@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { canSeePote, cachedProfileEmail } from "../../config/features"
 import { useLocation, useNavigate } from "react-router-dom"
 
 import OIcon from "../OIcon/OIcon"
@@ -16,6 +17,7 @@ interface Item {
   icon: OIconName
   gate?: string
   adminOnly?: boolean
+  poteOnly?: boolean
 }
 
 const GROUPS: { label: string; items: Item[] }[] = [
@@ -32,9 +34,8 @@ const GROUPS: { label: string; items: Item[] }[] = [
     label: "Caminhos",
     items: [
       { label: "Consagração", path: "/oratio/consecration", icon: "consagracao", gate: "Crie uma conta para iniciar a Consagração de 33 dias e acompanhar seu progresso." },
-      { label: "Quaresma", path: "/oratio/quaresma", icon: "quaresma" },
       { label: "Confissão", path: "/oratio/confissao", icon: "confissao", gate: "Crie uma conta para acessar o Guia de Confissão." },
-      { label: "Dinâmicas · Pote", path: "/oratio/dinamicas", icon: "pote", adminOnly: true },
+      { label: "Dinâmicas · Pote", path: "/oratio/dinamicas", icon: "pote", poteOnly: true },
     ],
   },
   {
@@ -138,7 +139,7 @@ export default function SideRail({ drawer = false, open = false, onClose }: Rail
 
         <div className={styles.scroll}>
           {GROUPS.map((g) => {
-            const items = g.items.filter((i) => !i.adminOnly || admin)
+            const items = g.items.filter((i) => (!i.adminOnly || admin) && (!i.poteOnly || canSeePote(cachedProfileEmail())))
             if (!items.length) return null
             return (
               <div key={g.label} className={styles.group}>
