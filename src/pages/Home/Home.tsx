@@ -4,11 +4,7 @@ import { useEffect, useMemo, useCallback, useState } from "react"
 import { createPortal } from "react-dom"
 import type { ComponentType } from "react"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
-import MenuDrawer
-from "../../components/MenuDrawer/MenuDrawer"
 
 import NotificationBell
 from "../../components/NotificationBell/NotificationBell"
@@ -313,8 +309,6 @@ export default function Home(){
 
   <div className={`${styles.container} page-enter`}>
 
-   <MenuDrawer/>
-
    {!guest && <NotificationBell/>}
 
    {!guest && <NotificationNudge/>}
@@ -610,8 +604,6 @@ export default function Home(){
     </div>
 
    </div>
-
-   <BottomNavbar/>
 
   </div>
 

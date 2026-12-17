@@ -17,9 +17,9 @@
 - [x] 1.4 `useBreakpoint` + teste
 - [ ] 1.5 Conjunto de ícones duotone atrás da API atual do `Icon` + teste de fallback
 - [ ] 1.6 `<Logo/>` + teste da variante `auto`
-- [ ] 1.7 `AppShell` (barra de baixo / trilho / menu lateral) como rota de layout + testes por modo
+- [x] 1.7 `AppShell` (barra de baixo / trilho / menu lateral) como rota de layout + testes por modo
 - [ ] 1.8 Migrar páginas para o shell, **uma por commit** (remover `BottomNavbar`/`MenuDrawer` locais):
-  - [ ] Home · [ ] Prayers · [ ] PrayersCategories · [ ] CategoryPrayers · [ ] RosaryHome · [ ] RosaryPage
+  - [x] Home · [ ] Prayers · [ ] PrayersCategories · [ ] CategoryPrayers · [ ] RosaryHome · [ ] RosaryPage
   - [ ] ConsecrationHome · [ ] ConsecrationDay · [ ] ConsecrationFinal · [ ] Quaresma · [ ] QuaresmaDia
   - [ ] Confissão · [ ] Catecismo · [ ] Vox · [ ] Profile · [ ] LiturgiaFull · [ ] Biblia (casca) · [ ] demais que importarem a barra (`grep -rl "<BottomNavbar" src/pages`)
 

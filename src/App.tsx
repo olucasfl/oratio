@@ -3,6 +3,7 @@ import { useState, useEffect, lazy, Suspense } from "react"
 import ScrollToTop from "./components/ScrollToTop"
 
 /* Sempre carregados (boot + guard) */
+import AppShell from "./components/AppShell/AppShell"
 import Splash from "./components/Splash/Splash"
 import ProtectedRoute from "./components/ProtectedRoute"
 import AdminRoute from "./components/AdminRoute"
@@ -299,10 +300,7 @@ return(
  }
 />
 
-<Route
-path="/oratio/home"
-element={<Home />}
-/>
+
 
 {/*
   Guia de boas-vindas — tela cheia, FORA de qualquer layout com bottom nav
@@ -511,6 +509,17 @@ element={
   </ProtectedRoute>
  }
 />
+
+<Route element={<AppShell />}>
+
+<Route
+path="/oratio/home"
+element={<Home />}
+/>
+
+{/*SHELL_END*/}
+
+</Route>
 
 <Route path="*" element={<Navigate to="/login" replace />} />
 
