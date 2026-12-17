@@ -132,6 +132,30 @@
 --step-4:2.07rem;     /* ~33px    h1 */
 --step-5:2.49rem;     /* ~40px    display */
 
+
+/* =========================
+   NOVO DESIGN — "Missal iluminado" (docs/specs/novo-design.md)
+   Só ADICIONA tokens: nenhum valor existente muda, então telas ainda não
+   migradas ficam idênticas. Ouro é ornamento, nunca botão principal.
+========================= */
+
+--oratio-gold:#b8892f;
+--oratio-gold-soft:#e9d3a0;
+--oratio-gold-line:rgba(184,137,47,0.45);
+--oratio-surface-2:#faf5ea;
+--oratio-focus-ring:0 0 0 3px rgba(176,24,26,0.35);
+--oratio-radius-xl:28px;
+
+/* movimento */
+--ease-out:cubic-bezier(0.22,1,0.36,1);
+--ease-in-out:cubic-bezier(0.65,0,0.35,1);
+--dur-fast:120ms;
+--dur-base:220ms;
+--dur-slow:420ms;
+
+/* alvo de toque mínimo */
+--tap-min:44px;
+
 }
 
 /* PWA instalado: a navbar inferior existe — reserva a altura dela */

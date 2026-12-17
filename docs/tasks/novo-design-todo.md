@@ -11,7 +11,7 @@
 - [ ] 0.4 Capturas "antes" (Playwright, 390/820/1440) das telas: Login, Consentimento, Boas-vindas, Home, Menu, Perfil
 
 ## Fase 1 — Fundação
-- [ ] 1.1 Tokens novos em `variables.css` (cores, raios, espaçamento, movimento)
+- [x] 1.1 Tokens novos em `variables.css` (cores, raios, espaçamento, movimento)
 - [ ] 1.2 `motion.css` (keyframes unificados + movimento reduzido global) importado em `main.tsx`
 - [ ] 1.3 Fontes: Cormorant 700 + itálico no `index.html` (conferir que o host não muda; CSP intacta)
 - [ ] 1.4 `useBreakpoint` + teste
