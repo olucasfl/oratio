@@ -1972,6 +1972,60 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "santissimo-nome-de-jesus": {
+    titulo: "Santíssimo Nome de Jesus",
+    resumo: "A memória do nome que o anjo indicou a Maria e a José: Jesus, “aquele que salva o seu povo dos pecados”.",
+    texto: [
+      "O nome “Jesus” foi dado ao Filho de Deus por determinação divina. No Evangelho de Lucas, o anjo Gabriel diz a Maria: “Conceberás e darás à luz um filho, e lhe porás o nome de Jesus”. No Evangelho de Mateus, o anjo diz a José, em sonho: “Dar-lhe-ás o nome de Jesus, porque ele salvará o seu povo dos seus pecados”.",
+      "A reverência a esse nome remonta aos primeiros anos do cristianismo. São Paulo escreve que “ao nome de Jesus se dobre todo joelho, nos céus, na terra e debaixo da terra” (Fl 2,10). Os cristãos, de ambas as tradições, invocam o santo nome com fé, e a devoção se expressa também no monograma IHS, derivado do nome de Jesus em grego.",
+      "No Ocidente, a devoção ao Santíssimo Nome tomou forma própria na Idade Moderna, ao lado da devoção ao Sagrado Coração; a Ladainha do Santíssimo Nome de Jesus é uma oração provavelmente do século XV, ligada a pregadores como São Bernardino de Sena e São João de Capistrano. A festa do Santíssimo Nome de Jesus foi introduzida em 1530. É celebrada em 3 de janeiro como memória facultativa."
+    ]
+  },
+
+  "santa-angela-de-foligno": {
+    titulo: "Santa Ângela de Foligno, viúva e mística",
+    resumo: "Esposa e mãe de Foligno que, após uma profunda conversão, tornou-se terciária franciscana e mestra da vida espiritual.",
+    texto: [
+      "Ângela nasceu por volta de 1248, em Foligno, na Úmbria (Itália), numa família abastada. Casou-se e teve vários filhos, e na juventude levou, segundo o seu próprio relato, uma vida apegada ao mundo e a seus prazeres.",
+      "Por volta dos quarenta anos, tocada por uma visão de São Francisco de Assis, reconheceu o vazio dessa vida e começou o caminho de conversão. Nesse tempo morreram sua mãe, seu marido e seus filhos. Ela vendeu seus bens, deu aos pobres e passou a viver como penitente. Em 1291, provavelmente, entrou para a Ordem Terceira de São Francisco, sob a direção do frei Arnaldo, seu confessor e parente, que registrou suas experiências no “Memorial”.",
+      "Ângela dedicava-se à oração, à adoração eucarística e à assistência aos doentes, aos leprosos e aos pobres. Reuniu em torno de si discípulos que a viam como mestra da fé, e ficou conhecida como “Mestra dos Teólogos” (Magistra Theologorum).",
+      "Morreu em 4 de janeiro de 1309. O Papa Francisco a declarou santa em 9 de outubro de 2013, por canonização equipolente, isto é, sem o processo ordinário. Sua memória é lembrada em 4 de janeiro."
+    ]
+  },
+
+  "sao-joao-neumann": {
+    titulo: "São João Neumann, bispo",
+    resumo: "Imigrante boêmio, redentorista e quarto bispo da Filadélfia, fundou o primeiro sistema escolar católico diocesano dos Estados Unidos.",
+    texto: [
+      "João Nepomuceno Neumann nasceu em 1811, em Prachatice, na Boêmia (atual República Tcheca). Estudou em Budweis (České Budějovice) e, depois, teologia em Praga. Desejava ser sacerdote, mas em 1835 seu bispo decidiu não ordenar mais ninguém, porque havia padres demais na Boêmia.",
+      "Atraído pelo trabalho missionário na América, escreveu aos bispos americanos e, em 1836, chegou aos Estados Unidos, onde foi ordenado padre. Foi enviado a cuidar dos imigrantes alemães no estado de Nova York, e destacou-se pelo cuidado dos doentes e pelo ensino do catecismo. Mais tarde entrou na Congregação do Santíssimo Redentor (redentoristas).",
+      "Em 1852 foi nomeado bispo da Filadélfia. Organizou o primeiro sistema escolar católico diocesano dos Estados Unidos e aumentou muito o número de escolas paroquiais.",
+      "Morreu em 5 de janeiro de 1860. Foi canonizado em 1977 e é o único homem de nacionalidade americana declarado santo pela Igreja. Sua memória é lembrada em 5 de janeiro."
+    ]
+  },
+
+  "santa-rafaela-maria": {
+    titulo: "Santa Rafaela Maria do Sagrado Coração de Jesus, virgem e fundadora",
+    resumo: "Espanhola que fundou, com a irmã, as Servas do Sagrado Coração de Jesus e viveu seus últimos anos em Roma, num recolhimento humilde.",
+    texto: [
+      "Rafaela Porras Ayllón nasceu em 1º de março de 1850, em Pedro Abad, perto de Córdoba (Espanha), filha do prefeito da cidade, Ildefonso Porras. O pai morreu em 1854, ao assistir vítimas de uma epidemia de cólera, e a mãe em 1869. Desde a infância tinha grande devoção a Jesus Cristo.",
+      "Em 1874, com a irmã Dolores, retirou-se ao convento das Clarissas de Córdoba para discernir sua vocação. No ano seguinte entrou numa associação religiosa e tomou o nome de Rafaela Maria do Sagrado Coração de Jesus. Mais tarde, com a ajuda do bispo Ceferino González, as duas irmãs fundaram o instituto de que nasceu a Congregação das Servas do Sagrado Coração de Jesus, que cresceu com novas casas na Espanha e em Roma.",
+      "Foi superiora da congregação e, em 1893, deixou o cargo, sendo sucedida pela irmã Dolores. Retirou-se para Roma, onde passou seus últimos anos numa vida humilde e escondida, a ponto de ser chamada de “a humildade em pessoa”.",
+      "Morreu em Roma em 6 de janeiro de 1925. O Papa Paulo VI a canonizou em 1977. Sua memória é lembrada em 6 de janeiro."
+    ]
+  },
+
+  "sao-raimundo-de-penaforte": {
+    titulo: "São Raimundo de Penyafort, presbítero",
+    resumo: "Frade dominicano e canonista catalão, reuniu as leis da Igreja nas Decretais de Gregório IX.",
+    texto: [
+      "Raimundo nasceu em 1175, em Penyafort, na Catalunha, de família nobre. Estudou em Barcelona e depois em Bolonha, onde se formou em Direito Civil e em Direito Canônico e foi professor. Em 1222, de volta a Barcelona, entrou para a Ordem dos Dominicanos.",
+      "Chamado a Roma pelo Papa Gregório IX, foi seu capelão e penitenciário. O Papa lhe confiou a tarefa de reunir as leis da Igreja, e Raimundo compilou as Decretais de Gregório IX, coleção que permaneceu como parte importante do direito da Igreja até o Código de 1917. Por isso é padroeiro dos canonistas. Escreveu também um guia para os confessores.",
+      "Foi mestre geral da Ordem dominicana e promoveu o estudo de línguas, para preparar os frades que deviam levar o Evangelho a outros povos. A tradição lhe atribui também a cofundação da Ordem dos Mercedários, dedicada ao resgate de cristãos cativos.",
+      "Morreu em Barcelona em 6 de janeiro de 1275, aos cem anos, e foi canonizado em 1601 pelo Papa Clemente VIII. Sua memória é celebrada em 7 de janeiro."
+    ]
+  },
+
 }
 
 export type MovableFeast = {

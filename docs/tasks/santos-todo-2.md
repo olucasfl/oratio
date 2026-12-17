@@ -35,13 +35,13 @@
 - [x] 02/jan — NOVO `santos-basilio-gregorio-nazianzeno`. Fontes: vaticannews.va, en.wikipedia. **Divergência:** VN dá morte de Basílio em 389 (erro); en: 379 — adotado 379 ("início de janeiro", en 1 ou 2/jan). Nascimento de Basílio "por volta de 330" (VN 329).
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 16 — 03/jan a 07/jan  ⬜
-- [ ] 03/jan — Santíssimo Nome de Jesus — ⚠️ conferir se é celebração do dia ou só facultativa
-- [ ] 04/jan — Santa Ângela de Foligno
-- [ ] 05/jan — São João Neumann
-- [ ] 06/jan — Santa Rafaela Maria do Sagrado Coração de Jesus — ⚠️ em 2027 a Epifania pode cair neste dia; resolver via MOVABLE_FEASTS, não por entrada fixa
-- [ ] 07/jan — Beata Lindalva Justo de Oliveira — ⚠️ conferir data da Beata Lindalva no calendário BR
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 16 — 03/jan a 07/jan  ✅ (escrito em 2026-12-17; revisão do Lucas pendente)
+- [x] 03/jan — NOVO `santissimo-nome-de-jesus` (memória facultativa, calendário BR 2026). Fontes: pt.wikipedia, en.wikipedia, Lc 1,31 / Mt 1,21 / Fl 2,10. Obs.: Vatican News lista Santa Genoveva em 3/jan — não escrita (o índice mantém a memória do calendário).
+- [x] 04/jan — NOVO `santa-angela-de-foligno`. Fontes: vaticannews.va, en.wikipedia. Ano de nascimento "por volta de 1248" (en: não se sabe com certeza).
+- [x] 05/jan — NOVO `sao-joao-neumann`. Fontes: en.wikipedia, pt.wikipedia. **Divergência:** pt.wiki dá morte em 20/jan/1860; en: 5/jan — adotado 5/jan (en + data do calendário). Dia do nascimento omitido (en traz 28 e 18/mar).
+- [x] 06/jan — NOVO `santa-rafaela-maria`. Fontes: en.wikipedia, es.wikipedia (host liberado nesta sessão). Epifania é tratada por MOVABLE_FEASTS (2026: 4/jan). Detalhes da aprovação pontifícia omitidos (en 1886 × es 1887).
+- [x] 07/jan — NOVO `sao-raimundo-de-penaforte` (memória facultativa). **Índice corrigido:** trazia Beata Lindalva (7/jan é só a data do batismo dela; morreu em 9/abr/1993, beatificada 2/dez/2007) — substituída por Raimundo de Penyafort (calendário BR 2026 + Vatican News). Lindalva: verificar se tem entrada em 9/abr. Fontes: vaticannews.va, en.wikipedia. Cofundação dos Mercedários escrita como "a tradição" (en: tradição tardia).
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 17 — 08/jan a 12/jan  ⬜
 - [ ] 08/jan — São Severino
