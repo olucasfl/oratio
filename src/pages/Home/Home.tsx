@@ -61,6 +61,8 @@ import OIcon from "../../components/OIcon/OIcon"
 import type { OIconName } from "../../components/OIcon/icons"
 import Wordmark from "../../components/Wordmark/Wordmark"
 import Logo from "../../components/Logo/Logo"
+import GlobalSearch from "../../components/GlobalSearch/GlobalSearch"
+import { useBreakpoint } from "../../hooks/useBreakpoint"
 
 import LiturgyCard from "../../components/LiturgyCard/LiturgyCard"
 
@@ -94,12 +96,12 @@ type Tile = {
 const TILES:Tile[] = [
  { label:"VoxAI", sub:"Converse e estude a fé", path:"/oratio/vox", icon:"vox", tone:"tVox", cols:"s3", tall:true, art:"stars", locked:true,
    gateMessage:"Crie uma conta para conversar com o VoxAI, seu assistente espiritual católico." },
- { label:"Terço", sub:"Reze com as contas", path:"/oratio/rosary", icon:"terco", tone:"tTerco", cols:"s3", art:"beads" },
+ { label:"Terços", sub:"Reze com as contas", path:"/oratio/rosary", icon:"terco", tone:"tTerco", cols:"s3", art:"beads" },
  { label:"Orações", path:"/oratio/prayers", icon:"oracoes", tone:"tPaper", cols:"s3" },
  { label:"Bíblia", sub:"Antigo e Novo Testamento", path:"/oratio/biblia", icon:"biblia", tone:"tGold", cols:"s4" },
- { label:"Consagração", path:"/oratio/consecration", icon:"consagracao", tone:"tWine", cols:"s2", locked:true,
+ { label:"Consagração a Nossa Senhora", path:"/oratio/consecration", icon:"consagracao", tone:"tWine", cols:"s2", locked:true,
    gateMessage:"Crie uma conta para iniciar a Consagração de 33 dias e acompanhar seu progresso." },
- { label:"Confissão", path:"/oratio/confissao", icon:"confissao", tone:"tPaper", cols:"s3", locked:true,
+ { label:"Guia de Confissão", path:"/oratio/confissao", icon:"confissao", tone:"tPaper", cols:"s3", locked:true,
    gateMessage:"Crie uma conta para acessar o Guia de Confissão." },
  { label:"Catecismo", path:"/oratio/catecismo", icon:"catecismo", tone:"tPaper", cols:"s3", locked:true,
    gateMessage:"Crie uma conta para acessar o Catecismo completo." }
@@ -132,6 +134,7 @@ export default function Home(){
  const [gateMessage, setGateMessage] = useState<string | null>(null)
 
  const [userName, setUserName] = useState<string | null>(null)
+ const desktop = useBreakpoint() === "desktop"
 
  const [streak, setStreak] = useState<number | null>(null)
 
@@ -291,7 +294,7 @@ export default function Home(){
 
   <div className={`${v.page} page-enter`}>
 
-   {!guest && <NotificationBell/>}
+   {!guest && !desktop && <NotificationBell/>}
 
    {!guest && <NotificationNudge/>}
 
@@ -364,19 +367,25 @@ export default function Home(){
       <Wordmark className={v.brandWm}/>
      </span>
 
+     {desktop && <GlobalSearch className={v.search}/>}
+
      {guest ? (
       <span className={v.guestBtns}>
        <button className={v.ghost} onClick={()=>navigate("/login")} aria-label="Entrar">Entrar</button>
        <button className={v.solid} onClick={()=>navigate("/register")} aria-label="Criar conta">Criar conta</button>
       </span>
      ) : (
-      <button
-       className={`${v.avatar} o-press`}
-       onClick={()=>navigate("/oratio/profile")}
-       aria-label="Abrir perfil"
-      >
-       {initials(userName)}
-      </button>
+      <span className={v.tools}>
+       {desktop && <NotificationBell inline/>}
+       <button
+        className={`${v.avatar} ${v.me} o-press`}
+        onClick={()=>navigate("/oratio/profile")}
+        aria-label="Abrir perfil"
+       >
+        <span className={v.avatarDot}>{initials(userName)}</span>
+        {desktop && userName && <span className={v.meName}>{userName.trim().split(/\s+/)[0]}</span>}
+       </button>
+      </span>
      )}
 
     </div>
@@ -385,6 +394,7 @@ export default function Home(){
 
     <div className={`${v.hello} ${v.full} o-r`}>
      <div>
+      <FraseCard />
       <div className={`o-eb ${v.date}`}>{dataLonga}</div>
       <h1 className={`o-dp ${v.hi}`}>{saudacao}</h1>
      </div>
@@ -397,12 +407,6 @@ export default function Home(){
        <OIcon name="chama" size={26}/>{streak}
       </button>
      )}
-    </div>
-
-    {/* FRASE DO DIA (no alto) */}
-
-    <div className={v.right}>
-     <FraseCard />
     </div>
 
     <QuaresmaCard
@@ -561,6 +565,30 @@ export default function Home(){
 
      </div>
 
+    )}
+
+    {/* PERGUNTE AO VOXAI (PC, abaixo do resto na coluna da direita) */}
+
+    {desktop && !guest && (
+     <form
+      className={`${v.askVox} ${v.right} o-r`}
+      onSubmit={(e)=>{ e.preventDefault(); navigate("/oratio/vox") }}
+     >
+      <span className={`o-eb ${v.askEb}`}>Pergunte ao VoxAI</span>
+      <span className={v.askHint}>Converse e estude a fé com seu assistente católico.</span>
+      <span className={v.askField}>
+       <input
+        className={v.askInput}
+        placeholder="Escreva sua dúvida…"
+        aria-label="Escreva sua dúvida ao VoxAI"
+        onFocus={(e)=>{ e.currentTarget.blur(); navigate("/oratio/vox") }}
+        readOnly
+       />
+       <button type="submit" className={`${v.askSend} o-press`} aria-label="Abrir o VoxAI">
+        <OIcon name="send" size={16}/>
+       </button>
+      </span>
+     </form>
     )}
 
    </div>

@@ -96,3 +96,7 @@ to{
 }
 
 }
+
+/* ===== MISSAL ILUMINADO ===== */
+.bar{ background:repeating-linear-gradient(135deg,rgba(246,228,176,.04) 0 1px,transparent 1px 9px),linear-gradient(90deg,#5c0c0e,#3a0709); color:#f4ead8; border-bottom:1px solid rgba(217,178,85,.4); font-family:var(--oratio-font-text); }
+.action{ min-height:32px; padding:0 16px; background:linear-gradient(180deg,#f6e4b0,#d9b255 46%,#a47c22); color:#3a0709; border:0; }

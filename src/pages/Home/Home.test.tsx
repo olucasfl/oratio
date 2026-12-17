@@ -87,7 +87,7 @@ describe("Home", () => {
     renderHome()
     expect(screen.getByText("welcome-modal")).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole("button", { name: "Consagração" }))
+    fireEvent.click(screen.getByRole("button", { name: "Consagração a Nossa Senhora" }))
     expect(screen.getByText(/^gate:Crie uma conta para iniciar a Consagração/)).toBeInTheDocument()
     expect(navigateMock).not.toHaveBeenCalled()
   })

@@ -1,8 +1,10 @@
 .link{
- display:inline-flex; align-items:center; gap:8px; align-self:flex-start; padding:6px 2px; border:0; background:transparent; cursor:pointer;
- color:var(--o-gold-ink,#8a6a1f);
+ display:inline-flex; align-items:center; gap:8px; align-self:flex-start; margin:0 0 10px; padding:7px 14px 7px 12px; cursor:pointer;
+ border:1px solid rgba(195,154,53,.6); border-radius:999px; background:rgba(255,253,249,.7);
+ color:var(--o-gold-ink,#8a6a1f); box-shadow:0 2px 8px rgba(164,124,34,.14);
+ transition:background .2s,border-color .2s,box-shadow .2s,color .2s;
 }
-.link:hover{ color:#7d1113; }
+.link:hover{ color:#7d1113; background:#fffdf9; border-color:#c39a35; box-shadow:0 6px 16px rgba(164,124,34,.22); }
 .link:focus-visible{ outline:2px solid #7d1113; outline-offset:3px; border-radius:8px; }
 .dot{ width:7px; height:7px; border-radius:50%; background:#c0392b; animation:o-glow 2s ease-in-out infinite; }
 

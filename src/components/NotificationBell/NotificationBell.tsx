@@ -37,7 +37,7 @@ function dayGroup(iso: string): string {
 
 type Tab = "all" | "unread"
 
-export default function NotificationBell(){
+export default function NotificationBell({ inline = false }: { inline?: boolean } = {}){
 
   const navigate = useNavigate()
 
@@ -116,7 +116,7 @@ export default function NotificationBell(){
     <>
 
     <button
-      className={styles.bell}
+      className={`${styles.bell} ${inline ? styles.bellInline : ""}`}
       onClick={openPanel}
       aria-label="Notificações"
     >
