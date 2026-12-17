@@ -28,7 +28,7 @@
 - [x] 2.2 `Suspense` com esqueleto por rota; remover `.oratio-loading`
 - [~] 2.3 Kit de esqueletos (`SkeletonCard/Text/Liturgy/List`)
 - [ ] 2.4 `RosaryBeadsLoader`, `VoxTyping`, spinner de botão
-- [ ] 2.5 `ErrorState` (rede, servidor, sessão, não encontrado, vazio) + testes
+- [x] 2.5 `ErrorState` (rede, servidor, sessão, não encontrado, vazio) + testes
 - [ ] 2.6 Erro por bloco com "Tentar de novo": Home (liturgia, santo, frase, continue)
 - [ ] 2.7 Erro por bloco: Perfil, Orações, Consagração, Vox, Pote, Admin
 - [ ] 2.8 Animações de entrada/saída: `FlashToast`, `OfflineBanner`, `UpdateBanner`, modais e folhas
