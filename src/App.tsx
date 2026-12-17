@@ -357,10 +357,7 @@ element={
 
 <Route path="/oratio/prayers/:slug" element={<CategoryPrayers/>}/>
 
-<Route
- path="/oratio/prayer/:id"
- element={<Prayers/>}
-/>
+
 
 <Route
  path="/oratio/rosary"
@@ -515,6 +512,11 @@ element={
 <Route
 path="/oratio/home"
 element={<Home />}
+/>
+
+<Route
+ path="/oratio/prayer/:id"
+ element={<Prayers/>}
 />
 
 {/*SHELL_END*/}

@@ -23,8 +23,6 @@ import { isLoggedIn } from "../../utils/auth"
 
 import { buildPrayerShareText } from "../../utils/prayerShareText"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
 import GuestGateModal
 from "../../components/GuestGateModal/GuestGateModal"
@@ -288,8 +286,6 @@ export default function Prayers(){
       </section>
 
       <div className={styles.pageSpacer}/>
-
-      <BottomNavbar/>
 
       <GuestGateModal
         open={showGate}
