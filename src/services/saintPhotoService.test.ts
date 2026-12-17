@@ -105,4 +105,26 @@ describe("thumbnail host", () => {
     )
     vi.unstubAllGlobals()
   })
+
+  it("sem imagem de capa, usa o primeiro retrato da lista de arquivos do artigo", async () => {
+    const THUMB = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Adelaide.jpg/480px-Adelaide.jpg"
+    globalThis.fetch = vi.fn().mockImplementation(async (url: string) => {
+      const isInfo = String(url).includes("prop=imageinfo")
+      const pages = isInfo
+        ? { "9": { title: "Ficheiro:Adelaide.jpg", imageinfo: [{ thumburl: THUMB }] } }
+        : { "1": { title: "Adelaide da Borgonha", extract: "Santa Adelaide foi imperatriz", images: [{ title: "Ficheiro:Commons-logo.svg" }, { title: "Ficheiro:Adelaide.jpg" }] } }
+      return { ok: true, json: async () => ({ query: { pages } }) }
+    }) as unknown as typeof fetch
+    expect(await fetchSaintPhoto("Santa Adelaide da Borgonha")).toBe(
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Adelaide.jpg/480px-Adelaide.jpg",
+    )
+  })
+
+  it("não usa arquivo de logo/bandeira como retrato", async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ query: { pages: { "1": { title: "Adelaide da Borgonha", extract: "Santa Adelaide", images: [{ title: "Ficheiro:Flag_of_Italy.svg" }, { title: "Ficheiro:Commons-logo.svg" }] } } } }),
+    }) as unknown as typeof fetch
+    expect(await fetchSaintPhoto("Santa Adelaide da Borgonha")).toBeNull()
+  })
 })

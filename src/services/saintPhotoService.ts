@@ -15,7 +15,7 @@
 */
 
 const API = "https://pt.wikipedia.org/w/api.php"
-const KEY = "saint_photo_v1:"
+const KEY = "saint_photo_v2:"
 
 const HONORIFICS = new Set([
   "santo","santa","sao","beato","beata","venerável","veneravel","nossa","senhora","de","da","do","das","dos","e","a","o",
@@ -70,7 +70,13 @@ interface WikiPage {
   missing?: unknown
   extract?: string
   thumbnail?: { source?: string }
+  images?: { title?: string }[]
+  imageinfo?: { thumburl?: string }[]
 }
+
+/* arquivos que não são retrato: logos, bandeiras, mapas, ícones, assinaturas */
+const NOT_PORTRAIT = /(logo|flag|bandeira|icon|ícone|ambox|symbol|s[ií]mbolo|commons|wiki|stub|map|mapa|coat|bras[aã]o|signature|assinatura|firma|crest|escudo|cross|cruz|disambig|question|edit|padlock)/i
+const IMAGE_EXT = /\.(jpe?g|png|webp)$/i
 
 export async function fetchSaintPhoto(nome: string): Promise<string | null> {
   const key = normalize(nome).trim()
@@ -95,7 +101,8 @@ export async function fetchSaintPhoto(nome: string): Promise<string | null> {
 
   const base = {
     action: "query",
-    prop: "pageimages|extracts",
+    prop: "pageimages|extracts|images",
+    imlimit: "12",
     format: "json",
     pithumbsize: "480",
     exintro: "1",
@@ -136,22 +143,55 @@ export async function fetchSaintPhoto(nome: string): Promise<string | null> {
     return null
   }
 
+  /* a página existe e é do santo, mas sem imagem de capa: pega o 1º retrato da lista de arquivos */
+  function portraitFiles(pages: WikiPage[]): string[] {
+    const files: string[] = []
+    for (const page of pages) {
+      if (!page || page.missing || !page.title || !titleMatches(nome, page.title) || !SAINT_WORDS.test(page.extract ?? "")) continue
+      for (const im of page.images ?? []) {
+        const t = im.title ?? ""
+        const file = t.replace(/^[^:]+:/, "")
+        if (IMAGE_EXT.test(t) && !NOT_PORTRAIT.test(file) && !files.includes(t)) files.push(t)
+      }
+    }
+    return files.slice(0, 6)
+  }
+
+  async function firstThumb(files: string[]): Promise<string | null> {
+    if (files.length === 0) return null
+    const pages = await query({ prop: "imageinfo", titles: files.join("|"), iiprop: "url", iiurlwidth: "480" })
+    // mantém a ordem da página (o artigo costuma abrir com o retrato)
+    const byTitle = new Map(pages.map((p) => [p.title ?? "", p]))
+    for (const f of files) {
+      const src = byTitle.get(f)?.imageinfo?.[0]?.thumburl
+      const url = src?.replace(/^https:\/\/thumb\.wikimedia\.org\//, "https://upload.wikimedia.org/")
+      if (url?.startsWith("https://upload.wikimedia.org/")) return url
+    }
+    return null
+  }
+
   let result: string | null = null
   try {
     // 1) título direto (com redirecionamentos)
-    result = accept(await query({ titles, redirects: "1" }))
+    const direct = await query({ titles, redirects: "1" })
+    result = accept(direct)
+    let withFiles = portraitFiles(direct)
     // 2) busca — pega santos cujo artigo tem outro título ("Ambrósio de Milão")
     if (!result) {
       const core = coreTokens(nameVariants(nome)[0]).join(" ")
       if (core) {
-        result = accept(await query({
+        const found = await query({
           generator: "search",
           gsrsearch: `${core} santo católico`,
-          gsrlimit: "4",
+          gsrlimit: "6",
           gsrnamespace: "0",
-        }))
+        })
+        result = accept(found)
+        withFiles = withFiles.concat(portraitFiles(found))
       }
     }
+    // 3) sem capa em nenhum artigo: usa o 1º retrato dentre os arquivos do artigo certo
+    if (!result) result = await firstThumb(withFiles)
   } catch {
     return null // rede/CSP/limite: não cacheia
   }
