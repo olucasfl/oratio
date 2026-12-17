@@ -961,3 +961,6 @@
 @media (min-width:1100px){ .booksGrid{ grid-template-columns:repeat(4,minmax(0,1fr)); } .container{ max-width:1180px; } }
 .filterBtn{ background:#1f4a39; color:#f6e4b0; border-color:#1f4a39; }
 .filterBtnOn{ background:#0d2219; }
+.bookText{ flex:1; align-items:flex-start; text-align:left; }
+.searchInput{ border:0 !important; background:transparent !important; box-shadow:none !important; outline:0; }
+.searchRow .searchWrapper{ border-radius:999px; }
