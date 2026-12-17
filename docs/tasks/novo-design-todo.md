@@ -31,7 +31,7 @@
 - [x] 2.5 `ErrorState` (rede, servidor, sessão, não encontrado, vazio) + testes
 - [ ] 2.6 Erro por bloco com "Tentar de novo": Home (liturgia, santo, frase, continue)
 - [ ] 2.7 Erro por bloco: Perfil, Orações, Consagração, Vox, Pote, Admin
-- [ ] 2.8 Animações de entrada/saída: `FlashToast`, `OfflineBanner`, `UpdateBanner`, modais e folhas
+- [x] 2.8 Entrada animada: modais (Confirm, Alert, GuestGate, Prompt); FlashToast, OfflineBanner e UpdateBanner já tinham
 - [ ] 2.9 Formulários: erro inline com `aria-live`, estado "enviando", sem envio duplo (Login, Register, modais de conta)
 - [ ] 2.10 Redirecionamentos sem piscar: login→home, gates, `AdminRoute`, 401 final → `/login?expirou=1`
 - [x] 2.11 Tela "Página não encontrada" (se aprovada) e `ErrorBoundary` re-estilizado

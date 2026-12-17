@@ -65,3 +65,7 @@ cursor:pointer;
 font-size:14px;
 
 }
+
+/* Entrada animada (novo design). Movimento reduzido é zerado em motion.css. */
+.overlay{ animation:oratio-fade-in var(--dur-base,220ms) ease both; }
+.modal{ animation:oratio-scale-in var(--dur-base,220ms) var(--ease-out,ease-out) both; }
