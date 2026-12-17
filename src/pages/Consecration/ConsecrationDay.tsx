@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import Spinner from "../../components/Spinner/Spinner"
 import { useNavigate, useParams } from "react-router-dom"
 import { Check, ChevronLeft, ChevronRight, Crown } from "lucide-react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { toast } from "sonner"
 
 import styles from "./ConsecrationDay.module.css"
 
@@ -34,6 +36,16 @@ export default function ConsecrationDay(){
  )
  const [loading, setLoading] = useState(true)
  const [step, setStep] = useState(0)
+ const dirRef = useRef(1)
+ const reduce = useReducedMotion()
+
+ function goStep(next:number | ((s:number)=>number)){
+  setStep((s)=>{
+   const n = typeof next === "function" ? next(s) : next
+   dirRef.current = n >= s ? 1 : -1
+   return n
+  })
+ }
  const [saving, setSaving] = useState(false)
  const [celebrating, setCelebrating] = useState(false)
  const [error, setError] = useState<string | null>(null)
@@ -103,7 +115,9 @@ export default function ConsecrationDay(){
      setTimeout(() => navigate(nextRoute, { replace: true }), 1650)
 
    } catch (err) {
-     setError(apiErrorMessage(err, "Não foi possível registrar. Tente de novo."))
+     const msg = apiErrorMessage(err, "Não foi possível registrar. Tente de novo.")
+     setError(msg)
+     toast.error(msg)
      setSaving(false)
    }
 
@@ -123,7 +137,9 @@ export default function ConsecrationDay(){
      await uncompleteDay(dayNumber)
      navigate("/oratio/consecration", { replace: true })
    } catch (err) {
-     setError(apiErrorMessage(err, "Não foi possível desfazer. Tente de novo."))
+     const msg = apiErrorMessage(err, "Não foi possível desfazer. Tente de novo.")
+    setError(msg)
+    toast.error(msg)
      setSaving(false)
    }
 
@@ -253,7 +269,7 @@ export default function ConsecrationDay(){
         className={`${styles.dot} ${i === step ? styles.dotActive : ""} ${
          i < step ? styles.dotPast : ""
         }`}
-        onClick={() => setStep(i)}
+        onClick={() => goStep(i)}
         aria-label={p.prayer.title}
        />
       ))}
@@ -276,10 +292,19 @@ export default function ConsecrationDay(){
 
    {current && (
 
-    <article className={styles.prayer} key={current.id}>
-     <h2 className={styles.prayerTitle}>{current.prayer.title}</h2>
-     <div className={styles.prayerText}>{current.prayer.content}</div>
-    </article>
+    <AnimatePresence mode="wait" initial={false}>
+     <motion.article
+      className={styles.prayer}
+      key={current.id}
+      initial={reduce ? false : { opacity:0, x:40 * dirRef.current }}
+      animate={{ opacity:1, x:0 }}
+      exit={reduce ? undefined : { opacity:0, x:-40 * dirRef.current }}
+      transition={{ duration:.3, ease:[.16,1,.3,1] }}
+     >
+      <h2 className={styles.prayerTitle}>{current.prayer.title}</h2>
+      <div className={styles.prayerText}>{current.prayer.content}</div>
+     </motion.article>
+    </AnimatePresence>
 
    )}
 
@@ -292,7 +317,7 @@ export default function ConsecrationDay(){
     {total > 1 && (
      <button
       className={styles.secondary}
-      onClick={() => setStep((s) => Math.max(s - 1, 0))}
+      onClick={() => goStep((s) => Math.max(s - 1, 0))}
       disabled={step === 0}
      >
       <ChevronLeft size={17}/>
@@ -303,7 +328,7 @@ export default function ConsecrationDay(){
     {!isLast && total > 1 && (
      <button
       className={styles.primary}
-      onClick={() => setStep((s) => Math.min(s + 1, total - 1))}
+      onClick={() => goStep((s) => Math.min(s + 1, total - 1))}
      >
       Próxima
       <ChevronRight size={17}/>

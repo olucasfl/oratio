@@ -1609,3 +1609,11 @@ MOVIMENTO REDUZIDO
 .linkCardBody span{ font:600 20px/1.2 var(--oratio-font-text); color:#0c2733; }
 .ring{ border-color:#2d6b82 !important; box-shadow:0 0 0 3px rgba(45,107,130,.28); }
 @media (min-width:900px){ .grid{ grid-template-columns:repeat(auto-fit,minmax(34px,1fr)); gap:6px; } .cellNum{ font-size:20px; } }
+
+/* ===== erro de carregamento + brilho do botão principal ===== */
+.loadError{ width:100%; max-width:460px; margin-top:40px; padding:28px 22px; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; border-radius:24px; background:#fffdf9; border:1px solid #d9e6e6; box-shadow:0 24px 44px -30px rgba(12,39,51,.5); color:#1d4a5c; }
+.loadError strong{ font:600 26px/1.1 var(--oratio-font-text); color:#0c2733; }
+.loadError p{ margin:0 0 8px; font:400 19px/1.4 var(--oratio-font-text); color:#4a5f68; }
+@keyframes ctaGlow{ 0%,100%{ box-shadow:0 0 0 0 rgba(159,211,224,.0) } 50%{ box-shadow:0 0 0 7px rgba(159,211,224,.18) } }
+.heroActions .cta{ animation:ctaGlow 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion:reduce){ .heroActions .cta{ animation:none; } }

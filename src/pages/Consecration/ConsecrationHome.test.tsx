@@ -43,7 +43,7 @@ function renderHome() {
 beforeEach(() => {
   vi.clearAllMocks()
   m.cached.mockReturnValue(null)
-  m.progress.mockResolvedValue(null)
+  m.progress.mockResolvedValue({ started:false })
   m.start.mockResolvedValue(undefined)
   m.reset.mockResolvedValue(undefined)
 })
@@ -55,6 +55,15 @@ describe("ConsecrationHome", () => {
     renderHome()
     expect(screen.getByText("Voltar")).toBeInTheDocument()
     expect(screen.queryByRole("tab", { name: "Jornada" })).not.toBeInTheDocument()
+  })
+
+  it("shows an error card with retry when the progress cannot be loaded", async () => {
+    m.progress.mockResolvedValue(null)
+    renderHome()
+    expect(await screen.findByRole("alert")).toHaveTextContent("Não foi possível carregar a sua consagração")
+    m.progress.mockResolvedValue({ started:false })
+    fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" }))
+    expect(await screen.findByText("Data da sua consagração")).toBeInTheDocument()
   })
 
   it("offers the start form when the consecration has not started", async () => {
