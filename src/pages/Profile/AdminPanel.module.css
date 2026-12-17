@@ -1699,3 +1699,73 @@ div.statCard:hover {
 @media (min-width: 720px) {
   .statsGrid { grid-template-columns: repeat(6, 1fr); }
 }
+
+/* ========================
+   NOVO DESIGN (Fase 6c) — passo 1, só visual
+======================== */
+
+/* `overflow:hidden` virava o container de rolagem e impedia o header sticky de grudar. */
+.page { overflow: clip; }
+
+.tabBtn { transition: background var(--dur-fast,120ms), color var(--dur-fast,120ms), transform var(--dur-fast,120ms); min-height: 40px; }
+.tabBtn:active { transform: scale(.97); }
+.tabBtn:focus-visible,
+.statCard:focus-visible { outline: none; box-shadow: var(--oratio-focus-ring); }
+
+/* cada aba entra com animação (a seção monta ao trocar de aba) */
+.section { animation: oratio-rise-in var(--dur-slow,420ms) var(--ease-out,ease-out) both; border: 1px solid var(--oratio-card-border); }
+
+/* cartões de indicador entram em sequência */
+.statsGrid > * { animation: oratio-rise-in var(--dur-slow,420ms) var(--ease-out,ease-out) both; }
+.statsGrid > *:nth-child(1) { animation-delay: 0ms; }
+.statsGrid > *:nth-child(2) { animation-delay: 40ms; }
+.statsGrid > *:nth-child(3) { animation-delay: 80ms; }
+.statsGrid > *:nth-child(4) { animation-delay: 120ms; }
+.statsGrid > *:nth-child(5) { animation-delay: 160ms; }
+.statsGrid > *:nth-child(6) { animation-delay: 200ms; }
+.statsGrid > *:nth-child(n+7) { animation-delay: 240ms; }
+
+.errorBox { animation: oratio-rise-in var(--dur-base,220ms) var(--ease-out,ease-out) both; }
+
+/* tablet */
+@media (min-width: 700px) {
+  .container { max-width: 1040px; padding: 28px 24px; }
+  .statsGrid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+}
+
+/* PC: abas viram trilho lateral fixo; conteúdo em coluna larga */
+@media (min-width: 1100px) {
+  .page {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    align-items: start;
+  }
+  .header {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 28px 18px;
+    border-bottom: 0;
+    border-right: 1px solid var(--oratio-card-border);
+  }
+  .headerTop { margin-bottom: 0; }
+  .tabBar {
+    flex-direction: column;
+    gap: 4px;
+    padding: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .tabBtn {
+    flex: none;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .tabBtnActive { box-shadow: inset 3px 0 0 var(--oratio-primary), 0 2px 8px rgba(0,0,0,.06); }
+  .container { width: 100%; max-width: 1280px; margin: 0; padding: 32px 36px; }
+  .statsGrid { grid-template-columns: repeat(6, 1fr); }
+}
