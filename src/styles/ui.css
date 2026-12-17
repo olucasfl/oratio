@@ -1,0 +1,70 @@
+/*
+  Sistema visual "Missal iluminado" — portado do canvas de design.
+  Classes globais com prefixo `o-` (não colidem com CSS Modules). Ouro é ornamento;
+  o botão principal continua vinho. Movimento reduzido é zerado em motion.css.
+*/
+
+:root{
+  --o-gold-1:#f6e4b0;
+  --o-gold-2:#d9b255;
+  --o-gold-3:#a47c22;
+  --o-gold-grad:linear-gradient(180deg,#f6e4b0 0%,#d9b255 46%,#a47c22 100%);
+  --o-wine:#7d1113;
+  --o-wine-deep:#5c0c0e;
+  --o-wine-ink:#3a0709;
+  --o-paper:#fffdf9;
+  --o-paper-line:#eadfce;
+  --o-cream:#f4ead8;
+  --o-gold-ink:#8a6a1f;
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+}
+
+/* tipografia */
+.o-eb{font-family:var(--oratio-font-title);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.o-dp{font-family:var(--oratio-font-text);font-weight:600;letter-spacing:-.01em}
+.o-cz{font-family:var(--oratio-font-title)}
+.o-gt{background:var(--o-gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* superfícies */
+.o-paper{background:var(--o-paper);border:1px solid var(--o-paper-line);border-radius:24px}
+.o-tx{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px)}
+
+/* toque */
+.o-press{transition:transform .35s var(--ease-out),box-shadow .35s,background .3s}
+.o-press:hover{transform:translateY(-2px)}
+.o-press:active{transform:scale(.97)}
+
+/* entrada */
+@keyframes o-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes o-fade{from{opacity:0}to{opacity:1}}
+@keyframes o-sheet{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes o-letin{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes o-shim{0%{background-position:-300px 0}100%{background-position:300px 0}}
+@keyframes o-beadw{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.15);opacity:1}}
+@keyframes o-dots{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-6px);opacity:1}}
+@keyframes o-sweep{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+@keyframes o-glow{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.9;transform:scale(1.06)}}
+@keyframes o-shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
+@keyframes o-popin{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+@keyframes o-twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes o-spin{to{transform:rotate(360deg)}}
+
+.o-r{animation:o-rise .8s var(--ease-out) both}
+.o-fd{animation:o-fade .5s both}
+.o-sh{animation:o-sheet .6s var(--ease-out) both}
+.o-lo{display:inline-block;animation:o-letin .8s var(--ease-out) both}
+
+/* carregamento: esqueleto com brilho dourado-creme */
+.o-sk{background:linear-gradient(90deg,#efe4cf 0,#f9f2e4 40%,#efe4cf 80%);background-size:300px 100%;animation:o-shim 1.4s linear infinite;border-radius:12px}
+
+/* ondas de contas do terço (carregando) */
+.o-beads{display:inline-flex;gap:6px;align-items:center}
+.o-beads i{width:9px;height:9px;border-radius:50%;background:var(--o-gold-2);animation:o-beadw 1.2s ease-in-out infinite}
+.o-beads i:nth-child(2){animation-delay:.12s}.o-beads i:nth-child(3){animation-delay:.24s}.o-beads i:nth-child(4){animation-delay:.36s}.o-beads i:nth-child(5){animation-delay:.48s}
+
+/* foco visível em tudo que é interativo do novo visual */
+.o-press:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(195,154,53,.55)}
+
+@media (prefers-reduced-motion:reduce){
+  .o-r,.o-fd,.o-sh,.o-lo,.o-sk,.o-beads i{animation:none!important}
+}
