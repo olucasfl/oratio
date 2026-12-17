@@ -1,15 +1,15 @@
 # Santo do Dia — checklist 14/dez → 28/fev (77 dias)
 
 > Plano: `docs/tasks/santos-plan-2.md`. Protocolo e legenda iguais aos de `docs/tasks/santos-todo.md`.
-> **Antes de começar:** liberar os domínios de pesquisa na rede da sessão (ver o plano) — sem isso só há 1 fonte.
+> **Rede:** domínios liberados em 2026-12-17. Os agentes `web-fetch` NÃO enxergam esses domínios; a pesquisa é feita por `curl` no terminal (Vatican News, en/it/pt.wikipedia, gcatholic). O Lucas autorizou seguir sem aceite prévio: cada lote é revisado por mim e fica **sujeito à revisão dele depois**.
 
-## Lote 12 — 14/dez a 18/dez  ⬜
-- [ ] 14/dez — São João da Cruz, presbítero e doutor da Igreja
-- [ ] 15/dez — Beata Maria Vitória de Fornari Strata
-- [ ] 16/dez — Santa Adelaide
-- [ ] 17/dez — Santa Olímpia
-- [ ] 18/dez — Nossa Senhora do Ó (Expectativa do Parto)
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 12 — 14/dez a 18/dez  ✅ (escrito em 2026-12-17; revisão do Lucas pendente)
+- [x] 14/dez — NOVO `sao-joao-da-cruz`. Memória obrigatória (M) no Geral e no BR (gcatholic 2026). Fontes: vaticannews.va (pt), en.wikipedia, pt.wikipedia. Data exata de nascimento omitida (fontes divergem).
+- [x] 15/dez — NOVO `beata-maria-vitoria-fornari-strata`. Dia ferial no calendário (Féria do Advento); Beata do Martirológio. Índice: nome com papel. Fontes: en.wikipedia, it.wikipedia, pt.wikipedia. Divergência: it.wiki dá viuvez em 1588 (o próprio texto diz 1587) — adotado 30/11/1587 (en+pt). Aprovação pontifícia da ordem omitida (en: Paulo V 1613 × pt: Clemente VIII 1604).
+- [x] 16/dez — NOVO `santa-adelaide`. Dia ferial (Féria do Advento); Vatican News lista Sta. Adelaide em 16/12. Índice: "Santa Adelaide, imperatriz". Fontes: vaticannews.va (pt), en.wikipedia, pt.wikipedia. Dia do 2º casamento omitido (en 23/9/951 × pt 25/12/951); Vatican News diz "sobrinho" Otão III — adotado "neto" (en+pt).
+- [x] 17/dez — NOVO `santa-olimpia`. Dia ferial (Féria do Advento 17/12). Índice: "Santa Olímpia, viúva e diaconisa". Fontes: en.wikipedia, pt.wikipedia. Só 2 fontes de peso (sem artigo it.wiki, sem Vatican News para ela): ano de nascimento omitido (pt 361 × en 361–368); mosteiro fundado (só en) omitido; "17/12" como data de lembrança só na pt.wiki — **conferir no Martirológio**.
+- [x] 18/dez — NOVO `nossa-senhora-do-o`. Dia ferial (Féria do Advento 18/12; N. Sra. do Ó não consta no calendário). Fontes: pt.wikipedia (devoção, X Concílio, Ildefonso, iconografia), en.wikipedia (X Concílio de Toledo 656; antífonas do Ó). **Origem do nome "Ó" NÃO afirmada** (não achada em ≥2 fontes). Transferência da Anunciação para 18/12 marcada como "segundo a tradição" (só pt.wiki).
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 13 — 19/dez a 23/dez  ⬜
 - [ ] 19/dez — Beato Urbano V, Papa

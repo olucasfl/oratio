@@ -1779,6 +1779,61 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "sao-joao-da-cruz": {
+    titulo: "São João da Cruz, presbítero e doutor da Igreja",
+    resumo: "Poeta e místico carmelita, companheiro de Santa Teresa de Ávila na reforma do Carmelo e Doutor da Igreja, chamado “Doutor místico”.",
+    texto: [
+      "Juan de Yepes Álvarez nasceu em 1542, em Fontiveros, perto de Ávila (Espanha), numa família muito pobre. Ainda criança perdeu o pai e cresceu em Medina del Campo, onde estudou humanidades no colégio dos jesuítas, até 1563.",
+      "Nesse ano entrou na Ordem dos Carmelitas, com o nome de João de São Matias, estudou em Salamanca e foi ordenado padre em 1567. Em Medina del Campo conheceu Santa Teresa de Ávila, que lhe falou do projeto de reformar o Carmelo, e uniu-se a ela. Em 28 de novembro de 1568 inaugurou, em Duruelo, a primeira casa de frades carmelitas descalços e passou a chamar-se João da Cruz.",
+      "A reforma lhe custou caro. Na noite de 2 de dezembro de 1577, frades contrários a ela o prenderam em Ávila e o levaram a Toledo, onde passou cerca de oito meses numa cela minúscula, sob maus-tratos. Ali compôs boa parte do Cântico Espiritual. Em 15 de agosto de 1578 conseguiu fugir e retomou o trabalho de reforma.",
+      "Seus poemas e tratados — Subida do Monte Carmelo, Noite Escura, Cântico Espiritual e Chama Viva de Amor — estão entre os grandes textos da mística cristã e da literatura espanhola. Morreu em Úbeda, na noite de 13 para 14 de dezembro de 1591, aos 49 anos; segundo a tradição, suas últimas palavras foram: “Hoje vou recitar o Ofício divino no céu!”. Foi beatificado em 1675 por Clemente X, canonizado em 1726 por Bento XIII e proclamado Doutor da Igreja em 1926 por Pio XI. Sua memória litúrgica é celebrada em 14 de dezembro."
+    ]
+  },
+
+  "beata-maria-vitoria-fornari-strata": {
+    titulo: "Beata Maria Vitória De Fornari Strata, viúva e fundadora",
+    resumo: "Viúva genovesa e mãe de seis filhos, fundou a Ordem da Santíssima Anunciação, as chamadas Celestes, dedicada ao mistério da Encarnação.",
+    texto: [
+      "Maria Vitória De Fornari nasceu em 1562, em Gênova, numa família nobre, sétima de nove filhos de Girolamo Fornari e Bárbara Veneroso. Atraída pela vida religiosa, acolheu porém o desejo do pai e, em 21 de março de 1579, casou-se com Angelo Strata. O casamento foi feliz e deu-lhes seis filhos.",
+      "Angelo adoeceu e morreu em 30 de novembro de 1587, quando ela esperava o último filho, a quem deu o nome do marido. Viúva, pensou em casar-se de novo por causa das crianças, mas, depois de uma visão da Virgem Maria que a encorajou, decidiu viver em castidade, dedicando-se à oração, à educação dos filhos e às obras de caridade. Vários deles abraçaram a vida religiosa.",
+      "Mais tarde, com outras mulheres de Gênova, deu início a uma nova comunidade: em 5 de agosto de 1604 ela e quatro companheiras receberam o hábito da Ordem da Santíssima Anunciação, dedicada ao mistério da Encarnação. As religiosas ficaram conhecidas como “Celestes”.",
+      "Maria Vitória morreu em Gênova em 15 de dezembro de 1617, de uma doença do pulmão, depois de ter previsto a data da própria morte. Foi beatificada em 21 de setembro de 1828, na Basílica de São Pedro, pelo Papa Leão XII. Sua memória é lembrada em 15 de dezembro."
+    ]
+  },
+
+  "santa-adelaide": {
+    titulo: "Santa Adelaide, imperatriz",
+    resumo: "Rainha da Itália e imperatriz do Sacro Império, aprisionada na juventude, foi depois grande benfeitora da Igreja e fundadora de mosteiros.",
+    texto: [
+      "Adelaide nasceu em 931, na Borgonha, filha do rei Rodolfo II e de Berta da Suábia. Ainda adolescente foi dada em casamento a Lotário II, rei da Itália, e ficou viúva por volta de 950, aos dezenove anos.",
+      "Berengário II, que lhe sucedeu no poder, quis casá-la com o próprio filho; como ela recusou, foi aprisionada por alguns meses. Com a ajuda de um padre conseguiu fugir e refugiou-se na fortaleza de Canossa, de onde pediu proteção ao rei alemão Otão I. Casaram-se em 951.",
+      "Em 2 de fevereiro de 962 foi coroada imperatriz, em Roma, ao lado de Otão I, pelo Papa João XII. Depois da morte do marido, em 973, teve períodos difíceis na corte, mas voltou a influir no governo: de 991 até a maioridade do neto Otão III, em 994, exerceu a regência. Em seguida dedicou-se por inteiro às obras de caridade e à fundação e restauração de mosteiros e igrejas.",
+      "Morreu em 16 de dezembro de 999, no mosteiro de Selz, na Alsácia, onde se retirara. Foi canonizada em 1097 pelo Papa Urbano II. Sua memória é lembrada em 16 de dezembro."
+    ]
+  },
+
+  "santa-olimpia": {
+    titulo: "Santa Olímpia, viúva e diaconisa",
+    resumo: "Nobre e rica viúva de Constantinopla, diaconisa e benfeitora dos pobres, foi fiel amiga de São João Crisóstomo e sofreu o exílio por apoiá-lo.",
+    texto: [
+      "Olímpia viveu no século IV, numa família nobre e muito rica ligada a Constantinopla: era filha de Seleuco e de Alexandra e neta de Ablávio, que chegara a cônsul. Casou-se com Nebrídio, prefeito da cidade, mas ficou viúva pouco depois.",
+      "Recusou novas propostas de casamento e consagrou-se à Igreja como diaconisa, ordenada pelo patriarca Nectário. Pôs sua fortuna a serviço dos outros: ajudou igrejas, mosteiros e hospícios, construiu um hospital e um orfanato e acolheu monges exilados.",
+      "Foi amiga e apoiadora de São João Crisóstomo, patriarca de Constantinopla. Quando ele foi deposto e exilado, em 404, ela permaneceu a seu lado, recusou-se a comunicar-se com o sucessor dele e acabou também exilada, passando o resto da vida em Nicomédia.",
+      "Morreu em Nicomédia, em 25 de julho de 408, depois de longa doença. Sua estátua está entre as 140 que adornam a colunata da Praça de São Pedro, no Vaticano. Sua memória é lembrada em 17 de dezembro."
+    ]
+  },
+
+  "nossa-senhora-do-o": {
+    titulo: "Nossa Senhora do Ó (Expectação do Parto)",
+    resumo: "Devoção mariana de origem espanhola que contempla Maria à espera do nascimento de Jesus, lembrada em 18 de dezembro, no fim do Advento.",
+    texto: [
+      "Nossa Senhora do Ó, ou da Expectação do Parto, é uma devoção mariana surgida em Toledo, na Espanha, que contempla a Virgem Maria na espera do nascimento de Jesus. Segundo a tradição, está ligada ao X Concílio de Toledo, reunido em 656 sob a presidência do arcebispo Santo Eugênio, que teria transferido para 18 de dezembro a festa da Anunciação.",
+      "Seu sucessor, Santo Ildefonso, determinou que a festa se celebrasse no mesmo dia, com o título de “Expectação do Parto da Beatíssima Virgem Maria”. Nas imagens, Maria costuma aparecer com a mão sobre o ventre, nos últimos tempos da gravidez.",
+      "De 17 a 23 de dezembro, nas Vésperas, a Liturgia das Horas canta as antífonas do “Ó” — “Ó Sabedoria”, “Ó Adonai”, “Ó Raiz de Jessé” e as demais —, que invocam Cristo prestes a nascer; a de 18 de dezembro é a do “Ó Adonai”. É nesse clima de espera que se recorda Nossa Senhora do Ó.",
+      "No calendário litúrgico atual, 18 de dezembro é um dia de semana do Advento, sem memória obrigatória; a lembrança de Nossa Senhora do Ó permanece como devoção popular, difundida em Portugal e no Brasil, onde dá nome a paróquias e igrejas."
+    ]
+  },
+
 }
 
 export type MovableFeast = {
