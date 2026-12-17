@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { getProfile } from "../services/profileService";
+import RouteFallback from "./RouteFallback/RouteFallback";
 
 export default function AdminRoute({
   children,
@@ -29,7 +30,7 @@ export default function AdminRoute({
   }, []);
 
   if (status === "loading") {
-    return null;
+    return <RouteFallback />;
   }
 
   if (status === "denied") {

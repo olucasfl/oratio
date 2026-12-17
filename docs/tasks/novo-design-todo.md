@@ -33,7 +33,7 @@
 - [ ] 2.7 Erro por bloco: Perfil, Orações, Consagração, Vox, Pote, Admin
 - [x] 2.8 Entrada animada: modais (Confirm, Alert, GuestGate, Prompt); FlashToast, OfflineBanner e UpdateBanner já tinham
 - [ ] 2.9 Formulários: erro inline com `aria-live`, estado "enviando", sem envio duplo (Login, Register, modais de conta)
-- [ ] 2.10 Redirecionamentos sem piscar: login→home, gates, `AdminRoute`, 401 final → `/login?expirou=1`
+- [~] 2.10 Redirecionamentos sem piscar: AdminRoute mostra esqueleto (feito); gates e 401 final → /login?expirou=1 pendentes
 - [x] 2.11 Tela "Página não encontrada" (se aprovada) e `ErrorBoundary` re-estilizado
 - [ ] **Checkpoint 2:** rede cortada + API falhando → nenhuma tela em branco ou presa em spinner
 
