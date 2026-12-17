@@ -65,7 +65,7 @@ export const SAINTS_OF_THE_DAY: SaintOfDayEntry[] = [
 
   // ---------- JANEIRO ----------
   { dia:1, mes:1, nome:"Santa Maria, Mãe de Deus", match:["maria mae de deus"], bioId:"maria-mae-de-deus" },
-  { dia:2, mes:1, nome:"Santos Basílio Magno e Gregório Nazianzeno", match:["basilio magno","gregorio nazianzeno"] },
+  { dia:2, mes:1, nome:"Santos Basílio Magno e Gregório Nazianzeno", match:["basilio magno","gregorio nazianzeno"], bioId:"santos-basilio-gregorio-nazianzeno" },
   { dia:3, mes:1, nome:"Santíssimo Nome de Jesus", match:["santissimo nome de jesus"] },
   { dia:4, mes:1, nome:"Santa Ângela de Foligno", match:["angela de foligno"] },
   { dia:5, mes:1, nome:"São João Neumann", match:["joao neumann"] },
@@ -443,14 +443,14 @@ export const SAINTS_OF_THE_DAY: SaintOfDayEntry[] = [
   { dia:21, mes:12, nome:"São Pedro Canísio, presbítero e doutor da Igreja", match:["pedro canisio"], bioId:"sao-pedro-canisio", opcional:true },
   { dia:22, mes:12, nome:"Santa Francisca Xavier Cabrini", match:["francisca xavier cabrini"], bioId:"santa-francisca-xavier-cabrini" },
   { dia:23, mes:12, nome:"São João de Kęty (Câncio), presbítero", match:["joao de quenty", "joao de kety", "joao de kenty", "joao cancio"], bioId:"sao-joao-de-kety", opcional:true },
-  { dia:24, mes:12, nome:"São Charbel, presbítero", match:["charbel"] },
+  { dia:24, mes:12, nome:"Vigília do Natal", match:["vigilia do natal", "vigilia de natal", "feria do advento (dezembro 24)"], bioId:"vigilia-do-natal" },
   { dia:25, mes:12, nome:"Natal do Senhor", match:["natal de nosso senhor","natal do senhor"], bioId:"natal" },
   { dia:26, mes:12, nome:"Santo Estêvão, primeiro mártir", match:["estevao, primeiro martir","santo estevao"], bioId:"santo-estevao-protomartir" },
   { dia:27, mes:12, nome:"São João, Apóstolo e Evangelista", match:["joao, apostolo e evangelista"], bioId:"sao-joao-apostolo-evangelista" },
   { dia:28, mes:12, nome:"Santos Inocentes, mártires", match:["santos inocentes"], bioId:"santos-inocentes" },
-  { dia:29, mes:12, nome:"São Tomás Becket, bispo e mártir", match:["tomas becket"] },
-  { dia:30, mes:12, nome:"Sexto Dia da Oitava do Natal", match:["oitava do natal"] },
-  { dia:31, mes:12, nome:"São Silvestre I, Papa", match:["silvestre i"] },
+  { dia:29, mes:12, nome:"São Tomás Becket, bispo e mártir", match:["tomas becket"], bioId:"sao-tomas-becket", opcional:true },
+  { dia:30, mes:12, nome:"Dia da Oitava do Natal", match:["oitava do natal", "dia da oitava do natal"], bioId:"oitava-do-natal" },
+  { dia:31, mes:12, nome:"São Silvestre I, Papa", match:["silvestre i"], bioId:"sao-silvestre-i", opcional:true },
 
 ]
 

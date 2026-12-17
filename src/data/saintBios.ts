@@ -1918,6 +1918,60 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "sao-tomas-becket": {
+    titulo: "São Tomás Becket, bispo e mártir",
+    resumo: "Chanceler e amigo do rei da Inglaterra, tornou-se arcebispo de Cantuária e foi assassinado na própria catedral por defender a liberdade da Igreja.",
+    texto: [
+      "Tomás Becket nasceu em Londres, de família de origem normanda, e seguiu desde jovem a carreira eclesiástica. Distinguiu-se pela inteligência e pelo zelo, foi recomendado pelo arcebispo Teobaldo ao rei Henrique II e serviu-o durante cerca de sete anos como chanceler do reino, na confiança do monarca e vivendo no luxo da corte, sem deixar de ser generoso com os pobres.",
+      "O rei o fez arcebispo de Cantuária, esperando ter na Igreja um aliado fiel. Mas Tomás passou a servir a um Senhor maior que o soberano terreno: quando Henrique II quis limitar os privilégios e a liberdade da Igreja na Inglaterra, ele resistiu com firmeza. O antigo amigo tornou-se adversário, e Tomás viveu anos de exílio, na França.",
+      "Ao voltar a Cantuária foi recebido com alegria pelos fiéis. Quatro cavaleiros o assassinaram na própria catedral, em 29 de dezembro de 1170. Diz a tradição que, às palavras “Onde está Tomás, o traidor?”, respondeu: “Estou aqui, mas não sou um traidor; sou apenas um bispo e sacerdote de Deus”.",
+      "A comoção foi grande em toda a Europa e, em 1173, o Papa Alexandre III o canonizou. Sua memória é lembrada em 29 de dezembro."
+    ]
+  },
+
+  "sao-silvestre-i": {
+    titulo: "São Silvestre I, papa",
+    resumo: "Papa no tempo de Constantino, quando a Igreja saiu das catacumbas e passou a ter basílicas e liberdade de culto.",
+    texto: [
+      "Silvestre era um sacerdote romano, filho de um certo Rufino, segundo o Liber Pontificalis; a data do seu nascimento é desconhecida. Foi bispo de Roma de 31 de janeiro de 314 até sua morte, em 31 de dezembro de 335.",
+      "Seu pontificado coincidiu com o tempo em que o imperador Constantino concedeu liberdade de culto aos cristãos e a Igreja deixou de viver escondida pelas perseguições. A tradição ligada ao Liber Pontificalis atribui a esse período a construção, por Constantino, de grandes basílicas em Roma, como a de São João de Latrão, a de São Pedro, no Vaticano, a de Santa Cruz em Jerusalém e a de São Paulo fora dos Muros.",
+      "Durante o seu pontificado reuniram-se o Concílio de Arles, em 314, que condenou os donatistas, e o primeiro Concílio de Niceia, em 325, que enfrentou a heresia ariana. Não se sabe ao certo qual foi a sua participação pessoal neles.",
+      "Ao morrer, foi honrado com o título de “Confessor”, dado a quem testemunhou a fé sem chegar ao martírio. Sua memória é lembrada em 31 de dezembro."
+    ]
+  },
+
+  "santos-basilio-gregorio-nazianzeno": {
+    titulo: "Santos Basílio Magno e Gregório Nazianzeno, bispos e doutores da Igreja",
+    resumo: "Dois amigos da Capadócia, bispos e doutores da Igreja, que defenderam a fé do Concílio de Niceia contra o arianismo e uniram a doutrina à caridade.",
+    texto: [
+      "Basílio nasceu por volta de 330, em Cesareia da Capadócia, numa família de santos: a irmã Macrina e os irmãos Pedro, bispo de Sebaste, e Gregório de Nissa também são venerados. Estudou em Cesareia, em Constantinopla e em Atenas, onde se tornou amigo de Gregório de Nazianzo. Depois de viajar atraído pela vida dos monges, distribuiu seus bens aos pobres e levou vida de solidão e oração, de onde nasceram suas regras monásticas.",
+      "Como bispo de Cesareia, a partir de 370, defendeu a fé do Concílio de Niceia contra o arianismo, que tinha apoio do imperador. Sua ação foi também de caridade: junto à cidade criou a Basilíada, com albergues, hospitais e assistência aos pobres, considerada um dos primeiros hospitais cristãos. Morreu no início de janeiro de 379.",
+      "Gregório nasceu por volta de 329, perto de Nazianzo, de família cristã. Estudou em várias cidades, entre elas Atenas, onde conheceu Basílio, e voltou para ajudar o pai no governo da Igreja de Nazianzo. Chamado a Constantinopla, defendeu ali a fé de Niceia com a palavra e com a vida exemplar, sendo bispo da cidade entre 380 e 381.",
+      "Por causa de oposições, renunciou ao cargo e retirou-se para sua terra, onde passou seus últimos anos e escreveu grande parte de suas obras. Morreu em 25 de janeiro de 390. É chamado “o Teólogo”. A Igreja os celebra juntos em 2 de janeiro."
+    ]
+  },
+
+  "vigilia-do-natal": {
+    titulo: "Vigília do Natal",
+    resumo: "O último dia do Advento: a Igreja espera, em oração, a noite em que nasceu o Salvador.",
+    texto: [
+      "O dia 24 de dezembro é a Vigília do Natal, a véspera da solenidade do Nascimento do Senhor. Do ponto de vista litúrgico, é o último dia do Advento: a Igreja vive nele a espera que começou quatro semanas antes e se prepara para a festa.",
+      "Desde a tradição judaica, que a Igreja herdou, o dia litúrgico começa ao entardecer. Por isso a noite do dia 24 já pertence à celebração do Natal. A Missa da Vigília tem como Evangelho o anúncio a José, no início de Mateus (cap. 1), que narra como o nascimento de Jesus foi anunciado a ele, o esposo de Maria.",
+      "Segundo o Evangelho de Lucas (cap. 2), Jesus nasceu à noite, quando pastores velavam seus rebanhos. Em memória disso difundiu-se o costume da Missa da meia-noite, a “Missa do Galo”, e a noite passou a ser chamada de Noite Santa (Heilige Nacht, em alemão) e inspirou o canto “Noite Feliz”.",
+      "Em muitos lugares há também costumes familiares: a ceia, a armação do presépio e os cantos de Natal. Neste dia, a Igreja convida a esperar em oração aquele que vem."
+    ]
+  },
+
+  "oitava-do-natal": {
+    titulo: "Oitava do Natal",
+    resumo: "Os oito dias, de 25 de dezembro a 1º de janeiro, em que a Igreja prolonga a alegria do Natal como se fosse um único dia de festa.",
+    texto: [
+      "A oitava é um período de oito dias em que a Igreja prolonga a celebração de uma grande festa. O costume vem dos primeiros séculos: começou com a Páscoa e o Pentecostes, e o Natal foi a festa seguinte a receber uma oitava. Por volta do século VIII Roma já tinha oitavas litúrgicas para o Natal, a Páscoa e o Pentecostes.",
+      "A Oitava do Natal vai de 25 de dezembro a 1º de janeiro, o oitavo dia. Nesse tempo a Igreja contempla o mistério do Nascimento do Senhor como se fosse um só dia de festa. No calendário, os dias intermediários são chamados de “dias na Oitava do Natal”, e neles se recordam, junto ao presépio, Santo Estêvão (26), São João (27) e os Santos Inocentes (28).",
+      "No domingo dentro da oitava celebra-se a festa da Sagrada Família de Jesus, Maria e José e, no dia 1º de janeiro, oitavo dia, a solenidade de Santa Maria, Mãe de Deus. Em 2026, o dia 30 de dezembro é o sexto dia da Oitava do Natal."
+    ]
+  },
+
 }
 
 export type MovableFeast = {

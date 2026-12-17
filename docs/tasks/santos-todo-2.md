@@ -20,20 +20,20 @@
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 14 — 24/dez a 28/dez  ✅ (escrito em 2026-12-17; revisão do Lucas pendente)
-- [ ] 24/dez — **PULADO**: o índice traz São Charbel (festa em 24/jul); 24/dez é a Vigília do Natal, sem santo próprio. Nenhuma bio escrita e índice não alterado — decisão do Lucas (trocar por Féria/Vigília ou outro santo).
+- [x] 24/dez — NOVO `vigilia-do-natal` (conteúdo litúrgico, não santo — o Lucas pediu todos os dias, sem exceção). O índice trazia São Charbel (festa em 24/jul): trocado por "Vigília do Natal". Fontes: en.wikipedia (Christmas Eve), pt.wikipedia (Véspera de Natal), Lc 2, Mt 1.
 - [x] 25/dez — Natal já tem bio (`natal`), mantida.
 - [x] 26/dez — NOVO `santo-estevao-protomartir`. Fontes: vaticannews.va (pt), en.wikipedia, Atos 6–7. Detalhes só de uma fonte (local do martírio, idade) omitidos.
 - [x] 27/dez — NOVO `sao-joao-apostolo-evangelista`. Fontes: vaticannews.va, en.wikipedia. Ano da morte omitido (VN ~104; en: tradição) — "por volta do fim do século I". Autoria joanina escrita como "a tradição reconhece".
 - [x] 28/dez — NOVO `santos-inocentes`. Fontes: vaticannews.va, en.wikipedia, Mt 2,16-18. Número de crianças omitido; historicidade não discutida no texto.
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 15 — 29/dez a 02/jan  ⬜
-- [ ] 29/dez — São Tomás Becket, bispo e mártir
-- [ ] 30/dez — Sexto Dia da Oitava do Natal — ⚠️ não é santo (Oitava do Natal) — provável SKIP; conferir o santo do dia no calendário
-- [ ] 31/dez — São Silvestre I, Papa
-- [ ] 01/jan — Santa Maria, Mãe de Deus (já tem bio — só reconferir)
-- [ ] 02/jan — Santos Basílio Magno e Gregório Nazianzeno
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 15 — 29/dez a 02/jan  ✅ (escrito em 2026-12-17; revisão do Lucas pendente)
+- [x] 29/dez — NOVO `sao-tomas-becket` (comemoração facultativa). Fontes: vaticannews.va, pt.wikipedia. Omitidos por divergência: ano de nascimento (VN 1118 × pt 1119/20) e ano da nomeação (VN 1161 × pt 1162); "Constituições de Clarendon" (só VN); modo do assassinato "facadas" (VN) não detalhado.
+- [x] 30/dez — NOVO `oitava-do-natal` (conteúdo litúrgico). Fontes: en.wikipedia (Octave), calendário gcatholic BR 2026 (6º dia da Oitava). Índice: nome "Dia da Oitava do Natal".
+- [x] 31/dez — NOVO `sao-silvestre-i` (facultativa). Fontes: vaticannews.va, en.wikipedia. Basílicas de Constantino atribuídas ao Liber Pontificalis ("a tradição"); participação em Niceia declarada incerta.
+- [x] 01/jan — Maria, Mãe de Deus já tem bio; mantida.
+- [x] 02/jan — NOVO `santos-basilio-gregorio-nazianzeno`. Fontes: vaticannews.va, en.wikipedia. **Divergência:** VN dá morte de Basílio em 389 (erro); en: 379 — adotado 379 ("início de janeiro", en 1 ou 2/jan). Nascimento de Basílio "por volta de 330" (VN 329).
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 16 — 03/jan a 07/jan  ⬜
 - [ ] 03/jan — Santíssimo Nome de Jesus — ⚠️ conferir se é celebração do dia ou só facultativa
