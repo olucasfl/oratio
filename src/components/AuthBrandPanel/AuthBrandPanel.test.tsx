@@ -8,7 +8,7 @@ describe("AuthBrandPanel", () => {
     const { container } = render(<AuthBrandPanel />)
     expect(container.querySelector("aside")).toHaveAttribute("aria-hidden", "true")
     expect(container.querySelector("img")!.getAttribute("src")).toContain("icon-noBack")
-    expect(container.textContent).toContain("ORATIO")
+    expect(container.querySelector("[aria-label=\"Oratio\"]")).not.toBeNull()
     expect(container.textContent).toContain("Oração · Estudo · Caminho")
   })
 })

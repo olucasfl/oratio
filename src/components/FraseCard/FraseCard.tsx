@@ -1,77 +1,74 @@
-import { useState } from "react"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { useEffect, useState } from "react"
+import { createPortal } from "react-dom"
 
 import { useFraseDiaria } from "../../hooks/useFraseDiaria"
+import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import { isLoggedIn } from "../../utils/auth"
 import OIcon from "../OIcon/OIcon"
 import GuestGateModal from "../GuestGateModal/GuestGateModal"
 import styles from "./FraseCard.module.css"
 
 /*
- Frase do dia: fechada por padrão ("Toque para ver"). A primeira abertura do dia
- "resgata" a frase (some o ponto de novidade) e depois dá para abrir e fechar
- quantas vezes quiser. Visitante: o toque convida a criar conta.
+ Frase do dia: só um link discreto ("Frase do dia"), sem bloco. Ao tocar abre um
+ pop-up com a frase; fecha no X, no fundo ou no Esc e pode ser aberto de novo
+ quantas vezes quiser. A primeira abertura do dia "resgata" a frase (some o
+ pontinho). Visitante: o toque convida a criar conta.
 */
 export default function FraseCard() {
   const { frase, resgatada, resgatar } = useFraseDiaria()
   const [aberta, setAberta] = useState(false)
   const [gate, setGate] = useState(false)
-  const reduce = useReducedMotion()
+
+  useLockBodyScroll(aberta)
+
+  useEffect(() => {
+    if (!aberta) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setAberta(false) }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [aberta])
 
   if (!frase) return null
 
-  function alternar() {
+  function abrir() {
     if (!isLoggedIn()) {
       setGate(true)
       return
     }
-    if (!aberta && !resgatada) resgatar()
-    setAberta((v) => !v)
+    if (!resgatada) resgatar()
+    setAberta(true)
   }
 
   return (
     <>
-      <div className={`${styles.card} ${aberta ? styles.open : ""} o-r`}>
-        <button
-          type="button"
-          className={`${styles.head} o-press`}
-          onClick={alternar}
-          aria-expanded={aberta}
-          aria-label={aberta ? "Fechar a frase do dia" : "Ver a frase do dia"}
-        >
-          <span className={styles.icon}><OIcon name="star" size={18} /></span>
-          <span className={styles.headText}>
-            <span className={`o-eb ${styles.eb}`}>Frase do dia</span>
-            <span className={styles.hint}>{aberta ? "Toque para fechar" : "Toque para ver"}</span>
-          </span>
-          {!resgatada && !aberta && <span className={styles.dot} aria-hidden="true" />}
-          <span className={`${styles.chev} ${aberta ? styles.chevOpen : ""}`} aria-hidden="true">
-            <OIcon name="ch" size={18} />
-          </span>
-        </button>
+      <button type="button" className={`${styles.link} o-press`} onClick={abrir} aria-label="Ver a frase do dia">
+        <OIcon name="star" size={15} />
+        <span className="o-eb">Frase do dia</span>
+        {!resgatada && <span className={styles.dot} aria-hidden="true" />}
+      </button>
 
-        <AnimatePresence initial={false}>
-          {aberta && (
-            <motion.div
-              key="frase"
-              className={styles.body}
-              initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-              animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
-              exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <div className={styles.inner}>
-                <span className={`o-dp o-gt ${styles.quote}`} aria-hidden="true">”</span>
-                <blockquote className={`o-dp ${styles.text}`}>“{frase.texto}”</blockquote>
-                <span className={styles.author}>
-                  — {frase.autor}
-                  {frase.referencia ? `, ${frase.referencia}` : ""}
-                </span>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+      {aberta && createPortal(
+        <div className={styles.overlay} onClick={() => setAberta(false)}>
+          <div
+            className={styles.pop}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Frase do dia"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button type="button" className={styles.close} onClick={() => setAberta(false)} aria-label="Fechar a frase do dia">
+              <OIcon name="x" size={18} />
+            </button>
+            <span className={`o-eb ${styles.eb}`}>Frase do dia</span>
+            <blockquote className={`o-dp ${styles.text}`}>“{frase.texto}”</blockquote>
+            <span className={styles.author}>
+              — {frase.autor}
+              {frase.referencia ? `, ${frase.referencia}` : ""}
+            </span>
+          </div>
+        </div>,
+        document.body
+      )}
 
       <GuestGateModal
         open={gate}

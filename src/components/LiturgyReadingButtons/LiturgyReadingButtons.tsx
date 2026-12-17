@@ -336,17 +336,23 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
        <p className={h.cardOff}>Não há {activeTab.label.toLowerCase()} hoje — só aos domingos e solenidades.</p>
       ) : (
        <>
-        <span className={`o-eb ${h.cardEb}`}>{activeTab.label}</span>
-        {reading?.titulo && reading.titulo.trim().toLowerCase() !== activeTab.label.toLowerCase() && <span className={h.cardBook}>{reading.titulo}</span>}
-        <span className={`o-dp ${h.cardRef}`}>{activeTab.ref || "Abrir"}</span>
-        {extra && <p className={h.cardText}>{excerpt(extra)}</p>}
-        <button
-         className={`${h.readBtn} o-press`}
-         onClick={()=>openModal(active)}
-         aria-label={`Ler ${activeTab.label}`}
-        >
-         Ler agora<ArrowRight size={18}/>
-        </button>
+        <div className={h.cardTop}>
+         <div className={h.cardId}>
+          <span className={`o-eb ${h.cardEb}`}>{activeTab.label}</span>
+          <span className={`o-dp ${h.cardRef}`}>{activeTab.ref || "Abrir"}</span>
+          {reading?.titulo && reading.titulo.trim().toLowerCase() !== activeTab.label.toLowerCase() && (
+           <span className={h.cardBook}>{reading.titulo}</span>
+          )}
+         </div>
+         <button
+          className={`${h.readBtn} o-press`}
+          onClick={()=>openModal(active)}
+          aria-label={`Ler ${activeTab.label}`}
+         >
+          Ler<ArrowRight size={16}/>
+         </button>
+        </div>
+        {extra && <p className={h.cardText}>{excerpt(extra, 110)}</p>}
        </>
       )}
      </div>

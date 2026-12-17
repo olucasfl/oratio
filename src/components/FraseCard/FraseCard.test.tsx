@@ -13,7 +13,7 @@ import FraseCard from "./FraseCard"
 describe("FraseCard", () => {
   beforeEach(() => { resgatar.mockClear(); state.resgatada = false; state.frase = { id: 1, texto: "Texto de exemplo", autor: "Autor de Teste", origem: "", referencia: "", categoria: "" } })
 
-  it("logado: começa fechada, abre ao tocar (resgata uma vez) e fecha de novo", async () => {
+  it("logado: abre o pop-up ao tocar (resgata uma vez), fecha e abre de novo", async () => {
     isLoggedIn.mockReturnValue(true)
     render(<FraseCard />)
     expect(screen.queryByText(/Texto de exemplo/)).toBeNull()

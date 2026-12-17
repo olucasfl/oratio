@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom"
 
 import OIcon from "../OIcon/OIcon"
 import type { OIconName } from "../OIcon/icons"
+import Wordmark from "../Wordmark/Wordmark"
 import Logo from "../Logo/Logo"
 import GuestGateModal from "../GuestGateModal/GuestGateModal"
 import { isLoggedIn } from "../../utils/auth"
@@ -86,7 +87,7 @@ export default function SideRail() {
       <nav className={styles.rail} aria-label="Navegação principal">
         <button type="button" className={styles.brand} onClick={() => navigate("/oratio/home")} aria-label="Ir para o início">
           <Logo size={34} className={styles.emblem} />
-          <span className={`o-cz ${styles.word}`}>ORATIO</span>
+          <span className={styles.word}><Wordmark size={20} tone="light"/></span>
         </button>
 
         <div className={styles.scroll}>

@@ -59,7 +59,7 @@
  position:relative;
  width:100%;
  max-width:480px;
- max-height:86vh;
+ max-height:86vh; max-height:86dvh;
  max-height:88dvh;
  display:flex;
  flex-direction:column;

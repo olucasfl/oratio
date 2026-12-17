@@ -17,7 +17,7 @@
 .head{ display:flex; align-items:center; justify-content:space-between; height:48px; }
 .headSpace{ width:48px; flex:none; }
 .brand{ display:flex; align-items:center; gap:10px; }
-.brandName{ font-size:19px; font-weight:600; letter-spacing:.3em; padding-left:.3em; color:var(--o-wine-deep,#5c0c0e); }
+
 .avatar{
  flex:none; width:48px; height:48px; border-radius:24px; border:0; cursor:pointer;
  display:flex; align-items:center; justify-content:center;
@@ -130,3 +130,6 @@
 @media (max-width:420px){ .tWine .tName{ font-size:16px; } .tWine{ padding:12px; } }
 
 .shortcuts{ display:flex; flex-direction:column; }
+
+.brandWm{ font-size:19px; }
+@media (min-width:700px){ .brandWm{ font-size:24px; } .brandLogo{ width:auto; height:36px; } }

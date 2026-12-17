@@ -59,6 +59,7 @@ import {
 import FraseCard from "../../components/FraseCard/FraseCard"
 import OIcon from "../../components/OIcon/OIcon"
 import type { OIconName } from "../../components/OIcon/icons"
+import Wordmark from "../../components/Wordmark/Wordmark"
 import Logo from "../../components/Logo/Logo"
 
 import LiturgyCard from "../../components/LiturgyCard/LiturgyCard"
@@ -359,8 +360,8 @@ export default function Home(){
      <span className={v.headSpace} aria-hidden="true"/>
 
      <span className={v.brand}>
-      <Logo size={34}/>
-      <span className={`o-cz ${v.brandName}`}>ORATIO</span>
+      <Logo size={30} className={v.brandLogo}/>
+      <Wordmark className={v.brandWm}/>
      </span>
 
      {guest ? (

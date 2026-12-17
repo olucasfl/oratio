@@ -1,3 +1,4 @@
+import Wordmark from "../Wordmark/Wordmark"
 import Logo from "../Logo/Logo"
 import styles from "./AuthBrandPanel.module.css"
 
@@ -14,7 +15,7 @@ export default function AuthBrandPanel() {
       <div className={styles.ringB} />
       <div className={styles.center}>
         <Logo size={210} animated className={styles.emblem} />
-        <div className={`o-cz o-gt ${styles.word}`}>ORATIO</div>
+        <div className={styles.word}><Wordmark size={46} tone="light"/></div>
       </div>
       <p className={styles.tagline}>
         Oração · Estudo · Caminho
