@@ -134,7 +134,7 @@ export default function Home(){
  const [gateMessage, setGateMessage] = useState<string | null>(null)
 
  const [userName, setUserName] = useState<string | null>(null)
- const desktop = useBreakpoint() === "desktop"
+ const desktop = useBreakpoint() !== "mobile"
  const [ask,setAsk] = useState("")
  const askRef = useRef<HTMLTextAreaElement>(null)
 

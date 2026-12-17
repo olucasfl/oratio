@@ -1,0 +1,8 @@
+.ring{
+ display:inline-block; flex:none; box-sizing:border-box; vertical-align:-.15em;
+ border-style:solid; border-radius:50%;
+ border-color:color-mix(in srgb, currentColor 22%, transparent);
+ border-top-color:var(--o-gold-2, #d9b255);
+ animation:o-spin .8s linear infinite;
+}
+@media (prefers-reduced-motion:reduce){ .ring{ animation-duration:2.4s } }

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect, useMemo } from "react"
+import Spinner from "../../components/Spinner/Spinner"
 import { useNavigate, useLocation } from "react-router-dom"
 
 import styles from "./Vox.module.css"
@@ -16,7 +17,6 @@ import {
  Search,
  X,
  ArrowUp,
- Loader2,
  RotateCcw,
  CircleAlert,
  ShieldAlert,
@@ -1108,7 +1108,7 @@ useEffect(()=>{
         disabled={loadingConversation}
       >
         {loadingConversation ? (
-          <Loader2 size={18} className={styles.spinIcon} />
+          <Spinner size={18} className={styles.spinIcon} />
         ) : (
           <>
             <Plus size={18} />
@@ -1411,7 +1411,7 @@ useEffect(()=>{
 
             {msg.status === "sending" && (
              <span className={styles.statusRow}>
-              <Loader2 size={11} className={styles.spinIcon} />
+              <Spinner size={11} className={styles.spinIcon} />
               Aguardando resposta
              </span>
             )}
@@ -1549,7 +1549,7 @@ useEffect(()=>{
         aria-label="Enviar mensagem"
       >
       {loading ? (
-        <Loader2 size={18} className={styles.spinIcon} />
+        <Spinner size={18} className={styles.spinIcon} />
       ) : (
         <ArrowUp size={20} strokeWidth={2.5} />
       )}

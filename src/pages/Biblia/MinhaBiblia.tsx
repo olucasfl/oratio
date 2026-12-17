@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
+import Spinner from "../../components/Spinner/Spinner"
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom"
 import {
   ChevronLeft,
@@ -10,8 +11,7 @@ import {
   Plus,
   Search,
   BookOpen,
-  Loader2,
-} from "lucide-react"
+  } from "lucide-react"
 
 import GuestGateModal from "../../components/GuestGateModal/GuestGateModal"
 import PromptModal from "../../components/PromptModal/PromptModal"
@@ -302,7 +302,7 @@ export default function MinhaBiblia() {
 
       {loading ? (
         <div className={styles.stateBox}>
-          <Loader2 size={26} className={styles.spinner} />
+          <Spinner size={26} className={styles.spinner} />
         </div>
       ) : tab === "colecoes" ? (
         <div className={styles.list}>

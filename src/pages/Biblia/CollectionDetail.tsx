@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
+import Spinner from "../../components/Spinner/Spinner"
 import { useNavigate, useParams } from "react-router-dom"
 import {
   ChevronLeft,
   ChevronRight,
-  Loader2,
   NotebookPen,
   Pencil,
   Trash2,
@@ -161,7 +161,7 @@ export default function CollectionDetail() {
   if (loading) {
     return (
       <div className={styles.stateBox}>
-        <Loader2 size={26} className={styles.spinner} />
+        <Spinner size={26} className={styles.spinner} />
       </div>
     )
   }

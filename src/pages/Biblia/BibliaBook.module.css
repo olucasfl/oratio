@@ -860,3 +860,24 @@
   }
 
 }
+/* ===== botão voltar — pílula (seta + texto) ===== */
+.backButton{ display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; height:42px; min-height:42px; padding:0 18px 0 12px; border-radius:21px; align-self:flex-start;
+ background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; font:700 16px/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; box-shadow:0 6px 14px -8px rgba(92,12,14,.35); cursor:pointer; transition:transform .25s,border-color .2s; }
+.backButton:hover{ border-color:#d9b255; transform:translateX(-2px); }
+.backButton:active{ transform:scale(.96); }
+.backButton span{ display:inline; }
+
+/* ===== MISSAL ILUMINADO ===== */
+.container{ background:radial-gradient(120% 50% at 50% 0%,#fbf4e6 0%,#f4ead8 70%); }
+.glowTop,.glowBottom,.particles{ display:none; }
+.hero{ position:relative; width:100%; max-width:760px; box-sizing:border-box; margin:0 auto 20px; padding:26px 20px 22px; border-radius:30px; display:flex; flex-direction:column; align-items:center; text-align:center; color:#f4ead8; border:1px solid rgba(217,178,85,.4);
+ background:repeating-linear-gradient(135deg,rgba(246,228,176,.05) 0 1px,transparent 1px 9px),radial-gradient(120% 80% at 50% 0%,#7d1113 0,#4a080a 70%,#2a0405 100%); box-shadow:0 22px 44px -24px rgba(58,7,9,.65); }
+.heroIcon{ border-radius:50%; background:rgba(246,228,176,.08); color:#f6e4b0; box-shadow:0 0 0 1px rgba(217,178,85,.55),0 0 24px rgba(217,178,85,.2); }
+.badge{ background:none; border:0; padding:0; color:#d9b255; font:700 11px var(--oratio-font-title); letter-spacing:.2em; text-transform:uppercase; }
+.title{ font:600 clamp(36px,9vw,48px)/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; background:linear-gradient(180deg,#f6e4b0,#d9b255); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.subtitle{ color:rgba(244,234,216,.85); font:400 1.15rem var(--oratio-font-text); }
+.infoBadge{ background:rgba(246,228,176,.12); border:1px solid rgba(217,178,85,.4); color:#f6e4b0; border-radius:999px; }
+.card,.searchCard{ background:#fffdf9; border:1px solid #eadfce; border-radius:24px; box-shadow:0 10px 24px -18px rgba(92,12,14,.45); }
+.chapterButton{ border-radius:18px; border:1px solid #eadfce; background:#fffdf9; }
+.chapterButton:hover{ border-color:#d9b255; }
+.chapterNumber{ background:#f4ead8; color:#7d1113; }

@@ -108,18 +108,21 @@
  .bento{ grid-auto-rows:116px; }
 }
 
-/* ===== PC: liturgia à esquerda, o resto à direita ===== */
-@media (min-width:1100px){
- .page{ padding:32px 48px 56px; }
+/* ===== tablet e PC: liturgia à esquerda, o resto à direita ===== */
+@media (min-width:960px){
  .col{
   max-width:1240px; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
-  column-gap:28px; row-gap:14px; align-items:start;
+  column-gap:22px; row-gap:14px; align-items:start;
  }
  .full{ grid-column:1 / -1; }
  .left{ display:flex; grid-column:1; grid-row:3 / span 8; align-self:start; flex-direction:column; gap:26px; }
  .right{ grid-column:2; }
  .shortcuts{ order:0; }
  .bento{ grid-auto-rows:120px; }
+}
+@media (min-width:1100px){
+ .page{ padding:32px 48px 56px; }
+ .col{ column-gap:28px; }
 }
 
 @media (max-width:420px){
@@ -147,7 +150,7 @@
  background:linear-gradient(180deg,#f6e4b0,#d9b255 46%,#a47c22); color:#3a0709; font:700 15px var(--oratio-font-text);
  box-shadow:0 6px 16px rgba(164,124,34,.3);
 }
-@media (min-width:1100px){
+@media (min-width:700px){
  .brand,.headSpace{ display:none; }
  .head{ gap:14px; }
  .search{ margin-left:auto; max-width:380px; }
@@ -189,7 +192,7 @@
 .head > .tools,.head > .guestBtns{ justify-self:end; }
 .guestBtns .ghost,.guestBtns .solid{ min-height:40px; padding:0 12px; font-size:15px; }
 @media (max-width:389px){ .brandWm{ font-size:16px; } .brandLogo{ height:28px; width:auto; } .tools{ gap:6px; } }
-@media (min-width:1100px){
+@media (min-width:700px){
  .head{ display:flex; }
  .head > .search{ margin-left:auto; }
 }

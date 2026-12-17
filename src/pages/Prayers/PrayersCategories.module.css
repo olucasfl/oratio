@@ -543,3 +543,29 @@ VERY SMALL DEVICES
   }
 
 }
+/* ===== MISSAL ILUMINADO — página de lista (sem bloco branco) ===== */
+.page{ background:radial-gradient(120% 50% at 50% 0%,#fbf4e6 0%,#f4ead8 70%); padding-left:18px; padding-right:18px; }
+.container{ background:transparent; backdrop-filter:none; border:0; box-shadow:none; padding:0; }
+.backButton{ width:44px; height:44px; min-height:44px; padding:0; justify-content:center; border-radius:50%; background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; box-shadow:0 6px 14px -8px rgba(92,12,14,.35); margin-bottom:22px; }
+.backButton span{ display:none; }
+.badge{ display:inline-flex; align-items:center; gap:8px; padding:0; background:none; border:0; border-radius:0; color:#8a6a1f; font:700 11px var(--oratio-font-title); letter-spacing:.2em; text-transform:uppercase; }
+.badge svg{ color:#c39a35; }
+.header h1{ margin:8px 0 8px; font:600 clamp(40px,10vw,54px)/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; color:#3a0709; }
+.header p{ max-width:36ch; font:400 1.2rem/1.45 var(--oratio-font-text); color:#6b6258; }
+.card{ background:#fffdf9; border:1px solid #eadfce; border-radius:24px; box-shadow:0 10px 24px -18px rgba(92,12,14,.45); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .25s; }
+.card:hover{ transform:translateY(-2px); border-color:#d9b255; box-shadow:0 16px 30px -18px rgba(92,12,14,.5); }
+.card:active{ transform:scale(.98); }
+.iconBox{ width:50px; height:50px; border-radius:50%; background:#f4ead8; color:#7d1113; box-shadow:none; }
+.cardInfo strong{ font:600 26px/1.1 var(--oratio-font-text); letter-spacing:0; text-transform:none; color:#3a0709; }
+.cardInfo span{ font:400 16px var(--oratio-font-text); color:#6b6258; }
+.arrow{ color:#a47c22; font-weight:400; }
+.searchBox{ border-radius:999px; background:#fffdf9; border:1px solid #e4d6c3; }
+.searchBox:focus-within{ border-color:#c39a35; box-shadow:0 0 0 3px rgba(195,154,53,.22); }
+.empty{ color:#8a6a1f; }
+
+/* ===== botão voltar — pílula (seta + texto) ===== */
+.backButton{ display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; height:42px; min-height:42px; padding:0 18px 0 12px; border-radius:21px; align-self:flex-start;
+ background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; font:700 16px/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; box-shadow:0 6px 14px -8px rgba(92,12,14,.35); cursor:pointer; transition:transform .25s,border-color .2s; }
+.backButton:hover{ border-color:#d9b255; transform:translateX(-2px); }
+.backButton:active{ transform:scale(.96); }
+.backButton span{ display:inline; }

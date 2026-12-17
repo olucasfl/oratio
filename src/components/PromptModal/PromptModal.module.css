@@ -112,7 +112,7 @@
  border-radius:26px; border:1px solid rgba(217,178,85,.38); color:#f4ead8;
  background:repeating-linear-gradient(135deg,rgba(246,228,176,.035) 0 1px,transparent 1px 9px),radial-gradient(120% 70% at 50% -10%,rgba(217,178,85,.16),transparent 60%),linear-gradient(165deg,#6d0f11,#3a0709);
  box-shadow:0 28px 70px rgba(10,1,2,.6),inset 0 1px 0 rgba(246,228,176,.18); animation:o-popin .38s cubic-bezier(.16,1,.3,1) both; }
-.title{ margin:0 0 10px; font:600 27px/1.15 var(--oratio-font-title); color:#f6e4b0; text-transform:none; letter-spacing:0;
+.title{ margin:0 0 10px; font:600 27px/1.15 var(--oratio-font-text); color:#f6e4b0; text-transform:none; letter-spacing:0;
  background:linear-gradient(180deg,#f6e4b0,#d9b255); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 .description{ margin:0 0 18px; font:400 16.5px/1.5 var(--oratio-font-text); color:rgba(244,234,216,.82); }
 .actions{ display:flex; flex-direction:column; gap:10px; margin-top:20px; }

@@ -9,6 +9,7 @@ import {
 } from "lucide-react"
 
 import { markWelcomeSeen } from "../../services/welcomeService"
+import Wordmark from "../../components/Wordmark/Wordmark"
 
 import { useTypewriter } from "./useTypewriter"
 import styles from "./WelcomeGuide.module.css"
@@ -123,7 +124,20 @@ function introStartFor(title: string): number{
 
 function PageIcon({ page }: { page: Page }){
  const Icon = page.icon
- return <Icon size={40} strokeWidth={1.5} />
+ return <Icon size={64} strokeWidth={1.25} />
+}
+
+/* anéis dourados do painel de arte (o arco gira devagar, como no canvas) */
+function ArtRings(){
+ return(
+  <>
+   <span className={styles.ringSoft} aria-hidden="true" />
+   <svg className={styles.ringSpin} viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(246,228,176,.16)" strokeWidth="1.5" />
+    <path d="M100 4a96 96 0 0196 96" fill="none" stroke="#f6e4b0" strokeWidth="2.4" strokeLinecap="round" />
+   </svg>
+  </>
+ )
 }
 
 function FeatureList({ features, className, hidden }: {
@@ -263,6 +277,7 @@ export default function WelcomeGuide(){
       aria-hidden="true"
      >
       <div className={styles.iconWrap}>
+       <ArtRings />
        <span className={styles.iconGlyph}>
         <PageIcon page={PAGES[leaving]} />
        </span>
@@ -279,6 +294,7 @@ export default function WelcomeGuide(){
     >
 
      <div className={styles.iconWrap} aria-hidden="true">
+      <ArtRings />
       <span className={`${styles.iconGlyph} ${styles[page.motion]}`}>
        <PageIcon page={page} />
       </span>
@@ -335,6 +351,10 @@ export default function WelcomeGuide(){
      {isLast ? (finishing ? "Abrindo…" : "Começar") : "Próximo"}
     </button>
 
+   </div>
+
+   <div className={styles.brand} aria-hidden="true">
+    <Wordmark size={22} />
    </div>
 
   </div>

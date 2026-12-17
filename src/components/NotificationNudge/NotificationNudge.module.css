@@ -114,7 +114,7 @@
 .close{ color:rgba(244,234,216,.7); border-radius:50%; }
 .close:hover{ background:rgba(246,228,176,.1); color:#f6e4b0; }
 .icon{ width:50px; height:50px; border-radius:50%; background:rgba(246,228,176,.08); color:#f6e4b0; box-shadow:0 0 0 1px rgba(217,178,85,.55),0 0 20px rgba(217,178,85,.18); }
-.text strong{ font:600 22px/1.15 var(--oratio-font-title); color:#f6e4b0; }
+.text strong{ font:600 22px/1.15 var(--oratio-font-text); color:#f6e4b0; }
 .text span{ font:400 15px/1.45 var(--oratio-font-text); color:rgba(244,234,216,.82); }
 .later{ min-height:44px; padding:0 20px; border-radius:22px; background:transparent; color:#f4ead8; border:1px solid rgba(217,178,85,.5); font:600 14.5px var(--oratio-font-text); }
 .later:hover{ background:rgba(246,228,176,.08); }

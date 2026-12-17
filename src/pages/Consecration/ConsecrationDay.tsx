@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
+import Spinner from "../../components/Spinner/Spinner"
 import { useNavigate, useParams } from "react-router-dom"
-import { Check, ChevronLeft, ChevronRight, Crown, Loader2 } from "lucide-react"
+import { Check, ChevronLeft, ChevronRight, Crown } from "lucide-react"
 
 import styles from "./ConsecrationDay.module.css"
 
@@ -317,7 +318,7 @@ export default function ConsecrationDay(){
      >
       {saving ? (
        <>
-        <Loader2 size={17} className={styles.spin}/>
+        <Spinner size={17} className={styles.spin}/>
         Registrando…
        </>
       ) : (
@@ -355,7 +356,7 @@ export default function ConsecrationDay(){
 
    {loading && (
     <p className={styles.loadingHint}>
-     <Loader2 size={14} className={styles.spin}/>
+     <Spinner size={14} className={styles.spin}/>
      Atualizando…
     </p>
    )}

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
+import Spinner from "../../components/Spinner/Spinner"
 import { useNavigate } from "react-router-dom"
 import type { ComponentType } from "react"
 import {
@@ -11,7 +12,6 @@ import {
   Feather,
   Flag,
   Heart,
-  Loader2,
   Lock,
   Pencil,
   Route,
@@ -422,7 +422,7 @@ export default function ConsecrationHome() {
               <div className={styles.settingsActions}>
                 <button className={styles.secondary} onClick={confirmUpdate} disabled={actionLoading}>
                   {actionLoading ? (
-                    <><Loader2 size={15} className={styles.spin}/> Atualizando…</>
+                    <><Spinner size={15} className={styles.spin}/> Atualizando…</>
                   ) : "Salvar data"}
                 </button>
                 <button className={styles.linkBtnGhost} onClick={cancelEditDate} disabled={actionLoading}>
@@ -432,7 +432,7 @@ export default function ConsecrationHome() {
 
               <button className={styles.dateBarCancelLink} onClick={confirmReset} disabled={actionLoading}>
                 {actionLoading ? (
-                  <><Loader2 size={13} className={styles.spin}/> Cancelando…</>
+                  <><Spinner size={13} className={styles.spin}/> Cancelando…</>
                 ) : "Cancelar consagração"}
               </button>
 
@@ -519,7 +519,7 @@ export default function ConsecrationHome() {
 
                 <button className={styles.primary} onClick={handleStart} disabled={actionLoading}>
                   {actionLoading ? (
-                    <><Loader2 size={16} className={styles.spin}/> Iniciando…</>
+                    <><Spinner size={16} className={styles.spin}/> Iniciando…</>
                   ) : "Iniciar Consagração"}
                 </button>
 
@@ -610,7 +610,7 @@ export default function ConsecrationHome() {
                   {stageLoading ? (
 
                     <div className={styles.gridLoading}>
-                      <Loader2 size={16} className={styles.spin} />
+                      <Spinner size={16} className={styles.spin} />
                       Carregando os dias…
                     </div>
 

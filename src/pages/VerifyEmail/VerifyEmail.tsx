@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
-import { Loader2, CheckCircle2, XCircle } from "lucide-react"
 
 import { verifyEmail } from "../../services/authService"
 import { getAuthErrorMessage } from "../../utils/authErrors"
 
-import styles from "./VerifyEmail.module.css"
+import BrandScreen from "../../components/BrandScreen/BrandScreen"
 
 type Status = "loading" | "success" | "error"
 
@@ -47,53 +46,37 @@ export default function VerifyEmail(){
 
  },[token])
 
+ const toLogin = (label:string) => (
+  <button type="button" onClick={()=>navigate("/login")}>{label}</button>
+ )
+
+ if(status === "loading"){
+  return(
+   <BrandScreen role="status" eyebrow="Só um instante" title="Confirmando seu email…"/>
+  )
+ }
+
+ if(status === "success"){
+  return(
+   <BrandScreen
+    role="status"
+    eyebrow="Email confirmado"
+    title="Tudo certo"
+    actions={toLogin("Ir para o login")}
+   >
+    Email confirmado com sucesso! Você já pode fazer login.
+   </BrandScreen>
+  )
+ }
+
  return(
-
-  <div className={`${styles.wrapper} page-enter`}>
-
-   <div className={styles.card}>
-
-    <h1 className={styles.logo}>ORATIO</h1>
-
-    {status === "loading" && (
-     <>
-      <Loader2 className={styles.spinner} size={40}/>
-      <p className={styles.subtitle}>Confirmando seu email...</p>
-     </>
-    )}
-
-    {status === "success" && (
-     <>
-      <CheckCircle2 className={styles.iconSuccess} size={44}/>
-      <p className={styles.subtitle}>
-       Email confirmado com sucesso! Você já pode fazer login.
-      </p>
-      <button
-       className={styles.button}
-       onClick={()=>navigate("/login")}
-      >
-       Ir para o login
-      </button>
-     </>
-    )}
-
-    {status === "error" && (
-     <>
-      <XCircle className={styles.iconError} size={44}/>
-      <p className={styles.subtitle}>{errorMessage}</p>
-      <button
-       className={styles.button}
-       onClick={()=>navigate("/login")}
-      >
-       Voltar ao login
-      </button>
-     </>
-    )}
-
-   </div>
-
-  </div>
-
+  <BrandScreen
+   eyebrow="Link inválido"
+   title="Não deu certo"
+   actions={toLogin("Voltar ao login")}
+  >
+   {errorMessage}
+  </BrandScreen>
  )
 
 }

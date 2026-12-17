@@ -1,4 +1,5 @@
 import { apiErrorMessage } from "../../utils/authErrors"
+import Spinner from "../../components/Spinner/Spinner"
 import { useEffect, useMemo, useState } from "react"
 import AdminNotifications from "../../components/AdminNotifications/AdminNotifications"
 import { createPortal } from "react-dom"
@@ -9,7 +10,7 @@ import {
   RefreshCcw, ChevronLeft, Flame, X, BadgeCheck, BadgeX,
   BookHeart, ChevronDown, ChevronUp, ArrowUpDown, CalendarDays,
   SortAsc, Bot, LogIn, Gem, Heart, Pin, Check, AlertCircle,
-  Loader2, Cross, RotateCcw, LayoutGrid, List, SlidersHorizontal,
+  Cross, RotateCcw, LayoutGrid, List, SlidersHorizontal,
   BarChart3, Terminal, Cpu, Database, AlertTriangle, Bell,
   Mail, Chrome
 } from "lucide-react"
@@ -498,7 +499,7 @@ export default function AdminPanel() {
           disabled={isLoadingThis}
           title="Ver detalhes"
         >
-          {isLoadingThis ? <Loader2 size={size} className={styles.spinIcon}/> : <Eye size={size}/>}
+          {isLoadingThis ? <Spinner size={size} className={styles.spinIcon}/> : <Eye size={size}/>}
         </button>
         <button
           className={`${user.isAdmin ? styles.btnAdminOn : styles.btnAdminOff} ${isUpdatingAdmin ? styles.btnLoading : ""}`}
@@ -506,7 +507,7 @@ export default function AdminPanel() {
           onClick={() => !isUpdatingAdmin && toggleAdmin(user.id, user.isAdmin)}
           title={user.isAdmin ? "Remover admin" : "Tornar admin"}
         >
-          {isUpdatingAdmin ? <Loader2 size={size} className={styles.spinIcon}/> : <Crown size={size}/>}
+          {isUpdatingAdmin ? <Spinner size={size} className={styles.spinIcon}/> : <Crown size={size}/>}
         </button>
         {user.id !== currentUserId && (
           <button
@@ -887,7 +888,7 @@ export default function AdminPanel() {
             <div className={styles.subHeader}>
               <span>
                 {usersLoading
-                  ? <Loader2 size={13} className={styles.spinIcon}/>
+                  ? <Spinner size={13} className={styles.spinIcon}/>
                   : `${sortedUsers.length} encontrados`
                 }
               </span>
@@ -1249,7 +1250,7 @@ export default function AdminPanel() {
                 onClick={() => deleteModal.userId && performDelete(deleteModal.userId)}
               >
                 {deleteLoading
-                  ? <><Loader2 size={14} className={styles.spinIcon}/> Deletando…</>
+                  ? <><Spinner size={14} className={styles.spinIcon}/> Deletando…</>
                   : "Deletar"
                 }
               </button>
@@ -1280,7 +1281,7 @@ export default function AdminPanel() {
                 onClick={() => pwdModal.userId && performToggleAdmin(pwdModal.userId, pwdModal.current, adminPassword)}
               >
                 {adminLoading
-                  ? <><Loader2 size={14} className={styles.spinIcon}/> Verificando…</>
+                  ? <><Spinner size={14} className={styles.spinIcon}/> Verificando…</>
                   : "Confirmar"
                 }
               </button>

@@ -15,6 +15,7 @@ import UpdateBanner from "./components/UpdateBanner/UpdateBanner"
 import PullToRefresh from "./components/PullToRefresh/PullToRefresh"
 import InstallAppNudge from "./components/InstallAppNudge/InstallAppNudge"
 import FlashToast from "./components/FlashToast/FlashToast"
+import AppToaster from "./components/AppToaster/AppToaster"
 import LegalTermsGate from "./components/LegalTermsGate/LegalTermsGate"
 import WelcomeGate from "./components/WelcomeGate/WelcomeGate"
 import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary"
@@ -252,6 +253,8 @@ return(
 <Suspense fallback={<RouteFallback />}>
 
 <OfflineBanner />
+
+<AppToaster />
 
 <UpdateBanner />
 

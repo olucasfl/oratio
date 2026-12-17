@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import Spinner from "../../components/Spinner/Spinner"
 import { createPortal } from "react-dom"
 import { useNavigate } from "react-router-dom"
 import type { ComponentType } from "react"
@@ -12,7 +13,6 @@ import {
   Gift,
   HandHeart,
   Image as ImageIcon,
-  Loader2,
   Lock,
   Pencil,
   Plus,
@@ -557,7 +557,7 @@ export default function Quaresma() {
 
             {loading && !progress && (
               <div className={styles.loadingHint}>
-                <Loader2 size={15} className={styles.spin} />
+                <Spinner size={15} className={styles.spin} />
                 Carregando seu progresso…
               </div>
             )}
@@ -574,7 +574,7 @@ export default function Quaresma() {
               <h3 className={styles.sectionTitle}>Minhas penitências</h3>
               {savingPenance && (
                 <span className={styles.penanceStatus}>
-                  <Loader2 size={13} className={styles.spin} />
+                  <Spinner size={13} className={styles.spin} />
                   salvando
                 </span>
               )}

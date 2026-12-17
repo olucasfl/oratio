@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 
 import OIcon from "../OIcon/OIcon"
@@ -78,10 +78,33 @@ export default function SideRail({ drawer = false, open = false, onClose }: Rail
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const [gate, setGate] = useState<string | null>(null)
+  // tablet (sem mouse): tocar no emblema abre/fecha a barra; tocar fora fecha
+  const [expanded, setExpanded] = useState(false)
+  const navRef = useRef<HTMLElement>(null)
   const admin = cachedIsAdmin()
   const logged = isLoggedIn()
 
+  useEffect(() => {
+    if (!expanded) return
+    function onDown(e: PointerEvent) {
+      if (!navRef.current?.contains(e.target as Node)) setExpanded(false)
+    }
+    document.addEventListener("pointerdown", onDown)
+    return () => document.removeEventListener("pointerdown", onDown)
+  }, [expanded])
+
+  function onBrand() {
+    onClose?.()
+    // abaixo de 1100px não há hover confiável: o emblema abre a barra
+    if (!drawer && typeof window !== "undefined" && window.matchMedia?.("(max-width:1099px)")?.matches) {
+      setExpanded((v) => !v)
+      return
+    }
+    navigate("/oratio/home")
+  }
+
   function go(item: Item) {
+    setExpanded(false)
     if (item.gate && !isLoggedIn()) {
       setGate(item.gate)
       return
@@ -96,12 +119,13 @@ export default function SideRail({ drawer = false, open = false, onClose }: Rail
     <>
       {drawer && <div className={`${styles.scrim} ${open ? styles.scrimOpen : ""}`} onClick={onClose} aria-hidden="true" />}
       <nav
-        className={`${styles.rail} ${drawer ? `${styles.drawer} ${open ? styles.drawerOpen : ""}` : ""}`}
+        ref={navRef}
+        className={`${styles.rail} ${expanded ? styles.railOpen : ""} ${drawer ? `${styles.drawer} ${open ? styles.drawerOpen : ""}` : ""}`}
         aria-label={drawer ? "Menu do aplicativo" : "Navegação principal"}
         aria-hidden={drawer ? !open : undefined}
       >
         <div className={styles.brandRow}>
-          <button type="button" className={styles.brand} onClick={() => { onClose?.(); navigate("/oratio/home") }} aria-label="Ir para o início">
+          <button type="button" className={styles.brand} onClick={onBrand} aria-label="Ir para o início" aria-expanded={drawer ? undefined : expanded}>
             <Logo size={34} className={styles.emblem} />
             <span className={styles.word}><Wordmark size={20} tone="light"/></span>
           </button>

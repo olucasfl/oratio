@@ -77,8 +77,8 @@ body::after{
 }
 @media print{ body::after{ display:none; } }
 
-/* PC: a barra lateral (76px, recolhida) reserva o seu espaço; ao abrir ela passa por cima. */
-@media (min-width:1100px){
+/* tablet e PC: a barra lateral (76px, recolhida) reserva o seu espaço; ao abrir ela passa por cima. */
+@media (min-width:700px){
  .o-with-rail{ padding-left:76px; }
  .o-with-rail .oratio-fab-hide{ display:none; }
 }
