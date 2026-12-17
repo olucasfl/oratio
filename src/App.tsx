@@ -317,14 +317,7 @@ element={
 }
 />
 
-<Route
-path="/oratio/consecration"
-element={
-<ProtectedRoute>
-<ConsecrationHome />
-</ProtectedRoute>
-}
-/>
+
 
 <Route
 path="/oratio/consecration/day/:day"
@@ -523,6 +516,15 @@ element={<Home />}
 <Route
  path="/oratio/rosary"
  element={<RosaryHome/>}
+/>
+
+<Route
+path="/oratio/consecration"
+element={
+<ProtectedRoute>
+<ConsecrationHome />
+</ProtectedRoute>
+}
 />
 
 {/*SHELL_END*/}

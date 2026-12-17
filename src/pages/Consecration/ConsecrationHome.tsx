@@ -46,7 +46,6 @@ import type { ConsecracaoIcon } from "../../data/consecracao"
 
 import { useOffline } from "../../hooks/useOffline"
 import { usePullToRefresh } from "../../hooks/usePullToRefresh"
-import BottomNavbar from "../../components/BottomNavbar/BottomNavbar"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 
 const TOTAL_DAYS = 33
@@ -772,8 +771,6 @@ export default function ConsecrationHome() {
       </div>
 
       <div className={styles.pageSpacer} />
-      <BottomNavbar />
-
     </div>
 
   )
