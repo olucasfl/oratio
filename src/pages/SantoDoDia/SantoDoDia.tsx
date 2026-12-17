@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom"
-import { ChevronLeft, BookOpen, Sparkles } from "lucide-react"
+import OIcon from "../../components/OIcon/OIcon"
 
 import styles from "./SantoDoDia.module.css"
 
@@ -7,6 +7,7 @@ import styles from "./SantoDoDia.module.css"
 import { useLiturgy } from "../../hooks/useLiturgy"
 import type { LiturgyData } from "../../hooks/useLiturgy"
 import { resolveSaintOfDay } from "../../utils/saintOfDay"
+import { useSaintPhoto } from "../../hooks/useSaintPhoto"
 
 export default function SantoDoDia(){
 
@@ -28,6 +29,7 @@ export default function SantoDoDia(){
   const dateOffset = stateLiturgy ? (stateOffset ?? 0) : 0
 
   const info = resolveSaintOfDay(liturgy)
+  const photo = useSaintPhoto(info?.nome)
 
   const loading = !stateLiturgy && loadingLiturgy && !liturgy
 
@@ -41,22 +43,63 @@ export default function SantoDoDia(){
 
     <main className={`${styles.page} page-enter`}>
 
-      <section className={styles.container}>
+      <header className={`${styles.hero} ${info && !loading ? "" : styles.heroSlim}`}>
 
-        <button
-          className={styles.backButton}
-          onClick={()=>navigate("/oratio/home")}
-        >
-          <ChevronLeft size={18}/>
+        <span className={styles.ringA} aria-hidden="true"/>
+        <span className={styles.ringB} aria-hidden="true"/>
+
+        {photo && info && !loading && (
+          <img className={styles.photo} src={photo} alt="" referrerPolicy="no-referrer" onError={(e)=>{ e.currentTarget.style.display = "none" }}/>
+        )}
+
+        <button className={styles.backButton} onClick={()=>navigate("/oratio/home")}>
+          <OIcon name="back" size={18}/>
           Voltar
         </button>
 
+        {!loading && info && (
+
+          <div className={styles.heroBody}>
+
+            {!photo && (
+              <span className={`o-cz ${styles.monogram}`} aria-hidden="true">
+                {info.nome.trim().charAt(0).toUpperCase()}
+              </span>
+            )}
+
+            <span
+              className={styles.badge}
+              style={{ background:info.corHexSoft, color:info.corHex }}
+            >
+              {info.grau}{info.cor ? ` · ${info.cor}` : ""}
+            </span>
+
+            <p className={`o-eb ${styles.intro}`}>
+              {intro} {dateOffset === -1 ? "foi" : dateOffset === 1 ? "será" : "é"} dia de
+            </p>
+
+            <h1 className={`o-dp ${styles.nome}`}>
+              {info.nome}
+            </h1>
+
+            {info.data && (
+              <p className={styles.data}>{info.data}</p>
+            )}
+
+          </div>
+
+        )}
+
+      </header>
+
+      <section className={styles.container}>
+
         {loading && (
-          <div className={styles.skeletonWrap}>
-            <div className={`skeleton ${styles.skBadge}`}/>
-            <div className={`skeleton ${styles.skTitle}`}/>
-            <div className={`skeleton ${styles.skText}`}/>
-            <div className={`skeleton ${styles.skText}`}/>
+          <div className={styles.skeletonWrap} role="status" aria-label="Carregando santo do dia">
+            <div className="o-sk" style={{ height:18, width:"60%" }}/>
+            <div className="o-sk" style={{ height:14 }}/>
+            <div className="o-sk" style={{ height:14 }}/>
+            <div className="o-sk" style={{ height:14, width:"80%" }}/>
           </div>
         )}
 
@@ -64,7 +107,7 @@ export default function SantoDoDia(){
 
           <div className={styles.empty}>
 
-            <Sparkles size={34}/>
+            <span className={styles.emptyIcon}><OIcon name="star" size={26}/></span>
 
             <p>
               {intro === "Hoje"
@@ -80,30 +123,6 @@ export default function SantoDoDia(){
 
           <>
 
-            <div
-              className={styles.badge}
-              style={{
-                background:info.corHexSoft,
-                color:info.corHex
-              }}
-            >
-              {info.grau}{info.cor ? ` · ${info.cor}` : ""}
-            </div>
-
-            <p className={styles.intro}>
-              {intro} {dateOffset === -1 ? "foi" : dateOffset === 1 ? "será" : "é"} dia de
-            </p>
-
-            <h1 className={styles.nome}>
-              {info.nome}
-            </h1>
-
-            {info.data && (
-              <p className={styles.data}>
-                {info.data}
-              </p>
-            )}
-
             {info.opcional && (
               <p className={styles.opcionalNote}>
                 {info.grau === "Dia Comum"
@@ -114,7 +133,7 @@ export default function SantoDoDia(){
 
             {info.bio ? (
 
-              <div className={styles.bio}>
+              <article className={styles.bio}>
 
                 <p className={styles.resumo}>
                   {info.bio.resumo}
@@ -126,7 +145,7 @@ export default function SantoDoDia(){
                   </p>
                 ))}
 
-              </div>
+              </article>
 
             ) : (
 
@@ -146,7 +165,7 @@ export default function SantoDoDia(){
                 navigate("/oratio/liturgia-completa")
               }
             >
-              <BookOpen size={18}/>
+              <OIcon name="biblia" size={20}/>
               Ver leituras do dia
             </button>
 

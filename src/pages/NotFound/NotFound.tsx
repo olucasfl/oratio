@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react"
 import { Navigate, useNavigate } from "react-router-dom"
 
-import Logo from "../../components/Logo/Logo"
+import BrandScreen from "../../components/BrandScreen/BrandScreen"
 import { isLoggedIn } from "../../utils/auth"
-import styles from "./NotFound.module.css"
 
 const SECONDS = 8
 
@@ -30,17 +29,18 @@ export default function NotFound() {
   if (!logged) return <Navigate to="/login" replace />
 
   return (
-    <main className={styles.wrap} role="alert">
-      <Logo size={72} animated />
-      <p className={styles.code}>404</p>
-      <h1 className={styles.title}>Página não encontrada</h1>
-      <p className={styles.text}>
-        O endereço que você abriu não existe ou foi movido. Vamos levar você ao início em{" "}
-        <strong>{Math.max(left, 0)}s</strong>.
-      </p>
-      <button className={styles.button} onClick={() => navigate("/oratio/home", { replace: true })}>
-        Ir para o início
-      </button>
-    </main>
+    <BrandScreen
+      mark="404"
+      eyebrow="Caminho perdido"
+      title="Página não encontrada"
+      actions={
+        <button type="button" onClick={() => navigate("/oratio/home", { replace: true })}>
+          Ir para o início
+        </button>
+      }
+    >
+      O endereço que você abriu não existe ou foi movido. Vamos levar você ao início em{" "}
+      <strong>{Math.max(left, 0)}s</strong>.
+    </BrandScreen>
   )
 }

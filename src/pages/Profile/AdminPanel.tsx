@@ -637,6 +637,7 @@ export default function AdminPanel() {
             <ChevronLeft size={20}/>
           </button>
           <div>
+            <span className={`o-eb ${styles.headerEyebrow}`}>Administração</span>
             <h1>Painel Admin</h1>
             <p>Gerencie usuários e estatísticas</p>
           </div>
@@ -703,10 +704,9 @@ export default function AdminPanel() {
 
         {/* ── VISÃO GERAL ── */}
         {activeTab === "overview" && (
-          <section className={styles.section}>
-            <div className={styles.sectionTitle}>
-              <Activity size={17}/>
-              <h2>Visão Geral</h2>
+          <section className={styles.flat} >
+            <div className={styles.flatHead}>
+              <h2 className={`o-eb ${styles.flatTitle}`}>Visão Geral</h2>
               {health && (
                 <span className={`${styles.healthPill} ${health.status === "OK" ? styles.healthOk : styles.healthDown}`}>
                   <span className={styles.healthDot}/>
@@ -714,106 +714,90 @@ export default function AdminPanel() {
                 </span>
               )}
             </div>
-            <p className={styles.sectionHint}>Toque num indicador pra ver a evolução dele nos Gráficos.</p>
 
-            <div className={styles.statsGrid}>
-              <button className={styles.statCard} onClick={() => goToChart("users")}>
-                <div className={styles.statIcon}><Users size={17}/></div>
-                <span className={styles.statLabel}>Usuários</span>
-                <strong className={styles.statValue}>{stats?.totalUsers ?? "–"}</strong>
-                <Delta value={stats?.thisWeek?.newUsers}/>
-              </button>
+            <button className={styles.hero} onClick={() => goToChart("users")}>
+              <span className="o-eb">Usuários</span>
+              <strong className={styles.heroNum}>{stats?.totalUsers ?? "–"}</strong>
+              <Delta value={stats?.thisWeek?.newUsers}/>
+              <span className={styles.heroBar} aria-hidden="true"><i style={{ width: `${stats ? verifiedPct : 0}%` }}/></span>
+              <span className={styles.heroFoot}>
+                {stats ? `${stats.totalVerified} verificados · ${verifiedPct}%` : ""}
+              </span>
+            </button>
 
-              <button className={styles.statCard} onClick={() => goToChart("users")}>
-                <div className={styles.statIcon}><BadgeCheck size={17}/></div>
-                <span className={styles.statLabel}>Verificados</span>
-                <strong className={styles.statValue}>{stats?.totalVerified ?? "–"}</strong>
-                <em className={styles.statDelta}>
-                  {stats ? `de ${stats.totalUsers} · ${verifiedPct}%` : ""}
-                </em>
-              </button>
-
-              <button className={styles.statCard} onClick={() => goToChart("prayers")}>
-                <div className={styles.statIcon}><Heart size={17}/></div>
-                <span className={styles.statLabel}>Orações</span>
-                <strong className={styles.statValue}>{stats?.prayersPrayed ?? "–"}</strong>
+            <div className={styles.tileGrid}>
+              <button className={styles.tile} onClick={() => goToChart("prayers")}>
+                <span className={styles.tileIcon}><Heart size={17}/></span>
+                <strong className={styles.tileNum}>{stats?.prayersPrayed ?? "–"}</strong>
+                <span className={styles.tileLabel}>Orações</span>
                 <Delta value={stats?.thisWeek?.prayers}/>
               </button>
-
-              <button className={styles.statCard} onClick={() => goToChart("rosaries")}>
-                <div className={styles.statIcon}><BookHeart size={17}/></div>
-                <span className={styles.statLabel}>Terços</span>
-                <strong className={styles.statValue}>{stats?.rosariesPrayed ?? "–"}</strong>
+              <button className={styles.tile} onClick={() => goToChart("rosaries")}>
+                <span className={styles.tileIcon}><BookHeart size={17}/></span>
+                <strong className={styles.tileNum}>{stats?.rosariesPrayed ?? "–"}</strong>
+                <span className={styles.tileLabel}>Terços</span>
                 <Delta value={stats?.thisWeek?.rosaries}/>
               </button>
-
-              <div className={styles.statCard}>
-                <div className={styles.statIcon}><Crown size={17}/></div>
-                <span className={styles.statLabel}>Consagrações</span>
-                <strong className={styles.statValue}>{stats?.consecrationStarted ?? "–"}</strong>
-                <em className={styles.statDelta}>
-                  {stats ? `${stats.consecrationCompleted ?? 0} concluídas` : ""}
-                </em>
+              <div className={styles.tile}>
+                <span className={styles.tileIcon}><Crown size={17}/></span>
+                <strong className={styles.tileNum}>{stats?.consecrationStarted ?? "–"}</strong>
+                <span className={styles.tileLabel}>Consagrações</span>
+                <em className={styles.statDelta}>{stats ? `${stats.consecrationCompleted ?? 0} concluídas` : ""}</em>
               </div>
-
-              <button className={styles.statCard} onClick={() => goToChart("logins")}>
-                <div className={styles.statIcon}><LogIn size={17}/></div>
-                <span className={styles.statLabel}>Logins</span>
-                <strong className={styles.statValue}>{stats?.thisWeek?.logins ?? "–"}</strong>
+              <button className={styles.tile} onClick={() => goToChart("logins")}>
+                <span className={styles.tileIcon}><LogIn size={17}/></span>
+                <strong className={styles.tileNum}>{stats?.thisWeek?.logins ?? "–"}</strong>
+                <span className={styles.tileLabel}>Logins</span>
                 <em className={styles.statDelta}>essa semana</em>
               </button>
             </div>
 
-            <div className={styles.highlightsGrid}>
-
-              <div className={styles.highlightCol}>
-                <h3 className={styles.highlightTitle}>
-                  <Flame size={14}/> Top engajamento
-                </h3>
+            <div className={styles.listCols}>
+              <div>
+                <div className={styles.flatHead}><span className="o-eb">Top engajamento</span></div>
                 {topEngaged.length === 0 ? (
                   <p className={styles.highlightEmpty}>Sem dados ainda.</p>
-                ) : topEngaged.map((u, i) => (
-                  <div key={u.id} className={styles.compactRow}>
-                    <span className={styles.highlightRank}>{i + 1}</span>
-                    <div className={styles.compactAvatar}>{u.name?.charAt(0)}</div>
-                    <div className={styles.compactInfo}>
-                      <div className={styles.compactNameRow}>
-                        <strong>{u.name}</strong>
+                ) : (
+                  <div className={styles.rows}>
+                    {topEngaged.map((u, i) => (
+                      <div key={u.id} className={styles.row}>
+                        <span className={styles.rank}>{i + 1}</span>
+                        <div className={styles.compactAvatar}>{u.name?.charAt(0)}</div>
+                        <div className={styles.rowInfo}>
+                          <strong>{u.name}</strong>
+                          <span>{u.spiritualStats?.prayersPrayed || 0} orações · {u.spiritualStats?.rosariesPrayed || 0} terços</span>
+                        </div>
+                        <span className={`${styles.compactStreak} ${streakClass(u.spiritualStats?.prayerStreak || 0)}`}>
+                          <Flame size={12}/> {u.spiritualStats?.prayerStreak || 0}
+                        </span>
                       </div>
-                      <span className={styles.compactEmail}>
-                        {u.spiritualStats?.prayersPrayed || 0} orações · {u.spiritualStats?.rosariesPrayed || 0} terços
-                      </span>
-                    </div>
-                    <span className={`${styles.compactStreak} ${streakClass(u.spiritualStats?.prayerStreak || 0)}`}>
-                      <Flame size={12}/> {u.spiritualStats?.prayerStreak || 0}
-                    </span>
+                    ))}
                   </div>
-                ))}
+                )}
               </div>
 
-              <div className={styles.highlightCol}>
-                <h3 className={styles.highlightTitle}>
-                  <CalendarDays size={14}/> Últimos cadastros
-                </h3>
+              <div>
+                <div className={styles.flatHead}><span className="o-eb">Últimos cadastros</span></div>
                 {recentSignups.length === 0 ? (
                   <p className={styles.highlightEmpty}>Sem dados ainda.</p>
-                ) : recentSignups.map(u => (
-                  <div key={u.id} className={styles.compactRow}>
-                    <div className={styles.compactAvatar}>{u.name?.charAt(0)}</div>
-                    <div className={styles.compactInfo}>
-                      <div className={styles.compactNameRow}>
-                        <strong>{u.name}</strong>
+                ) : (
+                  <div className={styles.rows}>
+                    {recentSignups.map(u => (
+                      <div key={u.id} className={styles.row}>
+                        <div className={styles.compactAvatar}>{u.name?.charAt(0)}</div>
+                        <div className={styles.rowInfo}>
+                          <strong>{u.name}</strong>
+                          <span>{fmtDate(u.createdAt)}</span>
+                        </div>
                         {u.emailVerified
                           ? <span className={styles.verifiedDot} title="Verificado"><Check size={9}/></span>
                           : <span className={styles.unverifiedDot} title="Não verificado"><AlertCircle size={9}/></span>
                         }
                       </div>
-                      <span className={styles.compactEmail}>{fmtDate(u.createdAt)}</span>
-                    </div>
+                    ))}
                   </div>
-                ))}
+                )}
               </div>
-
             </div>
           </section>
         )}

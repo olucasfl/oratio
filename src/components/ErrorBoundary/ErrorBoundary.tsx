@@ -1,7 +1,6 @@
 import { Component } from "react";
 import type { ErrorInfo, ReactNode } from "react";
-import styles from "./ErrorBoundary.module.css";
-import Logo from "../Logo/Logo";
+import BrandScreen from "../BrandScreen/BrandScreen";
 
 interface Props {
   children: ReactNode;
@@ -89,18 +88,18 @@ export default class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
 
       return (
-        <div className={styles.wrapper}>
-          <div className={styles.card} role="alert">
-            <Logo size={56} className={styles.logo} />
-            <h1 className={styles.title}>Algo deu errado</h1>
-            <p className={styles.text}>
-              Encontramos um problema inesperado. Tente voltar para o início.
-            </p>
-            <button className={styles.button} onClick={this.handleReset}>
-              Voltar ao início
-            </button>
-          </div>
-        </div>
+        <BrandScreen
+          eyebrow="Algo saiu do caminho"
+          title="Algo deu errado"
+          actions={
+            <>
+              <button type="button" onClick={this.handleReset}>Voltar ao início</button>
+              <button type="button" onClick={() => window.location.reload()}>Recarregar</button>
+            </>
+          }
+        >
+          Encontramos um problema inesperado. Tente voltar para o início.
+        </BrandScreen>
       );
 
     }
