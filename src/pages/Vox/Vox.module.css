@@ -1596,3 +1596,8 @@ em vez de cair sozinho colado à esquerda da 2ª linha.
 .errorIcon{ color:#a63a2e; }
 .retryButton{ border-radius:999px; background:#7d1113; color:#f6e4b0; border:0; }
 @media (prefers-reduced-motion:reduce){ .offlineNotice,.errorBox{ animation:none; } }
+
+/* Canvas: avatar do Vox e ação de copiar nas respostas */
+.aiMessageHeader{ display:flex; align-items:center; justify-content:space-between; }
+.aiAvatar{ display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:linear-gradient(180deg,#8a1416,#3a0709); color:#f6e4b0; }
+.copyButton{ display:inline-flex; align-items:center; gap:5px; }

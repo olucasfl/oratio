@@ -48,7 +48,9 @@ import {
  Infinity as InfinityIcon,
  BookOpenCheck,
  HeartCrack,
- Settings
+ Settings,
+ Copy,
+ Check,
 } from "lucide-react"
 
 import {
@@ -1474,6 +1476,8 @@ useEffect(()=>{
 
           <div className={styles.aiMessageHeader}>
 
+            <span className={styles.aiAvatar} aria-hidden="true"><Sparkles size={13} /></span>
+
             <button
               className={styles.copyButton}
               onClick={async ()=>{
@@ -1488,7 +1492,7 @@ useEffect(()=>{
 
               }}
             >
-              {copiedId === msg.id ? "Copiado!" : "Copiar"}
+              {copiedId === msg.id ? <><Check size={13} /> Copiado!</> : <><Copy size={13} /> Copiar</>}
             </button>
 
           </div>
@@ -1517,7 +1521,7 @@ useEffect(()=>{
         <span></span>
         <span></span>
       </div>
-      <small className={styles.typingLabel}>Vox está refletindo...</small>
+      <small className={styles.typingLabel}>Vox está escrevendo…</small>
       <span className={`o-sk ${styles.typingLine}`} aria-hidden="true" />
       <span className={`o-sk ${styles.typingLine} ${styles.typingShort}`} aria-hidden="true" />
      </div>
