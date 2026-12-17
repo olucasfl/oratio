@@ -1229,16 +1229,20 @@ useEffect(()=>{
       onClick={()=>navigate("/oratio/home")}
       aria-label="Voltar para início"
      >
-      <ChevronLeft size={20}/>
+      <ChevronLeft size={18}/>
+      <span className={styles.backLabel}>Voltar</span>
      </button>
 
     </div>
 
     <h1>
      <span className={styles.titleBadge}>
-      <Sparkles size={14} className={styles.titleIcon} />
+      <Sparkles size={15} className={styles.titleIcon} />
      </span>
-     <span className={styles.titleText}>VoxAI</span>
+     <span className={styles.titleStack}>
+      <span className={styles.titleText}>VoxAI</span>
+      <span className={styles.titleSub}>Assistente católico · online</span>
+     </span>
     </h1>
 
     <button
