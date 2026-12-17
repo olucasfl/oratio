@@ -7,7 +7,7 @@
 ## Fase 0 — Preparação
 - [x] 0.1 Decisões da §6 respondidas (2026-12-17); spec segue "rascunho" até o fim da Fase 1
 - [x] 0.2 `git cherry-pick 894b272` (logos em `public/brand/`, `scripts/brand/`, `docs/brand/`)
-- [ ] 0.3 Registrar a linha de base: testes ___ · cobertura ___% · eslint ___ problemas · tamanho dos chunks ___
+- [x] 0.3 Linha de base (main @ 5a0db59): testes 1056 ok · **16 falhas já existentes, todas em `src/pages/Pote/*` (não tocar)** · eslint 47 (26 erros/21 avisos) · build ok, maior chunk `bibliaService` 5,44 MB, `index` 268 kB, `Home` 78 kB
 - [ ] 0.4 Capturas "antes" (Playwright, 390/820/1440) das telas: Login, Consentimento, Boas-vindas, Home, Menu, Perfil
 
 ## Fase 1 — Fundação
