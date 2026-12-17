@@ -14,6 +14,8 @@ vi.mock("../../services/profileService", () => ({
   cancelEmailChange: vi.fn(),
 }))
 
+const getConsecrationProgressMock = vi.hoisted(() => vi.fn())
+vi.mock("../../services/consecrationService", () => ({ getProgress: getConsecrationProgressMock }))
 vi.mock("../../services/authService", () => ({
   logout: vi.fn(),
 }))
@@ -70,6 +72,7 @@ function renderProfile() {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  getConsecrationProgressMock.mockResolvedValue(null)
   localStorage.clear()
   localStorage.setItem("access_token", "tok")
   isPushSupportedMock.mockReturnValue(true)
@@ -168,6 +171,17 @@ describe("Profile", () => {
     renderProfile()
     await screen.findByText("Ana Maria")
     expect(screen.queryByRole("button", { name: /Consagração/ })).toBeNull()
+  })
+
+  it("mostra o cartão com a data quando a Consagração está agendada", async () => {
+    getProfileMock.mockResolvedValue({
+      ...BASE_PROFILE,
+      spiritualProgress: { ...BASE_PROFILE.spiritualProgress, consecrationStarted: false, daysCompleted: 0 },
+    })
+    getConsecrationProgressMock.mockResolvedValue({ started: false, startDate: "2027-01-05T00:00:00.000Z" })
+    renderProfile()
+    const tile = await screen.findByRole("button", { name: /Consagração/ })
+    expect(tile).toHaveTextContent("Começa em 05/01")
   })
 
   it("mostra o cartão único de Consagração quando já iniciada", async () => {

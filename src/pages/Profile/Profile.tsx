@@ -18,6 +18,7 @@ import OIcon from "../../components/OIcon/OIcon"
 import ErrorState from "../../components/ErrorState/ErrorState"
 import DeleteAccountModal from "../../components/DeleteAccountModal/DeleteAccountModal"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
+import { getProgress as getConsecrationProgress } from "../../services/consecrationService"
 import {
  isPushSupported,
  getPushStatus,
@@ -139,6 +140,16 @@ export default function Profile(){
  },[notifHighlight, loading])
 
  const isOffline = useOffline()
+
+ /* data de início agendada da Consagração (o perfil não a traz) */
+ const [consecrationStart,setConsecrationStart] = useState<string|null>(null)
+ useEffect(()=>{
+  let alive = true
+  getConsecrationProgress()
+   .then(c=>{ if(alive && c && !c.started && c.startDate) setConsecrationStart(c.startDate) })
+   .catch(()=>{})
+  return ()=>{ alive = false }
+ },[])
 
  useEffect(()=>{
 
@@ -359,6 +370,10 @@ export default function Profile(){
 
  /* só aparece depois de iniciar (ou de agendar a data de início) */
  const consecrationStarted = profile.spiritualProgress?.consecrationStarted === true
+ const consecrationVisible = consecrationStarted || !!consecrationStart
+ const startLabel = consecrationStart
+  ? new Date(consecrationStart).toLocaleDateString("pt-BR",{ day:"2-digit", month:"2-digit", timeZone:"UTC" })
+  : ""
 
  const progress =
   Math.min((days / 33) * 100,100)
@@ -608,13 +623,13 @@ export default function Profile(){
      </div>
     </div>
 
-    {(consecrationStarted || profile.isAdmin) && (
+    {(consecrationVisible || profile.isAdmin) && (
      <div className={`${p.tiles} ${p.rise}`} style={{ animationDelay:".2s" }}>
-      {consecrationStarted && (
+      {consecrationVisible && (
        <button className={`${p.tile} ${p.tPaper}`} onClick={()=>navigate("/oratio/consecration")}>
         <OIcon name="consagracao" size={26}/>
         <span className={`o-dp ${p.tName}`}>Consagração</span>
-        <span className={p.tSub}>{days > 0 ? `Dia ${days} de 33` : "Começa em breve"}</span>
+        <span className={p.tSub}>{consecrationStarted ? (days > 0 ? `Dia ${days} de 33` : "Começou hoje") : `Começa em ${startLabel}`}</span>
         <span className={p.bar}><i style={{ width:`${progress}%` }}/></span>
        </button>
       )}
