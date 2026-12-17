@@ -10,6 +10,11 @@ import styles from "./AuthBrandPanel.module.css"
 */
 export default function AuthBrandPanel() {
   return (
+    <>
+    <header className={`${styles.hero} o-tx`} aria-hidden="true">
+      <Logo size={92} animated className={styles.heroEmblem} />
+      <Wordmark size={34} tone="light" />
+    </header>
     <aside className={`${styles.panel} o-tx`} aria-hidden="true">
       <div className={styles.ringA} />
       <div className={styles.ringB} />
@@ -22,5 +27,6 @@ export default function AuthBrandPanel() {
         <span className={`o-eb ${styles.tiny}`}>Um dia de cada vez</span>
       </p>
     </aside>
+    </>
   )
 }

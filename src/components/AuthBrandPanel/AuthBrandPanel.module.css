@@ -28,3 +28,13 @@
 .tiny{ display:block; margin-top:12px; color:#c39a35; font-size:11px; font-style:normal; }
 
 @media (prefers-reduced-motion:reduce){ .ringA,.ringB{ animation:none; } }
+
+/* Celular e tablet (<1100px): faixa vinho no alto, como no canvas; o formulário sobe como uma folha creme. */
+.hero{
+ position:absolute; top:0; left:0; right:0; height:360px;
+ display:flex; flex-direction:column; align-items:center; gap:16px; padding-top:52px;
+ background:radial-gradient(ellipse at 50% 30%,#7d1113 0,#4a080a 62%,#2a0405 100%);
+ pointer-events:none;
+}
+.heroEmblem{ filter:drop-shadow(0 8px 22px rgba(0,0,0,.45)); }
+@media (min-width:1100px){ .hero{ display:none; } }
