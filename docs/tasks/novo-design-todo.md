@@ -29,10 +29,10 @@
 - [~] 2.3 Kit de esqueletos (`SkeletonCard/Text/Liturgy/List`)
 - [ ] 2.4 `RosaryBeadsLoader`, `VoxTyping`, spinner de botão
 - [x] 2.5 `ErrorState` (rede, servidor, sessão, não encontrado, vazio) + testes
-- [ ] 2.6 Erro por bloco com "Tentar de novo": Home (liturgia, santo, frase, continue)
+- [~] 2.6 Erro por bloco na Home: liturgia já tem erro + tentar de novo; santo/frase/continue refeitos na Fase 4.8
 - [ ] 2.7 Erro por bloco: Perfil, Orações, Consagração, Vox, Pote, Admin
 - [x] 2.8 Entrada animada: modais (Confirm, Alert, GuestGate, Prompt); FlashToast, OfflineBanner e UpdateBanner já tinham
-- [ ] 2.9 Formulários: erro inline com `aria-live`, estado "enviando", sem envio duplo (Login, Register, modais de conta)
+- [x] 2.9 Formulários: Login com erro `role=alert` e botão travado ao enviar; Register já usa AlertModal e trava o envio (modais de conta ficam para a Fase 6)
 - [x] 2.10 Redirecionamentos sem piscar: AdminRoute com esqueleto; sessão que expira vai a `/login?expirou=1` com aviso no Login
 - [x] 2.11 Tela "Página não encontrada" (se aprovada) e `ErrorBoundary` re-estilizado
 - [ ] **Checkpoint 2:** rede cortada + API falhando → nenhuma tela em branco ou presa em spinner

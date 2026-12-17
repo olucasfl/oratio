@@ -167,7 +167,7 @@ export default function Login() {
         )}
 
         {error && (
-          <p className={styles.errorMsg}>{error}</p>
+          <p className={styles.errorMsg} role="alert">{error}</p>
         )}
 
         {forgotSuccess && (
