@@ -52,7 +52,7 @@
 
 ## Fase 5 — Menu e Perfil
 - [x] 5.1 Menu em tela cheia (celular) · [x] 5.2 Painel (tablet) · [x] 5.3 Lateral fixa (PC) (gaveta única, conferida nos 3 tamanhos; entrada animada) · [ ] 5.4 Busca local no menu
-- [ ] 5.5 Perfil (celular) · [ ] 5.6 Perfil (PC) · [ ] 5.7 Itens de admin só para admin
+- [x] 5.5 Perfil (celular) · [x] 5.6 Perfil (PC, 2 colunas; só prayerStreak) · [ ] 5.7 Itens de admin só para admin
 
 ## Fase 6 — Demais telas (casca, tokens, esqueleto, erro; sem mudar texto devocional)
 - [ ] Orações · [ ] Terço/Rosário · [ ] Liturgia completa · [ ] Consagração (3 telas) · [ ] Vox · [x] Quaresma
