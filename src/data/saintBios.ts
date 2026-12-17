@@ -1886,6 +1886,38 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "santo-estevao-protomartir": {
+    titulo: "Santo Estêvão, primeiro mártir",
+    resumo: "Um dos sete escolhidos pelos Apóstolos para o serviço aos pobres, foi o primeiro cristão a dar a vida por Cristo, perdoando seus algozes.",
+    texto: [
+      "Tudo o que se sabe com certeza sobre Estêvão vem dos Atos dos Apóstolos. Seu nome grego sugere que fazia parte dos judeus de cultura helênica, e a comunidade de Jerusalém o estimava a ponto de ele ser o primeiro dos sete escolhidos pelos Apóstolos para cuidar do serviço aos mais necessitados. Os Atos o descrevem como “homem cheio de fé e do Espírito Santo”, que realizava prodígios e sinais entre o povo.",
+      "Alguns membros das sinagogas, não conseguindo resistir ao seu testemunho, acusaram-no falsamente de blasfemar contra Moisés e contra Deus, e o levaram diante do Sinédrio. Ali Estêvão pronunciou o mais longo discurso dos Atos, percorrendo a história da salvação e acusando seus ouvintes de resistirem ao Espírito Santo. Ao final, disse: “Vejo os céus abertos e o Filho do Homem, de pé, à direita de Deus”.",
+      "Foi apedrejado. Entre os que aprovaram sua morte estava um jovem chamado Saulo, a cujos pés foram deixados os mantos dos que o apedrejavam: o futuro apóstolo Paulo. Enquanto morria, Estêvão pediu a Jesus que acolhesse o seu espírito e rezou: “Senhor, não lhes imputes este pecado”.",
+      "Por ter sido o primeiro a dar a vida por Cristo, é chamado protomártir. As notícias sobre suas relíquias remontam ao início do século V, e a festa é celebrada em 26 de dezembro, no tempo do Natal. É representado com a palma do martírio e com pedras."
+    ]
+  },
+
+  "sao-joao-apostolo-evangelista": {
+    titulo: "São João, apóstolo e evangelista",
+    resumo: "O discípulo a quem Jesus amava, que esteve ao pé da cruz e recebeu Maria em sua casa, e a quem a tradição atribui o quarto Evangelho, três cartas e o Apocalipse.",
+    texto: [
+      "João era filho de Zebedeu e de Salomé, pescador no Mar da Galileia, e irmão de Tiago, também apóstolo. Os Evangelhos contam que Jesus o chamou, junto com o irmão, para segui-lo. Com Pedro e Tiago, formou o pequeno grupo dos que estiveram com Jesus em momentos decisivos: a ressurreição da filha de Jairo, a Transfiguração e a agonia no Getsêmani.",
+      "No quarto Evangelho aparece o “discípulo a quem Jesus amava”, que na Última Ceia reclinou a cabeça sobre o peito do Mestre e que esteve ao pé da cruz. Ali Jesus lhe confiou Maria, dizendo: “Eis a tua mãe”, e a partir daquela hora o discípulo a acolheu em sua casa.",
+      "A tradição reconhece em João o autor do quarto Evangelho, de três cartas e do Apocalipse. Seu Evangelho, que começa com as palavras “No princípio era o Verbo”, é chamado Evangelho espiritual, por aprofundar o mistério de Cristo, Palavra de Deus feita carne.",
+      "Segundo a tradição, João sofreu perseguição e foi exilado na ilha de Patmos e passou seus últimos anos em Éfeso, onde morreu em idade avançada, por volta do fim do século I, sendo o único dos Doze que não morreu mártir. A Igreja celebra sua festa em 27 de dezembro."
+    ]
+  },
+
+  "santos-inocentes": {
+    titulo: "Santos Inocentes, mártires",
+    resumo: "As crianças de Belém mortas por ordem de Herodes, que a Igreja venera como mártires desde os primeiros séculos.",
+    texto: [
+      "O Evangelho de Mateus conta que, ao saber do nascimento do Rei dos Judeus por meio dos Magos, o rei Herodes quis eliminá-lo. Como os Magos, avisados em sonho, voltaram por outro caminho sem lhe dizer onde estava o Menino, Herodes, enfurecido, mandou matar em Belém e em todo o território os meninos de dois anos para baixo.",
+      "A Igreja venera essas crianças como mártires desde os primeiros séculos: sem o saber, deram a vida por Cristo. O bispo Quodvultdeus de Cartago pregou sobre eles, e o poeta Prudêncio os chamou de “flores dos mártires”. Sua festa é celebrada em 28 de dezembro, logo depois do Natal.",
+      "Para a tradição cristã, o episódio mostra aonde a sede de poder pode levar. Em 2016, no dia desta festa, o Papa Francisco escreveu uma carta aos bispos pedindo que ouvissem o grito de dor das mães e das famílias pelos filhos inocentes e defendessem a infância dos “novos Herodes” do nosso tempo."
+    ]
+  },
+
 }
 
 export type MovableFeast = {

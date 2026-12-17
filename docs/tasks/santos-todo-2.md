@@ -19,13 +19,13 @@
 - [x] 23/dez — NOVO `sao-joao-de-kety` (memória facultativa; índice renomeado "São João de Kęty (Câncio)", com aliases de busca; calendário BR: "São João de Quenty"). Fontes: vaticannews.va, en.wikipedia. Detalhes só da en (padroado, peregrinações a Roma, doutorado 1418) omitidos, e peregrinações omitidos.
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 14 — 24/dez a 28/dez  ⬜
-- [ ] 24/dez — São Charbel, presbítero — ⚠️ **suspeito**: São Charbel é 24/jul; 24/dez é a Vigília do Natal — conferir antes de escrever
-- [ ] 25/dez — Natal do Senhor (já tem bio — só reconferir)
-- [ ] 26/dez — Santo Estêvão, primeiro mártir
-- [ ] 27/dez — São João, Apóstolo e Evangelista
-- [ ] 28/dez — Santos Inocentes, mártires
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 14 — 24/dez a 28/dez  ✅ (escrito em 2026-12-17; revisão do Lucas pendente)
+- [ ] 24/dez — **PULADO**: o índice traz São Charbel (festa em 24/jul); 24/dez é a Vigília do Natal, sem santo próprio. Nenhuma bio escrita e índice não alterado — decisão do Lucas (trocar por Féria/Vigília ou outro santo).
+- [x] 25/dez — Natal já tem bio (`natal`), mantida.
+- [x] 26/dez — NOVO `santo-estevao-protomartir`. Fontes: vaticannews.va (pt), en.wikipedia, Atos 6–7. Detalhes só de uma fonte (local do martírio, idade) omitidos.
+- [x] 27/dez — NOVO `sao-joao-apostolo-evangelista`. Fontes: vaticannews.va, en.wikipedia. Ano da morte omitido (VN ~104; en: tradição) — "por volta do fim do século I". Autoria joanina escrita como "a tradição reconhece".
+- [x] 28/dez — NOVO `santos-inocentes`. Fontes: vaticannews.va, en.wikipedia, Mt 2,16-18. Número de crianças omitido; historicidade não discutida no texto.
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 15 — 29/dez a 02/jan  ⬜
 - [ ] 29/dez — São Tomás Becket, bispo e mártir
