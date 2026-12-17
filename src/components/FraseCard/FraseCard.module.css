@@ -1,11 +1,12 @@
 .link{
- display:inline-flex; align-items:center; gap:8px; align-self:flex-start; margin:0 0 10px; padding:7px 14px 7px 12px; cursor:pointer;
- border:1px solid rgba(195,154,53,.6); border-radius:999px; background:rgba(255,253,249,.7);
- color:var(--o-gold-ink,#8a6a1f); box-shadow:0 2px 8px rgba(164,124,34,.14);
- transition:background .2s,border-color .2s,box-shadow .2s,color .2s;
+ display:flex; align-items:center; gap:14px; width:100%; padding:14px 16px; text-align:left; cursor:pointer; font-family:inherit;
 }
-.link:hover{ color:#7d1113; background:#fffdf9; border-color:#c39a35; box-shadow:0 6px 16px rgba(164,124,34,.22); }
-.link:focus-visible{ outline:2px solid #7d1113; outline-offset:3px; border-radius:8px; }
+.ico{ flex:none; width:48px; height:48px; border-radius:24px; display:flex; align-items:center; justify-content:center; background:var(--o-cream,#f4ead8); color:var(--o-wine,#7d1113); }
+.grow{ flex:1; min-width:0; }
+.linkTitle{ display:block; font-size:21px; line-height:1.05; color:var(--o-wine-ink,#3a0709); }
+.linkSub{ display:block; margin-top:3px; font-size:15.5px; color:#6b6258; }
+.tag{ flex:none; font:700 10px var(--oratio-font-title); letter-spacing:.14em; text-transform:uppercase; color:#8a6a1f; background:rgba(195,154,53,.16); padding:5px 9px; border-radius:12px; }
+.link:focus-visible{ outline:2px solid #7d1113; outline-offset:3px; }
 .dot{ width:7px; height:7px; border-radius:50%; background:#c0392b; animation:o-glow 2s ease-in-out infinite; }
 
 .overlay{

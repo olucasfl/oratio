@@ -271,15 +271,16 @@ PROFILE HERO
 /* ---- aviso "Defina uma senha" (conta só-Google, Fase E/E1b) ---- */
 
 .settingsGearPulse{
- background:rgba(255,255,255,.3);
+ border-color:#c39a35 !important;
+ color:#7d1113 !important;
  animation:pwdGearPulse 1.5s ease-out infinite;
  z-index:41;
 }
 
 @keyframes pwdGearPulse{
- 0%{ box-shadow:0 0 0 0 rgba(255,255,255,.55); }
- 70%{ box-shadow:0 0 0 14px rgba(255,255,255,0); }
- 100%{ box-shadow:0 0 0 0 rgba(255,255,255,0); }
+ 0%{ box-shadow:0 0 0 0 rgba(195,154,53,.6); }
+ 70%{ box-shadow:0 0 0 14px rgba(195,154,53,0); }
+ 100%{ box-shadow:0 0 0 0 rgba(195,154,53,0); }
 }
 
 /*

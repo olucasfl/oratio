@@ -281,10 +281,35 @@ export default function Home(){
 
   }
 
-  // Critério: no máximo 3 — um por tema (devoção, liturgia, leitura).
-  return list.slice(0, 3)
+  return list
 
  },[suggestions, liturgy])
+
+ /*
+ "Para você hoje": UM bloco só, no máximo 2 itens. O convite do momento
+ (oferecer o dia / pausa / exame) entra no mesmo conjunto das sugestões e os
+ dois escolhidos giram a cada dia, pra não ser sempre a mesma dupla.
+ */
+ const picks = useMemo(()=>{
+
+  type Pick = { id:string; title:string; subtitle:string; why:string; Icon:ComponentType<{ size?: number }>; path:string }
+
+  const pool:Pick[] = [
+   { id:"momento", title:convite.titulo, subtitle:convite.sub, why:convite.acaoLabel, Icon:MomentoIcon, path:convite.path },
+   ...(guest ? [] : forYou.map((s):Pick=>({
+    id:s.id, title:s.title, subtitle:s.subtitle, why:s.why, Icon:SUG_ICON[s.icon] ?? Circle, path:s.path
+   })))
+  ]
+
+  const day = Math.floor(Date.now() / 86400000)
+  const start = day % pool.length
+
+  return pool.length === 1
+   ? pool
+   : [pool[start], pool[(start + 1) % pool.length]]
+
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[convite, forYou, guest])
 
  /* =========================
  JSX
@@ -294,7 +319,6 @@ export default function Home(){
 
   <div className={`${v.page} page-enter`}>
 
-   {!guest && !desktop && <NotificationBell/>}
 
    {!guest && <NotificationNudge/>}
 
@@ -376,7 +400,7 @@ export default function Home(){
       </span>
      ) : (
       <span className={v.tools}>
-       {desktop && <NotificationBell inline/>}
+       <NotificationBell inline/>
        <button
         className={`${v.avatar} ${v.me} o-press`}
         onClick={()=>navigate("/oratio/profile")}
@@ -394,7 +418,6 @@ export default function Home(){
 
     <div className={`${v.hello} ${v.full} o-r`}>
      <div>
-      <FraseCard />
       <div className={`o-eb ${v.date}`}>{dataLonga}</div>
       <h1 className={`o-dp ${v.hi}`}>{saudacao}</h1>
      </div>
@@ -417,6 +440,12 @@ export default function Home(){
     />
 
     {/* LITURGIA + SANTO DO DIA */}
+
+    {/* FRASE DO DIA — cartão no mesmo padrão dos demais */}
+
+    <div className={`${v.right} ${v.fraseRow}`}>
+     <FraseCard />
+    </div>
 
     <div className={v.left}>
      <LiturgyCard
@@ -519,53 +548,30 @@ export default function Home(){
 
     )}
 
-    {/* NESTE MOMENTO */}
+    {/* PARA VOCÊ HOJE — bloco único (máx. 2) */}
 
-    <button
-     className={`${v.paper} ${v.moment} o-paper o-r o-press ${v.right}`}
-     onClick={()=>handleShortcut({ path:convite.path })}
-     style={{ animationDelay:".22s" }}
-    >
-     <span className={v.iconBox}><MomentoIcon size={22}/></span>
-     <span className={v.grow}>
-      <span className={`o-eb ${v.paperEb}`}>Neste momento</span>
-      <strong className={`o-dp ${v.paperTitle}`}>{convite.titulo}</strong>
-      <span className={v.paperSub}>{convite.sub}</span>
-     </span>
-     <span className={`${v.go} o-eb`} style={{ fontSize:12 }}>{convite.acaoLabel}</span>
-    </button>
+    <div className={`${v.list} ${v.right}`}>
 
-    {/* PARA VOCÊ HOJE */}
-
-    {!guest && forYou.length > 0 && (
-
-     <div className={`${v.list} ${v.right}`}>
-
-      <div className={v.sectionHead}>
-       <span className={`o-eb ${v.sectionEb}`}>Para você hoje</span>
-      </div>
-
-      {forYou.map((s)=>{
-       const Icon = SUG_ICON[s.icon] ?? Circle
-       return(
-        <button
-         key={s.id}
-         className={`${v.paper} o-paper o-r o-press`}
-         onClick={()=>navigate(s.path)}
-        >
-         <span className={v.iconBox}><Icon size={20}/></span>
-         <span className={v.grow}>
-          <strong className={`o-dp ${v.paperTitle}`} style={{ fontSize:20 }}>{s.title}</strong>
-          <span className={v.paperSub}>{s.subtitle}</span>
-         </span>
-         <span className={v.sugWhy}>{s.why}</span>
-        </button>
-       )
-      })}
-
+     <div className={v.sectionHead}>
+      <span className={`o-eb ${v.sectionEb}`}>Para você hoje</span>
      </div>
 
-    )}
+     {picks.map((s)=>(
+      <button
+       key={s.id}
+       className={`${v.paper} ${s.id === "momento" ? v.moment : ""} o-paper o-r o-press`}
+       onClick={()=>s.id === "momento" ? handleShortcut({ path:s.path }) : navigate(s.path)}
+      >
+       <span className={v.iconBox}><s.Icon size={20}/></span>
+       <span className={v.grow}>
+        <strong className={`o-dp ${v.paperTitle}`} style={{ fontSize:20 }}>{s.title}</strong>
+        <span className={v.paperSub}>{s.subtitle}</span>
+       </span>
+       <span className={v.sugWhy}>{s.why}</span>
+      </button>
+     ))}
+
+    </div>
 
     {/* PERGUNTE AO VOXAI (PC, abaixo do resto na coluna da direita) */}
 

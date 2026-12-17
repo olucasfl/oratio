@@ -41,10 +41,13 @@ export default function FraseCard() {
 
   return (
     <>
-      <button type="button" className={`${styles.link} o-press`} onClick={abrir} aria-label="Ver a frase do dia">
-        <OIcon name="star" size={15} />
-        <span className="o-eb">Frase do dia</span>
-        {!resgatada && <span className={styles.dot} aria-hidden="true" />}
+      <button type="button" className={`${styles.link} o-paper o-press`} onClick={abrir} aria-label="Ver a frase do dia">
+        <span className={styles.ico}><OIcon name="star" size={20} /></span>
+        <span className={styles.grow}>
+          <strong className={`o-dp ${styles.linkTitle}`}>Frase do dia</strong>
+          <span className={styles.linkSub}>{resgatada ? "Toque para reler a frase de hoje" : "Toque para ler a frase de hoje"}</span>
+        </span>
+        {!resgatada && <span className={styles.tag}>Nova</span>}
       </button>
 
       {aberta && createPortal(
