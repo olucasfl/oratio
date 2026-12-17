@@ -1,0 +1,74 @@
+# Checklist: novo design do Oratio
+
+> Plano: `docs/tasks/novo-design-plan.md` · Spec: `docs/specs/novo-design.md`
+> Regras: um commit por tarefa, com o porquê; marcar `[x]` aqui **no mesmo commit**. Nunca na `main`/`develop`.
+> Loop por tarefa: `npx vitest run <arquivo>` → `npx vitest run` → `npx tsc -b --noEmit` → `npx eslint <arquivos>` → `npm run test:cov` → `npm run build`.
+
+## Fase 0 — Preparação
+- [ ] 0.1 Resolver os ⚠️ da §6 do plano com o Lucas e mudar a spec para "aprovada"
+- [ ] 0.2 `git cherry-pick 894b272` (logos em `public/brand/`, `scripts/brand/`, `docs/brand/`)
+- [ ] 0.3 Registrar a linha de base: testes ___ · cobertura ___% · eslint ___ problemas · tamanho dos chunks ___
+- [ ] 0.4 Capturas "antes" (Playwright, 390/820/1440) das telas: Login, Consentimento, Boas-vindas, Home, Menu, Perfil
+
+## Fase 1 — Fundação
+- [ ] 1.1 Tokens novos em `variables.css` (cores, raios, espaçamento, movimento)
+- [ ] 1.2 `motion.css` (keyframes unificados + movimento reduzido global) importado em `main.tsx`
+- [ ] 1.3 Fontes: Cormorant 700 + itálico no `index.html` (conferir que o host não muda; CSP intacta)
+- [ ] 1.4 `useBreakpoint` + teste
+- [ ] 1.5 Conjunto de ícones duotone atrás da API atual do `Icon` + teste de fallback
+- [ ] 1.6 `<Logo/>` + teste da variante `auto`
+- [ ] 1.7 `AppShell` (barra de baixo / trilho / menu lateral) como rota de layout + testes por modo
+- [ ] 1.8 Migrar páginas para o shell, **uma por commit** (remover `BottomNavbar`/`MenuDrawer` locais):
+  - [ ] Home · [ ] Prayers · [ ] PrayersCategories · [ ] CategoryPrayers · [ ] RosaryHome · [ ] RosaryPage
+  - [ ] ConsecrationHome · [ ] ConsecrationDay · [ ] ConsecrationFinal · [ ] Quaresma · [ ] QuaresmaDia
+  - [ ] Confissão · [ ] Catecismo · [ ] Vox · [ ] Profile · [ ] LiturgiaFull · [ ] Biblia (casca) · [ ] demais que importarem a barra (`grep -rl "<BottomNavbar" src/pages`)
+
+## Fase 2 — Transições, carregamento e erros
+- [ ] 2.1 `PageTransition` (View Transitions + fallback) e teste do fallback
+- [ ] 2.2 `Suspense` com esqueleto por rota; remover `.oratio-loading`
+- [ ] 2.3 Kit de esqueletos (`SkeletonCard/Text/Liturgy/List`)
+- [ ] 2.4 `RosaryBeadsLoader`, `VoxTyping`, spinner de botão
+- [ ] 2.5 `ErrorState` (rede, servidor, sessão, não encontrado, vazio) + testes
+- [ ] 2.6 Erro por bloco com "Tentar de novo": Home (liturgia, santo, frase, continue)
+- [ ] 2.7 Erro por bloco: Perfil, Orações, Consagração, Vox, Pote, Admin
+- [ ] 2.8 Animações de entrada/saída: `FlashToast`, `OfflineBanner`, `UpdateBanner`, modais e folhas
+- [ ] 2.9 Formulários: erro inline com `aria-live`, estado "enviando", sem envio duplo (Login, Register, modais de conta)
+- [ ] 2.10 Redirecionamentos sem piscar: login→home, gates, `AdminRoute`, 401 final → `/login?expirou=1`
+- [ ] 2.11 Tela "Página não encontrada" (se aprovada) e `ErrorBoundary` re-estilizado
+- [ ] **Checkpoint 2:** rede cortada + API falhando → nenhuma tela em branco ou presa em spinner
+
+## Fase 3 — Porta de entrada
+- [ ] 3.1 Splash animada (primeiro quadro = imagem de abertura do iOS)
+- [ ] 3.2 Login (celular + PC dividido) · [ ] 3.3 Register · [ ] 3.4 Consentimento (celular + PC)
+- [ ] 3.5 Boas-vindas (6 páginas) — **texto aprovado pelo Lucas antes do commit**
+- [ ] 3.6 Verificar e-mail · [ ] 3.7 Termos de Uso · [ ] 3.8 Política de Privacidade
+
+## Fase 4 — Home
+- [ ] 4.1 Cabeçalho, saudação e sequência · [ ] 4.2 Frase do dia no alto
+- [ ] 4.3 Cartão único liturgia + santo na cor do dia (abas, data, "Missa completa" → `/oratio/liturgia-completa`)
+- [ ] 4.4 Continue (anel da consagração) · [ ] 4.5 Bento de atalhos (6 e 12 colunas) com todas as áreas
+- [ ] 4.6 Layout tablet · [ ] 4.7 Layout PC · [ ] 4.8 Esqueleto e erro por bloco
+- [ ] 4.9 Visitante: `GuestGateModal` nas ações com identidade (mesmos casos de hoje)
+
+## Fase 5 — Menu e Perfil
+- [ ] 5.1 Menu em tela cheia (celular) · [ ] 5.2 Painel (tablet) · [ ] 5.3 Lateral fixa (PC) · [ ] 5.4 Busca local no menu
+- [ ] 5.5 Perfil (celular) · [ ] 5.6 Perfil (PC) · [ ] 5.7 Itens de admin só para admin
+
+## Fase 6 — Demais telas (casca, tokens, esqueleto, erro; sem mudar texto devocional)
+- [ ] Orações · [ ] Terço/Rosário · [ ] Liturgia completa · [ ] Consagração (3 telas) · [ ] Vox · [ ] Quaresma
+- [ ] Confissão · [ ] Catecismo · [ ] Santo do dia · [ ] Pote · [ ] Admin · [ ] Bíblia (só casca)
+- [ ] `git diff origin/main -- src/data` vazio em todo PR
+
+## Fase 7 — Logos e PWA (**só com aprovação explícita**)
+- [ ] 7.1 Favicon SVG adaptativo + PNG · [ ] 7.2 `apple-touch-icon` + ícones do `manifest.json` (maskable)
+- [ ] 7.3 `theme-color` claro/escuro · [ ] 7.4 Imagens de abertura do iOS (claro/escuro) por script
+- [ ] 7.5 Remover Material Symbols do `index.html` quando nenhum ícone depender dele
+- [ ] 7.6 `/bump-version` (`APP_VERSION` + `CACHE_NAME`) + `pwa-cache-guardrail`
+
+## Fase 8 — Qualidade e fechamento
+- [ ] 8.1 Matriz de tamanhos (320…1920 + paisagem) com escala de fonte máxima
+- [ ] 8.2 Acessibilidade (foco, contraste AA, alvos 44 px, leitor de tela, movimento reduzido)
+- [ ] 8.3 Desempenho (chunks ≤ linha de base, CPU 4×, rede 3G, CLS)
+- [ ] 8.4 Cobertura ≥ 80/70 e lint sem erro novo
+- [ ] 8.5 Playwright: fluxos da spec + capturas "depois"
+- [ ] 8.6 `/review-pr` · `/qa-verify` · `/docs-sync` (ARCHITECTURE §3/§6/§8, INDEX, CLAUDE.md)
