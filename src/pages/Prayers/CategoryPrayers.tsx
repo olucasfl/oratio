@@ -20,8 +20,6 @@ import {
 import { usePullToRefresh }
 from "../../hooks/usePullToRefresh"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
 /* =========================
 NORMALIZAR TEXTO
@@ -273,8 +271,6 @@ export default function CategoryPrayers(){
       </section>
 
       <div className={styles.pageSpacer}/>
-
-      <BottomNavbar/>
 
     </main>
 
