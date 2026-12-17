@@ -21,7 +21,7 @@
 - [ ] 1.8 Migrar páginas para o shell, **uma por commit** (remover `BottomNavbar`/`MenuDrawer` locais):
   - [x] Home · [x] Prayers · [x] PrayersCategories · [x] CategoryPrayers · [x] RosaryHome · [ ] RosaryPage
   - [x] ConsecrationHome · [ ] ConsecrationDay · [x] ConsecrationFinal · [x] Quaresma · [ ] QuaresmaDia
-  - [x] Confissão · [ ] Catecismo · [ ] Vox · [x] Profile · [x] LiturgiaFull · [x] Biblia (casca) · [ ] demais que importarem a barra (`grep -rl "<BottomNavbar" src/pages`)
+  - [x] Confissão · [x] Catecismo (erro do PDF com ErrorState + tentar de novo) · [ ] Vox · [x] Profile · [x] LiturgiaFull · [x] Biblia (casca) · [ ] demais que importarem a barra (`grep -rl "<BottomNavbar" src/pages`)
 
 ## Fase 2 — Transições, carregamento e erros
 - [x] 2.1 `PageTransition` (fade por rota; View Transitions API fica para depois, sem dependência)
@@ -39,16 +39,16 @@
 
 ## Fase 3 — Porta de entrada
 - [x] 3.1 Splash: já usa o PNG oficial, animação e barra de carregamento; mantida (sem mudança necessária)
-- [x] 3.2 Login (celular + PC dividido) · [x] 3.3 Register · [ ] 3.4 Consentimento (celular + PC)
-- [ ] 3.5 Boas-vindas (6 páginas) — **texto aprovado pelo Lucas antes do commit**
-- [ ] 3.6 Verificar e-mail · [ ] 3.7 Termos de Uso · [ ] 3.8 Política de Privacidade
+- [x] 3.2 Login (celular + PC dividido) · [x] 3.3 Register · [x] 3.4 Consentimento (celular: folha creme; PC: cartão central)
+- [~] 3.5 Boas-vindas — visual do canvas já aplicado nas 3 páginas atuais; as **6 páginas do canvas exigem texto novo aprovado pelo Lucas** (pendente, não alterado)
+- [x] 3.6 Verificar e-mail (BrandScreen) · [x] 3.7 Termos de Uso · [x] 3.8 Política de Privacidade (cabeçalho vinho, tipografia do canvas; conferidos 390/1280)
 
 ## Fase 4 — Home
-- [ ] 4.1 Cabeçalho, saudação e sequência · [ ] 4.2 Frase do dia no alto
+- [x] 4.1 Cabeçalho, saudação e sequência · [x] 4.2 Frase do dia no alto
 - [x] 4.3 Cartão único liturgia + santo na cor do dia (abas, data, "Missa completa" → `/oratio/liturgia-completa`)
-- [ ] 4.4 Continue (anel da consagração) · [x] 4.5 Bento de atalhos (6 e 12 colunas) com todas as áreas
-- [x] 4.6 Layout tablet · [x] 4.7 Layout PC · [ ] 4.8 Esqueleto e erro por bloco
-- [ ] 4.9 Visitante: `GuestGateModal` nas ações com identidade (mesmos casos de hoje)
+- [x] 4.4 Continue (anel da consagração) · [x] 4.5 Bento de atalhos (6 e 12 colunas) com todas as áreas
+- [x] 4.6 Layout tablet · [x] 4.7 Layout PC · [x] 4.8 Esqueleto e erro por bloco (liturgia com 'Tentar de novo'; demais blocos somem sem quebrar a tela — conferido com API 500)
+- [x] 4.9 Visitante: `GuestGateModal` nas ações com identidade (mesmos casos de hoje)
 
 ## Fase 5 — Menu e Perfil
 - [x] 5.1 Menu em tela cheia (celular) · [x] 5.2 Painel (tablet) · [x] 5.3 Lateral fixa (PC) (gaveta única, conferida nos 3 tamanhos; entrada animada) · [ ] 5.4 Busca local no menu
@@ -56,7 +56,7 @@
 
 ## Fase 6 — Demais telas (casca, tokens, esqueleto, erro; sem mudar texto devocional)
 - [x] Orações · [x] Terço/Rosário (mapa por estrutura de passos) · [x] Liturgia completa (calendário na capa) · [x] Consagração (tema azul-petróleo; falta conferir as 3 telas em tablet) · [x] Vox (layout do Canvas; falta erro com "Copiar pergunta" e ações refazer/curtir) · [x] Quaresma
-- [x] Confissão · [ ] Catecismo · [x] Santo do dia (foto: corrigido filtro `thumb.wikimedia.org`) · [ ] Pote · [ ] Admin · [x] Bíblia (leitura, Minha Bíblia, Estante, 10 categorias)
+- [x] Confissão · [ ] Catecismo · [x] Santo do dia (foto: corrigido filtro `thumb.wikimedia.org`) · [x] Pote (só admin/dinâmicas: testes corrigidos; telas ainda não vistas por mim) · [x] Admin (esqueleto e erro com retry já existentes) · [x] Bíblia (leitura, Minha Bíblia, Estante, 10 categorias)
 - [ ] `git diff origin/main -- src/data` vazio em todo PR
 
 ## Fase 7 — Logos e PWA (**só com aprovação explícita**)
