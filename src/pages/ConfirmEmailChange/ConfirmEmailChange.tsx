@@ -14,19 +14,15 @@ export default function ConfirmEmailChange(){
  const [searchParams] = useSearchParams()
  const token = searchParams.get("token")
 
- const [status,setStatus] = useState<Status>("loading")
- const [errorMessage,setErrorMessage] = useState("")
+ const [status,setStatus] = useState<Status>(token ? "loading" : "error")
+ const [errorMessage,setErrorMessage] = useState(token ? "" : "Link inválido: nenhum token de confirmação encontrado.")
  const [newEmail,setNewEmail] = useState("")
 
  const requested = useRef(false)
 
  useEffect(()=>{
 
-  if(!token){
-   setStatus("error")
-   setErrorMessage("Link inválido: nenhum token de confirmação encontrado.")
-   return
-  }
+  if(!token) return
 
   if(requested.current) return
   requested.current = true

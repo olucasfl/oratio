@@ -504,14 +504,20 @@ export default function Profile(){
  */
  const streakDots = (()=>{
   const day = 86400000
-  const startOf = (d:Date)=> new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()
-  const today = startOf(new Date())
-  const last = lastPrayer ? startOf(new Date(lastPrayer)) : null
-  const alive = last !== null && streak > 0 && (today - last) <= day
+  // dia civil em America/Sao_Paulo (o mesmo fuso do backend), em "número de dia",
+  // sem depender do fuso do aparelho nem da troca de horário de verão.
+  const fmt = new Intl.DateTimeFormat("en-CA",{ timeZone:"America/Sao_Paulo", year:"numeric", month:"2-digit", day:"2-digit" })
+  const dayNum = (d:Date)=>{
+   const [y,m,dd] = fmt.format(d).split("-").map(Number)
+   return Math.round(Date.UTC(y,m-1,dd) / day)
+  }
+  const todayN = dayNum(new Date())
+  const lastN = lastPrayer ? dayNum(new Date(lastPrayer)) : null
+  const alive = lastN !== null && streak > 0 && (todayN - lastN) <= 1
   return Array.from({ length:7 },(_,i)=>{
-   const t = today - (6 - i) * day
-   const label = "DSTQQSS"[new Date(t).getDay()]
-   const on = alive && last !== null && t <= last && t > last - streak * day
+   const t = todayN - (6 - i)
+   const label = "DSTQQSS"[new Date(t * day).getUTCDay()]
+   const on = alive && lastN !== null && t <= lastN && t > lastN - streak
    return { label, on }
   })
  })()

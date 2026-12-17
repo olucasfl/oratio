@@ -30,9 +30,22 @@ function cacheKey(date:Date){
 
 }
 
+/* Forma (parcial) do folheto da Missa devolvido pela API. O conteúdo das seções
+   é heterogêneo (texto, falas padre/assembleia/todos, salmo com refrão…), por
+   isso o valor é um `Valor` recursivo e é estreitado em cada render. */
+interface Fala { padre?:string; assembleia?:string; todos?:string }
+type Valor = string | Fala | Valor[] | { [k:string]: Valor | null | undefined } | null | undefined
+interface Secao { titulo:string; conteudo:{ [k:string]: Valor | null | undefined } }
+interface Missa {
+  data?:string; tipo?:string; liturgia?:string; cor?:string
+  secoes: Secao[]
+}
+interface Refrao { refrao:string; referencia?:string; texto?:string }
+interface EvangelhoValor { abertura?:Fala[]; final?:Fala[]; referencia?:string; texto?:string }
+
 export default function LiturgiaFull(){
 
-  const [missa, setMissa] = useState<any>(null)
+  const [missa, setMissa] = useState<Missa | null>(null)
   const [dataSelecionada, setDataSelecionada] = useState(new Date())
   const [showAviso, setShowAviso] = useState(true)
   const [erro, setErro] = useState(false)
@@ -297,7 +310,7 @@ export default function LiturgiaFull(){
 
       {/* ACOMPANHAMENTO — em que parte da Missa estamos */}
       <nav className={styles.stepper} aria-label="Partes da Missa">
-        {missa.secoes.map((secao:any, i:number)=>(
+        {missa.secoes.map((secao, i)=>(
           <button
             key={i}
             type="button"
@@ -319,7 +332,7 @@ export default function LiturgiaFull(){
 
       {/* FOLHETO — todas as partes numa folha só, com rolagem */}
       <div className={styles.folheto}>
-        {missa.secoes.map((secao:any, i:number)=>(
+        {missa.secoes.map((secao, i)=>(
           <motion.section
             key={i}
             ref={(el:HTMLElement | null)=>{ secoesRef.current[i] = el }}
@@ -427,7 +440,7 @@ export function formatVerses(text:string): ReactNode[]{
 
 }
 
-function renderConteudo(conteudo:any, tituloSecao:string){
+function renderConteudo(conteudo:{ [k:string]: Valor | null | undefined }, tituloSecao:string){
 
   const ordem: string[] = ORDEM_SECOES[tituloSecao] || Object.keys(conteudo)
 
@@ -437,7 +450,7 @@ function renderConteudo(conteudo:any, tituloSecao:string){
 
     // 🔥 EVANGELHO ESPECIAL
     if(key === "evangelho"){
-      return renderEvangelho(value, i)
+      return renderEvangelho(value as EvangelhoValor, i)
     }
 
     const isLeitura =
@@ -472,13 +485,13 @@ function renderConteudo(conteudo:any, tituloSecao:string){
   })
 }
 
-function renderEvangelho(evangelho:any, keyIndex:number){
+function renderEvangelho(evangelho:EvangelhoValor, keyIndex:number){
   return(
     <div key={keyIndex} className={styles.blockEvangelho}>
 
       <h4 className={styles.blockTitle}>Evangelho</h4>
 
-      {evangelho.abertura?.map((item:any,i:number)=>(
+      {evangelho.abertura?.map((item,i)=>(
         <p key={i} className={styles.text}>
           {item.padre && <span className={styles.padre}>Padre: </span>}
           {item.assembleia && <span className={styles.assembleia}>Assembleia: </span>}
@@ -493,10 +506,10 @@ function renderEvangelho(evangelho:any, keyIndex:number){
       </p>
 
       <p className={styles.text}>
-        {formatVerses(evangelho.texto)}
+        {formatVerses(evangelho.texto ?? "")}
       </p>
 
-      {evangelho.final?.map((item:any,i:number)=>(
+      {evangelho.final?.map((item,i)=>(
         <p key={i} className={styles.text}>
           {item.padre && <span className={styles.padre}>Padre: </span>}
           {item.assembleia && <span className={styles.assembleia}>Assembleia: </span>}
@@ -510,7 +523,9 @@ function renderEvangelho(evangelho:any, keyIndex:number){
   )
 }
 
-function renderValor(valor:any, isLeitura:boolean = false):any{
+function renderValor(valor:Valor, isLeitura:boolean = false):ReactNode{
+
+  if(valor === null || valor === undefined) return null
 
   if(typeof valor === "string"){
     return (
@@ -521,10 +536,10 @@ function renderValor(valor:any, isLeitura:boolean = false):any{
   }
 
   if(Array.isArray(valor)){
-    return valor.map((item,i)=>{
+    return valor.map((raw,i)=>{
 
-      if(Array.isArray(item)){
-        return item.map((subItem, j)=>(
+      if(Array.isArray(raw)){
+        return (raw as Fala[]).map((subItem, j)=>(
           <p key={`${i}-${j}`} className={styles.text}>
             {subItem.padre && <span className={styles.padre}>Padre: </span>}
             {subItem.assembleia && <span className={styles.assembleia}>Assembleia: </span>}
@@ -538,6 +553,8 @@ function renderValor(valor:any, isLeitura:boolean = false):any{
           </p>
         ))
       }
+
+      const item = (raw ?? {}) as Fala
 
       return(
         <p key={i} className={styles.text}>
@@ -555,22 +572,23 @@ function renderValor(valor:any, isLeitura:boolean = false):any{
     })
   }
 
-  if(typeof valor === "object" && valor.refrao){
+  if(typeof valor === "object" && valor !== null && "refrao" in valor && valor.refrao){
+    const v = valor as unknown as Refrao
     return (
       <div>
 
-        {valor.referencia && (
+        {v.referencia && (
           <p className={styles.subTitle}>
-            {valor.referencia}
+            {v.referencia}
           </p>
         )}
 
         <p className={styles.refrao}>
-          ℟. {valor.refrao}
+          ℟. {v.refrao}
         </p>
 
         <p className={styles.text}>
-          {isLeitura ? formatVerses(valor.texto) : valor.texto}
+          {isLeitura ? formatVerses(v.texto ?? "") : v.texto}
         </p>
 
       </div>
@@ -578,7 +596,7 @@ function renderValor(valor:any, isLeitura:boolean = false):any{
   }
 
   if(typeof valor === "object"){
-    return Object.entries(valor).map(([k,v]:any,i)=>{
+    return Object.entries(valor as { [k:string]: Valor | null | undefined }).map(([k,v],i)=>{
 
         if(v === null || v === undefined) return null // 🔥 ESSA LINHA
 

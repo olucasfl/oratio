@@ -52,7 +52,7 @@ export default function CategoryPrayers(){
   const navigate = useNavigate()
 
   const [prayers,setPrayers] =
-    useState<any[]>([])
+    useState<{ id?:string; title?:string; [k:string]:unknown }[]>([])
 
   const [loading,setLoading] =
     useState(true)
@@ -115,7 +115,7 @@ export default function CategoryPrayers(){
   const filteredPrayers =
     !searchText
       ? prayers
-      : prayers.filter((p:any)=>{
+      : prayers.filter((p)=>{
 
           const title =
             normalizeText(

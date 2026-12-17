@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import OIcon from "../OIcon/OIcon"
 
 import { useOffline } from "../../hooks/useOffline"
@@ -9,25 +9,19 @@ export default function OfflineBanner(){
 
  const isOffline = useOffline()
  const [showBackOnline,setShowBackOnline] = useState(false)
- const wasOffline = useRef(isOffline)
+ const [prevOffline,setPrevOffline] = useState(isOffline)
+
+ // voltou a ficar online: mostra "De volta" por 2,5 s (derivado no render)
+ if(prevOffline !== isOffline){
+  setPrevOffline(isOffline)
+  if(prevOffline && !isOffline) setShowBackOnline(true)
+ }
 
  useEffect(()=>{
-
-  if(wasOffline.current && !isOffline){
-
-   setShowBackOnline(true)
-
-   const timer = setTimeout(()=>setShowBackOnline(false), 2500)
-
-   wasOffline.current = isOffline
-
-   return ()=>clearTimeout(timer)
-
-  }
-
-  wasOffline.current = isOffline
-
- },[isOffline])
+  if(!showBackOnline) return
+  const timer = setTimeout(()=>setShowBackOnline(false), 2500)
+  return ()=>clearTimeout(timer)
+ },[showBackOnline])
 
  if(!isOffline && !showBackOnline) return null
 

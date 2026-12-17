@@ -107,7 +107,9 @@ export default function RosaryHome(){
 
   useEffect(()=>{
 
-    loadProgress()
+    // carga inicial: o setState acontece só depois do await
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void loadProgress()
 
   },[])
 

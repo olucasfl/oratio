@@ -18,10 +18,10 @@
 - [x] 1.5 Conjunto de ícones duotone atrás da API atual do `Icon` + teste de fallback
 - [x] 1.6 `<Logo/>` + teste da variante `auto`
 - [x] 1.7 `AppShell` (barra de baixo / trilho / menu lateral) como rota de layout + testes por modo
-- [ ] 1.8 Migrar páginas para o shell, **uma por commit** (remover `BottomNavbar`/`MenuDrawer` locais):
-  - [x] Home · [x] Prayers · [x] PrayersCategories · [x] CategoryPrayers · [x] RosaryHome · [ ] RosaryPage
-  - [x] ConsecrationHome · [ ] ConsecrationDay · [x] ConsecrationFinal · [x] Quaresma · [ ] QuaresmaDia
-  - [x] Confissão · [x] Catecismo (erro do PDF com ErrorState + tentar de novo) · [ ] Vox · [x] Profile · [x] LiturgiaFull · [x] Biblia (casca) · [ ] demais que importarem a barra (`grep -rl "<BottomNavbar" src/pages`)
+- [x] 1.8 Migrar páginas para o shell, **uma por commit** (remover `BottomNavbar`/`MenuDrawer` locais):
+  - [x] Home · [x] Prayers · [x] PrayersCategories · [x] CategoryPrayers · [x] RosaryHome · [x] RosaryPage (imersiva: sem barra, de propósito)
+  - [x] ConsecrationHome · [x] ConsecrationDay (imersiva) · [x] ConsecrationFinal · [x] Quaresma · [x] QuaresmaDia (imersiva)
+  - [x] Confissão · [x] Catecismo (erro do PDF com ErrorState + tentar de novo) · [x] Vox (layout próprio com histórico) · [x] Profile · [x] LiturgiaFull · [x] Biblia (casca) · [x] demais (nenhuma página importa mais BottomNavbar/MenuDrawer) (`grep -rl "<BottomNavbar" src/pages`)
 
 ## Fase 2 — Transições, carregamento e erros
 - [x] 2.1 `PageTransition` (fade por rota; View Transitions API fica para depois, sem dependência)

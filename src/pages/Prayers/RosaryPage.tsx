@@ -3,6 +3,7 @@ import {
   useState,
   useRef
 } from "react"
+import type { TouchEvent } from "react"
 
 import {
   useParams,
@@ -72,7 +73,7 @@ export default function RosaryPage(){
     useSearchParams()
 
   const [steps,setSteps] =
-    useState<any[]>([])
+    useState<{ type?:string; title:string; text?:string; [k:string]:unknown }[]>([])
 
   const [current,setCurrent] =
     useState(0)
@@ -172,7 +173,7 @@ export default function RosaryPage(){
 
       }
 
-      let session:any = null
+      let session:{ elapsedSeconds?:number; currentStep?:number; [k:string]:unknown } | null = null
 
       try{
 
@@ -246,13 +247,15 @@ export default function RosaryPage(){
 
       }
 
+      const resumeStep = session?.currentStep ?? 0
+
       if(
-        session?.currentStep > 0 &&
-        session.currentStep < data.length
+        resumeStep > 0 &&
+        resumeStep < data.length
       ){
 
         setResumePrompt({
-          step:session.currentStep,
+          step:resumeStep,
           total:data.length
         })
 
@@ -661,7 +664,7 @@ export default function RosaryPage(){
   */
 
   function handleTouchStart(
-    e:any
+    e:TouchEvent<HTMLElement>
   ){
 
     touchStart.current =
@@ -670,7 +673,7 @@ export default function RosaryPage(){
   }
 
   function handleTouchEnd(
-    e:any
+    e:TouchEvent<HTMLElement>
   ){
 
     if(

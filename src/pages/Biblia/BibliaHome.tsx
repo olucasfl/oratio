@@ -55,14 +55,13 @@ export default function BibliaHome(){
  const [verseResults,setVerseResults] = useState<VerseResult[]>([])
  const [visibleCount,setVisibleCount] = useState(PAGE_SIZE)
  const [searching,setSearching] = useState(false)
- const [recentSearches,setRecentSearches] = useState<string[]>([])
+ const [recentSearches,setRecentSearches] = useState<string[]>(()=>getRecentSearches())
  const [gateMessage,setGateMessage] = useState<string | null>(null)
  const [filterOpen,setFilterOpen] = useState(false)
  const [category,setCategory] = useState<BibleCategoryId | null>(null)
 
  useEffect(()=>{
   window.scrollTo({ top:0, behavior:"instant" })
-  setRecentSearches(getRecentSearches())
  },[])
 
  /* ==============================
@@ -72,11 +71,14 @@ export default function BibliaHome(){
  useEffect(()=>{
 
   if(verseQuery.length < 3){
+   // eslint-disable-next-line react-hooks/set-state-in-effect
    if(!activeTopic) setVerseResults([])
    setSearching(false)
    return
   }
 
+  // busca digitada tem prioridade sobre o tema ativo; "searching" liga o indicador
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   setActiveTopic(null)
   setSearching(true)
 

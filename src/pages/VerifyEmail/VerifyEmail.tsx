@@ -14,8 +14,8 @@ export default function VerifyEmail(){
  const [searchParams] = useSearchParams()
  const token = searchParams.get("token")
 
- const [status,setStatus] = useState<Status>("loading")
- const [errorMessage,setErrorMessage] = useState("")
+ const [status,setStatus] = useState<Status>(token ? "loading" : "error")
+ const [errorMessage,setErrorMessage] = useState(token ? "" : "Link inválido: nenhum token de verificação encontrado.")
 
  /*
  Protege contra chamada duplicada (StrictMode re-monta efeitos em dev).
@@ -26,11 +26,7 @@ export default function VerifyEmail(){
 
  useEffect(()=>{
 
-  if(!token){
-   setStatus("error")
-   setErrorMessage("Link inválido: nenhum token de verificação encontrado.")
-   return
-  }
+  if(!token) return
 
   if(requested.current) return
   requested.current = true

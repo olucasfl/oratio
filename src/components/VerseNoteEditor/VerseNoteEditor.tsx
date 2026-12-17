@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import Spinner from "../Spinner/Spinner"
 import { createPortal } from "react-dom"
 import { Trash2, X } from "lucide-react"
@@ -34,12 +34,14 @@ export default function VerseNoteEditor({
 
   useLockBodyScroll(open)
 
-  useEffect(() => {
+  const [prevKey, setPrevKey] = useState({ open, initialNote })
+  if (prevKey.open !== open || prevKey.initialNote !== initialNote) {
+    setPrevKey({ open, initialNote })
     if (open) {
       setValue(initialNote)
       setConfirmDelete(false)
     }
-  }, [open, initialNote])
+  }
 
   if (!open) return null
 

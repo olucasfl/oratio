@@ -39,7 +39,7 @@ export default function Prayers(){
   const navigate = useNavigate()
 
   const [prayer,setPrayer] =
-    useState<any>(null)
+    useState<{ title:string; content?:string; [k:string]:unknown } | null>(null)
 
   const [loading,setLoading] =
     useState(true)
