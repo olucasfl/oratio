@@ -7,6 +7,7 @@ import styles from "./SaintOfDayCard.module.css"
 import type { LiturgyData } from "../../hooks/useLiturgy"
 import { resolveSaintOfDay } from "../../utils/saintOfDay"
 import { isLoggedIn } from "../../utils/auth"
+import { useSaintPhoto } from "../../hooks/useSaintPhoto"
 import GuestGateModal from "../GuestGateModal/GuestGateModal"
 
 interface Props {
@@ -21,6 +22,7 @@ export default function SaintOfDayCard({ liturgy, dateOffset }: Props){
   const [showGate,setShowGate] = useState(false)
 
   const info = resolveSaintOfDay(liturgy)
+  const photo = useSaintPhoto(info?.nome)
 
   if(!info) return null
 
@@ -54,7 +56,9 @@ export default function SaintOfDayCard({ liturgy, dateOffset }: Props){
     >
 
       <span className={`o-cz ${styles.badge}`} aria-hidden="true">
-        {info.nome.trim().charAt(0).toUpperCase()}
+        {photo
+          ? <img className={styles.photo} src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e)=>{ e.currentTarget.style.display = "none" }} />
+          : info.nome.trim().charAt(0).toUpperCase()}
       </span>
 
       <span className={styles.body}>
