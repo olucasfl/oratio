@@ -82,7 +82,7 @@ describe("Profile", () => {
   it("shows a loading state before the profile resolves", () => {
     getProfileMock.mockReturnValue(new Promise(() => {}))
     renderProfile()
-    expect(screen.getByText("Carregando perfil...")).toBeInTheDocument()
+    expect(screen.getByRole("status", { name: "Carregando perfil" })).toBeInTheDocument()
   })
 
   it("renders the profile data and caches it once loaded", async () => {
@@ -116,17 +116,13 @@ describe("Profile", () => {
   it("shows the admin card only for admins", async () => {
     getProfileMock.mockResolvedValue({ ...BASE_PROFILE, isAdmin: true })
     renderProfile()
-    expect(await screen.findByText("Painel Administrador")).toBeInTheDocument()
+    expect(await screen.findByRole("button", { name: /Painel administrador/i })).toBeInTheDocument()
   })
 
-  it("shows the Dinâmicas entry only for admins, as its own card apart from the admin panel", async () => {
+  it("shows the Dinâmicas entry only for admins, as its own tile", async () => {
     getProfileMock.mockResolvedValue({ ...BASE_PROFILE, isAdmin: true })
     renderProfile()
     const dynamics = await screen.findByRole("button", { name: /Dinâmicas/ })
-    const adminTitle = screen.getByText("Painel Administrador")
-    expect(dynamics.closest('[class*="adminCard"]')).toBeNull()
-    // painel admin em cima, Dinâmicas logo abaixo
-    expect(dynamics.compareDocumentPosition(adminTitle) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy()
     fireEvent.click(dynamics)
     expect(navigateMock).toHaveBeenCalledWith("/oratio/dinamicas")
   })
@@ -143,13 +139,32 @@ describe("Profile", () => {
       spiritualProgress: { ...BASE_PROFILE.spiritualProgress, prayerStreak: 12 },
     })
     renderProfile()
-    expect(await screen.findByText("Fiel Perseverante")).toBeInTheDocument()
+    expect(await screen.findByText(/Fiel Perseverante/)).toBeInTheDocument()
+  })
+
+  it("marca na semana só os dias da sequência que terminam na última oração", async () => {
+    getProfileMock.mockResolvedValue({
+      ...BASE_PROFILE,
+      spiritualProgress: { ...BASE_PROFILE.spiritualProgress, prayerStreak: 3, lastPrayerDate: new Date().toISOString() },
+    })
+    renderProfile()
+    expect(await screen.findByLabelText("Últimos 7 dias: 3 com oração")).toBeInTheDocument()
+  })
+
+  it("não marca dias quando a última oração é mais antiga que ontem", async () => {
+    getProfileMock.mockResolvedValue({
+      ...BASE_PROFILE,
+      spiritualProgress: { ...BASE_PROFILE.spiritualProgress, prayerStreak: 5, lastPrayerDate: "2020-01-01T10:00:00.000Z" },
+    })
+    renderProfile()
+    expect(await screen.findByLabelText("Últimos 7 dias: 0 com oração")).toBeInTheDocument()
   })
 
   it("persists a new font scale when an option is picked", async () => {
     renderProfile()
     await screen.findByText("Ana Maria")
-    fireEvent.click(screen.getByText("Grande"))
+    fireEvent.click(screen.getByRole("button", { name: /Aparência/ }))
+    fireEvent.click(await screen.findByText("Grande"))
     await waitFor(() =>
       expect(screen.getByText("Grande").closest("button")!.className).toMatch(/Active/),
     )
@@ -158,7 +173,8 @@ describe("Profile", () => {
   it("asks for confirmation before enabling push, then calls enablePush", async () => {
     renderProfile()
     await screen.findByText("Ana Maria")
-    fireEvent.click(screen.getByRole("switch", { name: /Ativar notificações/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Notificações/ }))
+    fireEvent.click(await screen.findByRole("switch", { name: /Ativar notificações/ }))
     fireEvent.click(await screen.findByRole("button", { name: "Ativar" }))
     await waitFor(() => expect(enablePushMock).toHaveBeenCalled())
   })
@@ -167,7 +183,8 @@ describe("Profile", () => {
     enablePushMock.mockRejectedValue(new Error("denied"))
     renderProfile()
     await screen.findByText("Ana Maria")
-    fireEvent.click(screen.getByRole("switch", { name: /Ativar notificações/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Notificações/ }))
+    fireEvent.click(await screen.findByRole("switch", { name: /Ativar notificações/ }))
     fireEvent.click(await screen.findByRole("button", { name: "Ativar" }))
     expect(await screen.findByText(/Permissão negada/)).toBeInTheDocument()
   })
@@ -176,6 +193,7 @@ describe("Profile", () => {
     getPushStatusMock.mockResolvedValue(true)
     renderProfile()
     await screen.findByText("Ana Maria")
+    fireEvent.click(screen.getByRole("button", { name: /Notificações/ }))
     await waitFor(() =>
       expect(screen.getByRole("switch", { name: /Notificações ativadas/ })).toHaveAttribute(
         "aria-checked",
@@ -190,6 +208,7 @@ describe("Profile", () => {
   it("tells the user when push is unsupported on this device", async () => {
     isPushSupportedMock.mockReturnValue(false)
     renderProfile()
+    fireEvent.click(await screen.findByRole("button", { name: /Notificações/ }))
     expect(await screen.findByText(/Este aparelho não suporta notificações/)).toBeInTheDocument()
   })
 
@@ -202,11 +221,11 @@ describe("Profile", () => {
     await waitFor(() => expect(cancelEmailChangeMock).toHaveBeenCalled())
   })
 
-  it("logs out through authService when 'Sair da conta' is pressed", async () => {
+  it("logs out through authService when 'Sair' is pressed", async () => {
     authLogoutMock.mockReturnValue(new Promise(() => {}))
     renderProfile()
     await screen.findByText("Ana Maria")
-    fireEvent.click(screen.getByText("Sair da conta"))
+    fireEvent.click(screen.getByRole("button", { name: "Sair" }))
     await waitFor(() => expect(authLogoutMock).toHaveBeenCalledWith("/oratio/home"))
   })
 

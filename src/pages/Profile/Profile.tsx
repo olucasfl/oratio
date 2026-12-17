@@ -5,6 +5,8 @@ import { useOffline } from "../../hooks/useOffline"
 import { usePullToRefresh } from "../../hooks/usePullToRefresh"
 
 import styles from "./Profile.module.css"
+import p from "./ProfileV2.module.css"
+import { AnimatePresence, motion } from "motion/react"
 
 import { getProfile, cancelEmailChange } from "../../services/profileService"
 import type { UserProfile } from "../../services/profileService"
@@ -12,7 +14,8 @@ import { logout as authLogout } from "../../services/authService"
 import { FONT_SCALE_OPTIONS, getStoredFontScale, setFontScale } from "../../utils/fontScale"
 
 import Portal from "../../components/Portal/Portal"
-import Icon from "../../components/Icon/Icon"
+import OIcon from "../../components/OIcon/OIcon"
+import ErrorState from "../../components/ErrorState/ErrorState"
 import DeleteAccountModal from "../../components/DeleteAccountModal/DeleteAccountModal"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 import {
@@ -23,21 +26,16 @@ import {
 } from "../../services/pushService"
 
 import {
- ChevronLeft,
- Crown,
  Sparkles,
  ShieldCheck,
- User,
+ Crown,
  Footprints,
  HeartHandshake,
  Hand,
  Compass,
  Gem,
  Award,
- Settings,
- Type,
- Check,
- Bell
+ Check
 } from "lucide-react"
 
 export default function Profile(){
@@ -50,6 +48,7 @@ export default function Profile(){
  const [deleteAccountOpen,setDeleteAccountOpen] = useState(false)
  const [fontScale,setFontScaleState] = useState(getStoredFontScale())
  const [loggingOut,setLoggingOut] = useState(false)
+ const [openPanel,setOpenPanel] = useState<null | "notif" | "text">(null)
 
  const [pushSupported] = useState(isPushSupported())
  const [pushEnabled,setPushEnabled] = useState(false)
@@ -79,7 +78,7 @@ export default function Profile(){
  /* chegou do popup de reengajamento (?notif=1) → destaca a opção */
  useEffect(()=>{
   if(searchParams.get("notif") === "1"){
-   setNotifHighlight(true)
+   setNotifHighlight(true); setOpenPanel("notif")
    const t = setTimeout(()=>setNotifHighlight(false),3200)
    return ()=>clearTimeout(t)
   }
@@ -298,12 +297,27 @@ export default function Profile(){
 
   return(
 
-   <div className={styles.loading}>
-
-    <div className={styles.spinner}></div>
-
-    <p>Carregando perfil...</p>
-
+   <div className={p.page} aria-busy="true" aria-label="Carregando perfil" role="status">
+    <div className={p.topbar}>
+     <span className={`${p.round} o-sk`}/>
+     <span className={`o-sk ${p.skTitle}`}/>
+     <span className={`${p.round} o-sk`}/>
+    </div>
+    <div className={p.col}>
+     <div className={p.idRow}>
+      <span className={`${p.avatar} o-sk`}/>
+      <div className={p.skStack}>
+       <span className={`o-sk ${p.skLine}`} style={{ width:"70%" }}/>
+       <span className={`o-sk ${p.skLine}`} style={{ width:"50%", height:14 }}/>
+      </div>
+     </div>
+     <span className={`o-sk ${p.skCard}`}/>
+     <div className={p.tiles}>
+      <span className={`o-sk ${p.skTile}`}/>
+      <span className={`o-sk ${p.skTile}`}/>
+     </div>
+     <span className={`o-sk ${p.skList}`}/>
+    </div>
    </div>
 
   )
@@ -314,10 +328,14 @@ export default function Profile(){
 
   return(
 
-   <div className={styles.loading}>
-
-    Não foi possível carregar o perfil
-
+   <div className={p.page}>
+    <div className={p.col} style={{ paddingTop:80 }}>
+     <ErrorState
+      kind={isOffline ? "network" : "server"}
+      title="Não foi possível carregar o perfil"
+      onRetry={()=>{ setLoading(true); loadProfile() }}
+     />
+    </div>
    </div>
 
   )
@@ -457,536 +475,317 @@ export default function Profile(){
 
  const streakInfo = getStreakInfo(streak)
 
+ const initials = (profile.name || "?")
+  .split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()
+
+ /*
+ Os 7 dias da semana de oração, derivados de dados que já existem
+ (sequência + data da última oração) — sem endpoint novo. A sequência termina
+ na data da última oração; se ela é mais antiga que ontem, a sequência já
+ quebrou e nenhum dia fica marcado.
+ */
+ const streakDots = (()=>{
+  const day = 86400000
+  const startOf = (d:Date)=> new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()
+  const today = startOf(new Date())
+  const last = lastPrayer ? startOf(new Date(lastPrayer)) : null
+  const alive = last !== null && streak > 0 && (today - last) <= day
+  return Array.from({ length:7 },(_,i)=>{
+   const t = today - (6 - i) * day
+   const label = "DSTQQSS"[new Date(t).getDay()]
+   const on = alive && last !== null && t <= last && t > last - streak * day
+   return { label, on }
+  })
+ })()
+
  return(
 
-  <div className={`${styles.page} page-enter`}>
+  <div className={`${p.page} page-enter`}>
 
-   <div className={styles.backgroundGlow}></div>
+   <header className={p.topbar}>
 
-   <header className={styles.header}>
-
-    <button
-     className={styles.backButton}
-     onClick={()=>navigate("/oratio/home")}
-    >
-
-     <ChevronLeft size={22}/>
-
+    <button className={p.round} onClick={()=>navigate("/oratio/home")} aria-label="Voltar">
+     <OIcon name="back" size={22}/>
     </button>
 
-    <h1>Perfil</h1>
+    <h1 className={`o-eb ${p.topTitle}`}>Perfil</h1>
+
+    <button
+     ref={gearRef}
+     className={`${p.round} ${pwdHint ? styles.settingsGearPulse : ""}`}
+     onClick={()=>navigate("/oratio/profile/settings")}
+     aria-label="Configurações da conta"
+     title="Configurações da conta"
+    >
+     <OIcon name="gear" size={22}/>
+    </button>
 
    </header>
 
-   <div className={styles.container}>
+   {pwdHint && hintPos && (
+    <Portal>
+     <div className={styles.pwdHintBackdrop} onClick={dismissPwdHint} />
+     <div
+      className={styles.pwdHint}
+      role="status"
+      style={{ top: hintPos.top, right: hintPos.right }}
+     >
+      <p>
+       Sua conta entra com o Google. Defina uma senha em
+       <strong> Configurações da conta</strong> (a engrenagem acima) para
+       também entrar sem o Google.
+      </p>
+      <div className={styles.pwdHintActions}>
+       <button type="button" className={styles.pwdHintLater} onClick={dismissPwdHint}>
+        Agora não
+       </button>
+       <button type="button" className={styles.pwdHintGo} onClick={goSetPassword}>
+        Definir senha
+       </button>
+      </div>
+     </div>
+    </Portal>
+   )}
+
+   <div className={p.col}>
 
     {isOffline && (
-
-     <div className={styles.offlineBanner}>
-
-      Você está offline. Os dados podem
-      estar desatualizados.
-
+     <div className={p.offline} role="status">
+      <OIcon name="wifi" size={22}/>
+      <span><strong>Você está sem internet</strong><br/>O que você já abriu continua disponível.</span>
      </div>
-
     )}
 
-    {/* HERO */}
+    <div className={`${p.idRow} ${p.rise}`}>
+     <div className={`o-cz ${p.avatar}`}>{initials}</div>
+     <div className={p.idText}>
+      <h2 className={`o-dp ${p.name}`}>{profile.name}</h2>
+      <p className={p.email}>{profile.email}</p>
+      <span className={p.since}>Membro desde {new Date(profile.createdAt).toLocaleDateString("pt-BR")}</span>
+     </div>
+    </div>
 
-    <div className={styles.profileHero}>
+    <section className={`${p.wine} o-tx ${p.rise}`} style={{ animationDelay:".08s" }}>
+     <div className={p.wineHead}>
+      <span className="o-eb">Vida espiritual</span>
+      <span className={p.flame}><OIcon name="chama" size={22}/></span>
+     </div>
+     <div className={p.big}>
+      <span className={`o-dp o-gt ${p.num}`}>{streak}</span>
+      <span className={p.bigText}>{streak === 1 ? "dia de oração seguido" : "dias de oração seguidos"}</span>
+     </div>
+     <div className={p.week} aria-label={`Últimos 7 dias: ${streakDots.filter(d=>d.on).length} com oração`}>
+      {streakDots.map((d,i)=>(
+       <motion.span
+        key={i}
+        className={p.day}
+        initial={{ opacity:0, scale:.6 }}
+        animate={{ opacity:1, scale:1 }}
+        transition={{ type:"spring", stiffness:300, damping:22, delay:.25 + i*.06 }}
+       >
+        <i className={d.on ? p.dotOn : p.dotOff}>{d.on && <OIcon name="check" size={16} stroke={2.4} gold="#4b3410"/>}</i>
+        {d.label}
+       </motion.span>
+      ))}
+     </div>
+     <p className={p.wineFoot}>
+      {streakInfo.label}
+      {lastPrayerFormatted ? ` · última oração ${lastPrayerFormatted}` : ""}
+     </p>
+    </section>
 
-     <button
-      ref={gearRef}
-      className={`${styles.settingsGear} ${pwdHint ? styles.settingsGearPulse : ""}`}
-      onClick={()=>navigate("/oratio/profile/settings")}
-      aria-label="Configurações da conta"
-      title="Configurações da conta"
-     >
-      <Settings size={19}/>
+    <div className={`${p.stats} ${p.rise}`} style={{ animationDelay:".14s" }}>
+     <div><strong>{prayers}</strong><span>Orações</span></div>
+     <div><strong>{rosaries}</strong><span>Terços</span></div>
+     <div><strong>{days}/33</strong><span>Consagração</span></div>
+    </div>
+
+    <div className={`${p.tiles} ${p.rise}`} style={{ animationDelay:".2s" }}>
+     <button className={`${p.tile} ${p.tPaper}`} onClick={()=>navigate("/oratio/consecration")}>
+      <OIcon name="consagracao" size={26}/>
+      <span className={`o-dp ${p.tName}`}>Consagração</span>
+      <span className={p.tSub}>
+       {profile.spiritualProgress?.consecrationStarted ? `Dia ${days} de 33` : "Ainda não iniciada"}
+      </span>
+      <span className={p.bar}><i style={{ width:`${progress}%` }}/></span>
+     </button>
+     {profile.isAdmin && (
+      <button className={`${p.tile} ${p.tNavy}`} onClick={()=>navigate("/oratio/dinamicas")}>
+       <OIcon name="pote" size={26}/>
+       <span className={`o-dp ${p.tName}`}>Dinâmicas · Pote</span>
+       <span className={p.tSub}>Jogos em grupo</span>
+      </button>
+     )}
+    </div>
+
+    <div className={`o-eb ${p.section}`}>Conta</div>
+
+    <div className={`${p.list} ${p.rise}`} style={{ animationDelay:".26s" }}>
+
+     <button className={p.row} onClick={()=>navigate("/oratio/profile/settings")}>
+      <span className={p.rIcon}><OIcon name="perfil" size={22}/></span>
+      <span className={p.rText}><strong className="o-dp">Dados da conta</strong></span>
+      <OIcon name="ch" size={18}/>
      </button>
 
-     {pwdHint && hintPos && (
-      <Portal>
-       <div className={styles.pwdHintBackdrop} onClick={dismissPwdHint} />
-       <div
-        className={styles.pwdHint}
-        role="status"
-        style={{ top: hintPos.top, right: hintPos.right }}
+     <button className={p.row} onClick={()=>navigate("/oratio/profile/settings?senha=1")}>
+      <span className={p.rIcon}><OIcon name="lock" size={22}/></span>
+      <span className={p.rText}><strong className="o-dp">Alterar senha</strong><small>Ou recupere por e-mail</small></span>
+      <OIcon name="ch" size={18}/>
+     </button>
+
+     <button
+      ref={notifCardRef as unknown as React.Ref<HTMLButtonElement>}
+      className={`${p.row} ${notifHighlight ? p.highlight : ""}`}
+      aria-expanded={openPanel === "notif"}
+      onClick={()=>setOpenPanel(openPanel === "notif" ? null : "notif")}
+     >
+      <span className={p.rIcon}><OIcon name="bell" size={22}/></span>
+      <span className={p.rText}><strong className="o-dp">Notificações</strong><small>{pushEnabled ? "Ativadas" : "Lembretes de oração"}</small></span>
+      <span className={`${p.chev} ${openPanel === "notif" ? p.chevOpen : ""}`}><OIcon name="ch" size={18}/></span>
+     </button>
+
+     <AnimatePresence initial={false}>
+      {openPanel === "notif" && (
+       <motion.div
+        key="notif"
+        className={p.panel}
+        initial={{ height:0, opacity:0 }}
+        animate={{ height:"auto", opacity:1 }}
+        exit={{ height:0, opacity:0 }}
+        transition={{ duration:.35, ease:[0.22,1,0.36,1] }}
        >
-        <p>
-         Sua conta entra com o Google. Defina uma senha em
-         <strong> Configurações da conta</strong> (a engrenagem acima) para
-         também entrar sem o Google.
-        </p>
-        <div className={styles.pwdHintActions}>
-         <button type="button" className={styles.pwdHintLater} onClick={dismissPwdHint}>
-          Agora não
-         </button>
-         <button type="button" className={styles.pwdHintGo} onClick={goSetPassword}>
-          Definir senha
-         </button>
+        <div className={p.panelIn}>
+         <p className={p.hint}>Lembretes de oração, liturgia e novidades — também fora do app.</p>
+         {!pushSupported ? (
+          <p className={styles.notifUnsupported}>
+           Este aparelho não suporta notificações aqui. No iPhone, adicione o Oratio à tela inicial primeiro.
+          </p>
+         ) : (
+          <>
+           <button
+            className={`${styles.notifToggle} ${pushEnabled ? styles.notifToggleOn : ""}`}
+            onClick={handlePushToggle}
+            disabled={pushLoading}
+            role="switch"
+            aria-checked={pushEnabled}
+           >
+            <span className={styles.notifToggleLabel}>
+             {pushEnabled ? "Notificações ativadas" : "Ativar notificações"}
+            </span>
+            <span className={styles.notifSwitch}><span className={styles.notifKnob}/></span>
+           </button>
+           {pushError && <p className={styles.notifError}>{pushError}</p>}
+          </>
+         )}
         </div>
-       </div>
-      </Portal>
-     )}
-
-     <div className={styles.avatar}>
-
-      {profile.name?.charAt(0)}
-
-     </div>
-
-     <div className={styles.heroInfo}>
-
-      <h2>{profile.name}</h2>
-
-      <p>{profile.email}</p>
-
-      <span>
-
-       Membro desde{" "}
-
-       {new Date(profile.createdAt)
-        .toLocaleDateString("pt-BR")}
-
-      </span>
-
-     </div>
-
-    </div>
-
-    {/* ADMIN */}
-
-    {profile.isAdmin && (
-
-     <div className={styles.adminCard}>
-
-      <div className={styles.adminTop}>
-
-       <ShieldCheck size={22}/>
-
-       <h3>Painel Administrador</h3>
-
-      </div>
-
-      <p>
-
-       Gerencie usuários, estatísticas
-       e dados do aplicativo.
-
-      </p>
-
-      <button
-       className={styles.adminButton}
-       onClick={()=>navigate("/oratio/admin")}
-      >
-
-       Abrir painel admin
-
-      </button>
-
-
-     </div>
-
-    )}
-
-    {/* DINÂMICAS — só admin vê. Card próprio, logo abaixo do painel admin (visual distinto);
-        os convidados chegam pelo sino, não por aqui. */}
-
-    {profile.isAdmin && (
+       </motion.div>
+      )}
+     </AnimatePresence>
 
      <button
-      type="button"
-      className={styles.dynamicsCard}
-      onClick={()=>navigate("/oratio/dinamicas")}
+      className={p.row}
+      aria-expanded={openPanel === "text"}
+      onClick={()=>setOpenPanel(openPanel === "text" ? null : "text")}
      >
-
-      <span className={styles.dynamicsIcon}>
-
-       <Icon name="groups" size={30} filled/>
-
-      </span>
-
-      <span className={styles.dynamicsText}>
-
-       <strong>Dinâmicas</strong>
-
-       <span>Jogos em grupo para encontros e reuniões</span>
-
-      </span>
-
-      <Icon name="chevron_right" size={26} className={styles.dynamicsArrow}/>
-
+      <span className={p.rIcon}><OIcon name="eye" size={22}/></span>
+      <span className={p.rText}><strong className="o-dp">Aparência</strong><small>Tamanho do texto</small></span>
+      <span className={`${p.chev} ${openPanel === "text" ? p.chevOpen : ""}`}><OIcon name="ch" size={18}/></span>
      </button>
 
+     <AnimatePresence initial={false}>
+      {openPanel === "text" && (
+       <motion.div
+        key="text"
+        className={p.panel}
+        initial={{ height:0, opacity:0 }}
+        animate={{ height:"auto", opacity:1 }}
+        exit={{ height:0, opacity:0 }}
+        transition={{ duration:.35, ease:[0.22,1,0.36,1] }}
+       >
+        <div className={`${p.panelIn} ${styles.fontScaleGrid}`}>
+         {FONT_SCALE_OPTIONS.map(opt=>{
+          const active = fontScale === opt.value
+          return(
+           <button
+            key={opt.value}
+            className={`${styles.fontScaleOption} ${active ? styles.fontScaleOptionActive : ""}`}
+            onClick={()=>handlePickFontScale(opt.value)}
+           >
+            <span className={styles.fontScalePreview} style={{ fontSize:`${16 * opt.value}px` }}>Aa</span>
+            <span className={styles.fontScaleLabel}>{opt.label}{active && <Check size={12}/>}</span>
+           </button>
+          )
+         })}
+        </div>
+       </motion.div>
+      )}
+     </AnimatePresence>
+
+     <button className={p.row} onClick={()=>navigate("/termos-de-uso")}>
+      <span className={p.rIcon}><OIcon name="confissao" size={22}/></span>
+      <span className={p.rText}><strong className="o-dp">Termos e Política</strong><small>Privacidade e consentimento</small></span>
+      <OIcon name="ch" size={18}/>
+     </button>
+
+     {profile.isAdmin && (
+      <button className={p.row} onClick={()=>navigate("/oratio/admin")}>
+       <span className={p.rIcon}><OIcon name="star" size={22}/></span>
+       <span className={p.rText}><strong className="o-dp">Painel administrador</strong><small>Usuários, estatísticas e dados</small></span>
+       <OIcon name="ch" size={18}/>
+      </button>
+     )}
+
+    </div>
+
+    {profile.pendingEmail && (
+     <div className={styles.pendingEmailBanner}>
+      <span>
+       Confirmação pendente para <strong>{profile.pendingEmail}</strong>.
+       Verifique a caixa de entrada desse email.
+      </span>
+      <button className={styles.pendingEmailCancel} onClick={handleCancelEmailChange}>
+       Cancelar
+      </button>
+     </div>
     )}
 
-    {/* VIDA ESPIRITUAL */}
-
-    <div className={styles.card}>
-
-     <div className={styles.cardTitle}>
-
-      <Sparkles size={20}/>
-
-      <h3>Vida Espiritual</h3>
-
-     </div>
-
-     {/* STREAK */}
-
-     <div
-      className={styles.streakCard}
-      style={{ borderColor: `${streakInfo.color}40` }}
-     >
-
-      <div className={styles.streakLeft}>
-
-       <div
-        className={styles.streakIcon}
-        style={{
-         background:
-          `linear-gradient(135deg, ${streakInfo.color}, ${streakInfo.color}cc)`,
-         boxShadow:
-          `0 8px 20px ${streakInfo.color}48`
-        }}
-       >
-
-        <streakInfo.Icon size={22}/>
-
-       </div>
-
-       <div>
-
-        <span className={styles.streakLabel}>
-         Sequência de oração
-        </span>
-
-        <p className={styles.streakSubtitle}>
-         {streakInfo.label}
-        </p>
-
-       </div>
-
-      </div>
-
-      <div
-       className={styles.streakDays}
-       style={{ color: streakInfo.color }}
-      >
-
-       {streak}
-
-       <span>
-        {streak === 1 ? "dia" : "dias"}
-       </span>
-
-      </div>
-
-     </div>
-
-     {/* CONSAGRAÇÃO */}
-
-     <div className={styles.progressCard}>
-
-      <div className={styles.progressHeader}>
-
-       <div className={styles.progressTitle}>
-
-        <Crown size={18}/>
-
-        <span>Consagração</span>
-
-       </div>
-
-       <strong>
-
-        {days}/33
-
-       </strong>
-
-      </div>
-
-      <div className={styles.progressBar}>
-
-       <div
-        className={styles.progressFill}
-        style={{ width:`${progress}%` }}
-       />
-
-      </div>
-
-      <p className={styles.progressText}>
-
-       {profile.spiritualProgress
-        ?.consecrationStarted
-
-        ? "Consagração em andamento"
-
-        : "Consagração ainda não iniciada"}
-
-      </p>
-
-     </div>
-
-     {/* STATS */}
-
-     <div className={styles.statsGrid}>
-
-      <div className={styles.statCard}>
-
-       <span className={styles.statLabel}>
-        Orações
-       </span>
-
-       <strong className={styles.statValue}>
-        {prayers}
-       </strong>
-
-      </div>
-
-      <div className={styles.statCard}>
-
-       <span className={styles.statLabel}>
-        Terços
-       </span>
-
-       <strong className={styles.statValue}>
-        {rosaries}
-       </strong>
-
-      </div>
-
-      {lastPrayerFormatted && (
-
-       <div
-        className={`${styles.statCard} ${styles.full}`}
-       >
-
-        <span className={styles.statLabel}>
-         Última oração
-        </span>
-
-        <strong
-         className={styles.statValueSmall}
-        >
-         {lastPrayerFormatted}
-        </strong>
-
-       </div>
-
-      )}
-
-     </div>
-
-    </div>
-
-    {/* APARÊNCIA */}
-
-    <div className={styles.card}>
-
-     <div className={styles.cardTitle}>
-
-      <Type size={18}/>
-
-      <h3>Aparência</h3>
-
-     </div>
-
-     <p className={styles.cardHint}>
-      Tamanho do texto no aplicativo.
+    {profile.hasPassword === false && (
+     <p className={p.notice}>
+      <strong>Defina uma senha.</strong> Sua conta entra com Google; uma senha serve de reserva.
      </p>
+    )}
 
-     <div className={styles.fontScaleGrid}>
+    <button className={p.logout} onClick={logout} disabled={loggingOut}>
+     {loggingOut ? (<><span className={styles.logoutSpinner}/>Saindo...</>) : "Sair"}
+    </button>
 
-      {FONT_SCALE_OPTIONS.map(opt=>{
-
-       const active = fontScale === opt.value
-
-       return(
-
-        <button
-         key={opt.value}
-         className={`${styles.fontScaleOption} ${active ? styles.fontScaleOptionActive : ""}`}
-         onClick={()=>handlePickFontScale(opt.value)}
-        >
-
-         <span
-          className={styles.fontScalePreview}
-          style={{ fontSize:`${16 * opt.value}px` }}
-         >
-          Aa
-         </span>
-
-         <span className={styles.fontScaleLabel}>
-          {opt.label}
-          {active && <Check size={12}/>}
-         </span>
-
-        </button>
-
-       )
-
-      })}
-
-     </div>
-
-    </div>
-
-    {/* NOTIFICAÇÕES */}
-
-    <div
-     ref={notifCardRef}
-     className={`${styles.card} ${notifHighlight ? styles.cardHighlight : ""}`}
-    >
-
-     <div className={styles.cardTitle}>
-
-      <Bell size={18}/>
-
-      <h3>Notificações</h3>
-
-     </div>
-
-     <p className={styles.cardHint}>
-      Lembretes de oração, liturgia e novidades — também fora do app.
-     </p>
-
-     {!pushSupported ? (
-
-      <p className={styles.notifUnsupported}>
-       Este aparelho não suporta notificações aqui. No iPhone, adicione o
-       Oratio à tela inicial primeiro.
-      </p>
-
-     ) : (
-
-      <>
-
-       <button
-        className={`${styles.notifToggle} ${pushEnabled ? styles.notifToggleOn : ""}`}
-        onClick={handlePushToggle}
-        disabled={pushLoading}
-        role="switch"
-        aria-checked={pushEnabled}
-       >
-
-        <span className={styles.notifToggleLabel}>
-         {pushEnabled ? "Notificações ativadas" : "Ativar notificações"}
-        </span>
-
-        <span className={styles.notifSwitch}>
-         <span className={styles.notifKnob}/>
-        </span>
-
-       </button>
-
-       {pushError && (
-        <p className={styles.notifError}>{pushError}</p>
-       )}
-
-      </>
-
-     )}
-
-    </div>
-
-    <ConfirmModal
-     open={pushConfirm === "enable"}
-     title="Ativar notificações"
-     message="Você passará a receber lembretes de oração, liturgia e novidades também fora do app. Pode desligar quando quiser."
-     confirmLabel="Ativar"
-     cancelLabel="Agora não"
-     onConfirm={confirmEnablePush}
-     onCancel={()=>setPushConfirm(null)}
-    />
-
-    <ConfirmModal
-     open={pushConfirm === "disable"}
-     title="Desativar notificações"
-     message="Você deixará de receber notificações fora do app. Elas continuam guardadas no sino, dentro do aplicativo."
-     confirmLabel="Desativar"
-     cancelLabel="Cancelar"
-     danger
-     onConfirm={confirmDisablePush}
-     onCancel={()=>setPushConfirm(null)}
-    />
-
-    {/* CONTA */}
-
-    <div className={styles.card}>
-
-     <div className={styles.cardTitle}>
-
-      <User size={18}/>
-
-      <h3>Conta</h3>
-
-     </div>
-
-     <p className={styles.userId}>
-
-      ID: {profile.id}
-
-     </p>
-
-     {profile.pendingEmail && (
-
-      <div className={styles.pendingEmailBanner}>
-
-       <span>
-        Confirmação pendente para <strong>{profile.pendingEmail}</strong>.
-        Verifique a caixa de entrada desse email.
-       </span>
-
-       <button
-        className={styles.pendingEmailCancel}
-        onClick={handleCancelEmailChange}
-       >
-        Cancelar
-       </button>
-
-      </div>
-
-     )}
-
-     <div className={styles.dangerZone}>
-
-      <button
-       className={styles.dangerButton}
-       onClick={()=>setDeleteAccountOpen(true)}
-      >
-       Excluir minha conta
-      </button>
-
-     </div>
-
-    </div>
-
-    {/* LOGOUT */}
-
-    <button
-     className={styles.logout}
-     onClick={logout}
-     disabled={loggingOut}
-    >
-
-     {loggingOut ? (
-
-      <>
-       <span className={styles.logoutSpinner}/>
-       Saindo...
-      </>
-
-     ) : (
-
-      "Sair da conta"
-
-     )}
-
+    <button className={p.delete} onClick={()=>setDeleteAccountOpen(true)}>
+     Excluir minha conta
     </button>
 
    </div>
+
+   <ConfirmModal
+    open={pushConfirm === "enable"}
+    title="Ativar notificações"
+    message="Você passará a receber lembretes de oração, liturgia e novidades também fora do app. Pode desligar quando quiser."
+    confirmLabel="Ativar"
+    cancelLabel="Agora não"
+    onConfirm={confirmEnablePush}
+    onCancel={()=>setPushConfirm(null)}
+   />
+
+   <ConfirmModal
+    open={pushConfirm === "disable"}
+    title="Desativar notificações"
+    message="Você deixará de receber notificações fora do app. Elas continuam guardadas no sino, dentro do aplicativo."
+    confirmLabel="Desativar"
+    cancelLabel="Cancelar"
+    danger
+    onConfirm={confirmDisablePush}
+    onCancel={()=>setPushConfirm(null)}
+   />
 
    <DeleteAccountModal
     open={deleteAccountOpen}
