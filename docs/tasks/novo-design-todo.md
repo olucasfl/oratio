@@ -21,7 +21,7 @@
 - [ ] 1.8 Migrar páginas para o shell, **uma por commit** (remover `BottomNavbar`/`MenuDrawer` locais):
   - [x] Home · [x] Prayers · [x] PrayersCategories · [x] CategoryPrayers · [x] RosaryHome · [ ] RosaryPage
   - [x] ConsecrationHome · [ ] ConsecrationDay · [x] ConsecrationFinal · [x] Quaresma · [ ] QuaresmaDia
-  - [x] Confissão · [ ] Catecismo · [ ] Vox · [ ] Profile · [ ] LiturgiaFull · [ ] Biblia (casca) · [ ] demais que importarem a barra (`grep -rl "<BottomNavbar" src/pages`)
+  - [x] Confissão · [ ] Catecismo · [ ] Vox · [ ] Profile · [x] LiturgiaFull · [ ] Biblia (casca) · [ ] demais que importarem a barra (`grep -rl "<BottomNavbar" src/pages`)
 
 ## Fase 2 — Transições, carregamento e erros
 - [ ] 2.1 `PageTransition` (View Transitions + fallback) e teste do fallback

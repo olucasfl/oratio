@@ -369,7 +369,7 @@ element={
 
 <Route path="/oratio/tratado" element={<Tratado />} />
 
-<Route path="/oratio/liturgia-completa" element={<LiturgiaFull />} />
+
 
 <Route
  path="/oratio/santo-do-dia"
@@ -532,6 +532,8 @@ element={
   </ProtectedRoute>
  }
 />
+
+<Route path="/oratio/liturgia-completa" element={<LiturgiaFull />} />
 
 {/*SHELL_END*/}
 

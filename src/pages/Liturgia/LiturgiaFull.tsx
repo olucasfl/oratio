@@ -3,7 +3,6 @@ import type { ReactNode } from "react"
 import { useNavigate } from "react-router-dom"
 import styles from "./LiturgiaFull.module.css"
 import { ChevronLeft, ChevronRight, Calendar, RotateCcw } from "lucide-react"
-import BottomNavbar from "../../components/BottomNavbar/BottomNavbar"
 import { getLiturgiaFull } from "../../services/liturgiaService"
 import { useOffline } from "../../hooks/useOffline"
 import { usePullToRefresh } from "../../hooks/usePullToRefresh"
@@ -211,7 +210,6 @@ export default function LiturgiaFull(){
     <div className={styles.pageSpacer}></div>
     </div>
 
-    <BottomNavbar/>
   </>
   )
 }
