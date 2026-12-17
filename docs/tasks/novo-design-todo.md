@@ -55,8 +55,8 @@
 - [x] 5.5 Perfil (celular) · [x] 5.6 Perfil (PC, 2 colunas; só prayerStreak) · [ ] 5.7 Itens de admin só para admin
 
 ## Fase 6 — Demais telas (casca, tokens, esqueleto, erro; sem mudar texto devocional)
-- [ ] Orações · [ ] Terço/Rosário · [ ] Liturgia completa · [ ] Consagração (3 telas) · [ ] Vox · [x] Quaresma
-- [x] Confissão · [ ] Catecismo · [ ] Santo do dia · [ ] Pote · [ ] Admin · [ ] Bíblia (só casca)
+- [x] Orações · [x] Terço/Rosário (mapa por estrutura de passos) · [x] Liturgia completa (calendário na capa) · [x] Consagração (tema azul-petróleo; falta conferir as 3 telas em tablet) · [x] Vox (layout do Canvas; falta erro com "Copiar pergunta" e ações refazer/curtir) · [x] Quaresma
+- [x] Confissão · [ ] Catecismo · [x] Santo do dia (foto: corrigido filtro `thumb.wikimedia.org`) · [ ] Pote · [ ] Admin · [x] Bíblia (leitura, Minha Bíblia, Estante, 10 categorias)
 - [ ] `git diff origin/main -- src/data` vazio em todo PR
 
 ## Fase 7 — Logos e PWA (**só com aprovação explícita**)
