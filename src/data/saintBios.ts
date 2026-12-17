@@ -1834,6 +1834,58 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "beato-urbano-v": {
+    titulo: "Beato Urbano V, papa",
+    resumo: "Monge beneditino e canonista, eleito Papa em Avinhão, manteve a vida austera, cuidou dos pobres, reformou o clero e tentou devolver o papado a Roma.",
+    texto: [
+      "Guillaume de Grimoard nasceu em 1310, em Grizac, no Languedoc (França). Em 1327 tornou-se monge beneditino, no priorado de Chirac, e foi ordenado padre em 1334. Em 1342 obteve o doutorado em Direito Canônico e, em 1352, foi nomeado abade de Saint-Germain, em Auxerre.",
+      "Foi eleito Papa em 28 de setembro de 1362, com o nome de Urbano V. Mesmo no papado continuou a viver conforme a Regra de São Bento, com simplicidade e austeridade, e ajudou os pobres.",
+      "Empenhou-se em reformar o clero, restaurou e construiu igrejas e mosteiros e apoiou universidades. Buscou também a reunião das Igrejas do Oriente e do Ocidente e tentou devolver o papado a Roma, sem êxito duradouro.",
+      "Morreu em Avinhão em 19 de dezembro de 1370. É o único papa de Avinhão a ser beatificado: Pio IX o declarou beato em 10 de março de 1870. Sua memória é lembrada em 19 de dezembro."
+    ]
+  },
+
+  "sao-domingos-de-silos": {
+    titulo: "São Domingos de Silos, abade",
+    resumo: "Monge beneditino espanhol do século XI, reformador do mosteiro de Silos, que fez dele um centro de vida espiritual e cultural e empenhou-se em libertar cativos.",
+    texto: [
+      "Domingos nasceu por volta do ano 1000, em Cañas, na região de La Rioja (Espanha), e tornou-se monge beneditino. Foi abade do mosteiro de Silos, que reformou e reconstruiu.",
+      "À frente da comunidade, restaurou a observância da Regra de São Bento e deu ao mosteiro novo vigor espiritual e cultural, com a construção do claustro e do scriptorium. Foi conhecido pela caridade para com os pobres e pelo empenho em resgatar cristãos cativos.",
+      "Morreu em 20 de dezembro de 1073. O mosteiro, hoje chamado Santo Domingo de Silos, guarda sua memória. Sua festa é celebrada em 20 de dezembro."
+    ]
+  },
+
+  "sao-pedro-canisio": {
+    titulo: "São Pedro Canísio, presbítero e doutor da Igreja",
+    resumo: "Jesuíta holandês que, na Alemanha e em países vizinhos, sustentou a fé católica no tempo da Reforma, sobretudo por seus catecismos.",
+    texto: [
+      "Pieter Kanis nasceu em 1521, em Nimegue, nos Países Baixos. Sua mãe morreu pouco depois do parto. Estudou em Colônia, onde recebeu o título de mestre em 1540, e ali conheceu Pedro Fabro, companheiro de Santo Inácio. Em 1543 entrou na Companhia de Jesus, como o primeiro holandês jesuíta, e foi ordenado padre em 1546.",
+      "Participou do Concílio de Trento, em 1547, e atuou em Ingolstadt e em Viena. Em 1556 foi o primeiro provincial jesuíta da Alemanha Superior. Trabalhou pela renovação católica numa época de grandes divisões religiosas.",
+      "Publicou, entre 1555 e 1558, três catecismos, que tiveram enorme difusão. Em 1580 fundou o colégio São Miguel, em Friburgo, na Suíça, onde passou seus últimos anos.",
+      "Morreu em Friburgo em 21 de dezembro de 1597. Foi beatificado em 1864 por Pio IX e, em 21 de maio de 1925, canonizado e proclamado Doutor da Igreja por Pio XI. Sua memória é celebrada em 21 de dezembro."
+    ]
+  },
+
+  "santa-francisca-xavier-cabrini": {
+    titulo: "Santa Francisca Xavier Cabrini, virgem e fundadora",
+    resumo: "Italiana que fundou as Missionárias do Sagrado Coração de Jesus e dedicou a vida a órfãos, doentes e imigrantes; é a padroeira dos migrantes.",
+    texto: [
+      "Maria Francesca Cabrini nasceu em 15 de julho de 1850, em Sant’Angelo Lodigiano, na Lombardia (Itália). Em 1874 passou a dirigir um orfanato em Codogno e, a partir dele, fundou o Instituto das Missionárias do Sagrado Coração de Jesus, ao qual acrescentou o nome de Francisco Xavier, padroeiro das missões.",
+      "Foi aos Estados Unidos para assistir os imigrantes italianos, em especial em Nova York, e suas religiosas fundaram escolas, orfanatos e hospitais na Itália, na Espanha, na Grã-Bretanha, nos Estados Unidos, na América Central, na Argentina e no Brasil.",
+      "Morreu em 22 de dezembro de 1917, em Chicago, no hospital para migrantes que ela mesma construíra. Foi beatificada em 1938 e proclamada santa por Pio XII em 7 de julho de 1946; em 1950 foi declarada padroeira dos migrantes. Sua memória é lembrada em 22 de dezembro."
+    ]
+  },
+
+  "sao-joao-de-kety": {
+    titulo: "São João de Kęty, presbítero",
+    resumo: "Sacerdote e professor da Universidade de Cracóvia, conhecido pela caridade com os pobres e os estudantes e pela vida simples.",
+    texto: [
+      "João nasceu em Kęty, na Polônia, por volta de 1390 (daí o nome João de Kęty, ou João Câncio). Estudou em Cracóvia, foi ordenado padre e tornou-se professor de teologia na universidade da cidade.",
+      "Era conhecido pela generosidade para com os pobres e os estudantes e por uma vida simples.",
+      "Morreu em Cracóvia, na véspera do Natal de 1473. Foi beatificado por Clemente X, em 1676, e canonizado por Clemente XIII, em 16 de julho de 1767. Sua comemoração é feita em 23 de dezembro."
+    ]
+  },
+
 }
 
 export type MovableFeast = {

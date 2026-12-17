@@ -11,13 +11,13 @@
 - [x] 18/dez — NOVO `nossa-senhora-do-o`. Dia ferial (Féria do Advento 18/12; N. Sra. do Ó não consta no calendário). Fontes: pt.wikipedia (devoção, X Concílio, Ildefonso, iconografia), en.wikipedia (X Concílio de Toledo 656; antífonas do Ó). **Origem do nome "Ó" NÃO afirmada** (não achada em ≥2 fontes). Transferência da Anunciação para 18/12 marcada como "segundo a tradição" (só pt.wiki).
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 13 — 19/dez a 23/dez  ⬜
-- [ ] 19/dez — Beato Urbano V, Papa
-- [ ] 20/dez — São Domingos de Silos
-- [ ] 21/dez — São Pedro Canísio, presbítero e doutor da Igreja
-- [ ] 22/dez — Santa Francisca Xavier Cabrini
-- [ ] 23/dez — São João Câncio, presbítero
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 13 — 19/dez a 23/dez  ✅ (escrito em 2026-12-17; revisão do Lucas pendente)
+- [x] 19/dez — NOVO `beato-urbano-v`. Dia ferial (Féria do Advento). Fontes: vaticannews.va (pt), en.wikipedia, pt.wikipedia. Só fatos confirmados em ≥2 fontes.
+- [x] 20/dez — NOVO `sao-domingos-de-silos`. Fontes: en.wikipedia, pt.wikipedia (Vatican News não o lista). Padroados (só en) omitidos; texto enxuto.
+- [x] 21/dez — NOVO `sao-pedro-canisio` (memória facultativa). Fontes: vaticannews.va, en, pt.wikipedia. Data de nascimento exata omitida.
+- [x] 22/dez — NOVO `santa-francisca-xavier-cabrini`. Dia ferial. Fontes: vaticannews.va, en.wikipedia. Detalhes de 1887/saúde frágil omitidos.
+- [x] 23/dez — NOVO `sao-joao-de-kety` (memória facultativa; índice renomeado "São João de Kęty (Câncio)", com aliases de busca; calendário BR: "São João de Quenty"). Fontes: vaticannews.va, en.wikipedia. Detalhes só da en (padroado, peregrinações a Roma, doutorado 1418) omitidos, e peregrinações omitidos.
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 14 — 24/dez a 28/dez  ⬜
 - [ ] 24/dez — São Charbel, presbítero — ⚠️ **suspeito**: São Charbel é 24/jul; 24/dez é a Vigília do Natal — conferir antes de escrever
