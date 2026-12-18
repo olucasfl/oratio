@@ -15,7 +15,7 @@
 */
 
 const API = "https://pt.wikipedia.org/w/api.php"
-const KEY = "saint_photo_v2:"
+const KEY = "saint_photo_v3:"
 
 const HONORIFICS = new Set([
   "santo","santa","sao","beato","beata","venerável","veneravel","nossa","senhora","de","da","do","das","dos","e","a","o",
@@ -45,6 +45,20 @@ const WIKI_TITLE_ALIASES: Record<string, string[]> = {
   "santos cosme e damiao": ["Cosme e Damião"],
   "santa teresinha do menino jesus": ["Teresa de Lisieux"],
   "sao joao paulo ii": ["João Paulo II"],
+  "beata maria vitoria de fornari strata": ["Maria Vittoria De Fornari Strata"],
+  "sagrada familia de jesus": ["Tondo Doni"], // Michelangelo: Jesus, Maria e José
+  // festas do Senhor e da Virgem: pintura clássica do artigo correspondente (conferida à mão)
+  "natal do senhor": ["Nascimento de Jesus"],
+  "natal de nosso senhor jesus cristo": ["Nascimento de Jesus"],
+  "vigilia do natal": ["Nascimento de Jesus"],
+  "dia da oitava do natal": ["Nascimento de Jesus"],
+  "batismo do senhor": ["Batismo de Jesus"],
+  "anunciacao do senhor": ["Anunciação"],
+  "transfiguracao do senhor": ["Transfiguração de Jesus"],
+  "visitacao de nossa senhora": ["Visitação"],
+  "assuncao da virgem maria": ["Assunção de Maria"],
+  "assuncao da nossa senhora": ["Assunção de Maria"],
+  "assuncao de nossa senhora": ["Assunção de Maria"],
   "santa margarida da hungria": ["Margarida da Hungria"],
   "sao jose moscati": ["Giuseppe Moscati"],
   "santo afonso maria de ligorio": ["Afonso de Ligório"],
@@ -129,7 +143,7 @@ const NOT_PORTRAIT = /(logo|flag|bandeira|icon|ícone|ambox|symbol|s[ií]mbolo|c
 const IMAGE_EXT = /\.(jpe?g|png|webp)$/i
 
 /* foto de construção/paisagem: não serve de retrato (santa, santo ou imagem de Nossa Senhora) */
-const BUILDING_FILE = /(basilica|bas[ií]lica|cathedral|catedral|church|chiesa|igreja|santu[aá]rio|santuario|sanctuary|shrine|chapel|capela|duomo|dom_|tower|torre|campanile|building|facade|fachada|exterior|interior|panoram|skyline|vista|view|mosteiro|monastery|convent|abbey|abadia|templo|temple|cidade|city|town|aerial|alto_|memoria|casa_de|santa_casa|esterno|interno|palace|pal[aá]cio|plaza|praca|pra[cç]a|cemetery|cemit)/i
+const BUILDING_FILE = /(basilica|bas[ií]lica|cathedral|catedral|church|chiesa|igreja|santu[aá]rio|santuario|sanctuary|shrine|duomo|dom_|tower|torre|campanile|building|facade|fachada|exterior|interior|panoram|skyline|vista|view|mosteiro|monastery|convent|abbey|abadia|templo|temple|cidade|city|town|aerial|alto_|memoria|casa_de|santa_casa|esterno|interno|palace|pal[aá]cio|plaza|praca|pra[cç]a|cemetery|cemit)/i
 
 /* o resumo do artigo abre descrevendo um lugar/edifício, não uma pessoa ou uma imagem sacra */
 const PLACE_INTRO = /(pode referir-se|(?:^|\s)(é|foi|são)\s+(um|uma|o|a)\s+(\S+\s+){0,1}?(munic[ií]pio|freguesia|localidade|aldeia|bairro|distrito|vila|comuna|cidade|bas[ií]lica|santu[aá]rio|catedral|igreja|capela|mosteiro|convento|templo)\b)/i
@@ -259,7 +273,8 @@ export async function fetchSaintPhoto(nome: string): Promise<string | null> {
       for (const page of ok) {
         if (page.missing || PLACE_INTRO.test(page.extract ?? "")) continue
         const src = page.thumbnail?.source?.replace(/^https:\/\/thumb\.wikimedia\.org\//, "https://upload.wikimedia.org/")
-        if (src?.startsWith("https://upload.wikimedia.org/") && goodFile(src)) { result = src; break }
+        // título conferido à mão: só recusa construção (o filtro de "imagem da Virgem" não vale aqui)
+        if (src?.startsWith("https://upload.wikimedia.org/") && !BUILDING_FILE.test(decodeURIComponent(src.split("?")[0]).split("/").pop() ?? "")) { result = src; break }
       }
     }
     // 1) título direto (com redirecionamentos)
