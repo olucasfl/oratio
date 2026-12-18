@@ -51,13 +51,13 @@
 - [x] 12/jan — NOVO `sao-bernardo-de-corleone`. Fontes: en.wikipedia, es.wikipedia. Vatican News lista Antônio Maria Pucci em 12/jan — não escrito (índice mantido).
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 18 — 13/jan a 17/jan  ⬜
-- [ ] 13/jan — Santo Hilário de Poitiers
-- [ ] 14/jan — Santa Isabel Ana Bayley Seton
-- [ ] 15/jan — Santo Amaro, Abade
-- [ ] 16/jan — Santo Honorato
-- [ ] 17/jan — Santo Antão, Abade
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 18 — 13/jan a 17/jan  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 13/jan — NOVO `santo-hilario-de-poitiers` (memória facultativa). Fontes: en/pt/es.wikipedia + Vatican News. Ano de morte omitido (en/es 367 × pt 368).
+- [x] 14/jan — **índice corrigido**: Isabel Ana Seton → `sao-felix-de-nola` (Calendário Geral sem celebração; Vatican News e Martirológio: Félix de Nola). Fontes: en/pt.wikipedia + Vatican News. Morte/martírio incertos — omitidos.
+- [x] 15/jan — **índice corrigido**: Amaro → `sao-paulo-primeiro-eremita` (Vatican News e pt.wikipedia: 15/jan). Fontes: en/pt.wikipedia + Vatican News. Datas de vida omitidas (en 227–341 × pt 228–330). Santo Amaro (também 15/jan no Vatican News) fica sem bio.
+- [x] 16/jan — **índice corrigido**: Honorato → `sao-marcelo-i-papa` (Vatican News: Marcelo I; en/pt.wikipedia).
+- [x] 17/jan — NOVO `santo-antao-abade` (memória obrigatória). Fontes: en/pt.wikipedia + Vatican News.
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 19 — 18/jan a 22/jan  ⬜
 - [ ] 18/jan — Santa Margarida da Hungria

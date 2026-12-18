@@ -2089,6 +2089,61 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "santo-hilario-de-poitiers": {
+    titulo: "Santo Hilário de Poitiers, bispo e doutor da Igreja",
+    resumo: "Bispo de Poitiers que defendeu a fé na divindade de Cristo contra o arianismo, até o exílio; chamado de \"Atanásio do Ocidente\".",
+    texto: [
+      "Hilário nasceu em Poitiers, na Gália, numa família pagã de posição, e recebeu boa educação. O estudo das Escrituras o levou a deixar o neoplatonismo e a abraçar a fé cristã, e ele foi batizado por volta do ano 345, junto com a esposa e a filha, tradicionalmente conhecida como Santa Abra.",
+      "Aclamado bispo de Poitiers, tornou-se um dos principais adversários do arianismo, que negava a plena divindade de Cristo. Depois do sínodo de Béziers (356), foi desterrado pelo imperador Constâncio II para a Frígia, onde passou cerca de quatro anos. Mesmo no exílio continuou a governar a diocese e escreveu sua obra mais importante, \"Sobre a Trindade\" (De Trinitate), a primeira grande exposição em latim da fé trinitária.",
+      "Voltou à sua diocese por volta de 361. Com seu incentivo, Martinho, o futuro bispo de Tours, fundou o mosteiro de Ligugé. Hilário morreu em Poitiers, na segunda metade do século IV.",
+      "Por sua firmeza na defesa da fé foi chamado \"martelo dos arianos\" e \"Atanásio do Ocidente\". Foi declarado Doutor da Igreja em 1851 pelo Papa Pio IX. Sua memória (facultativa) é celebrada em 13 de janeiro."
+    ]
+  },
+
+  "sao-felix-de-nola": {
+    titulo: "São Félix de Nola, presbítero",
+    resumo: "Presbítero de Nola, na Itália, que distribuiu seus bens aos pobres, sofreu na perseguição de Décio e recusou ser bispo.",
+    texto: [
+      "Félix nasceu em Nola, na Campânia (Itália), filho de Hérmias, um militar de origem síria. Depois de repartir seus bens com os pobres, escolheu a vida sacerdotal e foi ordenado presbítero, auxiliando o bispo Máximo.",
+      "Na perseguição do imperador Décio foi preso e torturado por causa da fé. Segundo a tradição, escapou da prisão com ajuda de um anjo e foi cuidar do bispo Máximo, doente e escondido nas montanhas. Uma lenda conta que aranhas teceram teias na entrada dos esconderijos e os soldados passaram sem entrar.",
+      "Terminada a perseguição, os cristãos de Nola quiseram Félix como bispo, mas ele recusou e preferiu que fosse escolhido o presbítero Quinto, que tinha sete dias a mais de experiência. Continuou como padre e viveu pobremente, cultivando a terra e dando aos mais pobres o que ela rendia. Faleceu em Nola, em meados do século III, e seu túmulo se tornou lugar de peregrinação.",
+      "É lembrado em 14 de janeiro, como confessor da fé: aquele que sofreu pela fé e não foi morto."
+    ]
+  },
+
+  "sao-paulo-primeiro-eremita": {
+    titulo: "São Paulo, primeiro eremita",
+    resumo: "Considerado o primeiro eremita cristão, viveu no deserto do Egito; sua vida foi contada por São Jerônimo.",
+    texto: [
+      "Paulo nasceu no Egito, na região da Tebaida, e por isso é também chamado Paulo de Tebas. Segundo São Jerônimo, que escreveu sua vida no século IV, ele fugiu para o deserto durante a perseguição do imperador Décio, ao ser denunciado como cristão.",
+      "Viveu numa gruta do deserto, em oração e penitência, e a tradição conta que um corvo lhe levava todos os dias um pedaço de pão. É considerado o primeiro eremita cristão de quem se tem notícia.",
+      "Já muito idoso, recebeu a visita de Santo Antão, que o encontrou depois de ser orientado por Deus. Quando Paulo morreu, Antão o sepultou, envolvendo-o na túnica que recebera de Santo Atanásio; segundo o relato de Jerônimo, dois leões ajudaram a abrir a sepultura.",
+      "Sua memória é celebrada em 15 de janeiro."
+    ]
+  },
+
+  "sao-marcelo-i-papa": {
+    titulo: "São Marcelo I, papa e mártir",
+    resumo: "Papa no início do século IV, depois das últimas perseguições; reorganizou a Igreja de Roma e foi desterrado por exigir penitência dos que haviam renegado a fé.",
+    texto: [
+      "Marcelo era romano e foi eleito Papa em 308, depois de um longo período sem bispo em Roma, durante as perseguições de Diocleciano. Encontrou a Igreja desorganizada: locais de culto e cemitérios haviam sido confiscados.",
+      "Reorganizou a vida da comunidade, dividindo-a em vinte e cinco títulos, ou paróquias, cada um com um presbítero responsável pelo preparo dos catecúmenos, pelas penitências públicas e pelo sepultamento dos mortos. Mandou também fazer um novo cemitério, na Via Salária.",
+      "Muitos cristãos tinham renegado a fé durante a perseguição, e alguns queriam voltar à comunhão sem penitência. Marcelo exigiu penitência antes da readmissão. O tumulto que isso provocou levou o imperador Magêncio a expulsá-lo de Roma. Morreu no exílio, em 16 de janeiro de 309, e é venerado como mártir.",
+      "Seus restos repousam na igreja de San Marcello al Corso, em Roma. Sua memória é celebrada em 16 de janeiro."
+    ]
+  },
+
+  "santo-antao-abade": {
+    titulo: "Santo Antão, abade",
+    resumo: "Egípcio, pai do monacato cristão; deixou tudo para viver no deserto e sua vida, escrita por Santo Atanásio, inspirou gerações de monges.",
+    texto: [
+      "Antão nasceu no Egito, por volta do ano 251, numa família de proprietários rurais. Aos cerca de vinte anos, depois da morte dos pais, tomou ao pé da letra o convite do Evangelho \"Se queres ser perfeito, vai, vende o que tens e dá aos pobres\" (Mt 19,21), distribuiu seus bens e foi viver uma vida de oração e penitência.",
+      "Retirou-se para o deserto, onde, segundo Santo Atanásio, enfrentou duras tentações, que depois inspirariam muitos artistas. Sua fama atraiu discípulos e visitantes, e em torno dele se formaram comunidades de monges; por isso é chamado \"pai dos monges\".",
+      "Santo Atanásio de Alexandria escreveu a \"Vida de Antão\" por volta de 360, obra que difundiu o ideal monástico no Oriente e no Ocidente. Antão morreu aos 105 anos, em 356.",
+      "Sua memória é celebrada em 17 de janeiro."
+    ]
+  },
+
 }
 
 export type MovableFeast = {
