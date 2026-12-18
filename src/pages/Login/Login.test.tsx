@@ -55,6 +55,25 @@ beforeEach(() => {
 
 describe("Login", () => {
 
+  it("o erro de entrada é anunciado (role=alert)", async () => {
+    vi.mocked(login).mockRejectedValueOnce(new Error("x"))
+    renderLogin()
+    fireEvent.change(screen.getByPlaceholderText(/email/i), { target: { value: "usuario@exemplo.com" } })
+    fireEvent.change(screen.getByPlaceholderText(/senha/i), { target: { value: "errada123" } })
+    fireEvent.submit(screen.getByRole("button", { name: /^entrar$/i }).closest("form")!)
+    expect(await screen.findByRole("alert")).toBeInTheDocument()
+  })
+
+  it("?expirou=1 explica por que a pessoa voltou ao login", () => {
+    renderLogin("/login?expirou=1")
+    expect(screen.getByRole("status")).toHaveTextContent("Sua sessão expirou")
+  })
+
+  it("sem ?expirou não mostra o aviso", () => {
+    renderLogin()
+    expect(screen.queryByText(/Sua sessão expirou/)).toBeNull()
+  })
+
   it("redirects to the destination when already logged in", () => {
     localStorage.setItem("access_token", "tok")
     renderLogin("/login?redirect=/oratio/prayers")

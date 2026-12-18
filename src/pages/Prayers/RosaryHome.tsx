@@ -1,3 +1,4 @@
+import { toast } from "sonner"
 import {
   useState,
   useEffect
@@ -21,8 +22,6 @@ import {
   RotateCcw
 } from "lucide-react"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
 import { ROSARY_DAYS }
 from "../../utils/rosaryDays"
@@ -100,13 +99,17 @@ export default function RosaryHome(){
         "Erro ao carregar progresso dos terços"
       )
 
+      toast.error("Não foi possível carregar o seu progresso nos terços.")
+
     }
 
   }
 
   useEffect(()=>{
 
-    loadProgress()
+    // carga inicial: o setState acontece só depois do await
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void loadProgress()
 
   },[])
 
@@ -278,19 +281,24 @@ export default function RosaryHome(){
             <div
               key={r.slug}
               className={styles.card}
-              role="button"
-              tabIndex={0}
               onClick={()=>
                 goToRosary(r.slug)
               }
-              onKeyDown={(e)=>{
-                if(e.key === "Enter" || e.key === " "){
-                  goToRosary(r.slug)
-                }
-              }}
             >
 
-              <div className={styles.cardLeft}>
+              {/* o controle acessível é só a parte esquerda: o botão de compartilhar
+                  fica ao lado, não dentro de outro botão */}
+              <div
+                className={styles.cardLeft}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e)=>{
+                  if(e.key === "Enter" || e.key === " "){
+                    e.preventDefault()
+                    goToRosary(r.slug)
+                  }
+                }}
+              >
 
                 <div
                   className={styles.iconBox}
@@ -364,8 +372,6 @@ export default function RosaryHome(){
       </section>
 
       <div className={styles.pageSpacer}/>
-
-      <BottomNavbar/>
 
     </main>
 

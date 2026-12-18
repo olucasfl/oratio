@@ -1,4 +1,7 @@
+import { toast } from "sonner"
 import { useEffect,useState } from "react"
+import { motion } from "motion/react"
+import { enterProps } from "../../components/Motion/enter"
 import { useNavigate } from "react-router-dom"
 
 import {
@@ -17,8 +20,6 @@ from "../../services/prayersService"
 import { usePullToRefresh }
 from "../../hooks/usePullToRefresh"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
 type Category = {
 
@@ -38,6 +39,9 @@ export default function PrayersCategories(){
   const [loading,setLoading] =
     useState(true)
 
+  const [failed,setFailed] =
+    useState(false)
+
   useEffect(()=>{
 
     loadCategories()
@@ -47,6 +51,8 @@ export default function PrayersCategories(){
   usePullToRefresh(loadCategories)
 
   async function loadCategories(){
+
+    setFailed(false)
 
     try{
 
@@ -60,6 +66,9 @@ export default function PrayersCategories(){
       console.log(
         "Erro ao carregar categorias"
       )
+
+      setFailed(true)
+      toast.error("Não foi possível carregar as orações.")
 
     }finally{
 
@@ -167,6 +176,31 @@ export default function PrayersCategories(){
           )}
 
           {!loading &&
+          failed && (
+
+            <div className={styles.errorBox} role="alert">
+
+              <BookOpen size={34}/>
+
+              <p>
+                Não foi possível
+                carregar as orações.
+              </p>
+
+              <button
+                type="button"
+                className={styles.errorRetry}
+                onClick={()=>{ setLoading(true); loadCategories() }}
+              >
+                Tentar novamente
+              </button>
+
+            </div>
+
+          )}
+
+          {!loading &&
+          !failed &&
           categories.length === 0 && (
 
             <div className={styles.empty}>
@@ -183,10 +217,9 @@ export default function PrayersCategories(){
           )}
 
           {!loading &&
-          categories.map(cat=>(
+          categories.map((cat,i)=>(
 
-            <button
-              key={cat.id}
+            <motion.button {...enterProps(i)} key={cat.id}
               className={styles.card}
               onClick={()=>
                 handleNavigate(cat.slug)
@@ -223,7 +256,7 @@ export default function PrayersCategories(){
 
               </div>
 
-            </button>
+            </motion.button>
 
           ))}
 
@@ -232,8 +265,6 @@ export default function PrayersCategories(){
       </section>
 
       <div className={styles.pageSpacer}/>
-
-      <BottomNavbar/>
 
     </main>
 

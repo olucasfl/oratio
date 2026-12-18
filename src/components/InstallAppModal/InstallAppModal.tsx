@@ -1,6 +1,7 @@
 import { createPortal } from "react-dom"
 import { useEffect } from "react"
-import { Share2, SquarePlus, MoreVertical, Smartphone } from "lucide-react"
+import { Share2, SquarePlus, MoreVertical } from "lucide-react"
+import Logo from "../Logo/Logo"
 import styles from "./InstallAppModal.module.css"
 import { isIOSDevice, isAndroidDevice } from "../../utils/deviceDetect"
 import { canInstallDirectly, promptInstall } from "../../utils/installPrompt"
@@ -44,7 +45,7 @@ export default function InstallAppModal({ open, onClose }: Props) {
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
 
         <div className={styles.icon}>
-          <Smartphone size={26} />
+          <Logo size={38} />
         </div>
 
         <h2 className={styles.title}>Leve o Oratio com você</h2>

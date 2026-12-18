@@ -38,6 +38,10 @@ navegador de quem abrisse a liturgia do dia. Esses testes travam a
 correção: o texto tem que sempre virar conteúdo de texto do React, nunca
 marcação interpretada pelo navegador.
 */
+// jsdom não tem IntersectionObserver (usado pelo whileInView do motion)
+class IOStub { observe(){} unobserve(){} disconnect(){} takeRecords(){ return [] } }
+vi.stubGlobal("IntersectionObserver", IOStub)
+
 describe("formatVerses", () => {
 
   it("never lets markup in the source text become a real DOM element", () => {
@@ -86,7 +90,7 @@ describe("LiturgiaFull", () => {
   it("shows a loading state before the liturgy resolves", () => {
     getLiturgiaFullMock.mockReturnValue(new Promise(() => {}))
     renderPage()
-    expect(screen.getByText("📖 Carregando liturgia...")).toBeInTheDocument()
+    expect(screen.getByRole("status", { name: "Carregando liturgia" })).toBeInTheDocument()
   })
 
   it("renders the liturgy once loaded and caches it", async () => {

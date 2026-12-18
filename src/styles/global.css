@@ -240,16 +240,12 @@ SKELETON LOADER
 }
 
 .skeleton{
- background:linear-gradient(
-  90deg,
-  #ece4d9 25%,
-  #f5ede3 50%,
-  #ece4d9 75%
- );
- background-size:200% 100%;
- animation:skeletonShimmer 1.5s infinite;
- border-radius:8px;
+ background:linear-gradient(90deg,#efe4cf 0,#f9f2e4 40%,#efe4cf 80%);
+ background-size:300px 100%;
+ animation:o-shim 1.4s linear infinite;
+ border-radius:12px;
 }
+@media (prefers-reduced-motion:reduce){ .skeleton{ animation:none } }
 
 
 /* =========================
@@ -310,4 +306,9 @@ animation-iteration-count:1 !important;
 transition-duration:0.001ms !important;
 scroll-behavior:auto !important;
 }
+}
+/* títulos e controles não recebem cursor de texto nem seleção — só o texto de leitura (orações, versículos, leituras) */
+:where(h1,h2,h3,button,nav,header,label,[role="tab"],[role="button"]){
+  -webkit-user-select:none;
+  user-select:none;
 }

@@ -1,0 +1,246 @@
+/* Home no visual do canvas (Missal iluminado). Classes novas; o Home.module.css antigo segue para o resto. */
+
+.page{
+ position:relative;
+ min-height:100dvh;
+ padding:calc(16px + env(safe-area-inset-top)) 16px calc(118px + env(safe-area-inset-bottom));
+ background:linear-gradient(180deg,#fff9f2 0%,#f8f1e8 30%,#f4ede3 100%);
+ color:#2b2b2b;
+}
+
+.col{ display:flex; flex-direction:column; gap:12px; max-width:560px; margin:0 auto; }
+/* celular/tablet: a coluna esquerda se dissolve e os atalhos voltam para o fim */
+.left{ display:contents; }
+.shortcuts{ order:99; }
+
+/* ===== cabeçalho ===== */
+.head{ display:flex; align-items:center; justify-content:space-between; height:48px; }
+.headSpace{ width:48px; flex:none; }
+.brand{ display:flex; align-items:center; gap:10px; }
+
+.avatar{
+ flex:none; width:48px; height:48px; border-radius:24px; border:0; cursor:pointer;
+ display:flex; align-items:center; justify-content:center;
+ background:linear-gradient(145deg,#7d1113,#3a0709); color:#f6e4b0;
+ font:700 14px var(--oratio-font-title);
+ box-shadow:0 0 0 2px #f8f1e8, 0 0 0 3px rgba(195,154,53,.7);
+}
+.guestBtns{ display:flex; gap:8px; }
+.ghost,.solid{
+ min-height:44px; padding:0 14px; border-radius:22px; cursor:pointer; white-space:nowrap;
+ font:700 17px var(--oratio-font-text);
+}
+.ghost{ background:var(--o-paper,#fffdf9); border:1px solid var(--o-paper-line,#eadfce); color:var(--o-wine-deep,#5c0c0e); }
+.solid{ background:var(--oratio-primary,#b0181a); border:0; color:#fff; }
+.avatar:focus-visible,.ghost:focus-visible,.solid:focus-visible{ outline:none; box-shadow:0 0 0 3px rgba(195,154,53,.6); }
+
+/* ===== saudação ===== */
+.hello{ display:flex; justify-content:space-between; align-items:flex-end; gap:10px; margin-top:6px; animation-delay:.06s; }
+.date{ color:var(--o-gold-ink,#8a6a1f); }
+.hi{ margin:6px 0 0; font-size:38px; line-height:1; color:var(--o-wine-ink,#3a0709); }
+.streak{
+ flex:none; height:44px; padding:0 14px 0 10px; border-radius:22px; cursor:pointer;
+ display:flex; align-items:center; gap:4px; font:700 21px var(--oratio-font-text); color:var(--o-wine,#7d1113);
+ background:var(--o-paper,#fffdf9); border:1px solid var(--o-paper-line,#eadfce);
+}
+
+/* ===== cartões de papel ===== */
+.paper{ display:flex; align-items:center; gap:14px; padding:14px 16px; text-align:left; width:100%; cursor:pointer; }
+.paperEb{ display:block; color:var(--o-gold-ink,#8a6a1f); letter-spacing:.12em; }
+.paperTitle{ display:block; margin-top:2px; font-size:23px; line-height:1.05; color:var(--o-wine-ink,#3a0709); }
+.paperSub{ display:block; margin-top:2px; font-size:17px; color:#6b6258; }
+.grow{ flex:1; min-width:0; }
+.go{ flex:none; color:var(--oratio-primary,#b0181a); display:flex; align-items:center; }
+.iconBox{ flex:none; width:48px; height:48px; border-radius:24px; display:flex; align-items:center; justify-content:center; background:var(--o-cream,#f4ead8); color:var(--o-wine,#7d1113); }
+
+.ring{ flex:none; position:relative; width:56px; height:56px; }
+.ringNum{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:700 16px var(--oratio-font-title); color:var(--o-wine-ink,#3a0709); }
+
+/* ===== seções ===== */
+.sectionHead{ margin:12px 4px 0; display:flex; justify-content:space-between; align-items:center; }
+.sectionEb{ color:var(--o-wine-deep,#5c0c0e); }
+.seeAll{ min-height:44px; display:flex; align-items:center; gap:4px; border:0; background:none; cursor:pointer; font:700 20px var(--oratio-font-text); color:var(--oratio-primary,#b0181a); }
+
+.list{ display:flex; flex-direction:column; gap:10px; }
+.sugWhy{ flex:none; font:700 10px var(--oratio-font-title); letter-spacing:.14em; text-transform:uppercase; color:var(--oratio-primary,#b0181a); background:rgba(176,24,26,.08); padding:5px 9px; border-radius:12px; }
+
+/* ===== bento de atalhos ===== */
+.bento{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); grid-auto-rows:100px; gap:10px; }
+.tile{
+ position:relative; overflow:hidden; text-align:left; border:0; cursor:pointer;
+ border-radius:24px; padding:14px; display:flex; flex-direction:column; justify-content:space-between;
+}
+.tIcon{ position:relative; width:40px; height:40px; border-radius:20px; display:flex; align-items:center; justify-content:center; }
+.tText{ position:relative; }
+.tName{ display:block; font-size:20px; line-height:1.05; font-weight:700; }
+.tSub{ display:block; font-size:16px; opacity:.82; margin-top:3px; line-height:1.15; }
+.s3{ grid-column:span 3 } .s2{ grid-column:span 2 } .s4{ grid-column:span 4 } .r2{ grid-row:span 2 }
+.tVox{ color:#f5eede; background:radial-gradient(circle at 85% 8%,rgba(246,228,176,.22),transparent 46%),linear-gradient(160deg,#7d1113,#2a0405); }
+.tVox .tIcon{ background:rgba(246,228,176,.14); color:#f6e4b0; }
+.tVox .tName{ font-size:22px; }
+.tTerco{ color:#fff; background:linear-gradient(150deg,#b0181a,#6a0d0f); }
+.tTerco .tIcon{ background:rgba(255,255,255,.16); color:#f6e4b0; }
+.tPaper{ color:#5c0c0e; background:var(--o-paper,#fffdf9); border:1px solid var(--o-paper-line,#eadfce); }
+.tPaper .tIcon{ background:var(--o-cream,#f4ead8); color:#7d1113; }
+.tGold{ color:#4b3410; background:linear-gradient(150deg,#fbf0d2,#efd48f); border:1px solid rgba(195,154,53,.55); }
+.tGold .tIcon{ background:rgba(255,255,255,.55); color:#7d1113; }
+.tWine{ color:#f6e4b0; background:linear-gradient(150deg,#5c0c0e,#3a0709); }
+.tWine .tIcon{ background:rgba(255,255,255,.12); color:#f6e4b0; }
+.stars i{ position:absolute; width:3px; height:3px; border-radius:2px; background:#f6e4b0; animation:o-twinkle 3s infinite; }
+.beadArt{ position:absolute; right:12px; top:12px; pointer-events:none; }
+.tile:focus-visible{ outline:none; box-shadow:0 0 0 3px rgba(195,154,53,.65); }
+
+.all{
+ margin-top:12px; min-height:56px; border-radius:28px; cursor:pointer; width:100%;
+ background:var(--o-paper,#fffdf9); border:1px solid rgba(195,154,53,.6);
+ display:flex; align-items:center; justify-content:center; gap:10px;
+ font:700 21px var(--oratio-font-text); color:#5c0c0e;
+}
+
+/* ===== convite do momento ===== */
+.moment{ background:linear-gradient(150deg,#fff7ea,#f6e3d6); border-color:#ecd2c0; }
+
+/* ===== tablet ===== */
+@media (min-width:700px){
+ .page{ padding-left:28px; padding-right:28px; }
+ .col{ max-width:860px; }
+ .hi{ font-size:46px; }
+ .bento{ grid-auto-rows:116px; }
+}
+
+/* ===== tablet e PC: liturgia à esquerda, o resto à direita ===== */
+@media (min-width:960px){
+ .col{
+  max-width:1240px; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  column-gap:22px; row-gap:14px; align-items:start;
+ }
+ .full{ grid-column:1 / -1; }
+ .left{ display:flex; grid-column:1; grid-row:3 / span 8; align-self:start; flex-direction:column; gap:26px; }
+ .right{ grid-column:2; }
+ .shortcuts{ order:0; grid-column:1 / -1; grid-row:11; margin-top:10px; }
+ .bento{ grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:128px; }
+ .bento .s2,.bento .s3,.bento .s4{ grid-column:span 1; }
+}
+@media (min-width:1100px){
+ .page{ padding:32px 48px 56px; }
+ .col{ column-gap:28px; }
+}
+
+@media (max-width:420px){
+ .brandName{ font-size:16px; letter-spacing:.22em; }
+}
+
+.tWine .tName{ font-size:17px; }
+@media (max-width:420px){ .tWine .tName{ font-size:16px; } .tWine{ padding:12px; } }
+
+.shortcuts{ display:flex; flex-direction:column; }
+
+.brandWm{ font-size:19px; }
+@media (min-width:700px){ .brandWm{ font-size:24px; } .brandLogo{ width:auto; height:36px; } }
+
+/* ===== cabeçalho do PC: busca · VoxAI · sino · perfil com nome ===== */
+.tools{ display:flex; align-items:center; gap:10px; }
+.avatarDot{
+ width:48px; height:48px; border-radius:24px; display:flex; align-items:center; justify-content:center;
+ background:linear-gradient(145deg,#7d1113,#3a0709); color:#f6e4b0; font:700 14px var(--oratio-font-title);
+ box-shadow:0 0 0 2px #f8f1e8, 0 0 0 3px rgba(195,154,53,.7);
+}
+.me{ box-shadow:none; background:none; width:auto; height:auto; padding:0; gap:0; }
+.voxBtn{
+ display:none; align-items:center; gap:8px; height:48px; padding:0 18px; border-radius:24px; border:0; cursor:pointer;
+ background:linear-gradient(180deg,#f6e4b0,#d9b255 46%,#a47c22); color:#3a0709; font:700 15px var(--oratio-font-text);
+ box-shadow:0 6px 16px rgba(164,124,34,.3);
+}
+@media (min-width:700px){
+ .brand,.headSpace{ display:none; }
+ .head{ gap:14px; }
+ .search{ margin-left:auto; max-width:380px; }
+ .me{
+  display:flex; align-items:center; gap:10px; height:48px; padding:0 18px 0 0; border-radius:24px;
+  background:var(--o-paper,#fffdf9); border:1px solid var(--o-paper-line,#eadfce); box-shadow:none;
+ }
+ .meName{ font:700 15px var(--oratio-font-text); color:#3a0709; }
+ .avatarDot{ width:46px; height:46px; box-shadow:none; }
+}
+
+/* ===== Pergunte ao VoxAI (PC) ===== */
+.askVox{
+ display:flex; flex-direction:column; gap:10px; padding:18px; border-radius:22px; color:#f4ead8;
+ border:1px solid rgba(217,178,85,.3);
+ background:radial-gradient(120% 90% at 70% -20%,rgba(80,110,170,.35),transparent 60%),linear-gradient(160deg,#16264a,#0a1226);
+ box-shadow:0 14px 32px rgba(10,18,38,.25);
+}
+.askEb{ color:#f6e4b0; }
+.askHint{ font:400 15.5px/1.4 var(--oratio-font-text); color:rgba(244,234,216,.85); }
+.askField{
+ display:flex; align-items:flex-end; gap:8px; min-height:46px; padding:5px 6px 5px 16px; border-radius:23px;
+ background:rgba(255,255,255,.07); border:1px solid rgba(217,178,85,.3);
+}
+.askInput{ flex:1; min-width:0; resize:none; overflow-y:auto; max-height:180px; padding:8px 0; background:transparent; border:0; outline:0; color:#f4ead8; font:500 15.5px/1.4 var(--oratio-font-text); }
+.askField:focus-within{ border-color:#f6e4b0; box-shadow:0 0 0 3px rgba(217,178,85,.22); }
+.askInput::placeholder{ color:rgba(244,234,216,.55); }
+.askSend{
+ flex:none; width:34px; height:34px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center;
+ background:linear-gradient(180deg,#f6e4b0,#d9b255 46%,#a47c22); color:#3a0709;
+}
+
+/* o cabeçalho (busca com lista suspensa) precisa ficar acima do conteúdo animado abaixo dele */
+.head{ position:relative; z-index:30; }
+
+/* logo SEMPRE centralizada: três colunas (☰ | logo | sino + perfil) */
+.head{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px; }
+.head > .brand{ justify-self:center; }
+.head > .tools,.head > .guestBtns{ justify-self:end; }
+.guestBtns .ghost,.guestBtns .solid{ min-height:40px; padding:0 12px; font-size:15px; }
+@media (max-width:389px){ .brandWm{ font-size:16px; } .brandLogo{ height:28px; width:auto; } .tools{ gap:6px; } }
+@media (min-width:700px){
+ .head{ display:flex; }
+ .head > .search{ margin-left:auto; }
+}
+
+.askSend:disabled{ opacity:.45; cursor:default; }
+.askField .askInput:focus,.askField .askInput:focus-visible{ outline:none; box-shadow:none; border:0; }
+
+
+/* ===== NOVO DESIGN — atalhos com a cor de cada funcionalidade ===== */
+@keyframes tileFloat{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-5px) } }
+@keyframes tileSweep{ from{ transform:translateX(-120%) } to{ transform:translateX(220%) } }
+@keyframes tilePulse{ 0%,100%{ opacity:.5; transform:scale(1) } 50%{ opacity:1; transform:scale(1.12) } }
+.tile::after{ content:""; position:absolute; pointer-events:none; }
+.tile:hover .tIcon{ transform:scale(1.08) rotate(-4deg); }
+.tIcon{ transition:transform .35s cubic-bezier(.16,1,.3,1); }
+/* Vox — vinho (mantém) */
+.tTerco{ background:radial-gradient(circle at 88% 6%,rgba(246,215,224,.28),transparent 48%),linear-gradient(150deg,#a04a68,#3a1226); color:#fbeaf0; }
+.tTerco .tIcon{ background:rgba(255,255,255,.16); }
+.beadArt{ animation:tileFloat 6s ease-in-out infinite; }
+/* Orações — rosa claro */
+.tOracao{ color:#3a1226; background:linear-gradient(150deg,#fbf3f5,#f2d9e2); border:1px solid #ecd2db; }
+.tOracao .tIcon{ background:#fff; box-shadow:0 6px 14px -8px rgba(122,53,80,.6); }
+.tOracao::after{ right:-22px; top:-22px; width:96px; height:96px; border-radius:50%; border:1px solid rgba(160,74,104,.35); box-shadow:0 0 0 14px rgba(160,74,104,.07),0 0 0 30px rgba(160,74,104,.04); animation:tilePulse 4.5s ease-in-out infinite; }
+/* Bíblia — verde */
+.tBiblia{ color:#e9f3ec; background:radial-gradient(circle at 12% 0,rgba(246,228,176,.2),transparent 50%),linear-gradient(150deg,#1f4a39,#0d2219); border:0; }
+.tBiblia .tIcon{ background:rgba(246,228,176,.16); }
+.tBiblia::after{ top:0; left:0; width:38%; height:100%; background:linear-gradient(100deg,transparent,rgba(246,228,176,.16),transparent); animation:tileSweep 5.5s ease-in-out infinite; }
+/* Consagração — azul-petróleo com estrelas */
+.tConsag{ color:#e6f3f6; background:radial-gradient(circle at 85% 6%,rgba(159,211,224,.25),transparent 46%),linear-gradient(150deg,#2d6b82,#0c2733); }
+.tConsag .tIcon{ background:rgba(246,228,176,.14); }
+.tConsag .tName{ font-size:17px; }
+/* Confissão — violeta */
+.tConf{ color:#2a1a40; background:linear-gradient(150deg,#f5f0fa,#e3d8f0); border:1px solid #d8c9e8; }
+.tConf .tIcon{ background:#fff; box-shadow:0 6px 14px -8px rgba(95,61,130,.6); }
+.tConf::after{ right:-18px; bottom:-18px; width:84px; height:84px; border-radius:50%; background:radial-gradient(circle,rgba(95,61,130,.22),transparent 70%); animation:tilePulse 5s ease-in-out infinite; }
+/* Catecismo — azul-esverdeado */
+.tCat{ color:#0f2e31; background:linear-gradient(150deg,#eef6f6,#d3e6e6); border:1px solid #bcd6d6; }
+.tCat .tIcon{ background:#fff; box-shadow:0 6px 14px -8px rgba(47,93,98,.6); }
+.tCat::after{ right:-18px; bottom:-18px; width:84px; height:84px; border-radius:50%; background:radial-gradient(circle,rgba(47,93,98,.2),transparent 70%); animation:tilePulse 5.5s ease-in-out infinite; }
+@media (prefers-reduced-motion:reduce){ .tile::after,.beadArt{ animation:none } .tIcon{ transition:none } }
+
+/* terço: arte das contas só no canto superior direito, nunca sobre o texto */
+.beadArt{ top:12px; right:12px; width:84px; height:40px; opacity:.85; }
+.tTerco .tText{ z-index:1; }
+@media (min-width:700px){ .beadArt{ width:104px; height:50px; } }
+.bento{ grid-auto-rows:112px; }
+.tConsag .tName{ font-size:15px; line-height:1.08; }
+.tConsag .stars{ position:absolute; inset:0; clip-path:inset(0 0 58% 0); pointer-events:none; }
+@media (min-width:700px){ .bento{ grid-auto-rows:116px; } .tConsag .tName{ font-size:17px; } }
+@media (min-width:960px){ .bento{ grid-auto-rows:128px; } }

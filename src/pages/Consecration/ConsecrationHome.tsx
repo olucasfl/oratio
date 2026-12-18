@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react"
+import Spinner from "../../components/Spinner/Spinner"
 import { useNavigate } from "react-router-dom"
 import type { ComponentType } from "react"
 import {
   BookOpen,
-  CalendarDays,
   Check,
   ChevronLeft,
   Clock,
@@ -11,15 +11,17 @@ import {
   Feather,
   Flag,
   Heart,
-  Loader2,
   Lock,
-  Pencil,
   Route,
   Scroll,
+  Settings,
   Sparkles,
   Sun,
   X
 } from "lucide-react"
+
+import { motion, useReducedMotion } from "motion/react"
+import { toast } from "sonner"
 
 import styles from "./ConsecrationHome.module.css"
 
@@ -46,7 +48,6 @@ import type { ConsecracaoIcon } from "../../data/consecracao"
 
 import { useOffline } from "../../hooks/useOffline"
 import { usePullToRefresh } from "../../hooks/usePullToRefresh"
-import BottomNavbar from "../../components/BottomNavbar/BottomNavbar"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 
 const TOTAL_DAYS = 33
@@ -94,6 +95,8 @@ export default function ConsecrationHome() {
   const [confirmModal, setConfirmModal]   = useState<ConfirmState>(null)
   const [restarting, setRestarting]       = useState(false)
   const [editingDate, setEditingDate]     = useState(false)
+  const [loadFailed, setLoadFailed]       = useState(false)
+  const reduce = useReducedMotion()
 
   /* ─── carregamento inicial ─── */
   useEffect(() => {
@@ -110,6 +113,7 @@ export default function ConsecrationHome() {
   async function load() {
     try {
       setLoading(true)
+      setLoadFailed(false)
 
       const [data, days] = await Promise.all([
         getProgress(),
@@ -118,7 +122,12 @@ export default function ConsecrationHome() {
 
       setAllDays(days)
 
-      if (!data) { setProgress(null); return }
+      if (!data) {
+        setProgress(null)
+        setLoadFailed(true)
+        toast.error("Não foi possível carregar a sua consagração.")
+        return
+      }
 
       setProgress(data)
       if (data.consecrationDate) setConsecrationDate(data.consecrationDate)
@@ -126,6 +135,10 @@ export default function ConsecrationHome() {
     } catch {
       const cached = getCachedProgress()
       setProgress(cached)
+      if (!cached) {
+        setLoadFailed(true)
+        toast.error("Não foi possível carregar a sua consagração.")
+      }
       if (cached?.consecrationDate) setConsecrationDate(cached.consecrationDate)
     } finally {
       setLoading(false)
@@ -323,6 +336,36 @@ export default function ConsecrationHome() {
     )
   }
 
+  /* ─── falha ao carregar (sem nada salvo) ─── */
+  if (loadFailed && progress === null) {
+    return (
+      <div className={`${styles.container} page-enter`}>
+        <button className={styles.back} onClick={() => navigate("/oratio/home")}>
+          <ChevronLeft size={18}/>
+          Voltar
+        </button>
+        <motion.section
+          className={styles.loadError}
+          role="alert"
+          initial={reduce ? false : { opacity:0, y:18 }}
+          animate={{ opacity:1, y:0 }}
+          transition={{ duration:.5, ease:[.16,1,.3,1] }}
+        >
+          <Crown size={26} />
+          <strong>Não foi possível carregar a sua consagração</strong>
+          <p>
+            {isOffline
+              ? "Você está offline. Conecte-se para ver o seu progresso."
+              : "Verifique a conexão e tente de novo."}
+          </p>
+          <button className={styles.primary} onClick={() => load()}>
+            Tentar novamente
+          </button>
+        </motion.section>
+      </div>
+    )
+  }
+
   /* ─── render ─── */
   return (
 
@@ -345,15 +388,67 @@ export default function ConsecrationHome() {
 
       {/* HERO */}
 
-      <header className={styles.hero}>
-        <div className={styles.heroIcon}><Crown size={28} /></div>
-        <span className={styles.heroBadge}>{TOTAL_DAYS} dias</span>
-        <h1 className={styles.heroTitle}>Consagração a Nossa Senhora</h1>
-        <p className={styles.heroSub}>
+      <motion.header
+        className={`${styles.hero} ${started && !finished ? styles.heroRow : ""}`}
+        initial={reduce ? false : { opacity:0, y:20, scale:.985 }}
+        animate={{ opacity:1, y:0, scale:1 }}
+        transition={{ duration:.6, ease:[.16,1,.3,1] }}
+      >
+        {started && !finished && (
+          <div
+            className={styles.heroRing}
+            role="img"
+            aria-label={`${completedCount} de ${TOTAL_DAYS} dias concluídos`}
+          >
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(246,228,176,.22)" strokeWidth="8"/>
+              <motion.circle
+                cx="60" cy="60" r="52" fill="none" stroke="#d9b255" strokeWidth="8" strokeLinecap="round"
+                strokeDasharray={2 * Math.PI * 52}
+                initial={{ strokeDashoffset: reduce ? 2 * Math.PI * 52 * (1 - percent / 100) : 2 * Math.PI * 52 }}
+                animate={{ strokeDashoffset: 2 * Math.PI * 52 * (1 - percent / 100) }}
+                transition={{ duration:1.1, delay:.25, ease:[.16,1,.3,1] }}
+                transform="rotate(-90 60 60)"
+              />
+            </svg>
+            <span><strong>{completedCount}</strong><small>de {TOTAL_DAYS}</small></span>
+          </div>
+        )}
+        {!(started && !finished) && <div className={styles.heroIcon}><Crown size={28} /></div>}
+        {started && !finished && (
+          <div className={styles.heroInfo}>
+            <span className={styles.heroLabel}>Consagração marcada para</span>
+            <strong className={styles.heroDate}>
+              {progress?.consecrationDate ? formatDateLong(parseDate(progress.consecrationDate)) : "—"}
+            </strong>
+            <div className={styles.heroActions}>
+              {actionableDay && !showStartForm && (
+                <button
+                  className={styles.cta}
+                  onClick={() => navigate(`/oratio/consecration/day/${actionableDay}`)}
+                >
+                  <Sparkles size={17}/>
+                  {late > 1 ? `Retomar no dia ${actionableDay}` : `Rezar o dia ${actionableDay}`}
+                </button>
+              )}
+              <button
+                className={styles.heroEdit}
+                onClick={() => setEditingDate((v) => !v)}
+                aria-label={editingDate ? "Fechar edição da data" : "Alterar ou cancelar a consagração"}
+              >
+                {editingDate ? <X size={16}/> : <Settings size={15}/>}
+                <span>{editingDate ? "Fechar" : "Alterar ou cancelar"}</span>
+              </button>
+            </div>
+          </div>
+        )}
+        <span className={`${styles.heroBadge} ${started && !finished ? styles.srOnly : ""}`}>{TOTAL_DAYS} dias</span>
+        <h1 className={`${styles.heroTitle} ${started && !finished ? styles.srOnly : ""}`}>Consagração a Nossa Senhora</h1>
+        <p className={`${styles.heroSub} ${started && !finished ? styles.srOnly : ""}`}>
           Caminho espiritual segundo o método de<br/>
           São Luís Maria Grignion de Montfort
         </p>
-      </header>
+      </motion.header>
 
       {isOffline && (
         <div className={styles.offline}>
@@ -385,27 +480,6 @@ export default function ConsecrationHome() {
 
         <section className={styles.dateBar}>
 
-          <div className={styles.dateBarRow}>
-
-            <span className={styles.dateBarIcon}><CalendarDays size={17}/></span>
-
-            <span className={styles.dateBarBody}>
-              <span className={styles.dateBarLabel}>Consagração marcada para</span>
-              <strong className={styles.dateBarValue}>
-                {progress?.consecrationDate ? formatDateLong(parseDate(progress.consecrationDate)) : "—"}
-              </strong>
-            </span>
-
-            <button
-              className={styles.dateBarEdit}
-              onClick={() => setEditingDate((v) => !v)}
-              aria-label={editingDate ? "Fechar edição da data" : "Alterar ou cancelar a consagração"}
-            >
-              {editingDate ? <X size={16}/> : <Pencil size={15}/>}
-            </button>
-
-          </div>
-
           {editingDate && (
 
             <div className={styles.dateBarEditPanel}>
@@ -423,7 +497,7 @@ export default function ConsecrationHome() {
               <div className={styles.settingsActions}>
                 <button className={styles.secondary} onClick={confirmUpdate} disabled={actionLoading}>
                   {actionLoading ? (
-                    <><Loader2 size={15} className={styles.spin}/> Atualizando…</>
+                    <><Spinner size={15} className={styles.spin}/> Atualizando…</>
                   ) : "Salvar data"}
                 </button>
                 <button className={styles.linkBtnGhost} onClick={cancelEditDate} disabled={actionLoading}>
@@ -433,7 +507,7 @@ export default function ConsecrationHome() {
 
               <button className={styles.dateBarCancelLink} onClick={confirmReset} disabled={actionLoading}>
                 {actionLoading ? (
-                  <><Loader2 size={13} className={styles.spin}/> Cancelando…</>
+                  <><Spinner size={13} className={styles.spin}/> Cancelando…</>
                 ) : "Cancelar consagração"}
               </button>
 
@@ -520,7 +594,7 @@ export default function ConsecrationHome() {
 
                 <button className={styles.primary} onClick={handleStart} disabled={actionLoading}>
                   {actionLoading ? (
-                    <><Loader2 size={16} className={styles.spin}/> Iniciando…</>
+                    <><Spinner size={16} className={styles.spin}/> Iniciando…</>
                   ) : "Iniciar Consagração"}
                 </button>
 
@@ -576,21 +650,12 @@ export default function ConsecrationHome() {
                   </div>
                 </section>
 
-                {actionableDay && (
-                  <button
-                    className={styles.cta}
-                    onClick={() => navigate(`/oratio/consecration/day/${actionableDay}`)}
-                  >
-                    <Sparkles size={17}/>
-                    {late > 1 ? `Retomar no dia ${actionableDay}` : `Rezar o dia ${actionableDay}`}
-                  </button>
-                )}
 
               </>
 
             )}
 
-            {started && !showStartForm && stagesWithRange.map((stage) => {
+            {started && !showStartForm && <div className={styles.stages}>{stagesWithRange.map((stage) => {
 
               const days = stageDays[stage.id] ?? []
               const stageLoading = loading && days.length === 0
@@ -611,7 +676,7 @@ export default function ConsecrationHome() {
                   {stageLoading ? (
 
                     <div className={styles.gridLoading}>
-                      <Loader2 size={16} className={styles.spin} />
+                      <Spinner size={16} className={styles.spin} />
                       Carregando os dias…
                     </div>
 
@@ -648,7 +713,7 @@ export default function ConsecrationHome() {
 
               )
 
-            })}
+            })}</div>}
 
             {started && !showStartForm && (
               <div className={styles.legend}>
@@ -772,8 +837,6 @@ export default function ConsecrationHome() {
       </div>
 
       <div className={styles.pageSpacer} />
-      <BottomNavbar />
-
     </div>
 
   )

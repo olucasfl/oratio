@@ -3,6 +3,7 @@ import {
   useState,
   useRef
 } from "react"
+import type { TouchEvent } from "react"
 
 import {
   useParams,
@@ -10,6 +11,8 @@ import {
   useSearchParams
 } from "react-router-dom"
 
+import { motion, useReducedMotion } from "motion/react"
+import { toast } from "sonner"
 import styles from "./RosaryPage.module.css"
 
 import {
@@ -34,6 +37,7 @@ import {
 
 import { isLoggedIn } from "../../utils/auth"
 
+import RosaryMap, { RosaryMini } from "./RosaryMap"
 import Skeleton from "../../components/Skeleton/Skeleton"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 import GuestGateModal from "../../components/GuestGateModal/GuestGateModal"
@@ -69,13 +73,21 @@ export default function RosaryPage(){
     useSearchParams()
 
   const [steps,setSteps] =
-    useState<any[]>([])
+    useState<{ type?:string; title:string; text?:string; [k:string]:unknown }[]>([])
 
   const [current,setCurrent] =
     useState(0)
 
   const [loading,setLoading] =
     useState(true)
+
+  const [mapOpen,setMapOpen] =
+    useState(false)
+
+  const [loadFailed,setLoadFailed] =
+    useState(false)
+
+  const reduce = useReducedMotion()
 
   const [finished,setFinished] =
     useState(false)
@@ -139,6 +151,8 @@ export default function RosaryPage(){
     rosaryType:string
   ){
 
+    setLoadFailed(false)
+
     try{
 
       /*
@@ -159,7 +173,7 @@ export default function RosaryPage(){
 
       }
 
-      let session:any = null
+      let session:{ elapsedSeconds?:number; currentStep?:number; [k:string]:unknown } | null = null
 
       try{
 
@@ -233,13 +247,15 @@ export default function RosaryPage(){
 
       }
 
+      const resumeStep = session?.currentStep ?? 0
+
       if(
-        session?.currentStep > 0 &&
-        session.currentStep < data.length
+        resumeStep > 0 &&
+        resumeStep < data.length
       ){
 
         setResumePrompt({
-          step:session.currentStep,
+          step:resumeStep,
           total:data.length
         })
 
@@ -251,6 +267,9 @@ export default function RosaryPage(){
         "Erro ao carregar terço",
         err
       )
+
+      setLoadFailed(true)
+      toast.error("Não foi possível carregar o terço.")
 
     }finally{
 
@@ -546,7 +565,9 @@ export default function RosaryPage(){
 
     return {
       total,
-      index
+      index,
+      start,
+      baseTitle
     }
 
   }
@@ -584,6 +605,36 @@ export default function RosaryPage(){
 
   }
 
+  /*
+  Pula direto para um passo (toque numa conta do terço). Quem já rezou as
+  10 Ave-Marias toca na 10ª e não precisa apertar "Próximo" nove vezes.
+  Fora do updater do setCurrent de propósito: o sync de progresso lê
+  currentRef, então o ref tem que estar certo antes de chamar syncProgress.
+  */
+  function goTo(step:number){
+
+    if(
+      step < 0 ||
+      step > steps.length - 1 ||
+      step === currentRef.current
+    ){
+      return
+    }
+
+    setDirection(
+      step > currentRef.current
+      ? "next"
+      : "prev"
+    )
+
+    currentRef.current = step
+
+    setCurrent(step)
+
+    syncProgress()
+
+  }
+
   function prev(){
 
     setCurrent((prev)=>{
@@ -613,7 +664,7 @@ export default function RosaryPage(){
   */
 
   function handleTouchStart(
-    e:any
+    e:TouchEvent<HTMLElement>
   ){
 
     touchStart.current =
@@ -622,7 +673,7 @@ export default function RosaryPage(){
   }
 
   function handleTouchEnd(
-    e:any
+    e:TouchEvent<HTMLElement>
   ){
 
     if(
@@ -695,10 +746,47 @@ export default function RosaryPage(){
 
       <div className={styles.loading}>
 
-        <p>
-          Não foi possível
-          carregar o terço.
-        </p>
+        <motion.div
+          className={styles.errorCard}
+          role="alert"
+          initial={reduce ? false : { opacity:0, y:18 }}
+          animate={{ opacity:1, y:0 }}
+          transition={{ duration:.5, ease:[.16,1,.3,1] }}
+        >
+
+          <p>
+            Não foi possível
+            carregar o terço.
+          </p>
+
+          {loadFailed && (
+            <small>
+              Verifique a conexão e tente de novo.
+            </small>
+          )}
+
+          <div className={styles.errorActions}>
+            <button
+              type="button"
+              className={styles.errorRetry}
+              onClick={()=>{
+                if(!type) return
+                setLoading(true)
+                loadRosary(type)
+              }}
+            >
+              Tentar novamente
+            </button>
+            <button
+              type="button"
+              className={styles.errorBack}
+              onClick={()=>navigate("/oratio/rosary")}
+            >
+              Voltar
+            </button>
+          </div>
+
+        </motion.div>
 
       </div>
 
@@ -878,51 +966,45 @@ export default function RosaryPage(){
         </div>
 
         {/* =========================
-        PROGRESS BAR
+        PROGRESSO — barra + terço em miniatura (abre o mapa)
         ========================= */}
 
-        <div
-          className={
-            styles.progressWrapper
-          }
+        <button
+          type="button"
+          className={styles.progressCard}
+          onClick={()=>setMapOpen(true)}
+          aria-label="Abrir o mapa do terço"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress)}
         >
-
-          <div
-            className={
-              styles.progressTop
-            }
-          >
-
-            <span>
-              Progresso
+          <RosaryMini steps={steps} current={current}/>
+          <span className={styles.progressBody}>
+            <span className={styles.progressTop}>
+              <span>Progresso</span>
+              <b>{current + 1}{" / "}{steps.length}</b>
             </span>
-
-            <span>
-              {current + 1}
-              {" / "}
-              {steps.length}
+            <span className={styles.progressBar}>
+              <motion.span
+                className={styles.progressFill}
+                initial={false}
+                animate={{ width:`${progress}%` }}
+                transition={reduce ? { duration:0 } : { type:"spring", stiffness:140, damping:22 }}
+              />
             </span>
+            <small>Toque para ver o terço e ir a qualquer conta</small>
+          </span>
+        </button>
 
-          </div>
-
-          <div
-            className={
-              styles.progressBar
-            }
-          >
-
-            <div
-              className={
-                styles.progressFill
-              }
-              style={{
-                width:`${progress}%`
-              }}
-            />
-
-          </div>
-
-        </div>
+        {mapOpen && (
+          <RosaryMap
+            steps={steps}
+            current={current}
+            onPick={goTo}
+            onClose={()=>setMapOpen(false)}
+          />
+        )}
 
         {/* =========================
         ROSARY GROUP
@@ -944,20 +1026,27 @@ export default function RosaryPage(){
               const active =
                 i < group.index
 
+              const isCurrent =
+                i === group.index - 1
+
               return(
 
-                <span
+                <button
+                  type="button"
                   key={i}
                   className={
                     active
                     ? styles.beadActive
                     : styles.bead
                   }
+                  onClick={()=>goTo(group.start + i)}
+                  aria-label={`${group.baseTitle} ${i + 1} de ${group.total}`}
+                  aria-current={isCurrent ? "step" : undefined}
                 >
 
                   {i + 1}
 
-                </span>
+                </button>
 
               )
 

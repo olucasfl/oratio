@@ -296,6 +296,17 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "sao-charbel-makhlouf": {
+    titulo: "São Charbel Makhlouf",
+    resumo: "Monge e eremita maronita do Líbano, conhecido como o \"Padre Pio do Líbano\", padroeiro do país.",
+    texto: [
+      "Youssef Antoun Makhlouf nasceu em 8 de maio de 1828, em Bekaa Kafra, no Monte Líbano. Atraído pela vida de oração desde pequeno, aos 23 anos deixou a casa dos pais para entrar na Ordem Maronita Libanesa, no mosteiro de Nossa Senhora de Mayfouq, seguindo depois para o de Annaya. Ao fazer os votos de pobreza, castidade e obediência, tomou o nome de Charbel, um mártir do século II.",
+      "Foi ordenado sacerdote em 1859 e viveu no mosteiro de Annaya, conhecido por sua humildade e por nunca se queixar da vida comunitária. Em 1875, obteve licença para viver como eremita, dedicando-se ao silêncio, à oração, à penitência e ao trabalho no campo.",
+      "Em 16 de dezembro de 1898, ao rezar na Missa as palavras \"Pai da verdade, eis o vosso Filho, vítima do vosso agrado\", foi atingido por uma paralisia, e morreu na véspera de Natal, 24 de dezembro, em Annaya. Após a sua morte, foram-lhe atribuídas muitas graças, sobretudo curas.",
+      "Foi beatificado em 5 de dezembro de 1965 e canonizado em 9 de outubro de 1977, ambos pelo Papa Paulo VI. É padroeiro do Líbano, e sua memória facultativa é celebrada em 24 de julho."
+    ]
+  },
+
   "sao-tiago-maior": {
     titulo: "São Tiago Maior",
     resumo: "Apóstolo de Jesus, filho de Zebedeu, o primeiro dos Doze a ser martirizado.",
@@ -1776,6 +1787,305 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
       "As atas do seu martírio, mais tardias, contam que era de família nobre, consagrou a Deus a sua virgindade e distribuiu seus bens aos pobres. Denunciada como cristã, foi condenada; resistiu firme às ameaças e morreu traspassada pela espada.",
       "A ligação de Luzia com os olhos aparece na Idade Média — em parte por seu nome, que vem do latim lux, \"luz\", em parte por relatos de que teria perdido os olhos no martírio. Por isso é invocada por quem sofre de doenças da visão.",
       "É uma das santas mais populares do mundo cristão, festejada com luzes em muitos países no auge do inverno. Sua memória litúrgica é celebrada em 13 de dezembro."
+    ]
+  },
+
+  "sao-joao-da-cruz": {
+    titulo: "São João da Cruz, presbítero e doutor da Igreja",
+    resumo: "Poeta e místico carmelita, companheiro de Santa Teresa de Ávila na reforma do Carmelo e Doutor da Igreja, chamado “Doutor místico”.",
+    texto: [
+      "Juan de Yepes Álvarez nasceu em 1542, em Fontiveros, perto de Ávila (Espanha), numa família muito pobre. Ainda criança perdeu o pai e cresceu em Medina del Campo, onde estudou humanidades no colégio dos jesuítas, até 1563.",
+      "Nesse ano entrou na Ordem dos Carmelitas, com o nome de João de São Matias, estudou em Salamanca e foi ordenado padre em 1567. Em Medina del Campo conheceu Santa Teresa de Ávila, que lhe falou do projeto de reformar o Carmelo, e uniu-se a ela. Em 28 de novembro de 1568 inaugurou, em Duruelo, a primeira casa de frades carmelitas descalços e passou a chamar-se João da Cruz.",
+      "A reforma lhe custou caro. Na noite de 2 de dezembro de 1577, frades contrários a ela o prenderam em Ávila e o levaram a Toledo, onde passou cerca de oito meses numa cela minúscula, sob maus-tratos. Ali compôs boa parte do Cântico Espiritual. Em 15 de agosto de 1578 conseguiu fugir e retomou o trabalho de reforma.",
+      "Seus poemas e tratados — Subida do Monte Carmelo, Noite Escura, Cântico Espiritual e Chama Viva de Amor — estão entre os grandes textos da mística cristã e da literatura espanhola. Morreu em Úbeda, na noite de 13 para 14 de dezembro de 1591, aos 49 anos; segundo a tradição, suas últimas palavras foram: “Hoje vou recitar o Ofício divino no céu!”. Foi beatificado em 1675 por Clemente X, canonizado em 1726 por Bento XIII e proclamado Doutor da Igreja em 1926 por Pio XI. Sua memória litúrgica é celebrada em 14 de dezembro."
+    ]
+  },
+
+  "beata-maria-vitoria-fornari-strata": {
+    titulo: "Beata Maria Vitória De Fornari Strata, viúva e fundadora",
+    resumo: "Viúva genovesa e mãe de seis filhos, fundou a Ordem da Santíssima Anunciação, as chamadas Celestes, dedicada ao mistério da Encarnação.",
+    texto: [
+      "Maria Vitória De Fornari nasceu em 1562, em Gênova, numa família nobre, sétima de nove filhos de Girolamo Fornari e Bárbara Veneroso. Atraída pela vida religiosa, acolheu porém o desejo do pai e, em 21 de março de 1579, casou-se com Angelo Strata. O casamento foi feliz e deu-lhes seis filhos.",
+      "Angelo adoeceu e morreu em 30 de novembro de 1587, quando ela esperava o último filho, a quem deu o nome do marido. Viúva, pensou em casar-se de novo por causa das crianças, mas, depois de uma visão da Virgem Maria que a encorajou, decidiu viver em castidade, dedicando-se à oração, à educação dos filhos e às obras de caridade. Vários deles abraçaram a vida religiosa.",
+      "Mais tarde, com outras mulheres de Gênova, deu início a uma nova comunidade: em 5 de agosto de 1604 ela e quatro companheiras receberam o hábito da Ordem da Santíssima Anunciação, dedicada ao mistério da Encarnação. As religiosas ficaram conhecidas como “Celestes”.",
+      "Maria Vitória morreu em Gênova em 15 de dezembro de 1617, de uma doença do pulmão, depois de ter previsto a data da própria morte. Foi beatificada em 21 de setembro de 1828, na Basílica de São Pedro, pelo Papa Leão XII. Sua memória é lembrada em 15 de dezembro."
+    ]
+  },
+
+  "santa-adelaide": {
+    titulo: "Santa Adelaide, imperatriz",
+    resumo: "Rainha da Itália e imperatriz do Sacro Império, aprisionada na juventude, foi depois grande benfeitora da Igreja e fundadora de mosteiros.",
+    texto: [
+      "Adelaide nasceu em 931, na Borgonha, filha do rei Rodolfo II e de Berta da Suábia. Ainda adolescente foi dada em casamento a Lotário II, rei da Itália, e ficou viúva por volta de 950, aos dezenove anos.",
+      "Berengário II, que lhe sucedeu no poder, quis casá-la com o próprio filho; como ela recusou, foi aprisionada por alguns meses. Com a ajuda de um padre conseguiu fugir e refugiou-se na fortaleza de Canossa, de onde pediu proteção ao rei alemão Otão I. Casaram-se em 951.",
+      "Em 2 de fevereiro de 962 foi coroada imperatriz, em Roma, ao lado de Otão I, pelo Papa João XII. Depois da morte do marido, em 973, teve períodos difíceis na corte, mas voltou a influir no governo: de 991 até a maioridade do neto Otão III, em 994, exerceu a regência. Em seguida dedicou-se por inteiro às obras de caridade e à fundação e restauração de mosteiros e igrejas.",
+      "Morreu em 16 de dezembro de 999, no mosteiro de Selz, na Alsácia, onde se retirara. Foi canonizada em 1097 pelo Papa Urbano II. Sua memória é lembrada em 16 de dezembro."
+    ]
+  },
+
+  "santa-olimpia": {
+    titulo: "Santa Olímpia, viúva e diaconisa",
+    resumo: "Nobre e rica viúva de Constantinopla, diaconisa e benfeitora dos pobres, foi fiel amiga de São João Crisóstomo e sofreu o exílio por apoiá-lo.",
+    texto: [
+      "Olímpia viveu no século IV, numa família nobre e muito rica ligada a Constantinopla: era filha de Seleuco e de Alexandra e neta de Ablávio, que chegara a cônsul. Casou-se com Nebrídio, prefeito da cidade, mas ficou viúva pouco depois.",
+      "Recusou novas propostas de casamento e consagrou-se à Igreja como diaconisa, ordenada pelo patriarca Nectário. Pôs sua fortuna a serviço dos outros: ajudou igrejas, mosteiros e hospícios, construiu um hospital e um orfanato e acolheu monges exilados.",
+      "Foi amiga e apoiadora de São João Crisóstomo, patriarca de Constantinopla. Quando ele foi deposto e exilado, em 404, ela permaneceu a seu lado, recusou-se a comunicar-se com o sucessor dele e acabou também exilada, passando o resto da vida em Nicomédia.",
+      "Morreu em Nicomédia, em 25 de julho de 408, depois de longa doença. Sua estátua está entre as 140 que adornam a colunata da Praça de São Pedro, no Vaticano. Sua memória é lembrada em 17 de dezembro."
+    ]
+  },
+
+  "nossa-senhora-do-o": {
+    titulo: "Nossa Senhora do Ó (Expectação do Parto)",
+    resumo: "Devoção mariana de origem espanhola que contempla Maria à espera do nascimento de Jesus, lembrada em 18 de dezembro, no fim do Advento.",
+    texto: [
+      "Nossa Senhora do Ó, ou da Expectação do Parto, é uma devoção mariana surgida em Toledo, na Espanha, que contempla a Virgem Maria na espera do nascimento de Jesus. Segundo a tradição, está ligada ao X Concílio de Toledo, reunido em 656 sob a presidência do arcebispo Santo Eugênio, que teria transferido para 18 de dezembro a festa da Anunciação.",
+      "Seu sucessor, Santo Ildefonso, determinou que a festa se celebrasse no mesmo dia, com o título de “Expectação do Parto da Beatíssima Virgem Maria”. Nas imagens, Maria costuma aparecer com a mão sobre o ventre, nos últimos tempos da gravidez.",
+      "De 17 a 23 de dezembro, nas Vésperas, a Liturgia das Horas canta as antífonas do “Ó” — “Ó Sabedoria”, “Ó Adonai”, “Ó Raiz de Jessé” e as demais —, que invocam Cristo prestes a nascer; a de 18 de dezembro é a do “Ó Adonai”. É nesse clima de espera que se recorda Nossa Senhora do Ó.",
+      "No calendário litúrgico atual, 18 de dezembro é um dia de semana do Advento, sem memória obrigatória; a lembrança de Nossa Senhora do Ó permanece como devoção popular, difundida em Portugal e no Brasil, onde dá nome a paróquias e igrejas."
+    ]
+  },
+
+  "beato-urbano-v": {
+    titulo: "Beato Urbano V, papa",
+    resumo: "Monge beneditino e canonista, eleito Papa em Avinhão, manteve a vida austera, cuidou dos pobres, reformou o clero e tentou devolver o papado a Roma.",
+    texto: [
+      "Guillaume de Grimoard nasceu em 1310, em Grizac, no Languedoc (França). Em 1327 tornou-se monge beneditino, no priorado de Chirac, e foi ordenado padre em 1334. Em 1342 obteve o doutorado em Direito Canônico e, em 1352, foi nomeado abade de Saint-Germain, em Auxerre.",
+      "Foi eleito Papa em 28 de setembro de 1362, com o nome de Urbano V. Mesmo no papado continuou a viver conforme a Regra de São Bento, com simplicidade e austeridade, e ajudou os pobres.",
+      "Empenhou-se em reformar o clero, restaurou e construiu igrejas e mosteiros e apoiou universidades. Buscou também a reunião das Igrejas do Oriente e do Ocidente e tentou devolver o papado a Roma, sem êxito duradouro.",
+      "Morreu em Avinhão em 19 de dezembro de 1370. É o único papa de Avinhão a ser beatificado: Pio IX o declarou beato em 10 de março de 1870. Sua memória é lembrada em 19 de dezembro."
+    ]
+  },
+
+  "sao-domingos-de-silos": {
+    titulo: "São Domingos de Silos, abade",
+    resumo: "Monge beneditino espanhol do século XI, reformador do mosteiro de Silos, que fez dele um centro de vida espiritual e cultural e empenhou-se em libertar cativos.",
+    texto: [
+      "Domingos nasceu por volta do ano 1000, em Cañas, na região de La Rioja (Espanha), e tornou-se monge beneditino. Foi abade do mosteiro de Silos, que reformou e reconstruiu.",
+      "À frente da comunidade, restaurou a observância da Regra de São Bento e deu ao mosteiro novo vigor espiritual e cultural, com a construção do claustro e do scriptorium. Foi conhecido pela caridade para com os pobres e pelo empenho em resgatar cristãos cativos.",
+      "Morreu em 20 de dezembro de 1073. O mosteiro, hoje chamado Santo Domingo de Silos, guarda sua memória. Sua festa é celebrada em 20 de dezembro."
+    ]
+  },
+
+  "sao-pedro-canisio": {
+    titulo: "São Pedro Canísio, presbítero e doutor da Igreja",
+    resumo: "Jesuíta holandês que, na Alemanha e em países vizinhos, sustentou a fé católica no tempo da Reforma, sobretudo por seus catecismos.",
+    texto: [
+      "Pieter Kanis nasceu em 1521, em Nimegue, nos Países Baixos. Sua mãe morreu pouco depois do parto. Estudou em Colônia, onde recebeu o título de mestre em 1540, e ali conheceu Pedro Fabro, companheiro de Santo Inácio. Em 1543 entrou na Companhia de Jesus, como o primeiro holandês jesuíta, e foi ordenado padre em 1546.",
+      "Participou do Concílio de Trento, em 1547, e atuou em Ingolstadt e em Viena. Em 1556 foi o primeiro provincial jesuíta da Alemanha Superior. Trabalhou pela renovação católica numa época de grandes divisões religiosas.",
+      "Publicou, entre 1555 e 1558, três catecismos, que tiveram enorme difusão. Em 1580 fundou o colégio São Miguel, em Friburgo, na Suíça, onde passou seus últimos anos.",
+      "Morreu em Friburgo em 21 de dezembro de 1597. Foi beatificado em 1864 por Pio IX e, em 21 de maio de 1925, canonizado e proclamado Doutor da Igreja por Pio XI. Sua memória é celebrada em 21 de dezembro."
+    ]
+  },
+
+  "santa-francisca-xavier-cabrini": {
+    titulo: "Santa Francisca Xavier Cabrini, virgem e fundadora",
+    resumo: "Italiana que fundou as Missionárias do Sagrado Coração de Jesus e dedicou a vida a órfãos, doentes e imigrantes; é a padroeira dos migrantes.",
+    texto: [
+      "Maria Francesca Cabrini nasceu em 15 de julho de 1850, em Sant’Angelo Lodigiano, na Lombardia (Itália). Em 1874 passou a dirigir um orfanato em Codogno e, a partir dele, fundou o Instituto das Missionárias do Sagrado Coração de Jesus, ao qual acrescentou o nome de Francisco Xavier, padroeiro das missões.",
+      "Foi aos Estados Unidos para assistir os imigrantes italianos, em especial em Nova York, e suas religiosas fundaram escolas, orfanatos e hospitais na Itália, na Espanha, na Grã-Bretanha, nos Estados Unidos, na América Central, na Argentina e no Brasil.",
+      "Morreu em 22 de dezembro de 1917, em Chicago, no hospital para migrantes que ela mesma construíra. Foi beatificada em 1938 e proclamada santa por Pio XII em 7 de julho de 1946; em 1950 foi declarada padroeira dos migrantes. Sua memória é lembrada em 22 de dezembro."
+    ]
+  },
+
+  "sao-joao-de-kety": {
+    titulo: "São João de Kęty, presbítero",
+    resumo: "Sacerdote e professor da Universidade de Cracóvia, conhecido pela caridade com os pobres e os estudantes e pela vida simples.",
+    texto: [
+      "João nasceu em Kęty, na Polônia, por volta de 1390 (daí o nome João de Kęty, ou João Câncio). Estudou em Cracóvia, foi ordenado padre e tornou-se professor de teologia na universidade da cidade.",
+      "Era conhecido pela generosidade para com os pobres e os estudantes e por uma vida simples.",
+      "Morreu em Cracóvia, na véspera do Natal de 1473. Foi beatificado por Clemente X, em 1676, e canonizado por Clemente XIII, em 16 de julho de 1767. Sua comemoração é feita em 23 de dezembro."
+    ]
+  },
+
+  "santo-estevao-protomartir": {
+    titulo: "Santo Estêvão, primeiro mártir",
+    resumo: "Um dos sete escolhidos pelos Apóstolos para o serviço aos pobres, foi o primeiro cristão a dar a vida por Cristo, perdoando seus algozes.",
+    texto: [
+      "Tudo o que se sabe com certeza sobre Estêvão vem dos Atos dos Apóstolos. Seu nome grego sugere que fazia parte dos judeus de cultura helênica, e a comunidade de Jerusalém o estimava a ponto de ele ser o primeiro dos sete escolhidos pelos Apóstolos para cuidar do serviço aos mais necessitados. Os Atos o descrevem como “homem cheio de fé e do Espírito Santo”, que realizava prodígios e sinais entre o povo.",
+      "Alguns membros das sinagogas, não conseguindo resistir ao seu testemunho, acusaram-no falsamente de blasfemar contra Moisés e contra Deus, e o levaram diante do Sinédrio. Ali Estêvão pronunciou o mais longo discurso dos Atos, percorrendo a história da salvação e acusando seus ouvintes de resistirem ao Espírito Santo. Ao final, disse: “Vejo os céus abertos e o Filho do Homem, de pé, à direita de Deus”.",
+      "Foi apedrejado. Entre os que aprovaram sua morte estava um jovem chamado Saulo, a cujos pés foram deixados os mantos dos que o apedrejavam: o futuro apóstolo Paulo. Enquanto morria, Estêvão pediu a Jesus que acolhesse o seu espírito e rezou: “Senhor, não lhes imputes este pecado”.",
+      "Por ter sido o primeiro a dar a vida por Cristo, é chamado protomártir. As notícias sobre suas relíquias remontam ao início do século V, e a festa é celebrada em 26 de dezembro, no tempo do Natal. É representado com a palma do martírio e com pedras."
+    ]
+  },
+
+  "sao-joao-apostolo-evangelista": {
+    titulo: "São João, apóstolo e evangelista",
+    resumo: "O discípulo a quem Jesus amava, que esteve ao pé da cruz e recebeu Maria em sua casa, e a quem a tradição atribui o quarto Evangelho, três cartas e o Apocalipse.",
+    texto: [
+      "João era filho de Zebedeu e de Salomé, pescador no Mar da Galileia, e irmão de Tiago, também apóstolo. Os Evangelhos contam que Jesus o chamou, junto com o irmão, para segui-lo. Com Pedro e Tiago, formou o pequeno grupo dos que estiveram com Jesus em momentos decisivos: a ressurreição da filha de Jairo, a Transfiguração e a agonia no Getsêmani.",
+      "No quarto Evangelho aparece o “discípulo a quem Jesus amava”, que na Última Ceia reclinou a cabeça sobre o peito do Mestre e que esteve ao pé da cruz. Ali Jesus lhe confiou Maria, dizendo: “Eis a tua mãe”, e a partir daquela hora o discípulo a acolheu em sua casa.",
+      "A tradição reconhece em João o autor do quarto Evangelho, de três cartas e do Apocalipse. Seu Evangelho, que começa com as palavras “No princípio era o Verbo”, é chamado Evangelho espiritual, por aprofundar o mistério de Cristo, Palavra de Deus feita carne.",
+      "Segundo a tradição, João sofreu perseguição e foi exilado na ilha de Patmos e passou seus últimos anos em Éfeso, onde morreu em idade avançada, por volta do fim do século I, sendo o único dos Doze que não morreu mártir. A Igreja celebra sua festa em 27 de dezembro."
+    ]
+  },
+
+  "santos-inocentes": {
+    titulo: "Santos Inocentes, mártires",
+    resumo: "As crianças de Belém mortas por ordem de Herodes, que a Igreja venera como mártires desde os primeiros séculos.",
+    texto: [
+      "O Evangelho de Mateus conta que, ao saber do nascimento do Rei dos Judeus por meio dos Magos, o rei Herodes quis eliminá-lo. Como os Magos, avisados em sonho, voltaram por outro caminho sem lhe dizer onde estava o Menino, Herodes, enfurecido, mandou matar em Belém e em todo o território os meninos de dois anos para baixo.",
+      "A Igreja venera essas crianças como mártires desde os primeiros séculos: sem o saber, deram a vida por Cristo. O bispo Quodvultdeus de Cartago pregou sobre eles, e o poeta Prudêncio os chamou de “flores dos mártires”. Sua festa é celebrada em 28 de dezembro, logo depois do Natal.",
+      "Para a tradição cristã, o episódio mostra aonde a sede de poder pode levar. Em 2016, no dia desta festa, o Papa Francisco escreveu uma carta aos bispos pedindo que ouvissem o grito de dor das mães e das famílias pelos filhos inocentes e defendessem a infância dos “novos Herodes” do nosso tempo."
+    ]
+  },
+
+  "sao-tomas-becket": {
+    titulo: "São Tomás Becket, bispo e mártir",
+    resumo: "Chanceler e amigo do rei da Inglaterra, tornou-se arcebispo de Cantuária e foi assassinado na própria catedral por defender a liberdade da Igreja.",
+    texto: [
+      "Tomás Becket nasceu em Londres, de família de origem normanda, e seguiu desde jovem a carreira eclesiástica. Distinguiu-se pela inteligência e pelo zelo, foi recomendado pelo arcebispo Teobaldo ao rei Henrique II e serviu-o durante cerca de sete anos como chanceler do reino, na confiança do monarca e vivendo no luxo da corte, sem deixar de ser generoso com os pobres.",
+      "O rei o fez arcebispo de Cantuária, esperando ter na Igreja um aliado fiel. Mas Tomás passou a servir a um Senhor maior que o soberano terreno: quando Henrique II quis limitar os privilégios e a liberdade da Igreja na Inglaterra, ele resistiu com firmeza. O antigo amigo tornou-se adversário, e Tomás viveu anos de exílio, na França.",
+      "Ao voltar a Cantuária foi recebido com alegria pelos fiéis. Quatro cavaleiros o assassinaram na própria catedral, em 29 de dezembro de 1170. Diz a tradição que, às palavras “Onde está Tomás, o traidor?”, respondeu: “Estou aqui, mas não sou um traidor; sou apenas um bispo e sacerdote de Deus”.",
+      "A comoção foi grande em toda a Europa e, em 1173, o Papa Alexandre III o canonizou. Sua memória é lembrada em 29 de dezembro."
+    ]
+  },
+
+  "sao-silvestre-i": {
+    titulo: "São Silvestre I, papa",
+    resumo: "Papa no tempo de Constantino, quando a Igreja saiu das catacumbas e passou a ter basílicas e liberdade de culto.",
+    texto: [
+      "Silvestre era um sacerdote romano, filho de um certo Rufino, segundo o Liber Pontificalis; a data do seu nascimento é desconhecida. Foi bispo de Roma de 31 de janeiro de 314 até sua morte, em 31 de dezembro de 335.",
+      "Seu pontificado coincidiu com o tempo em que o imperador Constantino concedeu liberdade de culto aos cristãos e a Igreja deixou de viver escondida pelas perseguições. A tradição ligada ao Liber Pontificalis atribui a esse período a construção, por Constantino, de grandes basílicas em Roma, como a de São João de Latrão, a de São Pedro, no Vaticano, a de Santa Cruz em Jerusalém e a de São Paulo fora dos Muros.",
+      "Durante o seu pontificado reuniram-se o Concílio de Arles, em 314, que condenou os donatistas, e o primeiro Concílio de Niceia, em 325, que enfrentou a heresia ariana. Não se sabe ao certo qual foi a sua participação pessoal neles.",
+      "Ao morrer, foi honrado com o título de “Confessor”, dado a quem testemunhou a fé sem chegar ao martírio. Sua memória é lembrada em 31 de dezembro."
+    ]
+  },
+
+  "santos-basilio-gregorio-nazianzeno": {
+    titulo: "Santos Basílio Magno e Gregório Nazianzeno, bispos e doutores da Igreja",
+    resumo: "Dois amigos da Capadócia, bispos e doutores da Igreja, que defenderam a fé do Concílio de Niceia contra o arianismo e uniram a doutrina à caridade.",
+    texto: [
+      "Basílio nasceu por volta de 330, em Cesareia da Capadócia, numa família de santos: a irmã Macrina e os irmãos Pedro, bispo de Sebaste, e Gregório de Nissa também são venerados. Estudou em Cesareia, em Constantinopla e em Atenas, onde se tornou amigo de Gregório de Nazianzo. Depois de viajar atraído pela vida dos monges, distribuiu seus bens aos pobres e levou vida de solidão e oração, de onde nasceram suas regras monásticas.",
+      "Como bispo de Cesareia, a partir de 370, defendeu a fé do Concílio de Niceia contra o arianismo, que tinha apoio do imperador. Sua ação foi também de caridade: junto à cidade criou a Basilíada, com albergues, hospitais e assistência aos pobres, considerada um dos primeiros hospitais cristãos. Morreu no início de janeiro de 379.",
+      "Gregório nasceu por volta de 329, perto de Nazianzo, de família cristã. Estudou em várias cidades, entre elas Atenas, onde conheceu Basílio, e voltou para ajudar o pai no governo da Igreja de Nazianzo. Chamado a Constantinopla, defendeu ali a fé de Niceia com a palavra e com a vida exemplar, sendo bispo da cidade entre 380 e 381.",
+      "Por causa de oposições, renunciou ao cargo e retirou-se para sua terra, onde passou seus últimos anos e escreveu grande parte de suas obras. Morreu em 25 de janeiro de 390. É chamado “o Teólogo”. A Igreja os celebra juntos em 2 de janeiro."
+    ]
+  },
+
+  "vigilia-do-natal": {
+    titulo: "Vigília do Natal",
+    resumo: "O último dia do Advento: a Igreja espera, em oração, a noite em que nasceu o Salvador.",
+    texto: [
+      "O dia 24 de dezembro é a Vigília do Natal, a véspera da solenidade do Nascimento do Senhor. Do ponto de vista litúrgico, é o último dia do Advento: a Igreja vive nele a espera que começou quatro semanas antes e se prepara para a festa.",
+      "Desde a tradição judaica, que a Igreja herdou, o dia litúrgico começa ao entardecer. Por isso a noite do dia 24 já pertence à celebração do Natal. A Missa da Vigília tem como Evangelho o anúncio a José, no início de Mateus (cap. 1), que narra como o nascimento de Jesus foi anunciado a ele, o esposo de Maria.",
+      "Segundo o Evangelho de Lucas (cap. 2), Jesus nasceu à noite, quando pastores velavam seus rebanhos. Em memória disso difundiu-se o costume da Missa da meia-noite, a “Missa do Galo”, e a noite passou a ser chamada de Noite Santa (Heilige Nacht, em alemão) e inspirou o canto “Noite Feliz”.",
+      "Em muitos lugares há também costumes familiares: a ceia, a armação do presépio e os cantos de Natal. Neste dia, a Igreja convida a esperar em oração aquele que vem."
+    ]
+  },
+
+  "oitava-do-natal": {
+    titulo: "Oitava do Natal",
+    resumo: "Os oito dias, de 25 de dezembro a 1º de janeiro, em que a Igreja prolonga a alegria do Natal como se fosse um único dia de festa.",
+    texto: [
+      "A oitava é um período de oito dias em que a Igreja prolonga a celebração de uma grande festa. O costume vem dos primeiros séculos: começou com a Páscoa e o Pentecostes, e o Natal foi a festa seguinte a receber uma oitava. Por volta do século VIII Roma já tinha oitavas litúrgicas para o Natal, a Páscoa e o Pentecostes.",
+      "A Oitava do Natal vai de 25 de dezembro a 1º de janeiro, o oitavo dia. Nesse tempo a Igreja contempla o mistério do Nascimento do Senhor como se fosse um só dia de festa. No calendário, os dias intermediários são chamados de “dias na Oitava do Natal”, e neles se recordam, junto ao presépio, Santo Estêvão (26), São João (27) e os Santos Inocentes (28).",
+      "No domingo dentro da oitava celebra-se a festa da Sagrada Família de Jesus, Maria e José e, no dia 1º de janeiro, oitavo dia, a solenidade de Santa Maria, Mãe de Deus. Em 2026, o dia 30 de dezembro é o sexto dia da Oitava do Natal."
+    ]
+  },
+
+  "santissimo-nome-de-jesus": {
+    titulo: "Santíssimo Nome de Jesus",
+    resumo: "A memória do nome que o anjo indicou a Maria e a José: Jesus, “aquele que salva o seu povo dos pecados”.",
+    texto: [
+      "O nome “Jesus” foi dado ao Filho de Deus por determinação divina. No Evangelho de Lucas, o anjo Gabriel diz a Maria: “Conceberás e darás à luz um filho, e lhe porás o nome de Jesus”. No Evangelho de Mateus, o anjo diz a José, em sonho: “Dar-lhe-ás o nome de Jesus, porque ele salvará o seu povo dos seus pecados”.",
+      "A reverência a esse nome remonta aos primeiros anos do cristianismo. São Paulo escreve que “ao nome de Jesus se dobre todo joelho, nos céus, na terra e debaixo da terra” (Fl 2,10). Os cristãos, de ambas as tradições, invocam o santo nome com fé, e a devoção se expressa também no monograma IHS, derivado do nome de Jesus em grego.",
+      "No Ocidente, a devoção ao Santíssimo Nome tomou forma própria na Idade Moderna, ao lado da devoção ao Sagrado Coração; a Ladainha do Santíssimo Nome de Jesus é uma oração provavelmente do século XV, ligada a pregadores como São Bernardino de Sena e São João de Capistrano. A festa do Santíssimo Nome de Jesus foi introduzida em 1530. É celebrada em 3 de janeiro como memória facultativa."
+    ]
+  },
+
+  "santa-angela-de-foligno": {
+    titulo: "Santa Ângela de Foligno, viúva e mística",
+    resumo: "Esposa e mãe de Foligno que, após uma profunda conversão, tornou-se terciária franciscana e mestra da vida espiritual.",
+    texto: [
+      "Ângela nasceu por volta de 1248, em Foligno, na Úmbria (Itália), numa família abastada. Casou-se e teve vários filhos, e na juventude levou, segundo o seu próprio relato, uma vida apegada ao mundo e a seus prazeres.",
+      "Por volta dos quarenta anos, tocada por uma visão de São Francisco de Assis, reconheceu o vazio dessa vida e começou o caminho de conversão. Nesse tempo morreram sua mãe, seu marido e seus filhos. Ela vendeu seus bens, deu aos pobres e passou a viver como penitente. Em 1291, provavelmente, entrou para a Ordem Terceira de São Francisco, sob a direção do frei Arnaldo, seu confessor e parente, que registrou suas experiências no “Memorial”.",
+      "Ângela dedicava-se à oração, à adoração eucarística e à assistência aos doentes, aos leprosos e aos pobres. Reuniu em torno de si discípulos que a viam como mestra da fé, e ficou conhecida como “Mestra dos Teólogos” (Magistra Theologorum).",
+      "Morreu em 4 de janeiro de 1309. O Papa Francisco a declarou santa em 9 de outubro de 2013, por canonização equipolente, isto é, sem o processo ordinário. Sua memória é lembrada em 4 de janeiro."
+    ]
+  },
+
+  "sao-joao-neumann": {
+    titulo: "São João Neumann, bispo",
+    resumo: "Imigrante boêmio, redentorista e quarto bispo da Filadélfia, fundou o primeiro sistema escolar católico diocesano dos Estados Unidos.",
+    texto: [
+      "João Nepomuceno Neumann nasceu em 1811, em Prachatice, na Boêmia (atual República Tcheca). Estudou em Budweis (České Budějovice) e, depois, teologia em Praga. Desejava ser sacerdote, mas em 1835 seu bispo decidiu não ordenar mais ninguém, porque havia padres demais na Boêmia.",
+      "Atraído pelo trabalho missionário na América, escreveu aos bispos americanos e, em 1836, chegou aos Estados Unidos, onde foi ordenado padre. Foi enviado a cuidar dos imigrantes alemães no estado de Nova York, e destacou-se pelo cuidado dos doentes e pelo ensino do catecismo. Mais tarde entrou na Congregação do Santíssimo Redentor (redentoristas).",
+      "Em 1852 foi nomeado bispo da Filadélfia. Organizou o primeiro sistema escolar católico diocesano dos Estados Unidos e aumentou muito o número de escolas paroquiais.",
+      "Morreu em 5 de janeiro de 1860. Foi canonizado em 1977 e é o único homem de nacionalidade americana declarado santo pela Igreja. Sua memória é lembrada em 5 de janeiro."
+    ]
+  },
+
+  "santa-rafaela-maria": {
+    titulo: "Santa Rafaela Maria do Sagrado Coração de Jesus, virgem e fundadora",
+    resumo: "Espanhola que fundou, com a irmã, as Servas do Sagrado Coração de Jesus e viveu seus últimos anos em Roma, num recolhimento humilde.",
+    texto: [
+      "Rafaela Porras Ayllón nasceu em 1º de março de 1850, em Pedro Abad, perto de Córdoba (Espanha), filha do prefeito da cidade, Ildefonso Porras. O pai morreu em 1854, ao assistir vítimas de uma epidemia de cólera, e a mãe em 1869. Desde a infância tinha grande devoção a Jesus Cristo.",
+      "Em 1874, com a irmã Dolores, retirou-se ao convento das Clarissas de Córdoba para discernir sua vocação. No ano seguinte entrou numa associação religiosa e tomou o nome de Rafaela Maria do Sagrado Coração de Jesus. Mais tarde, com a ajuda do bispo Ceferino González, as duas irmãs fundaram o instituto de que nasceu a Congregação das Servas do Sagrado Coração de Jesus, que cresceu com novas casas na Espanha e em Roma.",
+      "Foi superiora da congregação e, em 1893, deixou o cargo, sendo sucedida pela irmã Dolores. Retirou-se para Roma, onde passou seus últimos anos numa vida humilde e escondida, a ponto de ser chamada de “a humildade em pessoa”.",
+      "Morreu em Roma em 6 de janeiro de 1925. O Papa Paulo VI a canonizou em 1977. Sua memória é lembrada em 6 de janeiro."
+    ]
+  },
+
+  "sao-raimundo-de-penaforte": {
+    titulo: "São Raimundo de Penyafort, presbítero",
+    resumo: "Frade dominicano e canonista catalão, reuniu as leis da Igreja nas Decretais de Gregório IX.",
+    texto: [
+      "Raimundo nasceu em 1175, em Penyafort, na Catalunha, de família nobre. Estudou em Barcelona e depois em Bolonha, onde se formou em Direito Civil e em Direito Canônico e foi professor. Em 1222, de volta a Barcelona, entrou para a Ordem dos Dominicanos.",
+      "Chamado a Roma pelo Papa Gregório IX, foi seu capelão e penitenciário. O Papa lhe confiou a tarefa de reunir as leis da Igreja, e Raimundo compilou as Decretais de Gregório IX, coleção que permaneceu como parte importante do direito da Igreja até o Código de 1917. Por isso é padroeiro dos canonistas. Escreveu também um guia para os confessores.",
+      "Foi mestre geral da Ordem dominicana e promoveu o estudo de línguas, para preparar os frades que deviam levar o Evangelho a outros povos. A tradição lhe atribui também a cofundação da Ordem dos Mercedários, dedicada ao resgate de cristãos cativos.",
+      "Morreu em Barcelona em 6 de janeiro de 1275, aos cem anos, e foi canonizado em 1601 pelo Papa Clemente VIII. Sua memória é celebrada em 7 de janeiro."
+    ]
+  },
+
+  "sao-severino-do-norico": {
+    titulo: "São Severino do Nórico, monge",
+    resumo: "Monge e apóstolo do Danúbio no século V, que cuidou dos famintos e cativos nos anos de queda do Império Romano do Ocidente.",
+    texto: [
+      "Severino nasceu por volta de 410; sua origem é incerta, e o próprio Severino não falava de seu passado. Viveu primeiro como asceta no Oriente, no espírito dos monges do deserto. Depois da morte de Átila, em 453, apareceu na região do Danúbio, na província romana do Nórico, entre a atual Baviera e a Hungria.",
+      "Em tempos de invasões, quando o Império do Ocidente se desfazia, dedicou-se a socorrer as populações da fronteira: conseguiu alimento para os famintos, resgatou cativos e fundou mosteiros, entre eles os de Passau e Favianis. Chamava os habitantes à penitência e a mudar de vida, e dizia-se que as suas advertências se cumpriam.",
+      "Sua vida foi escrita por seu discípulo Eugípio, em 511, na obra Commemoratorium vitae s. Severini, que é a fonte quase única de informações sobre ele. Morreu em 8 de janeiro de 482. É conhecido como “apóstolo do Nórico”, e sua memória é lembrada em 8 de janeiro."
+    ]
+  },
+
+  "santo-andre-corsini": {
+    titulo: "Santo André Corsini, bispo",
+    resumo: "Frade carmelita de Florença que, depois de uma juventude desregrada, foi bispo de Fiesole e pai dos pobres.",
+    texto: [
+      "André nasceu em Florença, em 30 de novembro, numa família nobre, os Corsini; seus pais o consagraram a Deus ainda antes do nascimento. Na juventude levou uma vida desregrada, que muito afligia sua mãe. Repreendido por seus pais, resolveu mudar de vida, foi ao convento carmelita de Santa Maria del Carmine e decidiu entrar para a Ordem do Carmo, apesar do protesto de seus antigos amigos.",
+      "Foi ordenado padre e passou a pregar em Florença, o que lhe valeu o título de “apóstolo de Florença”. Estudou em Paris e em Avinhão, foi prior do convento de Florença e provincial dos carmelitas da Toscana.",
+      "Em 13 de outubro de 1349, o Papa Clemente VI o nomeou bispo de Fiesole. Relutante, procurou se esconder, mas aceitou o cargo e, para isso, impôs-se maiores mortificações, dedicando-se com zelo e amor aos pobres.",
+      "Morreu em 6 de janeiro, no ano de 1374 (algumas fontes dizem 1373). Foram muitos os milagres relatados em seu túmulo, e ele foi canonizado em 1629 pelo Papa Urbano VIII."
+    ]
+  },
+
+  "frei-goncalo-de-amarante": {
+    titulo: "Beato Gonçalo de Amarante, presbítero",
+    resumo: "Sacerdote dominicano português, venerado como Frei Gonçalo, que se recolheu em Amarante para pregar e viver na solidão.",
+    texto: [
+      "Gonçalo, da Ordem dos Pregadores (dominicanos), nasceu em Portugal, numa família nobre, e foi acolhido pelo arcebispo de Braga, que cuidou de sua formação para o sacerdócio. Ordenado padre, tornou-se pároco de São Paio de Vizela.",
+      "Desejoso de visitar os túmulos dos apóstolos e os Lugares Santos, deixou sua paróquia aos cuidados de um sobrinho e partiu em peregrinação a Roma e à Terra Santa. De volta a Portugal, as dificuldades com o sobrinho, que não o reconheceu como pároco, o levaram a deixar a paróquia.",
+      "Retirou-se então para Amarante, junto ao rio Tâmega, onde, segundo a tradição, construiu uma pequena ermida dedicada a Nossa Senhora da Assunção e viveu em solidão e oração, evangelizando.",
+      "Morreu em Amarante em 10 de janeiro. Foi beatificado pelo Papa Pio IV, no século XVI, e é muito amado como “São Gonçalo de Amarante”. Sua festa é celebrada em 10 de janeiro."
+    ]
+  },
+
+  "santo-higino-papa": {
+    titulo: "Santo Higino, papa",
+    resumo: "Papa dos primeiros séculos, nascido na Grécia, que a tradição liga à organização da hierarquia da Igreja e aos padrinhos de batismo.",
+    texto: [
+      "Higino foi bispo de Roma em meados do século II. Segundo o Liber Pontificalis, era grego de nascimento.",
+      "A tradição lhe atribui a organização do clero e da hierarquia eclesiástica, com a distribuição dos graus de ordem, e a instituição dos padrinhos no batismo, para auxiliar o batizado na vida cristã. Seu tempo foi marcado pelo avanço do gnosticismo: Valentim e Cerdão estiveram em Roma durante seu pontificado.",
+      "Segundo as fontes antigas, foi sepultado na colina do Vaticano, perto do túmulo de São Pedro. Diz-se que morreu mártir, mas não há registros antigos que o comprovem. Sua festa é celebrada em 11 de janeiro."
+    ]
+  },
+
+  "sao-bernardo-de-corleone": {
+    titulo: "São Bernardo de Corleone, religioso",
+    resumo: "Sapateiro e soldado siciliano de gênio violento, que se converteu e viveu como irmão capuchinho em Palermo.",
+    texto: [
+      "Filippo Latini nasceu em Corleone, na Sicília, em 6 de fevereiro de 1605, filho de um sapateiro, ofício que aprendeu com o pai. Ele se tornou soldado e manejava tão bem a espada que ficou conhecido como a melhor lâmina da Sicília. Tinha um gênio violento e desafiava para o duelo quem o ofendesse, mas defendia os idosos e indefesos.",
+      "Em 1624, um duelo em que feriu gravemente seu adversário abalou-o profundamente. Para escapar dos parentes do ferido, refugiou-se com os frades capuchinhos de Palermo e, ali, começou a se arrepender da vida de ira e violência. Pediu para entrar na Ordem e recebeu o nome religioso de Bernardo.",
+      "Viveu como irmão capuchinho, entre orações e penitências, e passou grande parte da vida no convento de Palermo, onde morreu em 12 de janeiro de 1667, com fama de santidade. Foi beatificado em 1768 por Clemente XIII e canonizado por João Paulo II em 2001. Sua memória é lembrada em 12 de janeiro."
     ]
   },
 

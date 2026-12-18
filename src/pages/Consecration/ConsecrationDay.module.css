@@ -566,3 +566,52 @@ MOVIMENTO REDUZIDO
  }
 
 }
+
+
+/* ===== MISSAL ILUMINADO — redesenho ===== */
+.back{ display:inline-flex; align-items:center; gap:6px; height:42px; padding:0 18px 0 12px; border-radius:21px; background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; font:700 16px/1 var(--oratio-font-text); box-shadow:0 6px 14px -8px rgba(92,12,14,.35); transition:transform .25s,border-color .2s; }
+.back:hover{ border-color:#d9b255; transform:translateX(-2px); }
+.back:active{ transform:scale(.96); }
+.container{ background:radial-gradient(120% 40% at 50% 0%,#fbf4e6 0%,transparent 70%); }
+.dayBadge{ background:linear-gradient(180deg,#f6e4b0,#d9b255 46%,#a47c22); border:0; color:#3a0709; font:700 12px var(--oratio-font-title); letter-spacing:.16em; text-transform:uppercase; }
+.headerStage{ font:700 11px var(--oratio-font-title); letter-spacing:.2em; text-transform:uppercase; color:#8a6a1f; }
+.dayTitle{ font:600 clamp(32px,9vw,42px)/1.02 var(--oratio-font-text); letter-spacing:-.01em; color:#3a0709; }
+.prayer{ border-radius:28px; background:#fffdf9; border:1px solid #eadfce; box-shadow:0 18px 34px -24px rgba(92,12,14,.5); }
+.prayerTitle{ font:600 28px/1.1 var(--oratio-font-text); color:#3a0709; border-bottom:1px solid #eadfce; }
+.prayerText{ font:400 21px/1.7 var(--oratio-font-text); color:#2b2b2b; }
+.nav{ border-radius:999px; padding:8px; background:rgba(255,253,249,.94); border:1px solid #eadfce; box-shadow:0 20px 40px -18px rgba(58,7,9,.4); }
+.primary,.secondary,.finish{ height:52px; border-radius:999px; font:700 13px var(--oratio-font-title); letter-spacing:.14em; text-transform:uppercase; }
+.primary{ background:linear-gradient(180deg,#8a1416,#3a0709); border:1px solid rgba(217,178,85,.45); color:#f6e4b0; box-shadow:0 14px 24px -14px rgba(58,7,9,.7); }
+.secondary{ background:#fffdf9; border:1px solid #d9b255; color:#7d1113; }
+.error{ border-radius:20px; }
+
+/* ===== NOVO DESIGN — azul-petróleo (Consagração) ===== */
+@keyframes novoRise{ from{ opacity:0; transform:translateY(14px) } to{ opacity:1; transform:none } }
+@keyframes novoTwinkle{ 0%,100%{ opacity:.25 } 50%{ opacity:1 } }
+.back{ color:#0c2733; border-color:#d9e6e6; }
+.back:hover{ border-color:#2d6b82; }
+.container{ background:radial-gradient(120% 40% at 50% 0%,#f2f7f5 0%,transparent 70%),linear-gradient(180deg,#f2f7f5,#e8f0ee); }
+.hero{ border:0; background:radial-gradient(1.5px 1.5px at 12% 22%,#f6e4b0 99%,transparent),radial-gradient(2px 2px at 78% 18%,#f6e4b0 99%,transparent),radial-gradient(1.5px 1.5px at 62% 70%,#f6e4b0 99%,transparent),radial-gradient(2px 2px at 30% 82%,#f6e4b0 99%,transparent),radial-gradient(1.5px 1.5px at 90% 60%,#f6e4b0 99%,transparent),radial-gradient(120% 130% at 30% 0,#2d6b82 0,#1d4a5c 55%,#06161d 100%); box-shadow:0 24px 44px -24px rgba(6,22,29,.8); animation:novoRise .6s cubic-bezier(.16,1,.3,1) both; }
+.heroIcon{ color:#f6e4b0; border-color:rgba(246,228,176,.55); }
+.heroBadge{ color:#9fd3e0; }
+.heroTitle{ color:#e6f3f6; }
+.heroSub{ color:rgba(230,243,246,.82); }
+.primary,.finishBtn{ background:linear-gradient(180deg,#2d6b82,#0c2733); border:1px solid rgba(159,211,224,.45); color:#e6f3f6; box-shadow:0 16px 28px -14px rgba(12,39,51,.8); }
+.secondary{ border-color:#2d6b82; color:#1d4a5c; }
+.offline{ background:#dff0f4; border-color:#9db4bb; color:#0c2733; }
+@media (prefers-reduced-motion:reduce){ .hero{ animation:none } }
+.progressFill,.stepsFill{ background:linear-gradient(90deg,#2d6b82,#d9b255); }
+.dotActive{ background:#2d6b82; }
+.dotPast{ background:#1d4a5c; }
+.card,.prayer{ border:1px solid #d9e6e6; box-shadow:0 24px 44px -30px rgba(12,39,51,.5); }
+.prayerTitle,.dayTitle{ color:#0c2733; }
+.celebrateBanner{ background:linear-gradient(145deg,#2d6b82,#0c2733); color:#e6f3f6; }
+
+/* ===== NOVO DESIGN (canvas) — Dia: cartão central e navegação sob o cartão ===== */
+@media (min-width:900px){
+ .prayer{ max-width:680px; margin-left:auto; margin-right:auto; }
+ .prayerTitle{ font-size:36px; }
+ .prayerText{ font-size:24px; }
+ .nav{ position:static; transform:none; width:auto; max-width:none; margin:18px auto 0; padding:0; background:none; border:0; box-shadow:none; justify-content:center; gap:12px; }
+ .nav > *{ flex:0 0 auto; min-width:150px; padding:0 26px; }
+}

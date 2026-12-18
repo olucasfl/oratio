@@ -2,7 +2,6 @@ import { useState, Fragment } from "react"
 import { useNavigate } from "react-router-dom"
 import { ChevronDown, ChevronUp, ChevronLeft, Cross, BookOpen, Heart } from "lucide-react"
 
-import BottomNavbar from "../../components/BottomNavbar/BottomNavbar"
 
 import {
   COMO_CONFESSAR_INTRO,
@@ -322,8 +321,6 @@ export default function Confissao() {
       )}
 
       <div className={styles.spacer} />
-
-      <BottomNavbar />
 
     </div>
 

@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import Spinner from "../../components/Spinner/Spinner"
 import { useNavigate, useParams } from "react-router-dom"
 import {
   AlertCircle,
   Check,
   ChevronLeft,
   ChevronRight,
-  Loader2,
   Swords
 } from "lucide-react"
 
@@ -301,7 +301,7 @@ export default function QuaresmaDia() {
           >
             {saving ? (
               <>
-                <Loader2 size={17} className={styles.spin} />
+                <Spinner size={17} className={styles.spin} />
                 Registrando…
               </>
             ) : (
@@ -327,7 +327,7 @@ export default function QuaresmaDia() {
 
       {loading && !progress && (
         <p className={styles.loadingHint}>
-          <Loader2 size={14} className={styles.spin} />
+          <Spinner size={14} className={styles.spin} />
           Carregando seu progresso…
         </p>
       )}

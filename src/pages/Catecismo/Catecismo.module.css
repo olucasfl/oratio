@@ -362,3 +362,16 @@ fora da área visível e só rolando a página toda dava pra alcançar. */
   .searchBar{ flex-direction:column; }
   .title{ font-size:15px; }
 }
+
+/* ===== MISSAL ILUMINADO ===== */
+.wrapper,.container{ background:radial-gradient(120% 50% at 50% 0%,#fbf4e6 0%,#f4ead8 70%); }
+.header{ background:repeating-linear-gradient(135deg,rgba(246,228,176,.05) 0 1px,transparent 1px 9px),linear-gradient(90deg,#5c0c0e,#3a0709); border-bottom:1px solid rgba(217,178,85,.4); color:#f4ead8; }
+.title{ color:#f6e4b0; font:700 13px var(--oratio-font-title); letter-spacing:.22em; text-transform:uppercase; }
+.backButton{ background:rgba(246,228,176,.1); border:1px solid rgba(217,178,85,.5); color:#f6e4b0; border-radius:50%; }
+.searchGroup,.searchBar{ border-radius:999px; }
+.searchGroup input,.searchBar input{ border-radius:999px; border:1px solid #e4d6c3; background:#fffdf9; font-family:var(--oratio-font-text); font-size:16px; }
+.searchGroup button,.searchBar button{ border-radius:999px; background:linear-gradient(145deg,#b0181a,#6f0e10); color:#fff; border:0; }
+.zoomBtn,.navBtn{ border-radius:50%; background:linear-gradient(145deg,#b0181a,#6f0e10); color:#fff; border:0; }
+.zoomReset{ border-radius:999px; border:1px solid #e4d6c3; background:#fffdf9; color:#5c0c0e; }
+.footer{ background:rgba(251,244,230,.92); backdrop-filter:blur(8px); border-top:1px solid #eadfce; }
+.pdfError,.noResults{ font:italic 1.2rem var(--oratio-font-text); color:#8a6a1f; }

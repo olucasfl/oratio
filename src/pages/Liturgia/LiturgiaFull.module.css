@@ -557,3 +557,115 @@
 .pageSpacer{
   height:var(--navbar-space);
 }
+/* ===== botão voltar — pílula (seta + texto) ===== */
+.backButton{ display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; height:42px; min-height:42px; padding:0 18px 0 12px; border-radius:21px; align-self:flex-start;
+ background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; font:700 16px/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; box-shadow:0 6px 14px -8px rgba(92,12,14,.35); cursor:pointer; transition:transform .25s,border-color .2s; }
+.backButton:hover{ border-color:#d9b255; transform:translateX(-2px); }
+.backButton:active{ transform:scale(.96); }
+.backButton span{ display:inline; }
+
+/* ===== NOVO DESIGN — Folheto da Missa (acompanhamento) ===== */
+@keyframes folRise{ from{ opacity:0; transform:translateY(16px) } to{ opacity:1; transform:none } }
+.container{ counter-reset:parte; background:radial-gradient(120% 40% at 50% 0%,#fbf4e6 0%,#f4ead8 70%); }
+.backButton{ color:#3a0709; }
+.header{ border:0; border-radius:28px; color:#fff; background:repeating-linear-gradient(135deg,rgba(246,228,176,.05) 0 1px,transparent 1px 9px),radial-gradient(120% 130% at 30% 0,#7d1113 0,#3a0709 100%); box-shadow:0 24px 44px -24px rgba(58,7,9,.7); animation:folRise .6s cubic-bezier(.16,1,.3,1) both; }
+.header h2{ color:#f6e4b0; }
+.section{ position:relative; counter-increment:parte; counter-reset:item; margin:22px auto 0; max-width:780px; width:100%; padding:30px 26px 14px; border-radius:24px; background:#fffdf9; border:1px solid #eadfce; box-shadow:0 24px 44px -32px rgba(92,12,14,.5); animation:folRise .6s cubic-bezier(.16,1,.3,1) both; }
+.section::before{ content:""; position:absolute; inset:9px; border-radius:17px; border:1px solid rgba(195,154,53,.45); pointer-events:none; }
+.section:nth-of-type(2){ animation-delay:.06s } .section:nth-of-type(3){ animation-delay:.12s } .section:nth-of-type(4){ animation-delay:.18s }
+.sectionTitle{ text-align:center; color:#3a0709; }
+.sectionTitle::before{ content:"Parte " counter(parte) " de 4"; display:block; margin-bottom:6px; font:700 10px var(--oratio-font-title); letter-spacing:.22em; text-transform:uppercase; color:#8a6a1f; }
+.block,.blockLeitura,.blockEvangelho{ counter-increment:item; background:transparent; border:0; border-radius:0; box-shadow:none; border-bottom:1px solid #eadfce; padding:18px 0; }
+.block:hover{ transform:none; box-shadow:none; }
+.block:last-child,.blockEvangelho:last-child{ border-bottom:0; }
+.blockTitle{ display:flex; align-items:center; gap:12px; font:700 12px var(--oratio-font-title); letter-spacing:.16em; text-transform:uppercase; color:#3a0709; }
+.blockTitle::before{ content:counter(item); flex:none; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 30% 20%,#a82a2c,#7d1113); color:#fff; font:700 13px var(--oratio-font-title); letter-spacing:0; }
+.text{ font-family:var(--oratio-font-text); color:#2e2620; }
+.padre,.assembleia,.todos{ font:700 12px var(--oratio-font-title); letter-spacing:.1em; text-transform:uppercase; }
+.padre{ color:#b0181a; }
+.assembleia{ color:#3a0709; }
+.todos{ color:#8a6a1f; }
+.refrao{ color:#7d1113; font-style:italic; }
+@media (max-width:600px){ .section{ padding:26px 18px 10px; } }
+@media (prefers-reduced-motion:reduce){ .header,.section{ animation:none } }
+.headerInfo,.headerInfo span,.headerInfo svg{ color:rgba(246,228,176,.92); }
+.header .badge{ background:rgba(255,255,255,.16); color:#fff; }
+.navButton{ color:#f6e4b0; background:rgba(255,255,255,.14); }
+.navButton svg{ color:#f6e4b0; }
+
+/* ===== NOVO DESIGN (canvas) — uma parte por vez, com acompanhamento ===== */
+.section::before{ pointer-events:none; }
+.sectionTitle::before{ content:none; display:none; }
+.partEyebrow{ display:block; text-align:center; font:700 10px var(--oratio-font-title); letter-spacing:.22em; text-transform:uppercase; color:#8a6a1f; }
+.stepper{ display:flex; gap:8px; max-width:780px; width:100%; margin:18px auto 0; position:sticky; top:8px; z-index:5; padding:10px 12px; border-radius:20px; background:rgba(255,253,249,.92); backdrop-filter:blur(8px); border:1px solid #eadfce; box-shadow:0 12px 24px -18px rgba(92,12,14,.5); }
+.step{ flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; padding:0; border:0; background:none; cursor:pointer; text-align:center; font-family:inherit; }
+.step i{ display:block; height:6px; border-radius:3px; background:#e3d3b2; transition:background .35s; }
+.step span{ font:700 8px var(--oratio-font-title); letter-spacing:.1em; text-transform:uppercase; color:#8a6a1f; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.stepOn i{ background:#7d1113; }
+.stepNow span{ color:#3a0709; }
+.partNav{ display:flex; gap:10px; justify-content:center; max-width:780px; width:100%; margin:18px auto 0; }
+.partPrev,.partNext{ min-height:50px; padding:0 22px; border-radius:25px; display:inline-flex; align-items:center; justify-content:center; gap:8px; font:700 13px var(--oratio-font-title); letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:transform .25s; }
+.partPrev:active,.partNext:active{ transform:scale(.97); }
+.partPrev{ background:#fffdf9; border:1px solid #d9b255; color:#7d1113; }
+.partNext{ flex:1; background:linear-gradient(180deg,#8a1416,#3a0709); border:1px solid rgba(217,178,85,.45); color:#f6e4b0; box-shadow:0 14px 24px -14px rgba(58,7,9,.7); }
+
+/* ===== NOVO DESIGN (canvas) — capa na cor litúrgica, estepe solto, folha com título grande ===== */
+.container{ --hero:#7d1113; --heroDeep:#3a0709; --heroSoft:#f6e4b0; }
+.header{ display:block; position:relative; overflow:hidden; text-align:center; padding:20px; border-radius:26px; gap:0;
+ background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 1px,transparent 1px 9px),radial-gradient(120% 130% at 30% 0,var(--hero) 0,var(--heroDeep) 100%);
+ box-shadow:0 24px 44px -24px var(--heroDeep); transition:background .6s; }
+.coverNav{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.datePill{ display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 16px; border-radius:22px; background:rgba(255,255,255,.16); color:#fff; font:700 18px/1 var(--oratio-font-text); }
+.datePill svg{ color:#fff; }
+.navButton{ width:44px; height:44px; flex:none; background:rgba(255,255,255,.16); color:#fff; transition:transform .2s, background .2s; }
+.navButton:hover{ background:rgba(255,255,255,.26); }
+.navButton:active{ transform:scale(.92); background:rgba(255,255,255,.3); box-shadow:none; }
+.navButton svg{ color:#fff; }
+.eyebrow{ margin-top:16px; font:700 10px var(--oratio-font-title); letter-spacing:.2em; text-transform:uppercase; color:#f6e4b0; }
+.header .coverTitle{ margin:6px 0 12px; font:600 32px/1.02 var(--oratio-font-text); letter-spacing:-.01em; color:#fff; text-align:center; text-wrap:balance; }
+.corPill{ display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:16px; background:rgba(255,255,255,.18); color:#fff; font:700 10px var(--oratio-font-title); letter-spacing:.2em; text-transform:uppercase; }
+.corPill i{ width:10px; height:10px; border-radius:50%; background:#f6e4b0; }
+.aviso{ border-radius:18px; }
+
+.stepper{ position:static; padding:0; border:0; background:none; box-shadow:none; backdrop-filter:none; max-width:780px; gap:8px; }
+.step i{ height:6px; }
+.stepOn i{ background:var(--hero); }
+.stepName{ display:none; }
+.stepNum{ font:700 10px var(--oratio-font-title); letter-spacing:.1em; color:#8a6a1f; }
+.stepNow .stepNum{ color:#3a0709; }
+
+.section{ padding:30px 22px 14px; }
+.sectionTitle{ border:0; padding:0 0 14px; margin:2px 0 6px; font:600 34px/1.05 var(--oratio-font-text); letter-spacing:-.01em; text-transform:none; color:#3a0709; }
+.sectionTitle::after{ left:50%; bottom:0; width:60px; transform:translateX(-50%); background:linear-gradient(90deg,transparent,#c39a35,transparent); }
+.blockTitle::before{ background:var(--hero); }
+.partEyebrow{ color:#8a6a1f; }
+
+@media (min-width:700px){
+ .header{ padding:26px 36px; }
+ .header .coverTitle{ font-size:46px; }
+ .section{ padding:34px 48px 18px; }
+ .sectionTitle{ font-size:46px; }
+ .stepName{ display:block; }
+ .stepNum{ display:none; }
+}
+.header .datePill{ color:#fff; font-size:18px; }
+.header .corPill{ color:#fff; font-size:10px; }
+.header .eyebrow span{ color:inherit; font-size:inherit; }
+
+/* ===== NOVO DESIGN — folheto numa folha só; barra de progresso fixa no topo ===== */
+.stepper{ position:sticky; top:0; z-index:20; max-width:780px; margin:6px auto 0; padding:10px 14px 8px; border-radius:18px; background:rgba(251,246,238,.94); backdrop-filter:blur(8px); box-shadow:0 10px 20px -16px rgba(58,7,9,.55); }
+.step{ cursor:pointer; padding:2px 0; transition:transform .2s; }
+.step:hover i{ filter:brightness(1.1); }
+.step:active{ transform:scale(.97); }
+.stepNow .stepName,.stepNow .stepNum{ color:var(--hero,#3a0709); }
+.folheto{ display:flex; flex-direction:column; gap:22px; width:100%; }
+.folheto .section{ scroll-margin-top:86px; margin-top:0; animation:none; }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+.step i{ position:relative; overflow:hidden; }
+.step i b{ position:absolute; inset:0; display:block; background:var(--hero,#7d1113); transform-origin:left center; border-radius:3px; }
+.stepOn i{ background:#e3d3b2; }
+.datePill{ position:relative; border:0; cursor:pointer; transition:background .2s, transform .2s; }
+.datePill:hover{ background:rgba(255,255,255,.26); }
+.datePill:active{ transform:scale(.96); }
+.dateInput{ position:absolute; inset:0; width:100%; height:100%; opacity:0; pointer-events:none; border:0; }

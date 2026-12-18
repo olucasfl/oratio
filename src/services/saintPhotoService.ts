@@ -1,0 +1,210 @@
+/*
+ Foto do santo do dia, vinda da Wikipédia em português (imagem principal do
+ artigo, geralmente pintura sacra em domínio público). Sem chave de API.
+
+ Segurança doutrinária: busca por nome pode devolver a pessoa errada. Só
+ aceitamos a foto se (1) o título do artigo contém todas as palavras do nome
+ do santo e (2) o resumo do artigo fala de santo/beato/mártir etc. Na dúvida,
+ devolve null e a tela mostra a bolinha com a inicial.
+
+ Cache: memória + sessionStorage (NÃO localStorage — não entra em
+ KEEP_ON_LOGOUT nem no bump de APP_VERSION). Falha de rede não é cacheada.
+
+ A CSP do vercel.json precisa liberar connect-src pt.wikipedia.org e
+ img-src upload.wikimedia.org.
+*/
+
+const API = "https://pt.wikipedia.org/w/api.php"
+const KEY = "saint_photo_v2:"
+
+const HONORIFICS = new Set([
+  "santo","santa","sao","beato","beata","venerável","veneravel","nossa","senhora","de","da","do","das","dos","e","a","o",
+])
+
+const SAINT_WORDS = /\b(santo|santa|santidade|cristianismo|cristão|mariana|mãe de deus|aparições|beato|beata|mártir|martir|papa|bispo|presbítero|presbitero|diácono|diacono|diaconisa|virgem|doutor da igreja|padroeiro|padroeira|canonizad|venerad|igreja|cristã|cristão|católic|ortodox|teólog|monge|monja|freira|religios|apóstolo|apostolo|evangelista|profeta)/i
+
+const memory = new Map<string, string | null>()
+
+export function normalize(s: string): string {
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+}
+
+/** "São Francisco de Assis, presbítero" → "Francisco Assis" (palavras que identificam). */
+export function coreTokens(nome: string): string[] {
+  const base = nome.split(/[,(–—-]/)[0].replace(/\s+e\s+(seus\s+)?(companheir[oa]s?|outros?|outras?)\b.*$/i, "")
+  return normalize(base)
+    .split(/[^a-z0-9]+/)
+    .filter((t) => t && !HONORIFICS.has(t))
+}
+
+export function titleMatches(nome: string, title: string): boolean {
+  return nameVariants(nome).some((v) => {
+    const core = coreTokens(v)
+    if (core.length === 0) return false
+    const t = normalize(title)
+    return core.every((tok) => t.includes(tok))
+  })
+}
+
+/*
+ Variantes do nome para procurar o artigo: o nome do calendário traz
+ complementos que o artigo não tem ("e companheiros", "Martírio de…")
+ e, às vezes, o nome pelo qual a pessoa é conhecida entre parênteses
+ ("Beato João de Fiesole (Fra Angélico)"). Cada variante continua
+ exigindo TODAS as suas palavras no título — não afrouxa a checagem.
+*/
+export function nameVariants(nome: string): string[] {
+  const out: string[] = []
+  const paren = nome.match(/\(([^)]+)\)/)
+  let base = nome.split(/[,(]/)[0].trim()
+  base = base.replace(/^(martírio|martirio|memória|festa|solenidade)\s+d[eao]s?\s+/i, "").trim()
+  const noCompanions = base.replace(/\s+e\s+(seus\s+)?(companheir[oa]s?|outros?|outras?)\b.*$/i, "").trim()
+  for (const v of [base, noCompanions, paren?.[1]?.trim()]) {
+    if (v && !out.includes(v)) out.push(v)
+  }
+  return out
+}
+
+interface WikiPage {
+  title?: string
+  missing?: unknown
+  extract?: string
+  thumbnail?: { source?: string }
+  images?: { title?: string }[]
+  imageinfo?: { thumburl?: string }[]
+}
+
+/* arquivos que não são retrato: logos, bandeiras, mapas, ícones, assinaturas */
+const NOT_PORTRAIT = /(logo|flag|bandeira|icon|ícone|ambox|symbol|s[ií]mbolo|commons|wiki|stub|map|mapa|coat|bras[aã]o|signature|assinatura|firma|crest|escudo|cross|cruz|disambig|question|edit|padlock)/i
+const IMAGE_EXT = /\.(jpe?g|png|webp)$/i
+
+export async function fetchSaintPhoto(nome: string): Promise<string | null> {
+  const key = normalize(nome).trim()
+  if (!key) return null
+  if (memory.has(key)) return memory.get(key) ?? null
+  try {
+    const cached = sessionStorage.getItem(KEY + key)
+    if (cached !== null) {
+      const v = JSON.parse(cached) as string | null
+      memory.set(key, v)
+      return v
+    }
+  } catch { /* sessionStorage indisponível */ }
+
+  /* variantes do título: com e sem "São/Santa" (o artigo costuma ser "Francisco de Assis") */
+  const titleList: string[] = []
+  for (const v of nameVariants(nome)) {
+    const bare = v.replace(/^(são|santo|santa|beato|beata|venerável)\s+/i, "").trim()
+    for (const t of [v, bare]) if (t && !titleList.includes(t)) titleList.push(t)
+  }
+  const titles = titleList.slice(0, 6).join("|")
+
+  const base = {
+    action: "query",
+    prop: "pageimages|extracts|images",
+    imlimit: "12",
+    format: "json",
+    pithumbsize: "480",
+    exintro: "1",
+    explaintext: "1",
+    exchars: "600",
+    origin: "*",
+  }
+
+  async function query(extra: Record<string, string>): Promise<WikiPage[]> {
+    const url = `${API}?${new URLSearchParams({ ...base, ...extra })}`
+    let res = await fetch(url)
+    // limite da Wikipédia (429): espera o tempo pedido e tenta de novo, até 3 vezes
+    for (let attempt = 0; res.status === 429 && attempt < 3; attempt++) {
+      const wait = Math.min(Number(res.headers.get("retry-after")) || 2, 6)
+      await new Promise((r) => setTimeout(r, wait * 1000 + attempt * 500))
+      res = await fetch(url)
+    }
+    if (!res.ok) throw new Error("http " + res.status)
+    const data = await res.json() as { query?: { pages?: Record<string, WikiPage> } }
+    return Object.values(data.query?.pages ?? {})
+  }
+
+  function accept(pages: WikiPage[]): string | null {
+    for (const page of pages) {
+      if (
+        page && !page.missing && page.title &&
+        titleMatches(nome, page.title) &&
+        SAINT_WORDS.test(page.extract ?? "") &&
+        page.thumbnail?.source
+      ) {
+        // só https de upload.wikimedia.org (é o que a CSP libera)
+        // a API devolve miniaturas em thumb.wikimedia.org ou upload.wikimedia.org;
+        // o caminho é o mesmo nos dois, e a CSP só libera upload.wikimedia.org
+        const url = page.thumbnail.source.replace(/^https:\/\/thumb\.wikimedia\.org\//, "https://upload.wikimedia.org/")
+        if (url.startsWith("https://upload.wikimedia.org/")) return url
+      }
+    }
+    return null
+  }
+
+  /* a página existe e é do santo, mas sem imagem de capa: pega o 1º retrato da lista de arquivos */
+  function portraitFiles(pages: WikiPage[]): string[] {
+    const files: string[] = []
+    for (const page of pages) {
+      if (!page || page.missing || !page.title || !titleMatches(nome, page.title) || !SAINT_WORDS.test(page.extract ?? "")) continue
+      for (const im of page.images ?? []) {
+        const t = im.title ?? ""
+        const file = t.replace(/^[^:]+:/, "")
+        if (IMAGE_EXT.test(t) && !NOT_PORTRAIT.test(file) && !files.includes(t)) files.push(t)
+      }
+    }
+    return files.slice(0, 6)
+  }
+
+  async function firstThumb(files: string[]): Promise<string | null> {
+    if (files.length === 0) return null
+    const pages = await query({ prop: "imageinfo", titles: files.join("|"), iiprop: "url", iiurlwidth: "480" })
+    // mantém a ordem da página (o artigo costuma abrir com o retrato)
+    const byTitle = new Map(pages.map((p) => [p.title ?? "", p]))
+    for (const f of files) {
+      const src = byTitle.get(f)?.imageinfo?.[0]?.thumburl
+      const url = src?.replace(/^https:\/\/thumb\.wikimedia\.org\//, "https://upload.wikimedia.org/")
+      if (url?.startsWith("https://upload.wikimedia.org/")) return url
+    }
+    return null
+  }
+
+  let result: string | null = null
+  try {
+    // 1) título direto (com redirecionamentos)
+    const direct = await query({ titles, redirects: "1" })
+    result = accept(direct)
+    let withFiles = portraitFiles(direct)
+    // 2) busca — pega santos cujo artigo tem outro título ("Ambrósio de Milão")
+    if (!result) {
+      const core = coreTokens(nameVariants(nome)[0]).join(" ")
+      if (core) {
+        const found = await query({
+          generator: "search",
+          gsrsearch: `${core} santo católico`,
+          gsrlimit: "6",
+          gsrnamespace: "0",
+        })
+        result = accept(found)
+        withFiles = withFiles.concat(portraitFiles(found))
+      }
+    }
+    // 3) sem capa em nenhum artigo: usa o 1º retrato dentre os arquivos do artigo certo
+    if (!result) result = await firstThumb(withFiles)
+  } catch {
+    return null // rede/CSP/limite: não cacheia
+  }
+
+  memory.set(key, result)
+  try { sessionStorage.setItem(KEY + key, JSON.stringify(result)) } catch { /* ignora */ }
+  return result
+}
+
+/** Só para testes. */
+export function _resetSaintPhotoCache() {
+  memory.clear()
+  try {
+    Object.keys(sessionStorage).filter((k) => k.startsWith(KEY)).forEach((k) => sessionStorage.removeItem(k))
+  } catch { /* ignora */ }
+}

@@ -1,5 +1,6 @@
 import { createPortal } from "react-dom"
-import { Loader2, X } from "lucide-react"
+import Spinner from "../Spinner/Spinner"
+import { X } from "lucide-react"
 import styles from "./AdminFilterSheet.module.css"
 
 type FilterRole = "all" | "admin" | "normal"
@@ -65,7 +66,7 @@ export default function AdminFilterSheet({
                   className={`${styles.chip} ${filterRole === v ? styles.chipOn : ""}`}
                   onClick={() => setFilterRole(v)}
                 >
-                  {usersLoading && filterRole === v && <Loader2 size={11} className={styles.spin}/>}
+                  {usersLoading && filterRole === v && <Spinner size={11} className={styles.spin}/>}
                   {v === "all" ? "Todos" : v === "admin" ? "Admin" : "Normal"}
                 </button>
               ))}
@@ -81,7 +82,7 @@ export default function AdminFilterSheet({
                   className={`${styles.chip} ${filterVerif === v ? styles.chipOn : ""}`}
                   onClick={() => setFilterVerif(v)}
                 >
-                  {usersLoading && filterVerif === v && <Loader2 size={11} className={styles.spin}/>}
+                  {usersLoading && filterVerif === v && <Spinner size={11} className={styles.spin}/>}
                   {v === "all" ? "Todos" : v === "verified" ? "Verificados" : "Não verif."}
                 </button>
               ))}
@@ -97,7 +98,7 @@ export default function AdminFilterSheet({
                   className={`${styles.chip} ${filterActive === v ? styles.chipOn : ""}`}
                   onClick={() => setFilterActive(v)}
                 >
-                  {usersLoading && filterActive === v && <Loader2 size={11} className={styles.spin}/>}
+                  {usersLoading && filterActive === v && <Spinner size={11} className={styles.spin}/>}
                   {v === "all" ? "Todos" : v === "7d" ? "7 dias" : "30 dias"}
                 </button>
               ))}
@@ -113,7 +114,7 @@ export default function AdminFilterSheet({
                   className={`${styles.chip} ${filterProvider === v ? styles.chipOn : ""}`}
                   onClick={() => setFilterProvider(v)}
                 >
-                  {usersLoading && filterProvider === v && <Loader2 size={11} className={styles.spin}/>}
+                  {usersLoading && filterProvider === v && <Spinner size={11} className={styles.spin}/>}
                   {PROVIDER_LABEL[v]}
                 </button>
               ))}

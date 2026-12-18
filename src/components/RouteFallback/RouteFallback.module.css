@@ -1,0 +1,20 @@
+.wrap{
+ display:flex;
+ flex-direction:column;
+ gap:var(--space-4,16px);
+ max-width:720px;
+ margin:0 auto;
+ padding:var(--space-5,24px) var(--space-4,16px);
+ min-height:100vh;
+ background:var(--oratio-background);
+ animation:oratio-fade-in var(--dur-base,220ms) ease both;
+}
+
+.sr{
+ position:absolute;
+ width:1px;
+ height:1px;
+ overflow:hidden;
+ clip:rect(0 0 0 0);
+ white-space:nowrap;
+}

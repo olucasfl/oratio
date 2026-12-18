@@ -1,17 +1,18 @@
 /* Sino flutuante — logo ABAIXO do menu ☰ (canto superior esquerdo) */
 .bell{
  position:fixed;
- top:calc(74px + env(safe-area-inset-top));
- left:18px;
- width:46px;
- height:46px;
+ top:calc(18px + env(safe-area-inset-top));
+ right:72px;
+ left:auto;
+ width:44px;
+ height:44px;
  display:flex;
  align-items:center;
  justify-content:center;
  border:none;
- border-radius:16px;
- background:rgba(255,255,255,.82);
- backdrop-filter:blur(12px);
+ border-radius:22px;
+ border:1px solid var(--o-paper-line,#eadfce);
+ background:var(--o-paper,#fffdf9);
  color:var(--oratio-primary);
  box-shadow:0 8px 24px rgba(0,0,0,.12);
  cursor:pointer;
@@ -58,7 +59,7 @@
  position:relative;
  width:100%;
  max-width:480px;
- max-height:86vh;
+ max-height:86vh; max-height:86dvh;
  max-height:88dvh;
  display:flex;
  flex-direction:column;
@@ -383,3 +384,12 @@
  .overlay,.panel,.item,.badge{ animation:none; }
  .bodyWrap{ transition:none; }
 }
+
+@media (min-width:1100px){ .bell{ right:max(72px, calc((100vw - 1240px)/2 + 72px)); } }
+
+/* No cabeçalho do PC: entra no fluxo, ao lado da busca e do perfil */
+.bellInline{
+ position:relative; top:auto; right:auto; flex:none; width:48px; height:48px; border-radius:24px;
+ box-shadow:none; z-index:auto;
+}
+.bellInline:hover{ box-shadow:0 8px 20px rgba(0,0,0,.1); }

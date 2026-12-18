@@ -860,3 +860,51 @@
   }
 
 }
+/* ===== botão voltar — pílula (seta + texto) ===== */
+.backButton{ display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; height:42px; min-height:42px; padding:0 18px 0 12px; border-radius:21px; align-self:flex-start;
+ background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; font:700 16px/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; box-shadow:0 6px 14px -8px rgba(92,12,14,.35); cursor:pointer; transition:transform .25s,border-color .2s; }
+.backButton:hover{ border-color:#d9b255; transform:translateX(-2px); }
+.backButton:active{ transform:scale(.96); }
+.backButton span{ display:inline; }
+
+/* ===== MISSAL ILUMINADO ===== */
+.container{ background:radial-gradient(120% 50% at 50% 0%,#fbf4e6 0%,#f4ead8 70%); }
+.glowTop,.glowBottom,.particles{ display:none; }
+.hero{ position:relative; width:100%; max-width:760px; box-sizing:border-box; margin:0 auto 20px; padding:26px 20px 22px; border-radius:30px; display:flex; flex-direction:column; align-items:center; text-align:center; color:#f4ead8; border:1px solid rgba(217,178,85,.4);
+ background:repeating-linear-gradient(135deg,rgba(246,228,176,.05) 0 1px,transparent 1px 9px),radial-gradient(120% 80% at 50% 0%,#7d1113 0,#4a080a 70%,#2a0405 100%); box-shadow:0 22px 44px -24px rgba(58,7,9,.65); }
+.heroIcon{ border-radius:50%; background:rgba(246,228,176,.08); color:#f6e4b0; box-shadow:0 0 0 1px rgba(217,178,85,.55),0 0 24px rgba(217,178,85,.2); }
+.badge{ background:none; border:0; padding:0; color:#d9b255; font:700 11px var(--oratio-font-title); letter-spacing:.2em; text-transform:uppercase; }
+.title{ font:600 clamp(36px,9vw,48px)/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; background:linear-gradient(180deg,#f6e4b0,#d9b255); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.subtitle{ color:rgba(244,234,216,.85); font:400 1.15rem var(--oratio-font-text); }
+.infoBadge{ background:rgba(246,228,176,.12); border:1px solid rgba(217,178,85,.4); color:#f6e4b0; border-radius:999px; }
+.card,.searchCard{ background:#fffdf9; border:1px solid #eadfce; border-radius:24px; box-shadow:0 10px 24px -18px rgba(92,12,14,.45); }
+.chapterButton{ border-radius:18px; border:1px solid #eadfce; background:#fffdf9; }
+.chapterButton:hover{ border-color:#d9b255; }
+.chapterNumber{ background:#f4ead8; color:#7d1113; }
+
+/* ===== NOVO DESIGN (canvas) — livro: cabeçalho com lombada e grade de capítulos ===== */
+.container{ --cat:#1f4a39; max-width:1100px; margin:0 auto; background:radial-gradient(120% 40% at 50% 0%,#fbf4e6 0%,#f3ece0 70%); }
+.srOnly{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.backButton{ color:#1f4a39; }
+.bookHead{ width:100%; display:flex; align-items:center; gap:22px; flex-wrap:wrap; padding:24px 26px; margin:14px 0 22px; border-radius:26px; background:#fffdf9; border:1px solid #eadfce; box-shadow:0 18px 34px -26px rgba(31,74,57,.5); }
+.bookSpine{ flex:none; width:74px; height:96px; border-radius:6px 12px 12px 6px; background:linear-gradient(90deg,rgba(0,0,0,.22) 0 7%,transparent 7% 12%),linear-gradient(135deg,color-mix(in srgb,var(--cat) 70%,#fff),var(--cat)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 14px 22px -12px var(--cat); transform-origin:left center; }
+.bookInfo{ flex:1; min-width:200px; display:flex; flex-direction:column; gap:4px; align-items:flex-start; }
+.bookEyebrow{ font:700 10px var(--oratio-font-title); letter-spacing:.2em; text-transform:uppercase; color:#8a6a1f; }
+.bookTitle{ margin:0; font:600 clamp(34px,8vw,52px)/1 var(--oratio-font-text); letter-spacing:-.01em; color:#12261d; }
+.bookInfo .infoBadge{ background:none; border:0; padding:0; color:#4a6b5d; font:400 19px var(--oratio-font-text); }
+.bookHead .searchWrapper{ flex:0 1 260px; min-width:200px; }
+.chapterSection{ width:100%; }
+.chooseLabel{ display:block; margin:0 0 12px; font:700 11px var(--oratio-font-title); letter-spacing:.18em; text-transform:uppercase; color:var(--cat); }
+.chapterGrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); gap:10px; }
+.chapterGrid .chapterButton{ position:relative; aspect-ratio:1.2; display:flex; align-items:center; justify-content:center; padding:0; border-radius:16px; border:1px solid #eadfce; background:#fffdf9; cursor:pointer; box-shadow:0 8px 16px -14px rgba(31,74,57,.5); transition:background .2s,border-color .2s,box-shadow .2s; }
+.chapterGrid .chapterButton:hover{ border-color:var(--cat); box-shadow:0 14px 24px -14px var(--cat); }
+.chapterGrid .chapterNumber{ background:none; width:auto; height:auto; font:600 26px/1 var(--oratio-font-text); color:var(--cat); }
+.noChapter{ grid-column:1 / -1; margin:8px 0; font:400 19px var(--oratio-font-text); color:#6b6258; }
+@media (min-width:700px){ .chapterGrid{ grid-template-columns:repeat(10,1fr); } }
+@media (max-width:520px){ .bookHead{ padding:20px 18px; gap:16px; } .bookSpine{ width:60px; height:80px; } .chapterGrid{ grid-template-columns:repeat(5,1fr); gap:8px; } }
+.chapterGrid .chapterNumber,.chapterGrid .chapterButton::before,.chapterGrid .chapterButton::after{ box-shadow:none !important; background:none !important; border:0 !important; filter:none !important; }
+.chapterGrid .chapterNumber{ color:#1f4a39; }
+.bookInfo .infoBadge,.bookHead .searchWrapper,.bookHead .searchInput{ box-shadow:none !important; background-image:none !important; }
+.bookHead .searchWrapper{ background:#f4ede0 !important; border-radius:14px; }
+.chapterGrid .chapterButton:hover{ border-color:#1f4a39; box-shadow:0 14px 24px -14px rgba(31,74,57,.7); }
+.chooseLabel{ color:#1f4a39; }

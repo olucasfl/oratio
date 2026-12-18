@@ -1,3 +1,4 @@
+import { toast } from "sonner"
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Check, ChevronLeft, Crown, FileText } from "lucide-react"
@@ -12,7 +13,6 @@ import {
 } from "../../services/consecrationService"
 import type { ConsecrationProgress } from "../../services/consecrationService"
 import { useOffline } from "../../hooks/useOffline"
-import BottomNavbar from "../../components/BottomNavbar/BottomNavbar"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 
 const TOTAL_DAYS = 33
@@ -43,6 +43,7 @@ export default function ConsecrationFinal() {
       if (data) setProgress(data)
     } catch {
       setError("Não foi possível carregar os dados.")
+      toast.error("Não foi possível carregar os dados.")
     } finally {
       setLoading(false)
     }
@@ -66,7 +67,9 @@ export default function ConsecrationFinal() {
           setJustFinished(true)
           await load()
         } catch (err) {
-          setError(apiErrorMessage(err, "Erro ao concluir. Tente novamente."))
+          const msg = apiErrorMessage(err, "Erro ao concluir. Tente novamente.")
+          setError(msg)
+          toast.error(msg)
         } finally {
           setActionLoading(false)
         }
@@ -206,8 +209,6 @@ export default function ConsecrationFinal() {
       )}
 
       <div className={styles.spacer} />
-      <BottomNavbar />
-
     </div>
 
   )

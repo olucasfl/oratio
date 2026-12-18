@@ -33,7 +33,12 @@ export function useLockBodyScroll(locked: boolean){
    document.body.style.width = ""
    document.body.style.overflow = ""
 
-   window.scrollTo(0, scrollY)
+   /*
+   O html tem `scroll-behavior:smooth`: um scrollTo comum animava a rolagem
+   do topo (onde o body fixo a deixou) até a posição antiga — "pula pro
+   topo e desce". Restaurar com behavior "instant" mantém a página onde estava.
+   */
+   window.scrollTo({ top:scrollY, left:0, behavior:"instant" as ScrollBehavior })
 
   }
 

@@ -15,7 +15,7 @@
   padding: 24px;
   max-width: 440px;
   width: 100%;
-  max-height: 90vh;
+  max-height: 90vh; max-height:90dvh;
   overflow-y: auto;
   box-shadow: var(--oratio-shadow-strong);
 }
@@ -145,4 +145,95 @@
 .scroll {
   max-height: calc(90vh - 60px);
   overflow-y: auto;
+}
+
+/* ===== Visual do canvas: fundo vinho texturizado, cartão creme com filete dourado ===== */
+.overlay{
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 50% 0, #7d1113 0, #4a080a 55%, #2a0405 100%);
+  animation: o-fade .5s var(--ease-out) both;
+}
+.card{
+  max-width: 660px;
+  padding: clamp(24px, 4vw, 36px) clamp(22px, 4vw, 40px);
+  border-radius: 32px;
+  background: #f8f1e8;
+  box-shadow: 0 0 0 1px rgba(195,154,53,.6), 0 40px 80px -20px rgba(0,0,0,.55);
+  animation: o-sheet .6s var(--ease-out) both;
+}
+.card h2{
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: clamp(32px, 5vw, 46px);
+  line-height: 1;
+  color: #3a0709;
+  margin: 0 0 12px;
+}
+.hint{ font-size: clamp(17px, 2.4vw, 21px); line-height: 1.3; color: #3b342b; opacity: 1; margin-bottom: 20px; }
+.checkboxRow{
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  margin-bottom: 4px;
+}
+.checkboxRow input{
+  appearance: none; -webkit-appearance: none;
+  width: 30px; height: 30px; margin: 0; border-radius: 10px;
+  border: 2px solid #8a7a62; background: transparent; cursor: pointer;
+  display: grid; place-content: center;
+  transition: background .3s, border-color .3s, transform .2s;
+}
+.checkboxRow input:checked{ background: linear-gradient(145deg,#b0181a,#6f0e10); border-color: #b0181a; }
+.checkboxRow input:checked::after{
+  content: ""; width: 7px; height: 13px; border: solid #fff; border-width: 0 3px 3px 0;
+  transform: rotate(45deg) translate(-1px,-1px); animation: o-popin .3s var(--ease-out);
+}
+.checkboxRow input:active{ transform: scale(.9); }
+.checkboxRow input:focus-visible{ outline: 3px solid rgba(195,154,53,.6); outline-offset: 2px; }
+.checkboxRow label{ font-size: clamp(17px, 2.3vw, 21px); font-weight: 600; color: #2b2b2b; }
+.linkButton{ color: #b0181a; font-weight: 700; }
+.actions{ margin-top: 16px; gap: 12px; }
+.buttonPrimary, .buttonSecondary{
+  height: 56px; border-radius: 28px; font-family: "Cinzel", serif; font-size: 13px;
+  font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  transition: transform .35s var(--ease-out), background .4s, box-shadow .35s;
+}
+.buttonPrimary{
+  background: linear-gradient(145deg,#b0181a,#6f0e10); color: #fff; border: none;
+  box-shadow: 0 12px 24px -8px rgba(125,17,19,.55), inset 0 0 0 1px rgba(246,228,176,.25);
+}
+.buttonPrimary:disabled{ background: #a99d88; box-shadow: none; }
+.buttonPrimary:not(:disabled):hover{ transform: translateY(-2px); }
+.buttonPrimary:not(:disabled):active{ transform: scale(.97); }
+.buttonSecondary{ background: #fffdf9; border: 1px solid #dccdb4; color: #5c0c0e; }
+@media (prefers-reduced-motion: reduce){ .overlay, .card{ animation: none; } }
+
+.overlay{ flex-direction:column; gap:22px; overflow-y:auto; }
+.brand{ display:flex; align-items:center; gap:14px; animation:o-rise .6s var(--ease-out) both; }
+.brandWord{ font-size:30px; letter-spacing:.1em; font-weight:600; }
+.eyebrow{ margin:0 0 6px; color:#8a6a1f; }
+.docs{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 14px; }
+@media (max-width:560px){ .docs{ grid-template-columns:1fr; } }
+.doc{
+  display:flex; align-items:center; gap:14px; padding:16px 18px; min-height:76px; text-align:left;
+  background:#fffdf9; border:1px solid #eadfce; border-radius:24px; cursor:pointer; color:#7d1113; font:inherit;
+  transition:transform .35s var(--ease-out), box-shadow .35s;
+}
+.doc:hover{ transform:translateY(-2px); box-shadow:0 12px 24px -12px rgba(92,12,14,.35); }
+.doc:active{ transform:scale(.97); }
+.docIcon{ flex:none; width:48px; height:48px; border-radius:24px; background:#f4ead8; display:flex; align-items:center; justify-content:center; }
+.docText{ flex:1; display:flex; flex-direction:column; gap:2px; }
+.docText strong{ font-family:"Cormorant Garamond",serif; font-size:22px; line-height:1.1; color:#3a0709; font-weight:600; }
+.docText small{ font-size:16px; color:#6b6258; }
+
+/* Celular: folha creme que sobe da base, ocupando a tela (canvas "Consentimento") */
+@media (max-width:700px){
+  .overlay{ padding:0; justify-content:flex-start; gap:0; align-items:stretch; }
+  .brand{ justify-content:center; padding:38px 0 26px; }
+  .card{
+    max-width:none; width:100%; flex:1 0 auto; max-height:none;
+    border-radius:30px 30px 0 0; padding:26px 20px 28px;
+    box-shadow:0 -1px 0 rgba(195,154,53,.6),0 -20px 40px rgba(42,4,5,.3);
+  }
 }

@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
+import Spinner from "../Spinner/Spinner"
 import { createPortal } from "react-dom"
-import { Loader2, Trash2, X } from "lucide-react"
+import { Trash2, X } from "lucide-react"
 
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 
@@ -33,12 +34,14 @@ export default function VerseNoteEditor({
 
   useLockBodyScroll(open)
 
-  useEffect(() => {
+  const [prevKey, setPrevKey] = useState({ open, initialNote })
+  if (prevKey.open !== open || prevKey.initialNote !== initialNote) {
+    setPrevKey({ open, initialNote })
     if (open) {
       setValue(initialNote)
       setConfirmDelete(false)
     }
-  }, [open, initialNote])
+  }
 
   if (!open) return null
 
@@ -92,7 +95,7 @@ export default function VerseNoteEditor({
                 onClick={onDelete}
                 disabled={saving}
               >
-                {saving ? <Loader2 size={16} className={styles.spin} /> : <Trash2 size={16} />}
+                {saving ? <Spinner size={16} className={styles.spin} /> : <Trash2 size={16} />}
                 Excluir
               </button>
             </div>
@@ -114,7 +117,7 @@ export default function VerseNoteEditor({
               onClick={() => onSave(trimmed)}
               disabled={saving || !dirty}
             >
-              {saving ? <Loader2 size={16} className={styles.spin} /> : null}
+              {saving ? <Spinner size={16} className={styles.spin} /> : null}
               Salvar
             </button>
           </div>

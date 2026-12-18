@@ -119,7 +119,7 @@ describe("AdminPanel", () => {
     expect(await screen.findByRole("heading", { name: "Visão Geral" })).toBeInTheDocument()
     expect(screen.getByText("12")).toBeInTheDocument()
     expect(screen.getByText("Sistema operacional")).toBeInTheDocument()
-    expect(screen.getByText("de 12 · 75%")).toBeInTheDocument()
+    expect(screen.getByText(/verificados · 75%/)).toBeInTheDocument()
   })
 
   it("flags the system as down when the health check fails", async () => {

@@ -798,3 +798,101 @@
 .textCard[data-reading-theme="escuro"] .capitular{
   color:#e8b4b4;
 }
+/* ===== botão voltar — pílula (seta + texto) ===== */
+.backButton{ display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; height:42px; min-height:42px; padding:0 18px 0 12px; border-radius:21px; align-self:flex-start;
+ background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; font:700 16px/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; box-shadow:0 6px 14px -8px rgba(92,12,14,.35); cursor:pointer; transition:transform .25s,border-color .2s; }
+.backButton:hover{ border-color:#d9b255; transform:translateX(-2px); }
+.backButton:active{ transform:scale(.96); }
+.backButton span{ display:inline; }
+
+/* ===== MISSAL ILUMINADO ===== */
+.container{ background:radial-gradient(120% 50% at 50% 0%,#fbf4e6 0%,#f4ead8 70%); }
+.glow{ display:none; }
+.hero{ position:relative; width:100%; max-width:760px; box-sizing:border-box; margin:0 auto 18px; padding:22px 18px; border-radius:28px; display:flex; flex-direction:column; align-items:center; text-align:center; color:#f4ead8; border:1px solid rgba(217,178,85,.4);
+ background:repeating-linear-gradient(135deg,rgba(246,228,176,.05) 0 1px,transparent 1px 9px),radial-gradient(120% 80% at 50% 0%,#7d1113 0,#4a080a 70%,#2a0405 100%); box-shadow:0 22px 44px -24px rgba(58,7,9,.65); }
+.heroIcon{ border-radius:50%; background:rgba(246,228,176,.08); color:#f6e4b0; box-shadow:0 0 0 1px rgba(217,178,85,.55); }
+.badge{ background:none; border:0; padding:0; color:#d9b255; font:700 11px var(--oratio-font-title); letter-spacing:.2em; text-transform:uppercase; }
+.title{ font:600 clamp(34px,9vw,46px)/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; background:linear-gradient(180deg,#f6e4b0,#d9b255); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.chapterBadge{ background:rgba(246,228,176,.12); border:1px solid rgba(217,178,85,.4); color:#f6e4b0; border-radius:999px; }
+.searchCard,.textCard{ background:#fffdf9; border:1px solid #eadfce; border-radius:26px; box-shadow:0 14px 30px -22px rgba(92,12,14,.45); }
+.searchInput{ border-radius:999px; }
+.searchButton{ border-radius:999px; background:linear-gradient(145deg,#b0181a,#6f0e10); color:#fff; border:0; }
+.verse{ font-family:var(--oratio-font-text); }
+
+/* ===== NOVO DESIGN (canvas) — Bíblia em verde: cabeçalho compacto, folha de leitura que entra suave ===== */
+@keyframes bibRise{ from{ opacity:0; transform:translateY(18px) } to{ opacity:1; transform:none } }
+.container{ background:radial-gradient(120% 40% at 50% 0%,#eef4ee 0%,#f3ece0 70%); }
+.backButton{ color:#1f4a39; }
+.hero{ padding:18px 18px 20px; border:0; background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 1px,transparent 1px 9px),radial-gradient(120% 130% at 30% 0,#2d6a52 0,#1f4a39 55%,#0d2219 100%); box-shadow:0 22px 44px -24px rgba(13,34,25,.7); animation:bibRise .6s cubic-bezier(.16,1,.3,1) both; }
+.heroIcon{ display:none; }
+.badge{ color:#cfe3d6; }
+.title{ margin:2px 0 6px; font-size:clamp(30px,8vw,40px); background:none; -webkit-text-fill-color:#fff; color:#fff; }
+.chapterBadge{ background:rgba(255,255,255,.16); border:0; color:#fff; font:700 14px var(--oratio-font-text); letter-spacing:.08em; text-transform:uppercase; }
+.minhaBibliaLink{ color:#1f4a39; }
+.searchCard,.textCard{ border-color:#e6e0d2; box-shadow:0 14px 30px -22px rgba(13,34,25,.45); animation:bibRise .6s .08s cubic-bezier(.16,1,.3,1) both; }
+.searchButton{ background:linear-gradient(145deg,#2d6a52,#1f4a39); }
+.textCard{ animation-delay:.14s; }
+@media (prefers-reduced-motion:reduce){ .hero,.searchCard,.textCard{ animation:none } }
+
+/* ===== Leitura — layout do Canvas (barra, cartão creme, barra flutuante) ===== */
+.container{ padding:20px 16px 24px; background:#f3ece0; }
+.topBar{ max-width:760px; margin:0 auto 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; animation:bibRise .5s cubic-bezier(.16,1,.3,1) both; }
+.topTitle{ display:inline-flex; align-items:center; gap:8px; font:600 22px var(--oratio-font-title); color:#1f4a39; }
+.topTitle svg{ color:#2d6a52; }
+.backButton,.minhaBibliaLink{ display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 14px; border-radius:20px; border:0; background:linear-gradient(145deg,#2d6a52,#1f4a39); color:#f6e4b0; font:700 13px var(--oratio-font-text); cursor:pointer; box-shadow:0 8px 18px -10px rgba(13,34,25,.7); }
+.minhaBibliaLink{ padding:0 14px; }
+.backButton{ padding:0 14px 0 10px; }
+
+.tools{ max-width:760px; margin:0 auto 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; animation:bibRise .55s .06s cubic-bezier(.16,1,.3,1) both; }
+.toolPill{ display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 14px; border-radius:19px; border:0; background:#fffdf6; color:#1f4a39; font:700 13px var(--oratio-font-text); box-shadow:0 6px 16px -10px rgba(60,40,20,.45), 0 0 0 1px rgba(45,106,82,.12); cursor:pointer; transition:transform .18s, box-shadow .18s; }
+button.toolPill:hover:not(:disabled){ transform:translateY(-1px); }
+.toolPill:disabled{ opacity:.4; cursor:default; }
+.toolIcon{ border:0; background:none; padding:2px 4px; font:700 13px var(--oratio-font-text); color:#1f4a39; cursor:pointer; }
+.toolInput{ width:74px; border:0; outline:0; background:none; font:600 13px var(--oratio-font-text); color:#1f4a39; }
+.toolInput::placeholder{ color:#8a9a90; }
+.themeDot{ width:20px; height:20px; border-radius:50%; border:2px solid transparent; padding:0; cursor:pointer; transition:transform .18s; box-shadow:0 0 0 1px rgba(0,0,0,.18) inset; }
+.themeDot[data-dot="claro"]{ background:#fffdf6; }
+.themeDot[data-dot="sepia"]{ background:#ead7b0; }
+.themeDot[data-dot="escuro"]{ background:#1e1c1a; }
+.themeDotOn{ border-color:#2d6a52; transform:scale(1.15); }
+
+.textCard{ max-width:700px; margin:0 auto; padding:38px 34px 44px; border-radius:30px; background:#fffdf6; backdrop-filter:none; box-shadow:0 28px 50px -30px rgba(60,40,20,.45), 0 0 0 1px rgba(217,178,85,.18); animation:none; }
+.chapterHeader{ flex-direction:column; gap:0; margin-bottom:26px; text-transform:none; letter-spacing:0; }
+.eyebrow{ font:700 11px var(--oratio-font-title); letter-spacing:.24em; text-transform:uppercase; color:#8b6b1f; }
+.chapterTitle{ margin:2px 0 8px; font:600 clamp(38px,9vw,52px)/1 var(--oratio-font-text); color:#1f3a2c; text-align:center; }
+.rule{ width:46px; height:2px; border-radius:2px; background:linear-gradient(90deg,transparent,#c9962c,transparent); }
+.verse{ position:relative; margin:0 0 6px; padding:6px 10px 6px 30px; border-radius:12px; text-align:left; transition:background .2s, box-shadow .2s, font-size .2s; }
+.verse:hover{ background:rgba(201,150,44,.07); }
+.verseSel{ background:rgba(45,106,82,.09) !important; box-shadow:0 0 0 1.5px rgba(45,106,82,.35); }
+.number{ position:absolute; left:6px; top:.62em; min-width:0; height:auto; margin:0; background:none; border-radius:0; font:700 .55em var(--oratio-font-title); color:#6b5b3e; }
+.favFlag{ margin-left:8px; color:#a47c22; vertical-align:-1px; }
+.noteFlag{ margin-left:6px; }
+
+.dock{ position:fixed; left:50%; translate:-50% 0; bottom:calc(var(--navbar-space, 0px) + 18px); z-index:40; display:flex; align-items:center; gap:4px; padding:7px 12px; border-radius:26px; background:rgba(255,253,246,.96); backdrop-filter:blur(12px); box-shadow:0 18px 40px -14px rgba(40,25,10,.5), 0 0 0 1px rgba(45,106,82,.14); max-width:calc(100vw - 20px); }
+.dock button:not(.dockColor){ width:38px; height:38px; margin:0; padding:0; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:50%; background:none; color:#1f4a39; box-shadow:none; cursor:pointer; transition:background .18s, transform .18s; }
+.dock button:not(.dockColor):hover{ background:rgba(45,106,82,.1); transform:translateY(-1px); }
+.dockBtnOn{ background:rgba(201,150,44,.2) !important; color:#a47c22 !important; }
+.dockSep{ width:1px; height:22px; background:rgba(45,106,82,.2); margin:0 6px; }
+.dockColor{ width:22px; height:22px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.15); padding:0; cursor:pointer; transition:transform .18s; }
+.dockColor:hover{ transform:scale(1.18); }
+.dockColor[data-c="amber"]{ background:#f5cd64; }
+.dockColor[data-c="green"]{ background:#9cdc90; }
+.dockColor[data-c="pink"]{ background:#f7aacd; }
+.dockColor[data-c="blue"]{ background:#8cc8f5; }
+.dockColorOn{ box-shadow:0 0 0 2px #1f4a39; transform:scale(1.12); }
+
+.textCard[data-reading-theme="sepia"]{ background:#f4ecd8; }
+.textCard[data-reading-theme="escuro"]{ background:#1e1c1a; }
+.textCard[data-reading-theme="escuro"] .chapterTitle{ color:#f2e8d6; }
+.textCard[data-reading-theme="escuro"] .eyebrow{ color:#d9b255; }
+.textCard[data-reading-theme="escuro"] .number{ background:none; color:#b9a87e; }
+.textCard[data-reading-theme="escuro"] .verseSel{ background:rgba(246,228,176,.12) !important; box-shadow:0 0 0 1.5px rgba(246,228,176,.4); }
+.pageSpacer{ height:calc(var(--navbar-space, 0px) + 70px); }
+@media (max-width:480px){ .textCard{ padding:28px 18px 34px; } .topTitle{ font-size:18px; } .dock{ padding:6px 8px; } .dockSep{ margin:0 3px; } .dock button:not(.dockColor){ width:34px; height:34px; } }
+@media (prefers-reduced-motion:reduce){ .topBar,.tools{ animation:none } }
+.topBar .minhaBibliaLink{ position:static; inset:auto; z-index:auto; min-height:40px; height:40px; border:0; backdrop-filter:none; background:linear-gradient(145deg,#2d6a52,#1f4a39); color:#f6e4b0; box-shadow:0 8px 18px -10px rgba(13,34,25,.7); font-size:13px; }
+.topBar .minhaBibliaLink:hover{ background:linear-gradient(145deg,#357a5f,#245640); color:#fff; }
+.topBar .backButton{ align-self:center; border:0; background:linear-gradient(145deg,#2d6a52,#1f4a39); color:#f6e4b0; font-size:13px; height:40px; min-height:40px; padding:0 14px 0 10px; }
+.topBar .backButton:hover{ transform:translateX(-2px); opacity:1; }
+.topTitle{ flex:1; justify-content:center; }
+@media (max-width:480px){ .topTitle{ display:none; } .topBar{ justify-content:space-between; } }

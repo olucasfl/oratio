@@ -8,6 +8,8 @@ import { getAuthErrorMessage } from "../../utils/authErrors";
 import { withRedirect } from "../../utils/authRedirect";
 import VerifyEmailModal from "../../components/VerifyEmailModal/VerifyEmailModal";
 import AlertModal from "../../components/AlertModal/AlertModal";
+import Logo from "../../components/Logo/Logo";
+import AuthBrandPanel from "../../components/AuthBrandPanel/AuthBrandPanel";
 import GoogleSignInButton from "../../components/GoogleSignInButton/GoogleSignInButton";
 import LegalConsentGate from "../../components/LegalConsentGate/LegalConsentGate";
 import styles from "./Register.module.css";
@@ -138,6 +140,8 @@ return(
 
 <div className={`${styles.wrapper} page-enter`}>
 
+<AuthBrandPanel />
+
 <div className={styles.card}>
 
 <button
@@ -149,7 +153,13 @@ onClick={()=>navigate("/oratio/home")}
 Continuar sem conta
 </button>
 
-<h1 className={styles.logo}>ORATIO</h1>
+<Logo size={56} animated className={styles.mark} />
+
+<p className={`o-eb ${styles.eyebrow}`}>Comece sua caminhada</p>
+
+<h1 className={`o-dp ${styles.title}`}>Crie sua conta</h1>
+
+<p className={styles.subtitle}>Guarde seu terço, sua consagração e seus estudos em um só lugar.</p>
 
 <form onSubmit={handleSubmit} className={styles.form}>
 
@@ -215,7 +225,7 @@ required
 </div>
 
 <p className={styles.switch}>
-Já possui conta?
+Já possui conta?{" "}
 <span onClick={()=>navigate(loginDestination)}>
 Entrar
 </span>

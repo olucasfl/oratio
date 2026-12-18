@@ -577,3 +577,85 @@
   }
 
 }
+
+/* ===== MISSAL ILUMINADO — banner vinho + corpo sobre o papel ===== */
+.container{ background:radial-gradient(120% 50% at 50% 0%,#fbf4e6 0%,#f4ead8 70%); }
+.glow{ display:none; }
+.hero{
+ position:relative; width:100%; max-width:760px; box-sizing:border-box; margin:0 auto 22px; padding:28px 20px 24px; border-radius:30px;
+ display:flex; flex-direction:column; align-items:center; text-align:center; color:#f4ead8;
+ border:1px solid rgba(217,178,85,.4);
+ background:repeating-linear-gradient(135deg,rgba(246,228,176,.05) 0 1px,transparent 1px 9px),radial-gradient(120% 80% at 50% 0%,#7d1113 0,#4a080a 70%,#2a0405 100%);
+ box-shadow:0 22px 44px -24px rgba(58,7,9,.65);
+}
+.heroIcon{ width:64px; height:64px; border-radius:50%; margin:0 0 12px; display:flex; align-items:center; justify-content:center; background:rgba(246,228,176,.08); color:#f6e4b0; box-shadow:0 0 0 1px rgba(217,178,85,.55),0 0 24px rgba(217,178,85,.2); }
+.badge{ padding:0; background:none; border:0; color:#d9b255; font:700 11px var(--oratio-font-title); letter-spacing:.2em; text-transform:uppercase; }
+.title{ margin:6px 0 8px; font:600 clamp(36px,9vw,48px)/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; color:#f6e4b0; background:linear-gradient(180deg,#f6e4b0,#d9b255); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.subtitle{ max-width:36ch; margin:0 auto; font:400 1.18rem/1.45 var(--oratio-font-text); color:rgba(244,234,216,.85); }
+.backButton,.backBtn{ align-self:flex-start; width:44px; height:44px; min-height:44px; padding:0; justify-content:center; border-radius:50%; background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; box-shadow:0 6px 14px -8px rgba(92,12,14,.35); margin-bottom:16px; }
+.backButton span,.backBtn span{ display:none; }
+.tabs{ border-radius:999px; background:#f4ead8; padding:4px; border:0; }
+.tab{ border:0; border-radius:999px; background:transparent; color:#5c0c0e; font:700 14px var(--oratio-font-text); }
+.tabActive{ background:linear-gradient(145deg,#b0181a,#6f0e10); color:#fff; box-shadow:0 6px 14px -8px rgba(125,17,19,.6); }
+.card,.accordion,.oracaoCard{ background:#fffdf9; border:1px solid #eadfce; border-radius:22px; box-shadow:0 10px 24px -18px rgba(92,12,14,.45); }
+.cardTitle{ font:600 24px var(--oratio-font-text); letter-spacing:0; text-transform:none; color:#3a0709; }
+.stepNumber,.accordionNum{ background:#f4ead8; color:#7d1113; }
+
+
+/* ===== botão voltar — pílula (seta + texto) ===== */
+.backButton{ display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; height:42px; min-height:42px; padding:0 18px 0 12px; border-radius:21px; align-self:flex-start;
+ background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; font:700 16px/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; box-shadow:0 6px 14px -8px rgba(92,12,14,.35); cursor:pointer; transition:transform .25s,border-color .2s; }
+.backButton:hover{ border-color:#d9b255; transform:translateX(-2px); }
+.backButton:active{ transform:scale(.96); }
+.backButton span{ display:inline; }
+.backBtn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; height:42px; min-height:42px; padding:0 18px 0 12px; border-radius:21px; align-self:flex-start;
+ background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; font:700 16px/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; box-shadow:0 6px 14px -8px rgba(92,12,14,.35); cursor:pointer; }
+.backBtn:hover{ opacity:1; border-color:#d9b255; }
+.backBtn span{ display:inline; }
+
+/* ===== MISSAL ILUMINADO — correções + layout de PC ===== */
+/* o override genérico de .card cobria o fundo vinho do Ato de Contrição (texto branco em fundo branco) */
+.card.cardAto{
+ background:repeating-linear-gradient(135deg,rgba(246,228,176,.05) 0 1px,transparent 1px 9px),linear-gradient(160deg,#7d1113 0%,#3a0709 100%);
+ border:1px solid rgba(217,178,85,.4);
+ box-shadow:0 22px 40px -22px rgba(58,7,9,.7);
+}
+.card.cardAto .atoHeader{ justify-content:center; color:#d9b255; }
+.card.cardAto .atoHeader h2{ font:700 12px var(--oratio-font-title); letter-spacing:.2em; text-transform:uppercase; color:#d9b255; }
+.atoText{ font-family:var(--oratio-font-text); font-size:clamp(21px,4.6vw,26px); color:#f4ead8; line-height:1.6; }
+.introText{ text-align:left; font:400 19px/1.55 var(--oratio-font-text); color:#4b3410; }
+
+@media (min-width:960px){
+ .container{
+  display:grid; grid-template-columns:272px minmax(0,1fr); column-gap:36px; row-gap:0; align-items:start; align-content:start;
+  max-width:1180px; margin:0 auto; padding:36px 40px 56px; overflow:visible;
+ }
+ .backBtn{ grid-column:1 / -1; justify-self:start; margin-bottom:18px; }
+ .hero{
+  grid-column:1 / -1; max-width:none; margin:0 0 28px; padding:30px 40px;
+  display:grid; grid-template-columns:auto 1fr; column-gap:26px; align-items:center; text-align:left;
+ }
+ .heroIcon{ grid-row:1 / span 3; width:84px; height:84px; margin:0; }
+ .badge{ grid-column:2; }
+ .title{ grid-column:2; margin:4px 0 6px; font-size:54px; text-align:left; }
+ .subtitle{ grid-column:2; max-width:60ch; margin:0; font-size:1.3rem; }
+ /* abas viram menu lateral fixo ao rolar */
+ .tabs{
+  grid-column:1; position:sticky; top:28px; max-width:none; flex-direction:column; gap:6px; padding:10px; margin:0;
+  border-radius:26px; background:#fffdf9; border:1px solid #eadfce; box-shadow:0 14px 28px -22px rgba(92,12,14,.45);
+ }
+ .tab{ flex:none; justify-content:flex-start; gap:12px; height:54px; padding:0 18px; border-radius:18px; font:700 17px var(--oratio-font-text); }
+ .tab svg{ width:20px; height:20px; }
+ .tabActive{ background:linear-gradient(180deg,#8a1416,#3a0709); color:#f6e4b0; }
+ .content{ grid-column:2; max-width:none; gap:22px; }
+ .introText{ font-size:21px; max-width:70ch; }
+ .card,.accordion,.oracaoCard{ border-radius:26px; padding-left:30px; padding-right:30px; }
+ .cardTitle{ font-size:30px; }
+ .accordionList{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+ .accordionList > *{ min-width:0; }
+ .spacer{ grid-column:1 / -1; }
+}
+@media (min-width:1280px){ .container{ max-width:1240px; } }
+@media (min-width:700px) and (max-width:959px){
+ .tabs,.content{ max-width:760px; }
+}

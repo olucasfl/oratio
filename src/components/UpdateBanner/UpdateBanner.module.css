@@ -1,0 +1,102 @@
+.bar{
+
+position:fixed;
+
+top:0;
+left:0;
+right:0;
+
+padding:
+ calc(8px + env(safe-area-inset-top))
+ 16px
+ 8px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+gap:10px;
+
+font-size:13px;
+font-weight:600;
+
+background:var(--oratio-primary-dark);
+color:var(--oratio-text-light);
+
+/* abaixo do OfflineBanner (10000): offline tem prioridade visual */
+z-index:9999;
+
+animation:slideDown .3s ease;
+
+}
+
+.text{
+
+min-width:0;
+
+}
+
+.action{
+
+flex-shrink:0;
+
+padding:5px 14px;
+
+border:1px solid var(--oratio-text-light);
+border-radius:999px;
+
+background:var(--oratio-text-light);
+color:var(--oratio-primary-dark);
+
+font-size:13px;
+font-weight:700;
+
+cursor:pointer;
+
+}
+
+.action:disabled{
+
+opacity:.6;
+cursor:default;
+
+}
+
+.spin{
+
+animation:spin 1s linear infinite;
+
+}
+
+@keyframes slideDown{
+
+from{
+ transform:translateY(-100%);
+}
+
+to{
+ transform:translateY(0);
+}
+
+}
+
+@keyframes spin{
+
+to{
+ transform:rotate(360deg);
+}
+
+}
+
+@media (prefers-reduced-motion:reduce){
+
+.bar,
+.spin{
+ animation:none;
+}
+
+}
+
+/* ===== MISSAL ILUMINADO ===== */
+.bar{ background:repeating-linear-gradient(135deg,rgba(246,228,176,.04) 0 1px,transparent 1px 9px),linear-gradient(90deg,#5c0c0e,#3a0709); color:#f4ead8; border-bottom:1px solid rgba(217,178,85,.4); font-family:var(--oratio-font-text); }
+.action{ min-height:32px; padding:0 16px; background:linear-gradient(180deg,#f6e4b0,#d9b255 46%,#a47c22); color:#3a0709; border:0; }

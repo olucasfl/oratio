@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
+import Spinner from "../Spinner/Spinner"
 import { createPortal } from "react-dom"
-import { Check, Loader2, Plus, X } from "lucide-react"
+import { Check, Plus, X } from "lucide-react"
 
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import {
@@ -127,14 +128,14 @@ export default function AddToCollectionSheet({
             onClick={handleCreate}
             disabled={!newName.trim() || creating}
           >
-            {creating ? <Loader2 size={15} className={styles.spin} /> : <Plus size={15} />}
+            {creating ? <Spinner size={15} className={styles.spin} /> : <Plus size={15} />}
           </button>
         </div>
 
         <div className={styles.list}>
           {loading ? (
             <div className={styles.state}>
-              <Loader2 size={22} className={styles.spin} />
+              <Spinner size={22} className={styles.spin} />
             </div>
           ) : collections.length === 0 ? (
             <div className={styles.state}>
@@ -153,7 +154,7 @@ export default function AddToCollectionSheet({
                 >
                   <span className={styles.rowName}>{c.name}</span>
                   {busyId === c.id ? (
-                    <Loader2 size={16} className={styles.spin} />
+                    <Spinner size={16} className={styles.spin} />
                   ) : inCollection ? (
                     <Check size={16} />
                   ) : (

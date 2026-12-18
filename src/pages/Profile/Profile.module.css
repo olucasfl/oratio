@@ -271,15 +271,16 @@ PROFILE HERO
 /* ---- aviso "Defina uma senha" (conta só-Google, Fase E/E1b) ---- */
 
 .settingsGearPulse{
- background:rgba(255,255,255,.3);
+ border-color:#c39a35 !important;
+ color:#7d1113 !important;
  animation:pwdGearPulse 1.5s ease-out infinite;
  z-index:41;
 }
 
 @keyframes pwdGearPulse{
- 0%{ box-shadow:0 0 0 0 rgba(255,255,255,.55); }
- 70%{ box-shadow:0 0 0 14px rgba(255,255,255,0); }
- 100%{ box-shadow:0 0 0 0 rgba(255,255,255,0); }
+ 0%{ box-shadow:0 0 0 0 rgba(195,154,53,.6); }
+ 70%{ box-shadow:0 0 0 14px rgba(195,154,53,0); }
+ 100%{ box-shadow:0 0 0 0 rgba(195,154,53,0); }
 }
 
 /*
@@ -1511,3 +1512,38 @@ NOTIFICAÇÕES (toggle)
 }
 
 
+
+/* ========================
+   NOVO DESIGN — Perfil
+======================== */
+
+/* cartões entram em sequência */
+.container > *{ animation:oratio-rise-in var(--dur-slow,420ms) var(--ease-out,ease-out) both; }
+.container > *:nth-child(2){ animation-delay:50ms; }
+.container > *:nth-child(3){ animation-delay:100ms; }
+.container > *:nth-child(4){ animation-delay:150ms; }
+.container > *:nth-child(5){ animation-delay:200ms; }
+.container > *:nth-child(n+6){ animation-delay:250ms; }
+
+/* Orações e Terços lado a lado também no celular */
+.statsGrid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.statCard{ padding:14px; }
+
+/* tablet: um pouco mais largo */
+@media (min-width:700px){
+ .container{ max-width:860px; }
+}
+
+/* PC: duas colunas; cabeçalho do perfil e "Sair" ocupam a linha toda */
+@media (min-width:1100px){
+ .container{
+  max-width:1180px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:22px;
+ }
+ .container > .profileHero,
+ .container > .offlineBanner,
+ .container > .logout{ grid-column:1 / -1; }
+}

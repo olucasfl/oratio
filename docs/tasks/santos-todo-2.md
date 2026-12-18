@@ -1,0 +1,133 @@
+# Santo do Dia — checklist 14/dez → 28/fev (77 dias)
+
+> Plano: `docs/tasks/santos-plan-2.md`. Protocolo e legenda iguais aos de `docs/tasks/santos-todo.md`.
+> **Rede:** domínios liberados em 2026-12-17. Os agentes `web-fetch` NÃO enxergam esses domínios; a pesquisa é feita por `curl` no terminal (Vatican News, en/it/pt.wikipedia, gcatholic). O Lucas autorizou seguir sem aceite prévio: cada lote é revisado por mim e fica **sujeito à revisão dele depois**.
+
+## Lote 12 — 14/dez a 18/dez  ✅ (escrito em 2026-12-17; revisão do Lucas pendente)
+- [x] 14/dez — NOVO `sao-joao-da-cruz`. Memória obrigatória (M) no Geral e no BR (gcatholic 2026). Fontes: vaticannews.va (pt), en.wikipedia, pt.wikipedia. Data exata de nascimento omitida (fontes divergem).
+- [x] 15/dez — NOVO `beata-maria-vitoria-fornari-strata`. Dia ferial no calendário (Féria do Advento); Beata do Martirológio. Índice: nome com papel. Fontes: en.wikipedia, it.wikipedia, pt.wikipedia. Divergência: it.wiki dá viuvez em 1588 (o próprio texto diz 1587) — adotado 30/11/1587 (en+pt). Aprovação pontifícia da ordem omitida (en: Paulo V 1613 × pt: Clemente VIII 1604).
+- [x] 16/dez — NOVO `santa-adelaide`. Dia ferial (Féria do Advento); Vatican News lista Sta. Adelaide em 16/12. Índice: "Santa Adelaide, imperatriz". Fontes: vaticannews.va (pt), en.wikipedia, pt.wikipedia. Dia do 2º casamento omitido (en 23/9/951 × pt 25/12/951); Vatican News diz "sobrinho" Otão III — adotado "neto" (en+pt).
+- [x] 17/dez — NOVO `santa-olimpia`. Dia ferial (Féria do Advento 17/12). Índice: "Santa Olímpia, viúva e diaconisa". Fontes: en.wikipedia, pt.wikipedia. Só 2 fontes de peso (sem artigo it.wiki, sem Vatican News para ela): ano de nascimento omitido (pt 361 × en 361–368); mosteiro fundado (só en) omitido; "17/12" como data de lembrança só na pt.wiki — **conferir no Martirológio**.
+- [x] 18/dez — NOVO `nossa-senhora-do-o`. Dia ferial (Féria do Advento 18/12; N. Sra. do Ó não consta no calendário). Fontes: pt.wikipedia (devoção, X Concílio, Ildefonso, iconografia), en.wikipedia (X Concílio de Toledo 656; antífonas do Ó). **Origem do nome "Ó" NÃO afirmada** (não achada em ≥2 fontes). Transferência da Anunciação para 18/12 marcada como "segundo a tradição" (só pt.wiki).
+- [ ] Aceito pelo Lucas · [x] commit do lote
+
+## Lote 13 — 19/dez a 23/dez  ✅ (escrito em 2026-12-17; revisão do Lucas pendente)
+- [x] 19/dez — NOVO `beato-urbano-v`. Dia ferial (Féria do Advento). Fontes: vaticannews.va (pt), en.wikipedia, pt.wikipedia. Só fatos confirmados em ≥2 fontes.
+- [x] 20/dez — NOVO `sao-domingos-de-silos`. Fontes: en.wikipedia, pt.wikipedia (Vatican News não o lista). Padroados (só en) omitidos; texto enxuto.
+- [x] 21/dez — NOVO `sao-pedro-canisio` (memória facultativa). Fontes: vaticannews.va, en, pt.wikipedia. Data de nascimento exata omitida.
+- [x] 22/dez — NOVO `santa-francisca-xavier-cabrini`. Dia ferial. Fontes: vaticannews.va, en.wikipedia. Detalhes de 1887/saúde frágil omitidos.
+- [x] 23/dez — NOVO `sao-joao-de-kety` (memória facultativa; índice renomeado "São João de Kęty (Câncio)", com aliases de busca; calendário BR: "São João de Quenty"). Fontes: vaticannews.va, en.wikipedia. Detalhes só da en (padroado, peregrinações a Roma, doutorado 1418) omitidos, e peregrinações omitidos.
+- [ ] Aceito pelo Lucas · [x] commit do lote
+
+## Lote 14 — 24/dez a 28/dez  ✅ (escrito em 2026-12-17; revisão do Lucas pendente)
+- [x] 24/dez — NOVO `vigilia-do-natal` (conteúdo litúrgico, não santo — o Lucas pediu todos os dias, sem exceção). O índice trazia São Charbel (festa em 24/jul): trocado por "Vigília do Natal". Fontes: en.wikipedia (Christmas Eve), pt.wikipedia (Véspera de Natal), Lc 2, Mt 1.
+- [x] 25/dez — Natal já tem bio (`natal`), mantida.
+- [x] 26/dez — NOVO `santo-estevao-protomartir`. Fontes: vaticannews.va (pt), en.wikipedia, Atos 6–7. Detalhes só de uma fonte (local do martírio, idade) omitidos.
+- [x] 27/dez — NOVO `sao-joao-apostolo-evangelista`. Fontes: vaticannews.va, en.wikipedia. Ano da morte omitido (VN ~104; en: tradição) — "por volta do fim do século I". Autoria joanina escrita como "a tradição reconhece".
+- [x] 28/dez — NOVO `santos-inocentes`. Fontes: vaticannews.va, en.wikipedia, Mt 2,16-18. Número de crianças omitido; historicidade não discutida no texto.
+- [ ] Aceito pelo Lucas · [x] commit do lote
+
+## Lote 15 — 29/dez a 02/jan  ✅ (escrito em 2026-12-17; revisão do Lucas pendente)
+- [x] 29/dez — NOVO `sao-tomas-becket` (comemoração facultativa). Fontes: vaticannews.va, pt.wikipedia. Omitidos por divergência: ano de nascimento (VN 1118 × pt 1119/20) e ano da nomeação (VN 1161 × pt 1162); "Constituições de Clarendon" (só VN); modo do assassinato "facadas" (VN) não detalhado.
+- [x] 30/dez — NOVO `oitava-do-natal` (conteúdo litúrgico). Fontes: en.wikipedia (Octave), calendário gcatholic BR 2026 (6º dia da Oitava). Índice: nome "Dia da Oitava do Natal".
+- [x] 31/dez — NOVO `sao-silvestre-i` (facultativa). Fontes: vaticannews.va, en.wikipedia. Basílicas de Constantino atribuídas ao Liber Pontificalis ("a tradição"); participação em Niceia declarada incerta.
+- [x] 01/jan — Maria, Mãe de Deus já tem bio; mantida.
+- [x] 02/jan — NOVO `santos-basilio-gregorio-nazianzeno`. Fontes: vaticannews.va, en.wikipedia. **Divergência:** VN dá morte de Basílio em 389 (erro); en: 379 — adotado 379 ("início de janeiro", en 1 ou 2/jan). Nascimento de Basílio "por volta de 330" (VN 329).
+- [ ] Aceito pelo Lucas · [x] commit do lote
+
+## Lote 16 — 03/jan a 07/jan  ✅ (escrito em 2026-12-17; revisão do Lucas pendente)
+- [x] 03/jan — NOVO `santissimo-nome-de-jesus` (memória facultativa, calendário BR 2026). Fontes: pt.wikipedia, en.wikipedia, Lc 1,31 / Mt 1,21 / Fl 2,10. Obs.: Vatican News lista Santa Genoveva em 3/jan — não escrita (o índice mantém a memória do calendário).
+- [x] 04/jan — NOVO `santa-angela-de-foligno`. Fontes: vaticannews.va, en.wikipedia. Ano de nascimento "por volta de 1248" (en: não se sabe com certeza).
+- [x] 05/jan — NOVO `sao-joao-neumann`. Fontes: en.wikipedia, pt.wikipedia. **Divergência:** pt.wiki dá morte em 20/jan/1860; en: 5/jan — adotado 5/jan (en + data do calendário). Dia do nascimento omitido (en traz 28 e 18/mar).
+- [x] 06/jan — NOVO `santa-rafaela-maria`. Fontes: en.wikipedia, es.wikipedia (host liberado nesta sessão). Epifania é tratada por MOVABLE_FEASTS (2026: 4/jan). Detalhes da aprovação pontifícia omitidos (en 1886 × es 1887).
+- [x] 07/jan — NOVO `sao-raimundo-de-penaforte` (memória facultativa). **Índice corrigido:** trazia Beata Lindalva (7/jan é só a data do batismo dela; morreu em 9/abr/1993, beatificada 2/dez/2007) — substituída por Raimundo de Penyafort (calendário BR 2026 + Vatican News). Lindalva: verificar se tem entrada em 9/abr. Fontes: vaticannews.va, en.wikipedia. Cofundação dos Mercedários escrita como "a tradição" (en: tradição tardia).
+- [ ] Aceito pelo Lucas · [x] commit do lote
+
+## Lote 17 — 08/jan a 12/jan  ✅ (escrito em 2026-12-17; revisão do Lucas pendente)
+- [x] 08/jan — NOVO `sao-severino-do-norico`. Fontes: en.wikipedia, es.wikipedia. Vatican News sem artigo.
+- [x] 09/jan — NOVO `santo-andre-corsini`. Fontes: en.wikipedia, pt.wikipedia. **Data litúrgica NÃO confirmada** (índice diz 9/jan; as fontes dão a morte em 6/jan e a festa tradicional em 4/fev) — o texto não afirma a data da memória; **conferir no Martirológio/calendário carmelita**. Omitidos por divergência: ano de nascimento (en 1302 × pt 1301), data exata da canonização (en 22/abr × pt 29/abr).
+- [x] 10/jan — NOVO `frei-goncalo-de-amarante` (beato, nunca canonizado formalmente). Fontes: pt.wikipedia, es.wikipedia. Omitidos por divergência: anos de nascimento/morte (pt 1187–1262 × es 1186–1260), ano da beatificação (1561 × 1560); estadia de 14 anos em Jerusalém (só pt).
+- [x] 11/jan — NOVO `santo-higino-papa`. Fontes: en.wikipedia, pt.wikipedia. Anos do pontificado omitidos (en c.138–142 × pt 136–140); martírio apresentado como incerto.
+- [x] 12/jan — NOVO `sao-bernardo-de-corleone`. Fontes: en.wikipedia, es.wikipedia. Vatican News lista Antônio Maria Pucci em 12/jan — não escrito (índice mantido).
+- [ ] Aceito pelo Lucas · [x] commit do lote
+
+## Lote 18 — 13/jan a 17/jan  ⬜
+- [ ] 13/jan — Santo Hilário de Poitiers
+- [ ] 14/jan — Santa Isabel Ana Bayley Seton
+- [ ] 15/jan — Santo Amaro, Abade
+- [ ] 16/jan — Santo Honorato
+- [ ] 17/jan — Santo Antão, Abade
+- [ ] Aceito pelo Lucas · [ ] commit do lote
+
+## Lote 19 — 18/jan a 22/jan  ⬜
+- [ ] 18/jan — Santa Margarida da Hungria
+- [ ] 19/jan — São Canuto
+- [ ] 20/jan — São Sebastião, mártir
+- [ ] 21/jan — Santa Inês, virgem e mártir
+- [ ] 22/jan — São Vicente Pallotti
+- [ ] Aceito pelo Lucas · [ ] commit do lote
+
+## Lote 20 — 23/jan a 27/jan  ⬜
+- [ ] 23/jan — Santo Ildefonso de Toledo
+- [ ] 24/jan — São Francisco de Sales
+- [ ] 25/jan — Conversão de São Paulo, Apóstolo — ⚠️ Festa (Conversão de S. Paulo) — conferir texto de festa
+- [ ] 26/jan — Santos Timóteo e Tito, bispos
+- [ ] 27/jan — Santa Ângela Merici
+- [ ] Aceito pelo Lucas · [ ] commit do lote
+
+## Lote 21 — 28/jan a 01/fev  ⬜
+- [ ] 28/jan — São Tomás de Aquino, presbítero e doutor da Igreja
+- [ ] 29/jan — São Sulpício Severo
+- [ ] 30/jan — Santa Jacinta Mariscotti
+- [ ] 31/jan — São João Bosco, presbítero
+- [ ] 01/fev — Beata Ludovica Albertoni — ⚠️ conferir Beata Ludovica Albertoni (a data tradicional é 31/jan)
+- [ ] Aceito pelo Lucas · [ ] commit do lote
+
+## Lote 22 — 02/fev a 06/fev  ⬜
+- [ ] 02/fev — Apresentação do Senhor — ⚠️ Festa do Senhor (Apresentação) — conferir se já há texto de festa; não é biografia
+- [ ] 03/fev — São Brás de Sebaste, bispo e mártir
+- [ ] 04/fev — São João de Brito, presbítero e mártir
+- [ ] 05/fev — Santa Águeda, virgem e mártir
+- [ ] 06/fev — São Paulo Miki e companheiros, mártires
+- [ ] Aceito pelo Lucas · [ ] commit do lote
+
+## Lote 23 — 07/fev a 11/fev  ⬜
+- [ ] 07/fev — Beato Pio IX, Papa
+- [ ] 08/fev — Santa Josefina Bakhita, virgem
+- [ ] 09/fev — Santa Apolônia, virgem e mártir
+- [ ] 10/fev — Santa Escolástica, virgem
+- [ ] 11/fev — Nossa Senhora de Lourdes
+- [ ] Aceito pelo Lucas · [ ] commit do lote
+
+## Lote 24 — 12/fev a 16/fev  ⬜
+- [ ] 12/fev — Santa Eulália de Barcelona, virgem e mártir
+- [ ] 13/fev — São Martiniano — ⚠️ conferir quem é celebrado
+- [ ] 14/fev — Santos Cirilo, monge, e Metódio, bispo
+- [ ] 15/fev — Santo Onésimo, discípulo de São Paulo
+- [ ] 16/fev — Santa Juliana, virgem e mártir
+- [ ] Aceito pelo Lucas · [ ] commit do lote
+
+## Lote 25 — 17/fev a 21/fev  ⬜
+- [ ] 17/fev — Sete Santos Fundadores da Ordem dos Servos de Maria
+- [ ] 18/fev — Beato João de Fiesole (Fra Angélico)
+- [ ] 19/fev — São Conrado Confalonieri
+- [ ] 20/fev — São Francisco e Santa Jacinta Marto, pastorinhos de Fátima
+- [ ] 21/fev — São Pedro Damião, bispo e doutor da Igreja
+- [ ] Aceito pelo Lucas · [ ] commit do lote
+
+## Lote 26 — 22/fev a 26/fev  ⬜
+- [ ] 22/fev — Cátedra de São Pedro, Apóstolo — ⚠️ Festa (Cátedra de S. Pedro) — conferir texto de festa
+- [ ] 23/fev — São Policarpo, bispo e mártir
+- [ ] 24/fev — São Sérgio, monge eremita — ⚠️ conferir quem é celebrado
+- [ ] 25/fev — Santos Luís Versiglia e Calisto Caravario, mártires
+- [ ] 26/fev — Santo Alexandre do Egito
+- [ ] Aceito pelo Lucas · [ ] commit do lote
+
+## Lote 27 — 27/fev a 28/fev  ⬜
+- [ ] 27/fev — São Gabriel da Virgem Dolorosa
+- [ ] 28/fev — São Romão, Abade
+- [ ] Aceito pelo Lucas · [ ] commit do lote
+
+## Conferência das trocas de calendário (2026-12-17)
+Lucas decidiu: vale o que a Igreja manda para cada dia. Conferido contra o Calendário Romano Geral (en.wikipedia "General Roman Calendar", que cita os decretos da Santa Sé): 7/jan = São Raimundo de Penyafort (memória facultativa) · 23/dez = São João de Kęty (memória facultativa) · São Charbel = 24/**jul** (não 24/dez) · 29/dez = São Tomás Becket (facultativa) · 30/dez = dia da Oitava do Natal (a Sagrada Família é o domingo da oitava; só cai em 30/dez se não houver domingo). 24/dez = Vigília do Natal (sem santo). Aceite humano das biografias dos Lotes 12–17: registrado por Lucas ("biografias está tudo certo"). Lote 18+ (13/jan → 28/fev): retomar depois do lançamento. Observação: 24/jul no app traz Santa Cristina; o calendário geral traz São Charbel (facultativa) — a conferir quando o Lucas quiser.
+- 24/jul corrigido: o índice trazia Santa Cristina (memória retirada do Calendário Romano Geral em 1969, como diz a própria bio); o calendário geral traz **São Charbel Makhlouf** (memória facultativa). Bio nova `sao-charbel-makhlouf`. Fontes: Calendário Romano Geral (en.wikipedia), Vatican News "Santo do dia 24 julho" (lista Charbel, depois Cristina), pt.wikipedia (datas de nascimento, ordenação, beatificação 5/dez/1965 e canonização 9/out/1977, por Paulo VI). A bio de Santa Cristina continua em `saintBios.ts` sem uso no índice.

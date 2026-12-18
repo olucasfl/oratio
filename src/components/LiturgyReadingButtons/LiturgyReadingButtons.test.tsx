@@ -60,28 +60,37 @@ describe("LiturgyReadingButtons", () => {
     expect(container).toBeEmptyDOMElement()
   })
 
-  it("shows the reading cards with their references", () => {
+  it("shows the reading tabs and the reference of the selected one", () => {
     renderButtons()
+    expect(screen.getByRole("tab", { name: "Evangelho" })).toHaveAttribute("aria-selected", "true")
+    fireEvent.click(screen.getByRole("tab", { name: "1ª Leitura" }))
     expect(screen.getByText("Gn 1")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("tab", { name: "Salmo" }))
     expect(screen.getByText("Sl 22")).toBeInTheDocument()
-    expect(screen.getByText("— só domingos")).toBeInTheDocument()
+  })
+
+  it("disables the 2nd reading tab when there is none (weekdays)", () => {
+    renderButtons()
+    expect(screen.getByRole("tab", { name: "2ª Leitura" })).toBeDisabled()
   })
 
   it("opens a single reading straight into the modal", () => {
     renderButtons()
-    fireEvent.click(screen.getByText("1ª Leitura"))
+    fireEvent.click(screen.getByRole("tab", { name: "1ª Leitura" }))
+    fireEvent.click(screen.getByRole("button", { name: "Ler 1ª Leitura" }))
     expect(document.querySelector('[class*=modalText]')?.textContent).toContain("No princípio")
   })
 
   it("shows the priest/assembly response for the gospel", () => {
     renderButtons()
-    fireEvent.click(screen.getByText("Evangelho"))
+    fireEvent.click(screen.getByRole("button", { name: "Ler Evangelho" }))
     expect(screen.getByText("Glória a vós, Senhor.")).toBeInTheDocument()
   })
 
   it("tells the user when a reading is missing for the day", () => {
     renderButtons({ leituras: { primeiraLeitura: [], salmo: [], evangelho: [], segundaLeitura: [], extras: [] } })
-    fireEvent.click(screen.getByText("Salmo"))
+    fireEvent.click(screen.getByRole("tab", { name: "Salmo" }))
+    fireEvent.click(screen.getByRole("button", { name: "Ler Salmo" }))
     expect(document.querySelector('[class*=modalText]')?.textContent).toContain("Hoje não há leitura")
   })
 
@@ -114,7 +123,8 @@ describe("LiturgyReadingButtons", () => {
         salmo: [], evangelho: [], segundaLeitura: [], extras: [],
       },
     })
-    fireEvent.click(screen.getByText("1ª Leitura"))
+    fireEvent.click(screen.getByRole("tab", { name: "1ª Leitura" }))
+    fireEvent.click(screen.getByRole("button", { name: "Ler 1ª Leitura" }))
     const picker = screen.getByText("Escolha a leitura").closest("div")!
     fireEvent.click(within(picker).getByText("Opção B"))
     await screen.findByText("Jr 2"); expect(document.querySelector('[class*=modalText]')?.textContent).toContain("texto b")

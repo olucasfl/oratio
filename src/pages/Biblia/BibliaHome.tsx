@@ -15,9 +15,8 @@ import {
 import type { BibleBook } from "../../services/bibliaService"
 
 import { BIBLE_TOPICS, type BibleTopic } from "../../data/bibleTopics"
+import { BIBLE_CATEGORIES, bookCategory, type BibleCategoryId } from "../../data/bibleCategories"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
 import GuestGateModal
 from "../../components/GuestGateModal/GuestGateModal"
@@ -33,7 +32,8 @@ import {
  Cross,
  Clock,
  X,
- Sparkles
+ Sparkles,
+ SlidersHorizontal
 } from "lucide-react"
 
 type SearchMode = "livros" | "versiculos"
@@ -55,12 +55,13 @@ export default function BibliaHome(){
  const [verseResults,setVerseResults] = useState<VerseResult[]>([])
  const [visibleCount,setVisibleCount] = useState(PAGE_SIZE)
  const [searching,setSearching] = useState(false)
- const [recentSearches,setRecentSearches] = useState<string[]>([])
+ const [recentSearches,setRecentSearches] = useState<string[]>(()=>getRecentSearches())
  const [gateMessage,setGateMessage] = useState<string | null>(null)
+ const [filterOpen,setFilterOpen] = useState(false)
+ const [category,setCategory] = useState<BibleCategoryId | null>(null)
 
  useEffect(()=>{
   window.scrollTo({ top:0, behavior:"instant" })
-  setRecentSearches(getRecentSearches())
  },[])
 
  /* ==============================
@@ -70,11 +71,14 @@ export default function BibliaHome(){
  useEffect(()=>{
 
   if(verseQuery.length < 3){
+   // eslint-disable-next-line react-hooks/set-state-in-effect
    if(!activeTopic) setVerseResults([])
    setSearching(false)
    return
   }
 
+  // busca digitada tem prioridade sobre o tema ativo; "searching" liga o indicador
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   setActiveTopic(null)
   setSearching(true)
 
@@ -166,7 +170,10 @@ export default function BibliaHome(){
 
  function filterBooks(books:BibleBook[]){
   const q = removeAccents(search)
-  return books.filter(book=>removeAccents(book.nome).includes(q))
+  return books.filter(book=>
+   removeAccents(book.nome).includes(q) &&
+   (!category || bookCategory(book.nome).id === category)
+  )
  }
 
  const antigoFiltrado = filterBooks(antigo)
@@ -276,16 +283,50 @@ export default function BibliaHome(){
 
    {searchMode === "livros" && (
     <>
-     <div className={styles.searchWrapper}>
-      <Search size={18} className={styles.searchIcon}/>
-      <input
-       type="search"
-       placeholder="Pesquisar livro..."
-       value={search}
-       onChange={(e)=>setSearch(e.target.value)}
-       className={styles.searchInput}
-      />
+     <div className={styles.searchRow}>
+      <div className={styles.searchWrapper}>
+       <Search size={18} className={styles.searchIcon}/>
+       <input
+        type="search"
+        placeholder="Pesquisar livro..."
+        value={search}
+        onChange={(e)=>setSearch(e.target.value)}
+        className={styles.searchInput}
+       />
+      </div>
+      <button
+       type="button"
+       className={`${styles.filterBtn} ${(filterOpen || category) ? styles.filterBtnOn : ""}`}
+       aria-label="Filtrar livros por categoria"
+       aria-expanded={filterOpen}
+       onClick={()=>setFilterOpen(o=>!o)}
+      >
+       <SlidersHorizontal size={20}/>
+      </button>
      </div>
+
+     {filterOpen && (
+      <div className={styles.filterPanel}>
+       <button
+        type="button"
+        className={`${styles.catChip} ${!category ? styles.catChipOn : ""}`}
+        onClick={()=>setCategory(null)}
+       >
+        Todos
+       </button>
+       {BIBLE_CATEGORIES.map(c=>(
+        <button
+         key={c.id}
+         type="button"
+         className={`${styles.catChip} ${category===c.id ? styles.catChipOn : ""}`}
+         style={{ ["--cat" as string]: c.color }}
+         onClick={()=>setCategory(category===c.id ? null : c.id)}
+        >
+         <i className={styles.catDot}/>{c.label}
+        </button>
+       ))}
+      </div>
+     )}
 
      <button className={styles.verseSearchLink} onClick={handleSearchTabClick}>
       <Sparkles size={14}/>
@@ -497,22 +538,19 @@ export default function BibliaHome(){
           <button
             key={book.nome}
             className={styles.bookCard}
+            style={{ ["--cat" as string]: bookCategory(book.nome).color }}
+            title={bookCategory(book.nome).label}
             onClick={()=>
               navigate(`/oratio/biblia/${book.nome}`)
             }
           >
 
-            <div className={styles.bookLeft}>
+            <i className={styles.spine} aria-hidden="true"/>
 
-              <div className={styles.bookIcon}>
-                <BookOpen size={16}/>
-              </div>
-
-              <span>{book.nome}</span>
-
-            </div>
-
-            <ChevronRight size={18}/>
+            <span className={styles.bookText}>
+              <strong>{book.nome}</strong>
+              {book.capitulos && <small>{book.capitulos.length} capítulos</small>}
+            </span>
 
           </button>
 
@@ -552,22 +590,19 @@ export default function BibliaHome(){
           <button
             key={book.nome}
             className={styles.bookCard}
+            style={{ ["--cat" as string]: bookCategory(book.nome).color }}
+            title={bookCategory(book.nome).label}
             onClick={()=>
               navigate(`/oratio/biblia/${book.nome}`)
             }
           >
 
-            <div className={styles.bookLeft}>
+            <i className={styles.spine} aria-hidden="true"/>
 
-              <div className={styles.bookIcon}>
-                <BookOpen size={16}/>
-              </div>
-
-              <span>{book.nome}</span>
-
-            </div>
-
-            <ChevronRight size={18}/>
+            <span className={styles.bookText}>
+              <strong>{book.nome}</strong>
+              {book.capitulos && <small>{book.capitulos.length} capítulos</small>}
+            </span>
 
           </button>
 
@@ -600,8 +635,6 @@ export default function BibliaHome(){
    )}
 
    <div className={styles.pageSpacer}></div>
-
-   <BottomNavbar/>
 
    <GuestGateModal
     open={gateMessage !== null}

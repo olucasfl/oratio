@@ -406,7 +406,7 @@ CARD
 
 .cardInfo span{
 
-  color:#8b7c6b;
+  color:#6b5d4d;
 
   font-size:14px;
 
@@ -696,3 +696,83 @@ VERY SMALL DEVICES
   }
 
 }
+/* ===== MISSAL ILUMINADO — página de lista (sem bloco branco) ===== */
+.page{ background:radial-gradient(120% 50% at 50% 0%,#fbf4e6 0%,#f4ead8 70%); padding-left:18px; padding-right:18px; }
+.container{ background:transparent; backdrop-filter:none; border:0; box-shadow:none; padding:0; }
+.backButton{ width:44px; height:44px; min-height:44px; padding:0; justify-content:center; border-radius:50%; background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; box-shadow:0 6px 14px -8px rgba(92,12,14,.35); margin-bottom:22px; }
+.backButton span{ display:none; }
+.badge{ display:inline-flex; align-items:center; gap:8px; padding:0; background:none; border:0; border-radius:0; color:#8a6a1f; font:700 11px var(--oratio-font-title); letter-spacing:.2em; text-transform:uppercase; }
+.badge svg{ color:#c39a35; }
+.header h1{ margin:8px 0 8px; font:600 clamp(40px,10vw,54px)/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; color:#3a0709; }
+.header p{ max-width:36ch; font:400 1.2rem/1.45 var(--oratio-font-text); color:#6b6258; }
+.card{ background:#fffdf9; border:1px solid #eadfce; border-radius:24px; box-shadow:0 10px 24px -18px rgba(92,12,14,.45); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .25s; }
+.card:hover{ transform:translateY(-2px); border-color:#d9b255; box-shadow:0 16px 30px -18px rgba(92,12,14,.5); }
+.card:active{ transform:scale(.98); }
+.iconBox{ width:50px; height:50px; border-radius:50%; background:#f4ead8; color:#7d1113; box-shadow:none; }
+.cardInfo strong{ font:600 26px/1.1 var(--oratio-font-text); letter-spacing:0; text-transform:none; color:#3a0709; }
+.cardInfo span{ font:400 16px var(--oratio-font-text); color:#6b6258; }
+.arrow{ color:#a47c22; font-weight:400; }
+.searchBox{ border-radius:999px; background:#fffdf9; border:1px solid #e4d6c3; }
+.searchBox:focus-within{ border-color:#c39a35; box-shadow:0 0 0 3px rgba(195,154,53,.22); }
+.empty{ color:#8a6a1f; }
+
+/* ===== botão voltar — pílula (seta + texto) ===== */
+.backButton{ display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; height:42px; min-height:42px; padding:0 18px 0 12px; border-radius:21px; align-self:flex-start;
+ background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; font:700 16px/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; box-shadow:0 6px 14px -8px rgba(92,12,14,.35); cursor:pointer; transition:transform .25s,border-color .2s; }
+.backButton:hover{ border-color:#d9b255; transform:translateX(-2px); }
+.backButton:active{ transform:scale(.96); }
+.backButton span{ display:inline; }
+
+
+/* ===== MISSAL ILUMINADO — layout de tablet/PC ===== */
+@media (min-width:700px){
+.header{ position:relative; margin-bottom:6px; padding:30px 36px; border-radius:30px; border:1px solid rgba(217,178,85,.4);
+ background:repeating-linear-gradient(135deg,rgba(246,228,176,.05) 0 1px,transparent 1px 9px),radial-gradient(120% 80% at 50% 0%,#7d1113 0,#4a080a 70%,#2a0405 100%); box-shadow:0 22px 44px -24px rgba(58,7,9,.65); }
+.header h1{ color:#f6e4b0; }
+.header p{ max-width:60ch; color:rgba(244,234,216,.85); font-size:1.25rem; }
+.badge,.badge svg{ color:#d9b255; }
+}
+@media (min-width:960px){
+ .container{ max-width:1180px; margin:0 auto; padding:40px 32px 24px; }
+ .header{ padding:36px 44px; }
+ .header h1{ font-size:60px; }
+ .searchBox{ max-width:560px; }
+ .list{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:stretch; }
+ .list > .card, .list > .skeletonItem{ min-height:112px; }
+ .list > :not(.card):not(.skeletonItem){ grid-column:1 / -1; }
+}
+@media (min-width:1280px){ .list{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+/* ===== NOVO DESIGN — rosa (Terço + Orações) ===== */
+@keyframes novoRise{ from{ opacity:0; transform:translateY(14px) } to{ opacity:1; transform:none } }
+.page{ background:linear-gradient(180deg,#fbf3f5 0%,#f5e8ec 100%); }
+.header{ position:relative; margin-bottom:6px; padding:24px 22px; border-radius:28px; border:0;
+ background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 1px,transparent 1px 9px),radial-gradient(120% 90% at 30% 0,#a04a68 0,#7a3550 55%,#3a1226 100%);
+ box-shadow:0 22px 44px -24px rgba(58,18,38,.7); animation:novoRise .6s cubic-bezier(.16,1,.3,1) both; }
+.header h1{ color:#fbeaf0; }
+.header p{ color:rgba(251,234,240,.9); }
+.badge,.badge svg{ color:#f6d7e0; }
+.badge{ padding:8px 14px; border-radius:16px; background:rgba(255,255,255,.14); }
+.backButton{ color:#3a1226; border-color:#ecd2db; }
+.backButton:hover{ border-color:#a04a68; }
+.card{ background:#fffdf9; border:1px solid #ecd2db; box-shadow:0 12px 24px -20px rgba(58,18,38,.6); animation:novoRise .55s cubic-bezier(.16,1,.3,1) both; }
+.card:hover{ border-color:#a04a68; box-shadow:0 18px 32px -20px rgba(58,18,38,.6); }
+.iconBox{ background:#f7e6ec; color:#7a3550; }
+.cardInfo strong{ color:#3a1226; }
+.cardInfo span{ color:#7a4a5e; }
+.arrow{ color:#7a3550; }
+.searchBox{ border-color:#ecd2db; }
+.searchBox:focus-within{ border-color:#a04a68; box-shadow:0 0 0 3px rgba(160,74,104,.22); }
+.empty{ color:#a0788a; }
+.card:nth-of-type(2){ animation-delay:.05s } .card:nth-of-type(3){ animation-delay:.1s } .card:nth-of-type(4){ animation-delay:.15s }
+.card:nth-of-type(5){ animation-delay:.2s } .card:nth-of-type(6){ animation-delay:.25s } .card:nth-of-type(n+7){ animation-delay:.3s }
+@media (prefers-reduced-motion:reduce){ .header,.card{ animation:none } }
+.resumeBadge{ background:#f7e6ec; color:#7a3550; border-color:#ecd2db; }
+
+/* ===== NOVO DESIGN (canvas) — cartões do terço: ícone discreto, título menor ===== */
+.cardRight > button{ background:transparent !important; box-shadow:none !important; color:#7a3550 !important; border:0 !important; width:40px; height:40px; }
+.cardRight > button svg{ color:#7a3550; }
+.cardInfo strong{ font-size:25px; line-height:1.08; }
+.cardInfo strong::after{ display:none !important; }
+.cardInfo{ min-width:0; }
+.card{ min-height:96px; }

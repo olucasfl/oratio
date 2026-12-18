@@ -181,3 +181,25 @@
 .variantActions{ display:flex; align-items:center; gap:6px; }
 .addVariant{ align-self:flex-start; display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border:1px dashed var(--oratio-card-border); border-radius:999px; background:#fff; color:var(--oratio-primary); font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; }
 .addVariant:hover{ border-color:var(--oratio-primary); }
+
+/* ===== MISSAL ILUMINADO — pele do canvas ===== */
+.stat{ background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; border-radius:999px; padding:9px 16px; font:700 14px var(--oratio-font-text); box-shadow:0 6px 14px -10px rgba(92,12,14,.35); }
+.stat svg{ color:#a47c22; }
+.card{ background:#fffdf9; border:1px solid #eadfce; border-radius:24px; padding:22px 20px; box-shadow:0 14px 30px -22px rgba(92,12,14,.4); gap:12px; }
+.cardTitle{ display:flex; align-items:center; gap:8px; margin:0 0 4px; font:600 26px/1.1 var(--oratio-font-text); color:#3a0709; }
+.cardTitle svg{ color:#a47c22; }
+.label{ margin-top:6px; font:700 11px var(--oratio-font-title); letter-spacing:.16em; text-transform:uppercase; color:#8a6a1f; }
+.input,.textarea{ border:1px solid #e4d6c3; border-radius:16px; background:#fff; padding:13px 16px; font:500 16px var(--oratio-font-text); color:#2b2420; }
+.input:focus,.textarea:focus{ border-color:#c39a35; box-shadow:0 0 0 3px rgba(195,154,53,.22); }
+.segRow{ gap:6px; padding:4px; border-radius:999px; background:#f4ead8; }
+.seg{ border:0; background:transparent; border-radius:999px; padding:11px 10px; font:700 14.5px var(--oratio-font-text); color:#5c0c0e; transition:background .25s,color .25s; }
+.segOn{ background:linear-gradient(145deg,#b0181a,#6f0e10); color:#fff; box-shadow:0 6px 14px -8px rgba(125,17,19,.6); }
+.picker{ border-color:#e4d6c3; border-radius:18px; }
+.userRowOn{ background:#f6efe2; }
+.userRowOn .check{ background:#7d1113; border-color:#7d1113; }
+.sendBtn{ min-height:52px; border-radius:26px; background:linear-gradient(180deg,#f6e4b0,#d9b255 46%,#a47c22); color:#3a0709; font:700 15.5px var(--oratio-font-text); letter-spacing:.02em; box-shadow:0 10px 22px -10px rgba(164,124,34,.6),inset 0 1px 0 rgba(255,255,255,.45); }
+.sendBtn:active{ transform:scale(.98); }
+.camp{ border-radius:18px; border-color:#eadfce; background:#fffdf9; }
+.campBadge{ background:#f4ead8; color:#8a6a1f; font:700 11px var(--oratio-font-title); letter-spacing:.12em; text-transform:uppercase; }
+.locBtnOn{ background:#7d1113; border-color:#7d1113; color:#fff; }
+.clearAll{ color:#b0181a; }

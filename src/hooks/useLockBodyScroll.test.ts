@@ -44,7 +44,7 @@ describe("useLockBodyScroll", () => {
 
     expect(document.body.style.position).toBe("")
     expect(document.body.style.overflow).toBe("")
-    expect(scrollToSpy).toHaveBeenCalledWith(0, 500)
+    expect(scrollToSpy).toHaveBeenCalledWith({ top: 500, left: 0, behavior: "instant" })
   })
 
   it("restores on unmount too, not just on locked flipping to false", () => {
@@ -55,7 +55,7 @@ describe("useLockBodyScroll", () => {
     unmount()
 
     expect(document.body.style.position).toBe("")
-    expect(scrollToSpy).toHaveBeenCalledWith(0, 100)
+    expect(scrollToSpy).toHaveBeenCalledWith({ top: 100, left: 0, behavior: "instant" })
   })
 
 })

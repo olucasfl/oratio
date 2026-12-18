@@ -21,7 +21,10 @@ const SKIP_ROUTES = [
   "/login",
   "/register",
   "/verificar-email",
-  "/confirmar-troca-email"
+  "/confirmar-troca-email",
+  // telas cheias de primeira entrada: o aviso não pode cobri-las
+  "/oratio/boas-vindas",
+  "/oratio/consentimento"
 ]
 
 /*
