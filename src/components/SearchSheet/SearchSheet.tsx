@@ -6,7 +6,7 @@ import styles from "./SearchSheet.module.css"
 import OIcon from "../OIcon/OIcon"
 import type { OIconName } from "../OIcon/icons"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
-import { cachedPrayers, normalize, searchEntries, warmPrayers } from "../GlobalSearch/searchIndex"
+import { KIND_ORDER, cachedPrayers, normalize, searchEntries, warmPrayers } from "../GlobalSearch/searchIndex"
 import type { Entry } from "../GlobalSearch/searchIndex"
 
 /*
@@ -73,16 +73,15 @@ export function SearchSheet({
   }, [open])
   const loading = open && prayers.length === 0 && !tried
 
-  // teclado do celular: a folha acompanha a área realmente visível
+  // teclado do celular: a folha cobre a tela toda; o teclado só ganha um espaço
+  // embaixo da lista (para o último resultado não ficar escondido atrás dele)
   useEffect(() => {
     if (!open) return
     const vv = window.visualViewport
     if (!vv) return
     const fit = () => {
-      const el = rootRef.current
-      if (!el) return
-      el.style.setProperty("--vvh", `${vv.height}px`)
-      el.style.setProperty("--vvt", `${vv.offsetTop}px`)
+      const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop)
+      rootRef.current?.style.setProperty("--kb", `${Math.round(kb)}px`)
     }
     fit()
     vv.addEventListener("resize", fit)
@@ -105,7 +104,20 @@ export function SearchSheet({
     return () => clearTimeout(t)
   }, [open])
 
-  const results = useMemo(() => searchEntries(q, prayers, 12), [q, prayers])
+  // agrupa por tipo (Terços, Orações, Categorias, Bíblia, Páginas) e numera em sequência
+  const grupos = useMemo(() => {
+    const found = searchEntries(q, prayers, 60)
+    const chap = found.filter((e) => e.hint === "Capítulo")
+    const rest = found.filter((e) => e.hint !== "Capítulo")
+    const out: { titulo: string; itens: Entry[] }[] = []
+    if (chap.length) out.push({ titulo: "Capítulo", itens: chap })
+    for (const k of KIND_ORDER) {
+      const itens = rest.filter((e) => e.kind === k)
+      if (itens.length) out.push({ titulo: k === "Terço" ? "Terços" : k === "Oração" ? "Orações" : k === "Categoria" ? "Categorias de orações" : k === "Página" ? "Páginas" : k, itens })
+    }
+    return out
+  }, [q, prayers])
+  const results = useMemo(() => grupos.flatMap((g) => g.itens), [grupos])
   const typing = q.trim().length > 0
 
   const frequentes = useMemo(() => {
@@ -195,28 +207,38 @@ export function SearchSheet({
           )}
 
           {typing && (
-            <ul className={styles.list} role="listbox" aria-label="Resultados">
+            <div role="listbox" aria-label="Resultados">
               {results.length === 0 && (
-                <li className={styles.empty}>
+                <div className={styles.empty}>
                   <span className="o-dp">Nada encontrado para “{q.trim()}”</span>
-                  <small>Tente o nome da oração, do santo ou do livro da Bíblia.</small>
-                </li>
+                  <small>Tente o nome de uma oração, de um terço, de uma categoria ou de um livro da Bíblia.</small>
+                </div>
               )}
-              {results.map((r, i) => (
-                <li key={r.kind + r.path} role="option" aria-selected={i === active}>
-                  <button
-                    type="button"
-                    className={`${styles.item} ${i === active ? styles.on : ""}`}
-                    style={{ ["--i" as string]: i }}
-                    onClick={() => go(r.path)}
-                  >
-                    <span className={styles.ico}><OIcon name={r.icon} size={18} /></span>
-                    <span className={styles.txt}><span className={styles.lbl}>{r.label}</span>{r.hint && <span className={styles.hint}>{r.hint}</span>}</span>
-                    <span className={`o-eb ${styles.kind}`}>{r.kind}</span>
-                  </button>
-                </li>
+              {grupos.map((g) => (
+                <section key={g.titulo} className={styles.group}>
+                  <h2 className={`o-eb ${styles.sec}`}>{g.titulo}</h2>
+                  <ul className={styles.list}>
+                    {g.itens.map((r) => {
+                      const i = results.indexOf(r)
+                      return (
+                        <li key={r.kind + r.path + r.label} role="option" aria-selected={i === active}>
+                          <button
+                            type="button"
+                            className={`${styles.item} ${i === active ? styles.on : ""}`}
+                            style={{ ["--i" as string]: Math.min(i, 10) }}
+                            onClick={() => go(r.path)}
+                          >
+                            <span className={styles.ico}><OIcon name={r.icon} size={18} /></span>
+                            <span className={styles.txt}><span className={styles.lbl}>{r.label}</span>{r.hint && <span className={styles.hint}>{r.hint}</span>}</span>
+                            <OIcon name="arrow" size={16} />
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </section>
               ))}
-            </ul>
+            </div>
           )}
         </div>
       </section>
