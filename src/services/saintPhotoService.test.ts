@@ -14,6 +14,13 @@ const IMG = "https://upload.wikimedia.org/wikipedia/commons/5/50/x.jpg"
 describe("saintPhotoService", () => {
   beforeEach(() => { _resetSaintPhotoCache() })
 
+  it("santo com arquivo do Commons cadastrado usa a miniatura desse arquivo", async () => {
+    mockWiki({ title: "Arquivo:Santa_Giacinta_Marescotti.jpg", imageinfo: [{ thumburl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Santa_Giacinta_Marescotti.jpg/500px-Santa_Giacinta_Marescotti.jpg" }] })
+    expect(await fetchSaintPhoto("Santa Jacinta Mariscotti, virgem")).toContain("500px-Santa_Giacinta_Marescotti.jpg")
+    const url = String((globalThis.fetch as unknown as ReturnType<typeof vi.fn>).mock.calls[0][0])
+    expect(decodeURIComponent(url)).toContain("File:Santa_Giacinta_Marescotti.jpg")
+  })
+
   it("tira honoríficos e complementos do nome", () => {
     expect(coreTokens("São Francisco de Assis, presbítero")).toEqual(["francisco", "assis"])
   })
