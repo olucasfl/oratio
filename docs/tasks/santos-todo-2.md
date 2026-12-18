@@ -51,82 +51,82 @@
 - [x] 12/jan — NOVO `sao-bernardo-de-corleone`. Fontes: en.wikipedia, es.wikipedia. Vatican News lista Antônio Maria Pucci em 12/jan — não escrito (índice mantido).
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 18 — 13/jan a 17/jan  ⬜
-- [ ] 13/jan — Santo Hilário de Poitiers
-- [ ] 14/jan — Santa Isabel Ana Bayley Seton
-- [ ] 15/jan — Santo Amaro, Abade
-- [ ] 16/jan — Santo Honorato
-- [ ] 17/jan — Santo Antão, Abade
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 18 — 13/jan a 17/jan  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 13/jan — NOVO `santo-hilario-de-poitiers` (memória facultativa). Fontes: en/pt/es.wikipedia + Vatican News. Ano de morte omitido (en/es 367 × pt 368).
+- [x] 14/jan — **índice corrigido**: Isabel Ana Seton → `sao-felix-de-nola` (Calendário Geral sem celebração; Vatican News e Martirológio: Félix de Nola). Fontes: en/pt.wikipedia + Vatican News. Morte/martírio incertos — omitidos.
+- [x] 15/jan — **índice corrigido**: Amaro → `sao-paulo-primeiro-eremita` (Vatican News e pt.wikipedia: 15/jan). Fontes: en/pt.wikipedia + Vatican News. Datas de vida omitidas (en 227–341 × pt 228–330). Santo Amaro (também 15/jan no Vatican News) fica sem bio.
+- [x] 16/jan — **índice corrigido**: Honorato → `sao-marcelo-i-papa` (Vatican News: Marcelo I; en/pt.wikipedia).
+- [x] 17/jan — NOVO `santo-antao-abade` (memória obrigatória). Fontes: en/pt.wikipedia + Vatican News.
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 19 — 18/jan a 22/jan  ⬜
-- [ ] 18/jan — Santa Margarida da Hungria
-- [ ] 19/jan — São Canuto
-- [ ] 20/jan — São Sebastião, mártir
-- [ ] 21/jan — Santa Inês, virgem e mártir
-- [ ] 22/jan — São Vicente Pallotti
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 19 — 18/jan a 22/jan  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 18/jan — NOVO `santa-margarida-da-hungria` (morreu em 18/jan/1271). Fontes: pt/es.wikipedia. Canonização omitida (equipolente; sem 2ª fonte clara). Vatican News lista Santa Prisca neste dia (só tradição; 1 fonte) — não escrita.
+- [x] 19/jan — **índice corrigido**: Canuto (festa em 10/jul) → `santos-mario-marta-audifaz-abaco`. Fontes: es.wikipedia + Vatican News. Época omitida (es: Cláudio II × VN: início do séc. IV).
+- [x] 20/jan — NOVO `sao-sebastiao-martir` (facultativa). Fontes: en.wikipedia + Vatican News. Forma da morte (pauladas × açoites) omitida.
+- [x] 21/jan — NOVO `santa-ines-virgem-martir` (obrigatória). Fontes: en/pt.wikipedia + Vatican News.
+- [x] 22/jan — **índice corrigido**: Vicente Pallotti → `sao-vicente-de-saragoca` (facultativa no Calendário Geral). Fontes: en/pt.wikipedia + Vatican News. Pallotti (22/jan no VN) fica sem bio.
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 20 — 23/jan a 27/jan  ⬜
-- [ ] 23/jan — Santo Ildefonso de Toledo
-- [ ] 24/jan — São Francisco de Sales
-- [ ] 25/jan — Conversão de São Paulo, Apóstolo — ⚠️ Festa (Conversão de S. Paulo) — conferir texto de festa
-- [ ] 26/jan — Santos Timóteo e Tito, bispos
-- [ ] 27/jan — Santa Ângela Merici
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 20 — 23/jan a 27/jan  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 23/jan — NOVO `santo-ildefonso-de-toledo` (Martirológio/Espanha; VN lista). Fontes: en/pt.wikipedia + Vatican News. Data da aparição (en 665 × VN 660) omitida.
+- [x] 24/jan — NOVO `sao-francisco-de-sales` (obrigatória). Fontes: en/es.wikipedia + Vatican News.
+- [x] 25/jan — NOVO `conversao-de-sao-paulo` (festa; texto da festa, não biografia). Fontes: en.wikipedia (Atos/cartas) + Vatican News.
+- [x] 26/jan — NOVO `santos-timoteo-e-tito` (memória obrigatória). Fontes: en.wikipedia (Timóteo, Tito) + Vatican News.
+- [x] 27/jan — NOVO `santa-angela-merici` (facultativa). Fontes: en/es.wikipedia + Vatican News.
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 21 — 28/jan a 01/fev  ⬜
-- [ ] 28/jan — São Tomás de Aquino, presbítero e doutor da Igreja
-- [ ] 29/jan — São Sulpício Severo
-- [ ] 30/jan — Santa Jacinta Mariscotti
-- [ ] 31/jan — São João Bosco, presbítero
-- [ ] 01/fev — Beata Ludovica Albertoni — ⚠️ conferir Beata Ludovica Albertoni (a data tradicional é 31/jan)
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 21 — 28/jan a 01/fev  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 28/jan — NOVO `sao-tomas-de-aquino` (obrigatória). Fontes: en/pt.wikipedia. Ano de nascimento "por volta de 1225" (as duas dão c. 1225).
+- [x] 29/jan — **índice corrigido**: Sulpício Severo (sem data em 29/jan nas fontes) → `sao-constancio-de-perugia` (Martirológio Jeronimiano 29/jan; Vatican News). Fontes: en/es/it.wikipedia + Vatican News. Lenda; anos aproximados.
+- [x] 30/jan — NOVO `santa-jacinta-mariscotti`. Fontes: en.wikipedia + Vatican News (só 2). Canonização (1807) omitida: só en.
+- [x] 31/jan — NOVO `sao-joao-bosco` (obrigatória). Fontes: en/es.wikipedia.
+- [x] 01/fev — NOVO `beata-ludovica-albertoni`. Fontes: en.wikipedia + Vatican News. ⚠️ en diz que a memória fica no dia da morte (31/jan, dia de São João Bosco); o Vatican News lista em 1/fev. A bio não afirma a data da memória; **conferir no calendário franciscano**.
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 22 — 02/fev a 06/fev  ⬜
-- [ ] 02/fev — Apresentação do Senhor — ⚠️ Festa do Senhor (Apresentação) — conferir se já há texto de festa; não é biografia
-- [ ] 03/fev — São Brás de Sebaste, bispo e mártir
-- [ ] 04/fev — São João de Brito, presbítero e mártir
-- [ ] 05/fev — Santa Águeda, virgem e mártir
-- [ ] 06/fev — São Paulo Miki e companheiros, mártires
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 22 — 02/fev a 06/fev  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 02/fev — NOVO `apresentacao-do-senhor` (festa do Senhor — texto da festa, não biografia). Fontes: pt/es.wikipedia (+ Lc 2,22-40).
+- [x] 03/fev — NOVO `sao-bras-de-sebaste` (facultativa). Fontes: pt/en.wikipedia + Vatican News. Poucos dados históricos; o texto marca o que é tradição.
+- [x] 04/fev — NOVO `sao-joao-de-brito` (índice mantido: festa em 4/fev nas fontes; o Vatican News lista José de Leonessa neste dia — não escrito). Fontes: en/es.wikipedia.
+- [x] 05/fev — NOVO `santa-agueda-virgem-martir`. Fontes: en/pt.wikipedia + Vatican News. Detalhes dos suplícios omitidos (lenda tardia).
+- [x] 06/fev — NOVO `sao-paulo-miki-e-companheiros`. Fontes: en/pt.wikipedia + Vatican News. Ano de nascimento omitido (en c.1562 × VN 1556).
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 23 — 07/fev a 11/fev  ⬜
-- [ ] 07/fev — Beato Pio IX, Papa
-- [ ] 08/fev — Santa Josefina Bakhita, virgem
-- [ ] 09/fev — Santa Apolônia, virgem e mártir
-- [ ] 10/fev — Santa Escolástica, virgem
-- [ ] 11/fev — Nossa Senhora de Lourdes
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 23 — 07/fev a 11/fev  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 07/fev — NOVO `beato-pio-ix-papa`. Fontes: en/pt.wikipedia + Vatican News (lista Pio IX em 7/fev).
+- [x] 08/fev — NOVO `santa-josefina-bakhita` (facultativa). Fontes: en/pt.wikipedia. Beatificação e papa omitidos (só pt traz); sem detalhes de violência.
+- [x] 09/fev — NOVO `santa-apolonia-virgem-martir`. Fontes: en/pt.wikipedia (ambas sobre a carta de Dionísio em Eusébio) + Vatican News. Data da memória é a do índice.
+- [x] 10/fev — NOVO `santa-escolastica`. Fontes: en/pt.wikipedia (+ Diálogos de São Gregório Magno, via en). Ano da morte omitido (en 543 × pt 547); "gêmea" omitido (tradição tardia).
+- [x] 11/fev — NOVO `nossa-senhora-de-lourdes` (facultativa). Fontes: en/pt.wikipedia. Ano da declaração do bispo omitido (en 1860 × pt 1862).
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 24 — 12/fev a 16/fev  ⬜
-- [ ] 12/fev — Santa Eulália de Barcelona, virgem e mártir
-- [ ] 13/fev — São Martiniano — ⚠️ conferir quem é celebrado
-- [ ] 14/fev — Santos Cirilo, monge, e Metódio, bispo
-- [ ] 15/fev — Santo Onésimo, discípulo de São Paulo
-- [ ] 16/fev — Santa Juliana, virgem e mártir
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 24 — 12/fev a 16/fev  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 12/fev — NOVO `santa-eulalia-de-barcelona`. Fontes: en/pt.wikipedia + New Advent. Detalhes dos suplícios omitidos (tradição sem comprovação).
+- [x] 13/fev — **índice corrigido**: São Martiniano → `beato-jordao-da-saxonia` (único santo do dia 13/fev no Vatican News; en.wikipedia: festa em 13/fev). Fontes: Vatican News (artigo completo) + en.wikipedia. Ano de nascimento ("c. 1190") só en — texto diz "por volta de 1190".
+- [x] 14/fev — NOVO `santos-cirilo-e-metodio` (obrigatória). Fontes: en.wikipedia + Vatican News + New Advent. Anos de nascimento omitidos (divergem).
+- [x] 15/fev — NOVO `santo-onesimo`. Fontes: en.wikipedia + Vatican News (+ Carta a Filêmon, citada em en).
+- [x] 16/fev — NOVO `santa-juliana-virgem-martir`. Fontes: New Advent + Vatican News. Atos lendários — marcado no texto.
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 25 — 17/fev a 21/fev  ⬜
-- [ ] 17/fev — Sete Santos Fundadores da Ordem dos Servos de Maria
-- [ ] 18/fev — Beato João de Fiesole (Fra Angélico)
-- [ ] 19/fev — São Conrado Confalonieri
-- [ ] 20/fev — São Francisco e Santa Jacinta Marto, pastorinhos de Fátima
-- [ ] 21/fev — São Pedro Damião, bispo e doutor da Igreja
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 25 — 17/fev a 21/fev  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 17/fev — NOVO `santos-sete-fundadores-dos-servitas` (facultativa). Fontes: Vatican News (artigo completo) + New Advent + en.wikipedia. Canonização (1888) omitida: só en.
+- [x] 18/fev — NOVO `beato-joao-de-fiesole-fra-angelico`. Fontes: Vatican News (artigo completo) + New Advent + en.wikipedia. Ano de nascimento omitido (NA 1387 × VN "fins do séc. XIV").
+- [x] 19/fev — NOVO `sao-conrado-confalonieri`. Fontes: Vatican News + en.wikipedia. Lenda do incêndio marcada como tradição; beatificação/canonização omitidas (só en).
+- [x] 20/fev — NOVO `santos-francisco-e-jacinta-marto` (facultativa, adicionada ao Calendário Geral em 2022 — **conferir**). Fontes: en/pt.wikipedia.
+- [x] 21/fev — NOVO `sao-pedro-damiao` (facultativa). Fontes: Vatican News (artigo completo) + New Advent (+ pt.wikipedia). Ano do doutorado omitido (NA 1823 × VN 1828), mantido o Papa Leão XII (as duas coincidem).
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 26 — 22/fev a 26/fev  ⬜
-- [ ] 22/fev — Cátedra de São Pedro, Apóstolo — ⚠️ Festa (Cátedra de S. Pedro) — conferir texto de festa
-- [ ] 23/fev — São Policarpo, bispo e mártir
-- [ ] 24/fev — São Sérgio, monge eremita — ⚠️ conferir quem é celebrado
-- [ ] 25/fev — Santos Luís Versiglia e Calisto Caravario, mártires
-- [ ] 26/fev — Santo Alexandre do Egito
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 26 — 22/fev a 26/fev  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 22/fev — NOVO `catedra-de-sao-pedro` (**texto de festa**, não biografia). Fontes: New Advent ("Chair of Peter") + en.wikipedia ("Chair of Saint Peter"). Doação do trono (875) e citação de Bento XVI omitidas (só en).
+- [x] 23/fev — NOVO `sao-policarpo-de-esmirna`. Fontes: Vatican News (artigo completo) + en.wikipedia. Ano do martírio omitido (155/156 × 166–167, discutido); idade omitida (a frase "86 anos" pode ser tempo de serviço).
+- [x] 24/fev — **índice corrigido**: "São Sérgio, monge eremita" (sem fonte) → Santos Evécio e Pedro, mártires de Nicomédia (Vatican News "Santo do dia"). **Sem bioId**: só uma fonte consultada, nenhuma segunda encontrada.
+- [x] 25/fev — NOVO `santos-luis-versiglia-e-calisto-caravario`. Fontes: en.wikipedia + pt.wikipedia. Mês/dia da partida de 1906 omitido (en 7/jan × pt 19/jan) e número de mártires canonizados juntos omitido (120 × 119). Memorial **conferir** (não está no Calendário Geral; Vatican News lista Nestor de Magido neste dia).
+- [x] 26/fev — **índice corrigido**: "Santo Alexandre do Egito" (New Advent: festa em 17/abril) → São Faustiniano, bispo de Bolonha (Vatican News). **Sem bioId**: só uma fonte e dados de tradição.
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 27 — 27/fev a 28/fev  ⬜
-- [ ] 27/fev — São Gabriel da Virgem Dolorosa
-- [ ] 28/fev — São Romão, Abade
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 27 — 27/fev a 28/fev  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 27/fev — NOVO `sao-gabriel-da-virgem-dolorosa`. Fontes: Vatican News (artigo completo) + en.wikipedia. Idade (23 × 24), canonização por Bento XV (1920, só en) omitidas.
+- [x] 28/fev — NOVO `sao-romao-de-condat` (bio curta). Fontes: New Advent ("Romanus, Saints") + Vatican News (resumo); en.wikipedia repete a New Advent (não conta como independente). Anos, ordenação por Hilário de Arles e lendas de curas e demais mosteiros omitidos (fonte única).
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Conferência das trocas de calendário (2026-12-17)
 Lucas decidiu: vale o que a Igreja manda para cada dia. Conferido contra o Calendário Romano Geral (en.wikipedia "General Roman Calendar", que cita os decretos da Santa Sé): 7/jan = São Raimundo de Penyafort (memória facultativa) · 23/dez = São João de Kęty (memória facultativa) · São Charbel = 24/**jul** (não 24/dez) · 29/dez = São Tomás Becket (facultativa) · 30/dez = dia da Oitava do Natal (a Sagrada Família é o domingo da oitava; só cai em 30/dez se não houver domingo). 24/dez = Vigília do Natal (sem santo). Aceite humano das biografias dos Lotes 12–17: registrado por Lucas ("biografias está tudo certo"). Lote 18+ (13/jan → 28/fev): retomar depois do lançamento. Observação: 24/jul no app traz Santa Cristina; o calendário geral traz São Charbel (facultativa) — a conferir quando o Lucas quiser.

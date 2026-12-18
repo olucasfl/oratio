@@ -2089,6 +2089,496 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "santo-hilario-de-poitiers": {
+    titulo: "Santo Hilário de Poitiers, bispo e doutor da Igreja",
+    resumo: "Bispo de Poitiers que defendeu a fé na divindade de Cristo contra o arianismo, até o exílio; chamado de \"Atanásio do Ocidente\".",
+    texto: [
+      "Hilário nasceu em Poitiers, na Gália, numa família pagã de posição, e recebeu boa educação. O estudo das Escrituras o levou a deixar o neoplatonismo e a abraçar a fé cristã, e ele foi batizado por volta do ano 345, junto com a esposa e a filha, tradicionalmente conhecida como Santa Abra.",
+      "Aclamado bispo de Poitiers, tornou-se um dos principais adversários do arianismo, que negava a plena divindade de Cristo. Depois do sínodo de Béziers (356), foi desterrado pelo imperador Constâncio II para a Frígia, onde passou cerca de quatro anos. Mesmo no exílio continuou a governar a diocese e escreveu sua obra mais importante, \"Sobre a Trindade\" (De Trinitate), a primeira grande exposição em latim da fé trinitária.",
+      "Voltou à sua diocese por volta de 361. Com seu incentivo, Martinho, o futuro bispo de Tours, fundou o mosteiro de Ligugé. Hilário morreu em Poitiers, na segunda metade do século IV.",
+      "Por sua firmeza na defesa da fé foi chamado \"martelo dos arianos\" e \"Atanásio do Ocidente\". Foi declarado Doutor da Igreja em 1851 pelo Papa Pio IX. Sua memória (facultativa) é celebrada em 13 de janeiro."
+    ]
+  },
+
+  "sao-felix-de-nola": {
+    titulo: "São Félix de Nola, presbítero",
+    resumo: "Presbítero de Nola, na Itália, que distribuiu seus bens aos pobres, sofreu na perseguição de Décio e recusou ser bispo.",
+    texto: [
+      "Félix nasceu em Nola, na Campânia (Itália), filho de Hérmias, um militar de origem síria. Depois de repartir seus bens com os pobres, escolheu a vida sacerdotal e foi ordenado presbítero, auxiliando o bispo Máximo.",
+      "Na perseguição do imperador Décio foi preso e torturado por causa da fé. Segundo a tradição, escapou da prisão com ajuda de um anjo e foi cuidar do bispo Máximo, doente e escondido nas montanhas. Uma lenda conta que aranhas teceram teias na entrada dos esconderijos e os soldados passaram sem entrar.",
+      "Terminada a perseguição, os cristãos de Nola quiseram Félix como bispo, mas ele recusou e preferiu que fosse escolhido o presbítero Quinto, que tinha sete dias a mais de experiência. Continuou como padre e viveu pobremente, cultivando a terra e dando aos mais pobres o que ela rendia. Faleceu em Nola, em meados do século III, e seu túmulo se tornou lugar de peregrinação.",
+      "É lembrado em 14 de janeiro, como confessor da fé: aquele que sofreu pela fé e não foi morto."
+    ]
+  },
+
+  "sao-paulo-primeiro-eremita": {
+    titulo: "São Paulo, primeiro eremita",
+    resumo: "Considerado o primeiro eremita cristão, viveu no deserto do Egito; sua vida foi contada por São Jerônimo.",
+    texto: [
+      "Paulo nasceu no Egito, na região da Tebaida, e por isso é também chamado Paulo de Tebas. Segundo São Jerônimo, que escreveu sua vida no século IV, ele fugiu para o deserto durante a perseguição do imperador Décio, ao ser denunciado como cristão.",
+      "Viveu numa gruta do deserto, em oração e penitência, e a tradição conta que um corvo lhe levava todos os dias um pedaço de pão. É considerado o primeiro eremita cristão de quem se tem notícia.",
+      "Já muito idoso, recebeu a visita de Santo Antão, que o encontrou depois de ser orientado por Deus. Quando Paulo morreu, Antão o sepultou, envolvendo-o na túnica que recebera de Santo Atanásio; segundo o relato de Jerônimo, dois leões ajudaram a abrir a sepultura.",
+      "Sua memória é celebrada em 15 de janeiro."
+    ]
+  },
+
+  "sao-marcelo-i-papa": {
+    titulo: "São Marcelo I, papa e mártir",
+    resumo: "Papa no início do século IV, depois das últimas perseguições; reorganizou a Igreja de Roma e foi desterrado por exigir penitência dos que haviam renegado a fé.",
+    texto: [
+      "Marcelo era romano e foi eleito Papa em 308, depois de um longo período sem bispo em Roma, durante as perseguições de Diocleciano. Encontrou a Igreja desorganizada: locais de culto e cemitérios haviam sido confiscados.",
+      "Reorganizou a vida da comunidade, dividindo-a em vinte e cinco títulos, ou paróquias, cada um com um presbítero responsável pelo preparo dos catecúmenos, pelas penitências públicas e pelo sepultamento dos mortos. Mandou também fazer um novo cemitério, na Via Salária.",
+      "Muitos cristãos tinham renegado a fé durante a perseguição, e alguns queriam voltar à comunhão sem penitência. Marcelo exigiu penitência antes da readmissão. O tumulto que isso provocou levou o imperador Magêncio a expulsá-lo de Roma. Morreu no exílio, em 16 de janeiro de 309, e é venerado como mártir.",
+      "Seus restos repousam na igreja de San Marcello al Corso, em Roma. Sua memória é celebrada em 16 de janeiro."
+    ]
+  },
+
+  "santo-antao-abade": {
+    titulo: "Santo Antão, abade",
+    resumo: "Egípcio, pai do monacato cristão; deixou tudo para viver no deserto e sua vida, escrita por Santo Atanásio, inspirou gerações de monges.",
+    texto: [
+      "Antão nasceu no Egito, por volta do ano 251, numa família de proprietários rurais. Aos cerca de vinte anos, depois da morte dos pais, tomou ao pé da letra o convite do Evangelho \"Se queres ser perfeito, vai, vende o que tens e dá aos pobres\" (Mt 19,21), distribuiu seus bens e foi viver uma vida de oração e penitência.",
+      "Retirou-se para o deserto, onde, segundo Santo Atanásio, enfrentou duras tentações, que depois inspirariam muitos artistas. Sua fama atraiu discípulos e visitantes, e em torno dele se formaram comunidades de monges; por isso é chamado \"pai dos monges\".",
+      "Santo Atanásio de Alexandria escreveu a \"Vida de Antão\" por volta de 360, obra que difundiu o ideal monástico no Oriente e no Ocidente. Antão morreu aos 105 anos, em 356.",
+      "Sua memória é celebrada em 17 de janeiro."
+    ]
+  },
+
+  "santa-margarida-da-hungria": {
+    titulo: "Santa Margarida da Hungria, virgem",
+    resumo: "Princesa húngara, filha do rei Bela IV, consagrada a Deus desde criança como religiosa dominicana.",
+    texto: [
+      "Margarida nasceu em 27 de janeiro de 1242, na fortaleza de Klis, na Croácia, filha do rei Bela IV da Hungria e de Maria Lascarina. Seus pais estavam exilados por causa da invasão dos mongóis e prometeram que, se o país fosse libertado, a filha seria consagrada a Deus.",
+      "O reino se libertou e, ainda criança, Margarida foi entregue ao convento dominicano de Veszprém. Mais tarde passou a viver no convento que o pai fundou numa ilha do rio Danúbio, junto de Buda, hoje chamada Ilha Margarida em sua homenagem.",
+      "Viveu ali como religiosa dominicana, em oração e penitência, e morreu em 18 de janeiro de 1271, com 28 anos. Seu culto na Hungria começou logo após a morte e nunca foi interrompido.",
+      "Sua memória é celebrada em 18 de janeiro."
+    ]
+  },
+
+  "santos-mario-marta-audifaz-abaco": {
+    titulo: "Santos Mário, Marta, Audifaz e Ábaco, mártires",
+    resumo: "Família cristã vinda da Pérsia a Roma que sepultou mártires e acabou ela própria martirizada.",
+    texto: [
+      "Mário, sua esposa Marta e os dois filhos, Audifaz e Ábaco, eram uma família cristã da Pérsia. Foram a Roma para venerar as relíquias dos mártires e os túmulos dos apóstolos.",
+      "Em Roma, durante uma perseguição, socorreram os cristãos presos e ajudaram a dar sepultura aos que haviam sido martirizados. Por isso foram presos e, como não renegaram a fé, condenados à morte.",
+      "A Igreja os venera como mártires e celebra sua memória em 19 de janeiro."
+    ]
+  },
+
+  "sao-sebastiao-martir": {
+    titulo: "São Sebastião, mártir",
+    resumo: "Oficial do exército romano que ajudou os cristãos presos e foi martirizado sob Diocleciano; invocado contra a peste e padroeiro dos atletas.",
+    texto: [
+      "Segundo a tradição, Sebastião era natural de Milão e serviu no exército romano, chegando a oficial da guarda do imperador Diocleciano, que não sabia que ele era cristão. Aproveitou a posição para ajudar os cristãos presos e fortalecê-los na fé.",
+      "Denunciado, foi condenado a ser morto a flechadas. Sobreviveu e, segundo a tradição, foi tratado por uma mulher cristã, Irene. Depois, apresentou-se de novo ao imperador para denunciar a perseguição e foi então morto.",
+      "A veneração a Sebastião é muito antiga: seu nome já aparece, com a data de 20 de janeiro, num calendário romano de 354, e Santo Ambrósio, bispo de Milão, fala dele num comentário ao Salmo 118. Na Idade Média tornou-se um santo invocado contra a peste e é padroeiro dos atletas.",
+      "Sua memória (facultativa) é celebrada em 20 de janeiro."
+    ]
+  },
+
+  "santa-ines-virgem-martir": {
+    titulo: "Santa Inês, virgem e mártir",
+    resumo: "Jovem romana de cerca de doze ou treze anos que preferiu a morte a renegar Cristo, durante a perseguição de Diocleciano.",
+    texto: [
+      "Inês nasceu em Roma, de família nobre, e foi educada na fé cristã. Era muito jovem, com cerca de doze ou treze anos, quando, durante a perseguição do imperador Diocleciano, no início do século IV, foi denunciada como cristã.",
+      "Pediram-lhe que renegasse a Cristo, mas ela se manteve firme e foi condenada à morte. A tradição a recorda como símbolo de pureza e de fidelidade; seu nome em latim lembra o cordeiro, e por isso é representada com um cordeiro.",
+      "Santo Ambrósio escreveu sobre ela no século IV. Seu nome é citado no Cânon Romano da Missa, e seus restos repousam numa igreja construída sobre seu túmulo, em Roma.",
+      "Sua memória é celebrada em 21 de janeiro."
+    ]
+  },
+
+  "sao-vicente-de-saragoca": {
+    titulo: "São Vicente de Saragoça, diácono e mártir",
+    resumo: "Diácono de Saragoça (Espanha), martirizado sob Diocleciano; padroeiro de Lisboa e do Algarve.",
+    texto: [
+      "Vicente nasceu em Huesca, na Espanha, e viveu em Saragoça, onde foi ordenado diácono pelo bispo Valério. Como o bispo tinha dificuldade para falar, era Vicente quem pregava em seu nome.",
+      "Na perseguição de Diocleciano, o governador Daciano mandou prender os dois. Vicente recusou renegar a fé e foi submetido a duras torturas, até morrer, por volta do ano 304.",
+      "Segundo a tradição, corvos protegeram seu corpo. Suas relíquias foram veneradas no cabo que hoje leva seu nome e, em 1173, levadas para Lisboa, de que é padroeiro, assim como do Algarve.",
+      "Sua memória (facultativa) é celebrada em 22 de janeiro."
+    ]
+  },
+
+  "santo-ildefonso-de-toledo": {
+    titulo: "Santo Ildefonso de Toledo, bispo",
+    resumo: "Monge e arcebispo de Toledo (Espanha) no século VII, grande devoto de Nossa Senhora, autor de um tratado sobre a virgindade de Maria.",
+    texto: [
+      "Ildefonso nasceu em Toledo, por volta do ano 607, numa família importante do reino visigodo. Seu tio Eugênio, depois bispo de Toledo, cuidou de sua formação. Contra os planos da família para sua carreira, tornou-se monge e, ainda simples monge, fundou e sustentou um mosteiro de religiosas. Mais tarde foi eleito abade do mosteiro de Agali.",
+      "Quando o tio, o bispo Eugênio II, morreu, em 657, Ildefonso foi eleito bispo de Toledo, cargo que aceitou contra a vontade, por insistência do rei. Governou a Igreja de Toledo por cerca de dez anos.",
+      "Foi grande devoto de Maria e escreveu um conhecido tratado sobre a virgindade de Nossa Senhora, contra os que a negavam. Segundo uma antiga tradição, a Virgem lhe apareceu e lhe entregou uma casula, que ele usava nos dias de festa.",
+      "Morreu em Toledo, em 667. Sua memória é celebrada em 23 de janeiro."
+    ]
+  },
+
+  "sao-francisco-de-sales": {
+    titulo: "São Francisco de Sales, bispo e doutor da Igreja",
+    resumo: "Bispo de Genebra e mestre de vida espiritual, conhecido pela mansidão; padroeiro dos jornalistas e escritores.",
+    texto: [
+      "Francisco nasceu em 21 de agosto de 1567, no castelo de Sales, na Saboia, numa família nobre. Estudou em Paris e doutorou-se em Direito e Teologia em Pádua, em 1592. Abandonou a carreira que o pai planejava para ele e foi ordenado sacerdote.",
+      "Enviado a pregar numa região da Saboia onde o calvinismo se espalhava, ganhou muitos pela paciência e pelo diálogo, e chegou a imprimir folhas soltas com a sua pregação para distribuir. Em 1602 foi ordenado bispo de Genebra e passou a viver em Annecy.",
+      "Escreveu a \"Introdução à Vida Devota\", que ensina que a santidade é para todos, em qualquer estado de vida, e o \"Tratado do Amor de Deus\". Com Santa Joana de Chantal fundou, em 1610, a Ordem da Visitação.",
+      "Morreu em Lyon, em 28 de dezembro de 1622. Foi canonizado em 1665 pelo Papa Alexandre VII e declarado Doutor da Igreja em 1877 pelo Papa Pio IX. É padroeiro dos jornalistas e escritores. Sua memória é celebrada em 24 de janeiro."
+    ]
+  },
+
+  "conversao-de-sao-paulo": {
+    titulo: "Conversão de São Paulo, Apóstolo",
+    resumo: "Festa do encontro de Saulo, o perseguidor dos cristãos, com Cristo ressuscitado no caminho de Damasco.",
+    texto: [
+      "A Igreja celebra, em 25 de janeiro, a conversão de São Paulo, narrada nos Atos dos Apóstolos e lembrada pelo próprio Paulo em suas cartas. Saulo de Tarso era fariseu e perseguia com zelo os seguidores de Jesus.",
+      "Segundo os Atos, quando se aproximava de Damasco, uma luz do céu o envolveu, ele caiu por terra e ouviu uma voz: \"Saulo, Saulo, por que me persegues?\". Ao se levantar, estava cego e foi levado pela mão até a cidade.",
+      "Em Damasco, Ananias, avisado numa visão, impôs-lhe as mãos; Saulo recuperou a vista e foi batizado.",
+      "Aquele que perseguia a Igreja tornou-se Paulo, o Apóstolo dos Gentios, e fez da sua conversão um sinal da graça de Deus que transforma uma vida."
+    ]
+  },
+
+  "santos-timoteo-e-tito": {
+    titulo: "Santos Timóteo e Tito, bispos",
+    resumo: "Colaboradores de São Paulo, destinatários de cartas do Novo Testamento: Timóteo em Éfeso, Tito em Creta.",
+    texto: [
+      "Timóteo e Tito foram colaboradores próximos do apóstolo Paulo, a quem as cartas pastorais do Novo Testamento são dirigidas.",
+      "Timóteo era de Listra, na Ásia Menor, filho de mãe judia, Eunice, e de pai grego. Paulo o conheceu na segunda viagem missionária e o fez companheiro de missão. Foi escolhido para dirigir a comunidade de Éfeso, e as duas cartas a Timóteo lhe são dirigidas.",
+      "Tito era grego, convertido por Paulo, de quem foi secretário e intérprete; acompanhou o apóstolo ao concílio de Jerusalém e foi enviado a Corinto em missões delicadas. Paulo o confiou à Igreja de Creta, onde organizou as comunidades, e a carta a Tito lhe é dirigida.",
+      "A Igreja celebra os dois, em memória, no dia 26 de janeiro."
+    ]
+  },
+
+  "santa-angela-merici": {
+    titulo: "Santa Ângela Merici, virgem",
+    resumo: "Fundadora da Companhia de Santa Úrsula (Ursulinas), dedicada à educação cristã das meninas.",
+    texto: [
+      "Ângela nasceu em 21 de março de 1474, perto de Desenzano del Garda, na Itália. Ficou órfã aos dez anos e foi viver com um tio em Salò. Ligou-se à Ordem Terceira de São Francisco e se consagrou a Deus.",
+      "Percebeu que as meninas precisavam de uma boa formação cristã. Reuniu em torno de si mulheres que se dedicavam a ensiná-las e, em Brescia, no dia 25 de novembro de 1535, fundou com um grupo de jovens a Companhia de Santa Úrsula, escolhendo como padroeira a mártir Santa Úrsula. As Ursulinas foram a primeira ordem feminina dedicada ao ensino.",
+      "Ângela morreu em Brescia, em 27 de janeiro de 1540. Foi canonizada pelo Papa Pio VII, em 1807. Sua memória (facultativa) é celebrada em 27 de janeiro."
+    ]
+  },
+
+  "sao-tomas-de-aquino": {
+    titulo: "São Tomás de Aquino, presbítero e doutor da Igreja",
+    resumo: "Frade dominicano, grande teólogo e filósofo medieval, autor da Suma Teológica; chamado \"Doutor Angélico\".",
+    texto: [
+      "Tomás nasceu por volta de 1225, no castelo de Roccasecca, perto de Aquino, na Itália, o mais novo dos filhos de uma família nobre. Foi educado desde pequeno no mosteiro beneditino de Monte Cassino.",
+      "Aos dezenove anos decidiu entrar na Ordem dos Pregadores (dominicanos). Sua família se opôs e o manteve preso por quase um ano em castelos da região, mas ele permaneceu firme na vocação. Estudou em Paris e em Colônia, onde foi discípulo de Santo Alberto Magno, e lecionou teologia em Paris, em Nápoles, em Orvieto e em Roma.",
+      "Em Roma, no estudo de Santa Sabina, começou a escrever a Suma Teológica, sua obra mais conhecida, que ficou inacabada.",
+      "Em 1274, o Papa Gregório X o convocou para o Concílio de Lyon. Durante a viagem, adoeceu e morreu em Fossanova, em 7 de março de 1274. Foi canonizado em 1323 e proclamado Doutor da Igreja em 1567. Sua memória é celebrada em 28 de janeiro."
+    ]
+  },
+
+  "sao-constancio-de-perugia": {
+    titulo: "São Constâncio de Perúgia, bispo e mártir",
+    resumo: "Tradicionalmente o primeiro bispo de Perúgia (Itália), martirizado em Foligno; um dos padroeiros da cidade.",
+    texto: [
+      "Constâncio é um dos padroeiros de Perúgia, na Itália. A tradição o considera o primeiro bispo da cidade e o recorda como evangelizador e cuidador dos pobres. Há quatro versões antigas de sua história, que concordam no essencial.",
+      "Segundo a tradição, foi preso na perseguição dos imperadores romanos, por volta do ano 170, açoitado e submetido a suplícios de que saiu ileso. Na prisão converteu os guardas, que o ajudaram a fugir. Refugiou-se na casa de um cristão chamado Anastácio, mas foi preso de novo com ele e decapitado perto de Foligno.",
+      "Seu corpo foi levado para Perúgia e sepultado perto de onde hoje está a catedral. Suas relíquias repousam na igreja de San Costanzo, em Perúgia.",
+      "Seu nome consta já no antigo Martirológio Jeronimiano, no dia 29 de janeiro, em que é celebrada sua memória."
+    ]
+  },
+
+  "santa-jacinta-mariscotti": {
+    titulo: "Santa Jacinta Mariscotti, virgem",
+    resumo: "Religiosa franciscana de Viterbo que, após anos de vida mundana no convento, converteu-se e se dedicou aos doentes e aos pobres.",
+    texto: [
+      "Jacinta, batizada Clarice, nasceu em 1585, em Vignanello, na Itália, de família nobre. Foi educada no mosteiro das irmãs da Ordem Terceira Regular de São Francisco, em Viterbo.",
+      "Decepcionada num projeto de casamento, entrou nesse mesmo mosteiro, mas sem verdadeira vocação, e por cerca de dez anos viveu com comodidades contrárias ao espírito da vida religiosa. Uma grave doença e a advertência do confessor a fizeram mudar: abandonou o luxo, passou a viver na pobreza e na penitência, e a cuidar dos doentes, sobretudo durante uma epidemia.",
+      "Fundou duas confrarias, as Oblatas de Maria, uma para ajudar os necessitados e os presos e outra para amparar os idosos. É copadroeira de Viterbo, onde morreu em 30 de janeiro de 1640.",
+      "Sua memória é celebrada em 30 de janeiro."
+    ]
+  },
+
+  "sao-joao-bosco": {
+    titulo: "São João Bosco, presbítero",
+    resumo: "Sacerdote de Turim, pai e mestre da juventude, fundador dos Salesianos; criou o \"sistema preventivo\", baseado na amorosidade.",
+    texto: [
+      "João Melquior Bosco nasceu em 16 de agosto de 1815, em I Becchi, perto de Castelnuovo d'Asti, na Itália. Foi ordenado sacerdote em 1841 e foi para Turim, cidade em plena industrialização, onde muitos jovens viviam abandonados.",
+      "Dedicou a vida aos meninos pobres e de rua: reuniu-os num oratório, procurou-lhes trabalho e escola, e ensinou-os com um método fundado na razão, na religião e na amorosidade (o \"sistema preventivo\"), e não no castigo. Foi grande devoto de Nossa Senhora Auxiliadora.",
+      "Fundou a Sociedade de São Francisco de Sales, os Salesianos, e, com Santa Maria Domingas Mazzarello, as Filhas de Maria Auxiliadora. Foi também mestre de São Domingos Sávio.",
+      "Morreu em Turim, em 31 de janeiro de 1888. Foi beatificado em 1929 e canonizado em 1934 pelo Papa Pio XI. Sua memória é celebrada em 31 de janeiro."
+    ]
+  },
+
+  "beata-ludovica-albertoni": {
+    titulo: "Beata Ludovica Albertoni, viúva",
+    resumo: "Nobre romana que, viúva, ingressou na Ordem Terceira Franciscana e se dedicou aos pobres de Roma; conhecida como \"mãe dos pobres\".",
+    texto: [
+      "Ludovica nasceu em Roma, em 1473, de família nobre. Casou-se em 1494 com Giacomo della Cetera e teve três filhas. O marido morreu em 1506, e ela ficou viúva.",
+      "Depois de enfrentar na justiça o cunhado para defender a herança das filhas, entrou na Ordem Terceira de São Francisco, na igreja de San Francesco a Ripa, no bairro do Trastevere. Gastou seus bens e sua saúde no cuidado dos pobres e foi chamada de \"mãe dos pobres\", principalmente durante o saque de Roma, em 1527.",
+      "Era conhecida também por suas experiências de oração e êxtase. Morreu em 31 de janeiro de 1533 e foi sepultada em San Francesco a Ripa, onde, mais tarde, o escultor Gian Lorenzo Bernini fez a célebre escultura em sua homenagem.",
+      "Foi beatificada em 1671 pelo Papa Clemente X."
+    ]
+  },
+
+  "apresentacao-do-senhor": {
+    titulo: "Apresentação do Senhor",
+    resumo: "Festa do Senhor: quarenta dias após o Natal, Maria e José levam o Menino Jesus ao Templo de Jerusalém; é também a festa da luz (Candelária).",
+    texto: [
+      "A Igreja celebra, em 2 de fevereiro, a Apresentação do Senhor, quarenta dias depois do Natal. O episódio é narrado no Evangelho de Lucas (Lc 2,22-40): Maria e José levaram o Menino Jesus ao Templo de Jerusalém para cumprir o que a Lei de Moisés mandava, a purificação da mãe e a apresentação do primogênito. Como ofertas, levaram o que era previsto para os pobres: um par de rolas ou dois pombinhos.",
+      "No Templo, o idoso Simeão, homem justo, guiado pelo Espírito Santo, tomou o Menino nos braços e bendisse a Deus com o cântico conhecido como \"Nunc dimittis\", em que reconhece em Jesus a salvação preparada para todos os povos. A profetisa Ana, que vivia no Templo, também deu graças a Deus e falava do Menino a todos os que esperavam a libertação de Jerusalém.",
+      "A festa é conhecida também como Festa da Luz ou de Nossa Senhora das Candeias (Candelária), por causa da bênção das velas, e já foi chamada de Purificação de Nossa Senhora. A Apresentação é o quarto mistério gozoso do Rosário."
+    ]
+  },
+
+  "sao-bras-de-sebaste": {
+    titulo: "São Brás de Sebaste, bispo e mártir",
+    resumo: "Bispo de Sebaste, na Armênia, martirizado no início do século IV; invocado contra os males da garganta.",
+    texto: [
+      "Brás foi bispo de Sebaste, na Armênia, entre os séculos III e IV. Os dados históricos seguros sobre ele são poucos: sabe-se que foi bispo e foi martirizado, provavelmente por volta do ano 316.",
+      "A tradição conta que, quando era levado ao martírio, salvou uma criança que estava sufocada por uma espinha na garganta. Por isso é invocado contra as doenças da garganta, e em 3 de fevereiro, em muitos lugares, é feita a bênção da garganta.",
+      "Seu culto se espalhou pelo Oriente e pelo Ocidente. É também padroeiro dos cardadores de lã.",
+      "Sua memória (facultativa) é celebrada em 3 de fevereiro."
+    ]
+  },
+
+  "sao-joao-de-brito": {
+    titulo: "São João de Brito, presbítero e mártir",
+    resumo: "Jesuíta português que evangelizou o sul da Índia, onde foi martirizado em 1693.",
+    texto: [
+      "João de Brito nasceu em Lisboa, em 1º de março de 1647, de uma família nobre; o pai chegou a ser governador do Brasil. Estudou com os jesuítas e entrou na Companhia de Jesus em 1662. Estudou também na Universidade de Coimbra.",
+      "Foi enviado como missionário ao sul da Índia e chegou em 1673. Adotou o modo de vida dos ascetas da região, vestido de amarelo e com alimentação muito simples, para falar da fé em categorias que o povo compreendesse, e passou a ser chamado Arul Anandar. Foi preso e expulso uma vez, voltou a Lisboa e, em 1690, regressou à Índia.",
+      "Seu trabalho levou muitos à fé, entre eles um príncipe da região. Isso provocou uma perseguição aos cristãos. João foi preso e decapitado em Oriyur, em 4 de fevereiro de 1693.",
+      "Foi beatificado em 1853 por Pio IX e canonizado em 1947 por Pio XII. Sua memória é celebrada em 4 de fevereiro."
+    ]
+  },
+
+  "santa-agueda-virgem-martir": {
+    titulo: "Santa Águeda, virgem e mártir",
+    resumo: "Jovem de Catânia, na Sicília, martirizada por volta do ano 251; padroeira de Catânia.",
+    texto: [
+      "Águeda (também chamada Ágata) nasceu em Catânia, na Sicília, e é uma das mais veneradas virgens mártires da Antiguidade. Foi martirizada, segundo a tradição, na perseguição do imperador Décio, por volta do ano 251.",
+      "Os relatos de seu martírio vêm de textos antigos de valor histórico limitado. Contam que, ainda jovem — a Legenda Áurea fala em quinze anos —, ela se manteve fiel a Cristo diante dos interrogatórios e das torturas.",
+      "Seu culto é muito antigo: ela aparece já no Martirológio Jeronimiano e seu nome é citado no Cânon Romano da Missa. É padroeira de Catânia e de Malta, entre outros lugares.",
+      "Sua memória é celebrada em 5 de fevereiro."
+    ]
+  },
+
+  "sao-paulo-miki-e-companheiros": {
+    titulo: "São Paulo Miki e companheiros, mártires",
+    resumo: "Jesuíta japonês e vinte e cinco companheiros crucificados em Nagasaki, em 1597.",
+    texto: [
+      "Paulo Miki nasceu numa família rica do Japão, foi educado pelos jesuítas, ingressou na Companhia de Jesus e se tornou um pregador conhecido, que levou muitos à fé católica.",
+      "Quando o governante Toyotomi Hideyoshi começou a perseguir os cristãos, Paulo foi preso com outros católicos. Os condenados foram obrigados a caminhar cerca de novecentos quilômetros, de Kyoto a Nagasaki. Eram vinte e seis ao todo, entre franciscanos, jesuítas e leigos.",
+      "Em 5 de fevereiro de 1597, em Nagasaki, foram crucificados. Do alto da cruz, Paulo ainda pregou e perdoou seus algozes.",
+      "Os vinte e seis foram canonizados em 1862 pelo Papa Pio IX. A memória é celebrada em 6 de fevereiro."
+    ]
+  },
+
+  "beato-pio-ix-papa": {
+    titulo: "Beato Pio IX, Papa",
+    resumo: "Papa de 1846 a 1878, o de pontificado mais longo da história depois de São Pedro; proclamou o dogma da Imaculada Conceição e convocou o Concílio Vaticano I.",
+    texto: [
+      "Giovanni Maria Mastai-Ferretti nasceu em Senigallia, na Itália, em 13 de maio de 1792, de família nobre. Foi eleito Papa em 16 de junho de 1846 e adotou o nome de Pio IX.",
+      "Seu pontificado, de quase 32 anos, é o mais longo da história depois do de São Pedro. Em 8 de dezembro de 1854, proclamou o dogma da Imaculada Conceição de Maria, na bula Ineffabilis Deus. Convocou o Concílio Vaticano I, que definiu o dogma da infalibilidade do Papa quando fala em matéria de fé e de moral.",
+      "Foi também o último soberano dos Estados Pontifícios: depois da tomada de Roma, em 1870, passou a viver no Vaticano. Canonizou grandes figuras, entre elas os mártires do Japão, em 1862.",
+      "Morreu em Roma, em 7 de fevereiro de 1878. Foi beatificado pelo Papa João Paulo II em 3 de setembro de 2000."
+    ]
+  },
+
+  "santa-josefina-bakhita": {
+    titulo: "Santa Josefina Bakhita, virgem",
+    resumo: "Sudanesa que, depois de sofrer a escravidão na infância, tornou-se religiosa canossiana na Itália; canonizada em 2000.",
+    texto: [
+      "Bakhita nasceu por volta de 1869, na região de Darfur, no atual Sudão, no povo Daju, numa família respeitada e feliz. Aos sete ou oito anos, foi sequestrada por traficantes de escravos. O nome Bakhita, que significa \"afortunada\", foi dado por eles; ela havia esquecido o nome de nascimento. Durante cerca de doze anos foi vendida várias vezes e sofreu maus-tratos.",
+      "Levada para a Itália, conheceu a fé cristã, recebeu o Batismo e, depois, obteve a liberdade. Em 1893 entrou no Instituto das Filhas da Caridade (Canossianas) e, em 1896, em Verona, consagrou-se definitivamente a Deus. Nunca voltou à África.",
+      "Viveu cerca de cinquenta anos na Itália e, a partir de 1902, no convento de Schio, onde trabalhou como cozinheira, sacristã e porteira, amada pelo povo, que a chamava de \"Madre Moreta\". Morreu em 8 de fevereiro de 1947.",
+      "Foi canonizada em 1º de outubro de 2000. Sua memória (facultativa) é celebrada em 8 de fevereiro."
+    ]
+  },
+
+  "santa-apolonia-virgem-martir": {
+    titulo: "Santa Apolônia, virgem e mártir",
+    resumo: "Mulher consagrada de Alexandria, martirizada numa revolta popular contra os cristãos, por volta de 249; invocada contra a dor de dentes.",
+    texto: [
+      "Apolônia foi uma das virgens mártires de Alexandria, no Egito. Em Alexandria, pouco antes da perseguição de Décio, uma multidão revoltada atacou os cristãos, e as autoridades nada fizeram para protegê-los.",
+      "Seu martírio é narrado por Dionísio, bispo de Alexandria, numa carta preservada por Eusébio, na \"História Eclesiástica\". Apolônia era uma mulher consagrada muito respeitada. Os agressores lhe quebraram os dentes a pancadas e a ameaçaram queimar viva se não renegasse a fé. Ela preferiu a morte e entregou-se às chamas.",
+      "Por causa do suplício dos dentes, é considerada padroeira dos dentistas e invocada pelos que sofrem de dor de dente.",
+      "Sua memória é celebrada em 9 de fevereiro."
+    ]
+  },
+
+  "santa-escolastica": {
+    titulo: "Santa Escolástica, virgem",
+    resumo: "Irmã de São Bento, consagrada a Deus desde jovem; é considerada a fundadora das monjas beneditinas.",
+    texto: [
+      "Escolástica nasceu por volta do ano 480, em Núrsia, na Itália, de família rica, e era irmã de São Bento. Segundo São Gregório Magno, que escreveu sua vida nos \"Diálogos\", foi consagrada a Deus desde jovem. A tradição a considera a fundadora das monjas beneditinas e diz que viveu perto do mosteiro de Monte Cassino.",
+      "Gregório conta que, uma vez por ano, ela visitava o irmão, e os dois passavam o dia em oração e conversa espiritual. Na última visita, sentindo que a morte se aproximava, pediu a Bento que ficasse até o amanhecer. Ele recusou, para voltar ao mosteiro. Escolástica orou, e logo uma tempestade impediu Bento de sair. Ela disse: \"Pedi a ti e não me ouviste; pedi a Deus e ele me ouviu\". Os dois passaram a noite conversando sobre as coisas de Deus.",
+      "Três dias depois, Bento viu, da sua cela, a alma da irmã subir ao céu em forma de pomba. Mandou sepultá-la no túmulo que preparara para si.",
+      "Sua memória é celebrada em 10 de fevereiro."
+    ]
+  },
+
+  "nossa-senhora-de-lourdes": {
+    titulo: "Nossa Senhora de Lourdes",
+    resumo: "Invocação de Maria ligada às dezoito aparições a Santa Bernadette Soubirous, em 1858, na gruta de Massabielle, em Lourdes (França).",
+    texto: [
+      "A partir de 11 de fevereiro de 1858, uma menina de catorze anos, Bernadette Soubirous, contou ter visto, em dezoito aparições, uma Senhora na gruta de Massabielle, perto de Lourdes, no sul da França. A primeira aparição foi em 11 de fevereiro, quando Bernadette ia buscar lenha com a irmã e uma amiga.",
+      "Segundo Bernadette, a Senhora a convidou a rezar e pediu que ela fosse à gruta durante quinze dias. Em uma das aparições, pediu que cavasse a terra e bebesse da fonte que ali surgiu, e que logo se tornou meta de peregrinações. Em 25 de março, à pergunta de Bernadette sobre o seu nome, a Senhora respondeu: \"Eu sou a Imaculada Conceição\", palavras que lembram o dogma proclamado por Pio IX quatro anos antes.",
+      "A Igreja examinou os fatos com rigor, por meio de uma comissão de inquérito, e reconheceu a veneração de Nossa Senhora de Lourdes. Bernadette foi canonizada em 1933.",
+      "Lourdes é hoje um dos maiores santuários marianos do mundo, procurado especialmente por doentes. A memória de Nossa Senhora de Lourdes (facultativa) é celebrada em 11 de fevereiro."
+    ]
+  },
+
+  "santa-eulalia-de-barcelona": {
+    titulo: "Santa Eulália de Barcelona, virgem e mártir",
+    resumo: "Jovem cristã martirizada em Barcelona na perseguição de Diocleciano; padroeira da cidade.",
+    texto: [
+      "Eulália viveu em Barcelona, no fim do século III e início do século IV, e era muito jovem quando foi martirizada, segundo a tradição com treze anos, durante a perseguição do imperador Diocleciano. Pertencia a uma família nobre.",
+      "Os relatos de sua paixão, de origem tradicional, contam que ela enfrentou publicamente o governador Daciano e foi submetida a torturas, mantendo-se firme na fé até a morte. A tradição popular guardou muitos detalhes, que não têm comprovação histórica.",
+      "Seu corpo foi sepultado primeiro na igreja de Santa Maria de les Arenes (hoje Santa Maria del Mar), escondido em 713 durante a invasão muçulmana e reencontrado em 878. Hoje repousa na cripta da catedral de Barcelona, da qual é padroeira. Seu nome é muito presente na cidade, que faz grandes festas em sua honra.",
+      "Sua memória é celebrada em 12 de fevereiro."
+    ]
+  },
+
+  "beato-jordao-da-saxonia": {
+    titulo: "Beato Jordão da Saxônia, presbítero",
+    resumo: "Frade dominicano, sucessor de São Domingos à frente da Ordem dos Pregadores; pregador de grande eloquência.",
+    texto: [
+      "Jordão nasceu por volta de 1190, na Alemanha, de família nobre. Estudou na Universidade de Paris, onde conheceu São Domingos, fundador da Ordem dos Pregadores, e, em 1220, recebeu o hábito dominicano.",
+      "Foi logo nomeado provincial da Lombardia e, em 1222, depois da morte de São Domingos, foi eleito mestre da Ordem. Governou-a com firmeza e bondade, corrigindo os irmãos mais com a mansidão do que com o rigor. Sob sua direção a Ordem cresceu muito: foram fundados muitos conventos e novos frades entraram, atraídos pela sua eloquência, entre eles estudantes e professores universitários.",
+      "Escreveu a história dos primeiros tempos da Ordem e cartas espirituais, entre elas as dirigidas à Beata Diana d'Andaló, uma das primeiras monjas dominicanas.",
+      "Morreu em 1237, na viagem de volta de uma peregrinação à Terra Santa. Sua memória é celebrada em 13 de fevereiro."
+    ]
+  },
+
+  "santos-cirilo-e-metodio": {
+    titulo: "Santos Cirilo, monge, e Metódio, bispo",
+    resumo: "Irmãos de Tessalônica, apóstolos dos eslavos, criadores do alfabeto glagolítico; co-padroeiros da Europa.",
+    texto: [
+      "Cirilo (batizado Constantino) e Metódio (batizado Miguel) eram irmãos, nascidos em Tessalônica, no Império Bizantino, no século IX. Cirilo recebeu educação refinada em Constantinopla; Metódio chegou a exercer um cargo administrativo antes de entrar para a vida monástica.",
+      "Por volta de 863, a pedido do príncipe Rostislau, foram enviados à Grande Morávia para evangelizar os eslavos. Para pregar na língua do povo, traduziram textos sagrados para o eslavo e criaram um alfabeto, o glagolítico, o primeiro usado para escrever o eslavo eclesiástico antigo.",
+      "Chamados a Roma, foram bem recebidos pelo Papa. Cirilo, que adoeceu, fez-se monge e morreu em Roma, em 14 de fevereiro de 869. Metódio foi consagrado bispo e continuou a missão, enfrentando incompreensões, até morrer em 885.",
+      "Em 1980, o Papa João Paulo II os proclamou co-padroeiros da Europa, junto com São Bento. Sua memória é celebrada em 14 de fevereiro."
+    ]
+  },
+
+  "santo-onesimo": {
+    titulo: "Santo Onésimo, discípulo de São Paulo",
+    resumo: "Escravo de Filêmon que fugiu e foi convertido por Paulo na prisão; assunto da carta de Paulo a Filêmon.",
+    texto: [
+      "Onésimo era escravo de Filêmon, cristão de Colossos, na Ásia Menor. Segundo a carta de São Paulo a Filêmon, fugiu da casa do seu senhor e chegou até onde Paulo estava preso. Ali ouviu o Evangelho e se converteu.",
+      "Paulo o enviou de volta a Filêmon, com uma carta em que pede que o receba \"não mais como escravo, mas como irmão amado\". O nome Onésimo significa \"útil\", e Paulo faz um jogo de palavras com ele: aquele que fora inútil tornara-se útil a todos.",
+      "Na carta aos Colossenses, um Onésimo é citado como companheiro de Tíquico, enviado para visitar a comunidade. Uma tradição o identifica com o bispo Onésimo de Éfeso, mencionado por Santo Inácio de Antioquia, e diz que evangelizou a Ásia Menor.",
+      "Sua memória é celebrada em 15 de fevereiro."
+    ]
+  },
+
+  "santa-juliana-virgem-martir": {
+    titulo: "Santa Juliana, virgem e mártir",
+    resumo: "Mártir da perseguição de Diocleciano, venerada em Cumas, na Campânia (Itália), e em Nicomédia.",
+    texto: [
+      "Juliana sofreu o martírio na perseguição de Diocleciano. Seu nome já consta no antigo Martirológio Jeronimiano, no dia 16 de fevereiro, com Cumas, na Campânia, como lugar de origem, e São Gregório Magno atesta o culto que lhe davam na região de Nápoles.",
+      "Os Atos de sua vida, de caráter lendário, dizem que ela vivia em Nicomédia e foi prometida em casamento a um senador, Eleusio. Seu pai, Africano, era pagão. Ela aceitou o casamento se ele se convertesse. Denunciada como cristã, foi presa, torturada e decapitada, na perseguição do imperador Maximiano. Uma nobre senhora teria levado seu corpo para a Itália, onde foi sepultado na Campânia.",
+      "Seu culto se espalhou muito, especialmente nos Países Baixos, e suas relíquias foram levadas para Nápoles no início do século XIII.",
+      "Sua memória é celebrada em 16 de fevereiro."
+    ]
+  },
+
+  "santos-sete-fundadores-dos-servitas": {
+    titulo: "Santos Sete Fundadores da Ordem dos Servos de Maria",
+    resumo: "Sete mercadores de Florença que deixaram tudo no século XIII para viver em oração e fundaram a Ordem dos Servos de Maria (Servitas).",
+    texto: [
+      "No século XIII, em Florença, sete homens, mercadores e membros de uma confraria leiga dedicada à Virgem Maria (a Companhia dos Servos de Santa Maria, ou Laudenses), decidiram deixar a vida na cidade para se dedicar à oração, à penitência e ao serviço de Nossa Senhora. Eram Bonfiglio, Bonagiunta, Manetto, Amádio, Sostegno, Uguccione e Aleixo Falconieri.",
+      "Por volta de 1233, deixaram o comércio e as famílias e distribuíram seus bens aos pobres. Em 8 de setembro de 1233 começaram a viver juntos na Villa Camarzia, na periferia de Florença, e depois se retiraram para o Monte Senário, a cerca de dezoito quilômetros da cidade. Vestiam um manto e uma túnica de lã grossa, de cor cinzenta, e a jornada era feita de oração, trabalho e esmolas.",
+      "Sua fama de santidade atraiu novos companheiros e deu origem à Ordem dos Servos de Maria, dedicada à Virgem e à meditação das dores de Maria junto da Paixão de Cristo. A Ordem se espalhou depois pela Itália, pela França e pela Alemanha.",
+      "A Igreja os celebra juntos em 17 de fevereiro."
+    ]
+  },
+
+  "beato-joao-de-fiesole-fra-angelico": {
+    titulo: "Beato João de Fiesole (Fra Angélico), sacerdote",
+    resumo: "Frade dominicano e pintor, que fez da pintura uma oração; padroeiro dos artistas.",
+    texto: [
+      "Guido di Pietro nasceu em Vicchio del Mugello, na Toscana, no fim do século XIV. Desde criança mostrou grande talento para o desenho e as miniaturas. Com o irmão Bento, entrou para o convento dominicano de Fiesole e recebeu o nome de frei João (Giovanni da Fiesole).",
+      "Foi um dos grandes pintores do seu tempo. Pintava crucifixos, Anunciações, imagens de Nossa Senhora e retábulos de altar e, segundo se conta, não começava uma obra sem rezar, e muitas vezes pintava de joelhos. Os afrescos do convento de São Marcos, em Florença, estão entre suas obras mais conhecidas. O Papa Eugênio IV o chamou a Roma, onde pintou no Vaticano.",
+      "Foi prior do convento de Fiesole e recusou a oferta de ser bispo de Florença, pois sempre evitou o poder, a riqueza e a fama.",
+      "Morreu em Roma, em 18 de fevereiro de 1455, no convento de Santa Maria sopra Minerva. É chamado Beato Angélico e é considerado padroeiro dos artistas. Sua memória é celebrada em 18 de fevereiro."
+    ]
+  },
+
+  "sao-conrado-confalonieri": {
+    titulo: "São Conrado Confalonieri, eremita",
+    resumo: "Nobre de Piacenza que, depois de uma grave falta, viveu como eremita franciscano e morreu em Noto, na Sicília.",
+    texto: [
+      "Conrado Confalonieri nasceu por volta de 1290, numa das famílias nobres de Piacenza, na Itália. Casou-se jovem e levava a vida de corte e de caça.",
+      "Segundo uma tradição transmitida desde antigamente, num incêndio que acidentalmente provocou numa caçada e do qual outro homem foi injustamente acusado, Conrado reconheceu publicamente sua culpa. O casal ficou sem bens e viu aí um chamado de Deus: a esposa entrou para as Clarissas e ele se tornou terciário franciscano e eremita.",
+      "Passou cerca de quarenta anos como eremita, em oração e penitência, e atendeu doentes e visitantes, acabando por se fixar numa gruta perto de Noto, na Sicília, onde morreu em 19 de fevereiro de 1351.",
+      "Sua memória é celebrada em 19 de fevereiro."
+    ]
+  },
+
+  "santos-francisco-e-jacinta-marto": {
+    titulo: "São Francisco e Santa Jacinta Marto, pastorinhos de Fátima",
+    resumo: "Irmãos de Aljustrel (Portugal) que, com a prima Lúcia, viram Nossa Senhora em Fátima, em 1917; os santos mais jovens não mártires da Igreja.",
+    texto: [
+      "Francisco (1908–1919) e Jacinta (1910–1920) Marto eram irmãos, filhos de uma família de camponeses de Aljustrel, perto de Fátima, em Portugal. Pastoreavam ovelhas com a prima Lúcia dos Santos.",
+      "Em 1916 viram o Anjo da Paz; em 13 de maio de 1917 e, depois, nos dias 13 dos meses seguintes até outubro, contaram ter visto Nossa Senhora na Cova da Iria. Segundo Lúcia, ela os convidou a rezar o Rosário e a oferecer sacrifícios pela conversão dos pecadores. Jacinta ficou muito impressionada pela visão do inferno, e os dois irmãos passaram a viver em oração e penitência.",
+      "Na epidemia de gripe de 1918, os dois adoeceram. Francisco morreu em casa, em 4 de abril de 1919. Jacinta foi levada a hospitais e morreu em Lisboa, em 20 de fevereiro de 1920, com nove anos.",
+      "Foram beatificados em 13 de maio de 2000 pelo Papa João Paulo II e canonizados em 13 de maio de 2017 pelo Papa Francisco, em Fátima, no centenário das aparições. Estão sepultados na basílica do santuário. Sua memória (facultativa) é celebrada em 20 de fevereiro."
+    ]
+  },
+
+  "sao-pedro-damiao": {
+    titulo: "São Pedro Damião, bispo e doutor da Igreja",
+    resumo: "Monge camaldulense e cardeal-bispo de Óstia, grande reformador da Igreja no século XI.",
+    texto: [
+      "Pedro nasceu em Ravena, em 1007, o último de uma família numerosa e pobre; ficou órfão cedo. Foi acolhido por um irmão, Damião, arcipreste, que cuidou de sua educação e cujo nome Pedro acrescentou ao seu por gratidão.",
+      "Por volta de 1035, retirou-se para o convento camaldulense de Fonte Avellana, onde foi diretor espiritual e depois prior, e reorganizou a vida dos eremitas. Sua fama se espalhou, e foi chamado a Roma pelo Papa Estêvão IX, que o nomeou cardeal-bispo de Óstia, para ajudar na reforma do clero, que sofria com a simonia (a compra de cargos eclesiásticos) e com o abandono do celibato.",
+      "Foi enviado em missões a várias cidades e abadias, entre elas Milão e Cluny. Morreu em Faenza, em 21 de fevereiro de 1072, ao voltar de uma missão de paz em Ravena. Foi declarado Doutor da Igreja pelo Papa Leão XII.",
+      "Sua memória (facultativa) é celebrada em 21 de fevereiro."
+    ]
+  },
+
+  "catedra-de-sao-pedro": {
+    titulo: "Cátedra de São Pedro, Apóstolo",
+    resumo: "Festa da Igreja que celebra o ministério de Pedro como pastor e fundamento da unidade, simbolizado pela sua cátedra (cadeira) em Roma.",
+    texto: [
+      "Neste dia a Igreja celebra uma festa, e não a lembrança de um santo em particular: a Cátedra de São Pedro. \"Cátedra\" é a palavra latina para a cadeira do mestre e do bispo, o lugar de onde ele ensina e preside a assembleia dos fiéis. Celebrar a cátedra de Pedro é celebrar o ministério que Cristo confiou ao apóstolo, de ser a rocha sobre a qual edifica a sua Igreja e de apascentar o seu rebanho.",
+      "A Enciclopédia Católica recorda que, em Roma, essa festa é antiquíssima e era celebrada em 22 de fevereiro. Naquela cidade se veneravam cadeiras que a tradição ligava a Pedro, uma na Basílica do Vaticano e outra num cemitério da Via Salaria. Segundo a mesma fonte, a data era associada à memória da confissão de fé de Pedro e da missão que o Senhor lhe confiou como a pedra da sua Igreja.",
+      "Hoje a cadeira venerada como a de Pedro é conservada na Basílica de São Pedro, no Vaticano, no altar da abside, dentro do grande relicário de bronze projetado por Gian Lorenzo Bernini. A cadeira é sinal do ministério de Pedro e dos seus sucessores."
+    ]
+  },
+
+  "sao-policarpo-de-esmirna": {
+    titulo: "São Policarpo, bispo de Esmirna e mártir",
+    resumo: "Discípulo do apóstolo São João, bispo de Esmirna e um dos Padres Apostólicos; morreu mártir, fiel a Cristo até o fim.",
+    texto: [
+      "Policarpo foi bispo de Esmirna, cidade da Ásia Menor, no atual território da Turquia. Santo Irineu, que o ouviu pregar quando jovem, testemunha que ele foi discípulo do apóstolo São João e conviveu com muitos que tinham visto o Senhor. Por isso Policarpo é contado entre os Padres Apostólicos, os grandes cristãos que fizeram a ligação entre os apóstolos e as gerações seguintes.",
+      "Policarpo foi amigo de Santo Inácio de Antioquia, que passou por Esmirna quando era levado preso para Roma e depois lhe escreveu uma carta. A única obra sua que chegou até nós é a Carta aos Filipenses.",
+      "Numa visita a Roma, Policarpo conversou com o Papa Aniceto sobre diferenças entre as Igrejas do Oriente e de Roma, sobretudo quanto à data da Páscoa. Os dois não chegaram a um acordo sobre esse ponto, mas mantiveram boas relações e a comunhão entre as Igrejas.",
+      "Numa perseguição, Policarpo foi preso e levado ao procônsul, que o pressionou a renegar a Cristo e a amaldiçoá-lo, em troca da liberdade. Segundo o relato de seu martírio, ele respondeu: \"Por oitenta e seis anos eu O servi, e Ele nunca me fez mal algum. Como poderia blasfemar contra o meu Rei e meu Salvador?\". Foi condenado e morto, e a Igreja o recorda em 23 de fevereiro. O Martírio de Policarpo é um dos mais antigos relatos de martírio cristão.",
+      "O ano exato do martírio é discutido pelos estudiosos e por isso não é indicado aqui."
+    ]
+  },
+
+  "santos-luis-versiglia-e-calisto-caravario": {
+    titulo: "Santos Luís Versiglia e Calisto Caravario, mártires",
+    resumo: "Missionários salesianos na China, mortos em 25 de fevereiro de 1930 ao defender jovens que viajavam com eles.",
+    texto: [
+      "Luís (Luigi) Versiglia nasceu em Oliva Gessi, na Itália, em 5 de junho de 1873. Aos 12 anos foi estudar com os salesianos de Dom Bosco, em Turim, com a intenção de ser veterinário, mas acabou por se tornar salesiano. Foi ordenado sacerdote em 21 de dezembro de 1895 e foi mestre de noviços em Genzano, perto de Roma.",
+      "Em 1906 chefiou a primeira expedição de missionários salesianos à China, com base em Macau. Fundou obras na província de Guangdong e, em 1920, a missão de Shaoguan (Shiu Chow) foi elevada a Vicariato Apostólico, tendo Versiglia como primeiro vigário apostólico. Recebeu a ordenação episcopal em janeiro de 1921. Em 1922, na Itália, o jovem salesiano Calisto (Callisto) Caravario ofereceu-se para ajudá-lo na missão.",
+      "Em 25 de fevereiro de 1930, os dois seguiam de barco para a missão de Lianzhou (Linchow), com professores e jovens alunas do colégio, quando foram atacados por bandoleiros. Tentaram proteger as jovens que viajavam com eles. Foram espancados e levados para uma mata perto da aldeia, onde os agressores disseram que queriam eliminar os \"diabos estrangeiros\" e os mataram a tiros.",
+      "Foram beatificados pelo Papa São João Paulo II em 15 de maio de 1983 e canonizados por ele em 1º de outubro de 2000, entre os mártires da China."
+    ]
+  },
+
+  "sao-gabriel-da-virgem-dolorosa": {
+    titulo: "São Gabriel da Virgem Dolorosa (Gabriel de Nossa Senhora das Dores)",
+    resumo: "Jovem passionista que trocou a vida mundana pela religiosa, viveu a devoção a Nossa Senhora das Dores e morreu aos 23 anos, antes de ser ordenado sacerdote.",
+    texto: [
+      "Francesco Possenti nasceu em Assis, em 1º de março de 1838, décimo primeiro de treze filhos. A família mudou-se para Spoleto, onde o pai trabalhava como funcionário, e ainda criança Francesco perdeu a mãe. Estudou com os jesuítas e era conhecido pelo bom desempenho, pela elegância e pela vivacidade. Gostava da vida social de Spoleto, dos bailes e do teatro.",
+      "Várias perdas na família o marcaram, entre elas a morte da irmã Maria Luísa, que cuidara dele depois da morte da mãe. Depois disso voltou a pensar na vida religiosa. A decisão veio durante uma procissão com a imagem de Nossa Senhora venerada na catedral de Spoleto: ao ver a imagem passar, sentiu-se interpelado a seguir a sua vocação. O pai tentou dissuadi-lo, mas ele deixou Spoleto aos 18 anos e entrou no noviciado dos Passionistas, em Morrovalle.",
+      "Ao receber o hábito, tomou o nome de Gabriel de Nossa Senhora das Dores. Fez a profissão religiosa no ano seguinte e continuou os estudos em Pieve Torina e depois no convento de Isola del Gran Sasso, com especial devoção a Nossa Senhora das Dores.",
+      "Adoeceu de tuberculose. Morreu em 27 de fevereiro de 1862, segurando junto ao peito a imagem de Nossa Senhora das Dores, sem chegar a ser ordenado sacerdote. Seu túmulo, no santuário de Isola del Gran Sasso, recebe peregrinos, sobretudo jovens e estudantes que o invocam, razão pela qual é lembrado como o santo dos jovens."
+    ]
+  },
+
+  "sao-romao-de-condat": {
+    titulo: "São Romão, abade de Condat",
+    resumo: "Monge do século V que se retirou como eremita para o Jura e, com o irmão Lupicino, deu origem à vida monástica nessa região.",
+    texto: [
+      "Romão viveu no século V e é recordado como abade e fundador de mosteiros na região do Jura, no leste da França. Retirou-se para uma região solitária chamada Condat, onde viveu como eremita. Depois de algum tempo juntou-se a ele o irmão mais novo, Lupicino.",
+      "Os dois irmãos deram início, em Condat, à primeira comunidade monástica da região. A Igreja recorda São Romão em 28 de fevereiro."
+    ]
+  },
+
 }
 
 export type MovableFeast = {
