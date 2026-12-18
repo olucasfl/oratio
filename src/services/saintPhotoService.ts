@@ -15,7 +15,7 @@
 */
 
 const API = "https://pt.wikipedia.org/w/api.php"
-const KEY = "saint_photo_v8:"
+const KEY = "saint_photo_v9:"
 
 const HONORIFICS = new Set([
   "santo","santa","sao","beato","beata","venerável","veneravel","nossa","senhora","de","da","do","das","dos","e","a","o",
@@ -64,6 +64,8 @@ const FILE_ALIASES: Record<string, string> = {
   "sao simao stock": "Manoel da Costa Ataíde - Nossa Senhora do Carmo e São Simão Stock.jpg",
   "sao filipe e sao tiago": "Rubens_apostel_philippus.jpg",
   "santos nereu": "Nereusachilleusdomitilla_rubens.jpg",
+  "sao paulo": "Paul_of_Thebes.jpg",
+  "santa angela merici": "Saint_Angela_Merici.jpg",
   "santos timoteo e tito": "Saint_Titus_(Kosovo,_14th_c._Pech_Patriarch.,_S._Nicholas_church).jpg",
 }
 
