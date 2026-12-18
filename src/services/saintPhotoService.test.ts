@@ -21,6 +21,8 @@ describe("saintPhotoService", () => {
   it("casa título com acento e complemento", () => {
     expect(titleMatches("Santa Olímpia", "Olímpia, a Diaconisa")).toBe(true)
     expect(titleMatches("São João da Cruz", "João Batista")).toBe(false)
+    expect(titleMatches("Nossa Senhora do Ó (Expectativa do Parto)", "Nossa Senhora do Ó")).toBe(true)
+    expect(titleMatches("Nossa Senhora do Ó (Expectativa do Parto)", "Nossa Senhora de Fátima")).toBe(false)
   })
 
   it("devolve a foto quando título e resumo conferem", async () => {

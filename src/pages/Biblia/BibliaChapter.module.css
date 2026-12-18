@@ -19,7 +19,9 @@
 
   position:relative;
 
-  overflow:hidden;
+  /* clip (não hidden): continua cortando o brilho decorativo, mas não vira contêiner de rolagem
+     — com hidden a barra do topo (position:sticky) não acompanhava a rolagem */
+  overflow:clip;
 
 }
 
@@ -817,7 +819,6 @@
 .searchCard,.textCard{ background:#fffdf9; border:1px solid #eadfce; border-radius:26px; box-shadow:0 14px 30px -22px rgba(92,12,14,.45); }
 .searchInput{ border-radius:999px; }
 .searchButton{ border-radius:999px; background:linear-gradient(145deg,#b0181a,#6f0e10); color:#fff; border:0; }
-.verse{ font-family:var(--oratio-font-text); }
 
 /* ===== NOVO DESIGN (canvas) — Bíblia em verde: cabeçalho compacto, folha de leitura que entra suave ===== */
 @keyframes bibRise{ from{ opacity:0; transform:translateY(18px) } to{ opacity:1; transform:none } }
@@ -896,3 +897,25 @@ button.toolPill:hover:not(:disabled){ transform:translateY(-1px); }
 .topBar .backButton:hover{ transform:translateX(-2px); opacity:1; }
 .topTitle{ flex:1; justify-content:center; }
 @media (max-width:480px){ .topTitle{ display:none; } .topBar{ justify-content:space-between; } }
+
+
+/* ===== Barra do topo (Voltar / Minha Bíblia) acompanha a rolagem ===== */
+.topBar{
+  position:sticky;
+  top:calc(env(safe-area-inset-top, 0px) + 8px);
+  z-index:35;
+  pointer-events:none; /* só os botões recebem toque; o espaço entre eles deixa o texto rolar por baixo */
+}
+.topBar > *{ pointer-events:auto; }
+.topBar > .topTitle{ pointer-events:none; }
+
+/* ===== Largura da coluna de leitura =====
+   "Normal" = coluna com margem confortável; "Larga" = aproveita a tela (no celular, tira o miolo de
+   padding do cartão e da página, que antes deixava as duas opções idênticas). */
+.textCard[data-reading-width="normal"]{ padding-inline:clamp(22px,6vw,34px); }
+.textCard[data-reading-width="largo"]{ max-width:920px; padding-inline:clamp(10px,2.5vw,34px); }
+.container:has(.textCard[data-reading-width="largo"]){ padding-inline:clamp(6px,2vw,18px); }
+@media (max-width:480px){
+  .textCard[data-reading-width="normal"]{ padding-inline:22px; }
+  .textCard[data-reading-width="largo"]{ padding-inline:10px; }
+}

@@ -1,4 +1,5 @@
 .navbar{
+  container-type:inline-size;
   position:fixed;
   /*
   Colada no rodapé real da viewport, sem offset nenhum. O composer está
@@ -205,3 +206,12 @@
 .centerButton:active{ transform:translate(-50%,-30px) scale(.94); }
 .centerActive{ box-shadow:0 0 0 4px #f8f1e8,0 0 0 5px #d9b255,0 12px 26px rgba(125,17,19,.45); }
 @media (prefers-reduced-motion:reduce){ .navbar{ animation:none; } }
+
+
+/* fonte grande do Perfil (zoom no app todo) ou aparelho bem estreito: os 4 itens + o botão central
+   precisam caber na largura que sobra, então os itens encolhem em vez de sair da tela */
+@container (max-width:340px){
+  .navbar{ padding-left:6px; padding-right:6px; }
+  .side{ padding:0 2px; min-width:0; }
+  .item{ min-width:0; flex:1 1 0; padding:6px 2px; font-size:10px; }
+}

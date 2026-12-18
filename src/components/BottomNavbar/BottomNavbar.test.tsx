@@ -40,6 +40,19 @@ describe("BottomNavbar", () => {
     expect(container.querySelector("nav")).toBeNull()
   })
 
+  it("some na leitura da Bíblia (livro/capítulo), mas fica na lista do livro e nas coleções", () => {
+    const leitura = renderNavbar("/oratio/biblia/Gênesis/1")
+    expect(leitura.container.querySelector("nav")).toBeNull()
+    expect(document.documentElement.hasAttribute("data-navbar")).toBe(false)
+    leitura.unmount()
+
+    for (const path of ["/oratio/biblia", "/oratio/biblia/Gênesis", "/oratio/biblia/colecao/abc", "/oratio/biblia/minha"]) {
+      const r = renderNavbar(path)
+      expect(document.querySelector("nav")).not.toBeNull()
+      r.unmount()
+    }
+  })
+
   it("marks the current section's item active based on the URL", () => {
     renderNavbar("/oratio/biblia/genesis")
     expect(screen.getByLabelText("Abrir Bíblia").className).toMatch(/active/)
