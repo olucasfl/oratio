@@ -146,7 +146,12 @@ export default function Profile(){
  useEffect(()=>{
   let alive = true
   getConsecrationProgress()
-   .then(c=>{ if(alive && c && !c.started && c.startDate) setConsecrationStart(c.startDate) })
+   .then(c=>{
+    if(!alive || !c || !c.startDate) return
+    /* agendada: ainda não começou, ou o backend marcou como iniciada mas a data de início está no futuro */
+    const future = (c.daysUntilStart ?? 0) > 0 || new Date(c.startDate).getTime() > Date.now()
+    if(!c.started || future) setConsecrationStart(c.startDate)
+   })
    .catch(()=>{})
   return ()=>{ alive = false }
  },[])
@@ -369,10 +374,10 @@ export default function Profile(){
   profile.spiritualProgress?.prayerStreak || 0
 
  /* só aparece depois de iniciar (ou de agendar a data de início) */
- const consecrationStarted = profile.spiritualProgress?.consecrationStarted === true
+ const consecrationStarted = profile.spiritualProgress?.consecrationStarted === true && !consecrationStart
  const consecrationVisible = consecrationStarted || !!consecrationStart
  const startLabel = consecrationStart
-  ? new Date(consecrationStart).toLocaleDateString("pt-BR",{ day:"2-digit", month:"2-digit", timeZone:"UTC" })
+  ? new Date(consecrationStart).toLocaleDateString("pt-BR",{ day:"2-digit", month:"2-digit", year:"numeric", timeZone:"UTC" })
   : ""
 
  const progress =
