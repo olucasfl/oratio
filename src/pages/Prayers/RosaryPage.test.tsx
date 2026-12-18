@@ -110,10 +110,10 @@ describe("RosaryPage", () => {
     fireEvent.click(screen.getByRole("button", { name: /Próximo/ }))
     // passo "Pai Nosso 1/1": português primeiro
     expect(await screen.findByText("Pai nosso que estais no céu")).toBeInTheDocument()
-    fireEvent.click(screen.getByRole("button", { name: "Ver em latim" }))
+    fireEvent.click(screen.getByRole("button", { name: "Latim" }))
     expect(screen.getByText(/Pater noster, qui es in caelis/)).toHaveAttribute("lang", "la")
     expect(screen.queryByText("Pai nosso que estais no céu")).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole("button", { name: "Ver em português" }))
+    fireEvent.click(screen.getByRole("button", { name: "Português" }))
     expect(screen.getByText("Pai nosso que estais no céu")).toBeInTheDocument()
   })
 
@@ -121,13 +121,13 @@ describe("RosaryPage", () => {
     renderPage()
     await screen.findByText("A Anunciação")
     // mistério: sem botão de latim
-    expect(screen.queryByRole("button", { name: "Ver em latim" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Latim" })).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole("button", { name: /Próximo/ }))
-    fireEvent.click(await screen.findByRole("button", { name: "Ver em latim" }))
+    fireEvent.click(await screen.findByRole("button", { name: "Latim" }))
     fireEvent.click(screen.getByRole("button", { name: /Próximo/ }))
     // Salve Rainha: novo passo abre em português
     expect(await screen.findByText("Salve, Rainha")).toBeInTheDocument()
-    expect(screen.getByRole("button", { name: "Ver em latim" })).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Latim" })).toBeInTheDocument()
   })
 
   it("moves between steps with the Próximo / Anterior buttons", async () => {

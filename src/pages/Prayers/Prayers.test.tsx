@@ -60,16 +60,16 @@ describe("Prayers", () => {
     getPrayerMock.mockResolvedValue({ title: "Angelus", content: "O Anjo do Senhor anunciou a Maria." })
     renderPrayer()
     expect(await screen.findByText("O Anjo do Senhor anunciou a Maria.")).toBeInTheDocument()
-    fireEvent.click(screen.getByRole("button", { name: "Ver em latim" }))
+    fireEvent.click(screen.getByRole("button", { name: "Latim" }))
     expect(screen.getByText(/Angelus Domini nuntiavit Mariae/)).toHaveAttribute("lang", "la")
-    fireEvent.click(screen.getByRole("button", { name: "Ver em português" }))
+    fireEvent.click(screen.getByRole("button", { name: "Português" }))
     expect(screen.getByText("O Anjo do Senhor anunciou a Maria.")).toBeInTheDocument()
   })
 
   it("não mostra botão de latim quando a oração não tem latim", async () => {
     renderPrayer()
     await screen.findByText("Ave-Maria")
-    expect(screen.queryByRole("button", { name: "Ver em latim" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Latim" })).not.toBeInTheDocument()
   })
 
   it("shows a not-found state", async () => {

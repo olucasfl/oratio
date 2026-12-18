@@ -1049,19 +1049,3 @@ botões. */
 .errorRetry{ background:linear-gradient(180deg,#a04a68,#7a3550); color:#fff; border:0; box-shadow:0 14px 24px -14px rgba(58,18,38,.7); }
 .errorBack{ background:#fffdf9; color:#7a3550; border:1px solid #ecd2db; }
 
-
-/* Botão PT ⇄ LA (latim só por clique) */
-.langToggle{
-  display:inline-block;
-  margin:0 auto 14px;
-  padding:6px 14px;
-  border:1px solid currentColor;
-  border-radius:999px;
-  background:transparent;
-  color:inherit;
-  font:inherit;
-  font-size:14px;
-  cursor:pointer;
-  opacity:.85;
-}
-.langToggle:hover,.langToggle[aria-pressed="true"]{ opacity:1; }
