@@ -1,5 +1,8 @@
 import { useLocation, useNavigate } from "react-router-dom"
+import { useState } from "react"
+import { Maximize2 } from "lucide-react"
 import OIcon from "../../components/OIcon/OIcon"
+import PhotoLightbox from "../../components/PhotoLightbox/PhotoLightbox"
 
 import styles from "./SantoDoDia.module.css"
 
@@ -23,10 +26,12 @@ export default function SantoDoDia(){
   const {
     liturgy: fetchedLiturgy,
     loadingLiturgy
-  } = useLiturgy()
+  } = useLiturgy(0, false)
 
   const liturgy = stateLiturgy ?? fetchedLiturgy
   const dateOffset = stateLiturgy ? (stateOffset ?? 0) : 0
+
+  const [zoom,setZoom] = useState(false)
 
   const info = resolveSaintOfDay(liturgy)
   const photo = useSaintPhoto(info?.nome)
@@ -50,6 +55,17 @@ export default function SantoDoDia(){
 
         {photo && info && !loading && (
           <img className={styles.photo} src={photo} alt="" referrerPolicy="no-referrer" onError={(e)=>{ e.currentTarget.style.display = "none" }}/>
+        )}
+
+        {photo && info && !loading && (
+          <button
+            type="button"
+            className={styles.zoomButton}
+            onClick={()=>setZoom(true)}
+            aria-label={`Ampliar foto de ${info.nome}`}
+          >
+            <Maximize2 size={18} aria-hidden="true"/>
+          </button>
         )}
 
         <button className={styles.backButton} onClick={()=>navigate("/oratio/home")}>
@@ -176,6 +192,13 @@ export default function SantoDoDia(){
       </section>
 
       <div className={styles.pageSpacer}/>
+
+      <PhotoLightbox
+        open={zoom}
+        src={photo}
+        caption={info?.nome}
+        onClose={()=>setZoom(false)}
+      />
 
     </main>
 

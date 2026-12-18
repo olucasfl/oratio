@@ -106,7 +106,8 @@ function writeSessionOffset(offset: number){
  }
 }
 
-export function useLiturgy(initialOffset = 0){
+/* persist=false: telas que sempre querem "hoje" (ex.: Santo do Dia aberto direto). */
+export function useLiturgy(initialOffset = 0, persist = true){
 
  const today = useMemo(
   ()=>new Date().toLocaleDateString("pt-BR"),
@@ -122,11 +123,11 @@ export function useLiturgy(initialOffset = 0){
   useState<string | null>(null)
 
  const [dateOffset,setDateOffset] =
-  useState(()=>initialOffset !== 0 ? initialOffset : readSessionOffset())
+  useState(()=>initialOffset !== 0 || !persist ? initialOffset : readSessionOffset())
 
  useEffect(()=>{
-  writeSessionOffset(dateOffset)
- },[dateOffset])
+  if(persist) writeSessionOffset(dateOffset)
+ },[dateOffset,persist])
 
  const [liturgyErrorKind,setLiturgyErrorKind] =
   useState<LiturgyErrorKind | null>(null)

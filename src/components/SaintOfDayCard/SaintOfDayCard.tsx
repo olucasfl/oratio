@@ -9,6 +9,7 @@ import { resolveSaintOfDay } from "../../utils/saintOfDay"
 import { isLoggedIn } from "../../utils/auth"
 import { useSaintPhoto } from "../../hooks/useSaintPhoto"
 import GuestGateModal from "../GuestGateModal/GuestGateModal"
+import PhotoLightbox from "../PhotoLightbox/PhotoLightbox"
 
 interface Props {
   liturgy: LiturgyData | null
@@ -20,6 +21,7 @@ export default function SaintOfDayCard({ liturgy, dateOffset }: Props){
   const navigate = useNavigate()
 
   const [showGate,setShowGate] = useState(false)
+  const [zoom,setZoom] = useState(false)
 
   const info = resolveSaintOfDay(liturgy)
   const photo = useSaintPhoto(info?.nome)
@@ -50,39 +52,60 @@ export default function SaintOfDayCard({ liturgy, dateOffset }: Props){
 
     <>
 
-    <button
-      className={`${styles.row} o-press`}
-      onClick={handleClick}
-    >
+    <div className={styles.row}>
 
-      <span className={`o-cz ${styles.badge}`} aria-hidden="true">
-        {photo
-          ? <img className={styles.photo} src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e)=>{ e.currentTarget.style.display = "none" }} />
-          : info.nome.trim().charAt(0).toUpperCase()}
-      </span>
+      {photo ? (
+        <button
+          type="button"
+          className={`o-cz ${styles.badge} ${styles.badgeBtn}`}
+          onClick={()=>setZoom(true)}
+          aria-label={`Ampliar foto de ${info.nome}`}
+        >
+          <img className={styles.photo} src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e)=>{ e.currentTarget.style.display = "none" }} />
+        </button>
+      ) : (
+        <span className={`o-cz ${styles.badge}`} aria-hidden="true" onClick={handleClick}>
+          {info.nome.trim().charAt(0).toUpperCase()}
+        </span>
+      )}
 
-      <span className={styles.body}>
+      <button
+        type="button"
+        className={`${styles.main} o-press`}
+        onClick={handleClick}
+      >
 
-        <span className={`o-eb ${styles.eb}`}>
-          {intro}
+        <span className={styles.body}>
+
+          <span className={`o-eb ${styles.eb}`}>
+            {intro}
+          </span>
+
+          <strong className={`o-dp ${styles.nome}`}>
+            {info.nome}
+          </strong>
+
+          <span className={styles.tag}>
+            {info.grau}{corLabel ? ` · ${corLabel}` : ""}
+          </span>
+
         </span>
 
-        <strong className={`o-dp ${styles.nome}`}>
-          {info.nome}
-        </strong>
-
-        <span className={styles.tag}>
-          {info.grau}{corLabel ? ` · ${corLabel}` : ""}
+        <span className={styles.go}>
+          <span className={styles.goText}>Ver detalhes</span>
+          <ChevronRight size={18}/>
         </span>
 
-      </span>
+      </button>
 
-      <span className={styles.go}>
-        <span className={styles.goText}>Ver detalhes</span>
-        <ChevronRight size={18}/>
-      </span>
+    </div>
 
-    </button>
+    <PhotoLightbox
+      open={zoom}
+      src={photo}
+      caption={info.nome}
+      onClose={()=>setZoom(false)}
+    />
 
     <GuestGateModal
       open={showGate}
