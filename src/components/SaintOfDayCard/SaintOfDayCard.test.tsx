@@ -15,6 +15,9 @@ vi.mock("../GuestGateModal/GuestGateModal", () => ({
   default: ({ open }: { open: boolean }) => (open ? <div>guest-gate</div> : null),
 }))
 
+let photoMock: string | null = null
+vi.mock("../../hooks/useSaintPhoto", () => ({ useSaintPhoto: () => photoMock }))
+
 import { resolveSaintOfDay } from "../../utils/saintOfDay"
 import { isLoggedIn } from "../../utils/auth"
 import SaintOfDayCard from "./SaintOfDayCard"
@@ -36,9 +39,26 @@ beforeEach(() => {
   vi.clearAllMocks()
   resolveMock.mockReturnValue(INFO)
   isLoggedInMock.mockReturnValue(true)
+  photoMock = null
 })
 
 describe("SaintOfDayCard", () => {
+
+  it("clicar na foto abre ela ampliada, sem navegar para os detalhes", () => {
+    photoMock = "https://upload.wikimedia.org/x/thumb/a/ab/Bento.jpg/480px-Bento.jpg"
+    renderCard()
+    fireEvent.click(screen.getByRole("button", { name: /Ampliar foto de São Bento/ }))
+    const dialog = screen.getByRole("dialog")
+    expect(dialog.querySelector("img")?.getAttribute("src")).toContain("/1000px-")
+    expect(navigateMock).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole("button", { name: "Fechar foto" }))
+    expect(screen.queryByRole("dialog")).toBeNull()
+  })
+
+  it("sem foto não há botão de ampliar", () => {
+    renderCard()
+    expect(screen.queryByRole("button", { name: /Ampliar foto/ })).toBeNull()
+  })
 
   it("renders nothing when there is no saint resolved", () => {
     resolveMock.mockReturnValue(null)
