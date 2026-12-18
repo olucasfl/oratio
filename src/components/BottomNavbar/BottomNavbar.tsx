@@ -1,5 +1,5 @@
 import { useNavigate, useLocation } from "react-router-dom"
-import { useState } from "react"
+import { useLayoutEffect, useState } from "react"
 
 import OIcon from "../OIcon/OIcon"
 import type { OIconName } from "../OIcon/icons"
@@ -35,7 +35,22 @@ export default function BottomNavbar(){
  */
  const keyboardOpen = useKeyboardOpen()
 
- if(!isPWA()){
+ const visible = isPWA()
+
+ /*
+ Enquanto a navbar está na tela, <html data-navbar> faz as variáveis de
+ borda de baixo (variables.css: --navbar-h, --bottom-inset, --page-end)
+ reservarem a altura dela. Sai da tela → o atributo sai junto, e o espaço
+ volta a ser só "área segura + margem".
+ */
+ useLayoutEffect(()=>{
+  if(!visible) return
+  const root = document.documentElement
+  root.setAttribute("data-navbar", "")
+  return ()=>root.removeAttribute("data-navbar")
+ },[visible])
+
+ if(!visible){
   return null
  }
 

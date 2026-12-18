@@ -438,7 +438,7 @@ BOTTOM BAR
  position:fixed;
 
  left:50%;
- bottom:max(14px, env(safe-area-inset-bottom));
+ bottom:calc(var(--bottom-inset) + 14px);
 
  transform:translateX(-50%);
 

@@ -3,7 +3,7 @@
 .page{
  position:relative;
  min-height:100dvh;
- padding:calc(16px + env(safe-area-inset-top)) 16px calc(118px + env(safe-area-inset-bottom));
+ padding:calc(16px + env(safe-area-inset-top)) 16px var(--page-end);
  background:linear-gradient(180deg,#fff9f2 0%,#f8f1e8 30%,#f4ede3 100%);
  color:#2b2b2b;
 }

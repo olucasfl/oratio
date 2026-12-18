@@ -1,6 +1,6 @@
 /* Perfil — visual do canvas "Missal iluminado" */
 .page{
- min-height:100dvh; padding:0 0 calc(110px + env(safe-area-inset-bottom));
+ min-height:100dvh; padding:0 0 var(--page-end);
  background:radial-gradient(ellipse at 50% 0,rgba(195,154,53,.10),transparent 55%),var(--o-paper-bg,#f8f1e8);
  font-family:var(--oratio-font-text);
 }

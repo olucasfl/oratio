@@ -157,7 +157,7 @@
  animation:o-sheet .55s var(--ease-out) both;
 }
 .readerHead{
- position:relative; overflow:hidden; flex:0 0 auto; text-align:center; color:#f4ead8; padding:26px 24px 22px;
+ position:relative; overflow:hidden; flex:0 0 auto; text-align:center; color:#f4ead8; padding:18px 20px 14px;
  background:radial-gradient(ellipse at 50% 0,#7d1113 0,#4a080a 70%,#2a0405 100%);
  border-bottom:2px solid #d9b255;
 }
@@ -165,25 +165,25 @@
 .readerRingA{ position:absolute; left:0; right:0; top:-120px; margin:auto; width:300px; height:300px; border-radius:50%; border:1px solid rgba(246,228,176,.2); pointer-events:none; }
 .readerEb{ position:relative; display:block; color:#d9b255; margin-bottom:6px; }
 .readerTitle{
- position:relative; margin:0; overflow-wrap:anywhere; font-size:clamp(26px,6vw,36px); line-height:1.08;
+ position:relative; margin:0; overflow-wrap:anywhere; font-size:clamp(22px,5.4vw,30px); line-height:1.08;
  background:linear-gradient(180deg,#f6e4b0,#d9b255 46%,#a47c22); -webkit-background-clip:text; background-clip:text; color:transparent;
 }
-.readerRef{ position:relative; margin:10px 0 0; display:inline-block; padding:5px 16px; border-radius:999px; font-size:17px; font-style:italic; color:#f6e4b0; box-shadow:inset 0 0 0 1px rgba(246,228,176,.4); }
-.readerBody{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; overflow-wrap:anywhere; padding:22px 24px 8px; -webkit-overflow-scrolling:touch; }
-.readerShare{ display:flex; justify-content:center; margin-bottom:18px; }
-.readerRefrao{ margin:0 0 18px; padding:12px 16px; border-left:3px solid #7d1113; background:rgba(125,17,19,.06); border-radius:0 14px 14px 0; font-style:italic; font-size:21px; line-height:1.4; color:#5c0c0e; font-weight:600; }
-.readerText{ font-family:"Cormorant Garamond",serif; font-size:22px; line-height:1.95; letter-spacing:.005em; word-spacing:.04em; color:#2e2620; text-align:left; hyphens:auto; }
+.readerRef{ position:relative; margin:8px 0 0; display:inline-block; padding:3px 14px; border-radius:999px; font-size:15px; font-style:italic; color:#f6e4b0; box-shadow:inset 0 0 0 1px rgba(246,228,176,.4); }
+.readerBody{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; overflow-wrap:anywhere; padding:16px 20px 8px; -webkit-overflow-scrolling:touch; }
+.readerShare{ display:flex; justify-content:center; margin-bottom:12px; }
+.readerRefrao{ margin:0 0 14px; padding:9px 14px; border-left:3px solid #7d1113; background:rgba(125,17,19,.06); border-radius:0 14px 14px 0; font-style:italic; font-size:17.5px; line-height:1.38; color:#5c0c0e; font-weight:600; }
+.readerText{ font-family:"Cormorant Garamond",serif; font-size:18.5px; line-height:1.62; letter-spacing:.005em; word-spacing:.04em; color:#2e2620; text-align:left; hyphens:auto; }
 /* Leitura em versículos: número em pílula dourada, texto corrido com bastante respiro. */
 .readerText :global(.verse){
  display:inline-block; min-width:1.9em; margin:0 .55em 0 0; padding:1px 7px; vertical-align:baseline; top:-.12em;
  font-family:"Cinzel",serif; font-size:11px; font-weight:700; letter-spacing:.04em; text-align:center;
  color:#8a6a1f; background:rgba(217,178,85,.18); box-shadow:inset 0 0 0 1px rgba(164,124,34,.35); border-radius:999px;
 }
-@media (min-width:700px){ .readerText{ font-size:24px; line-height:2; } .readerBody{ padding:28px 40px 8px; } }
-.readerResponse{ margin-top:22px; padding:14px 18px; border-radius:18px; background:#fffdf9; border:1px solid #eadfce; }
-.readerResponse p{ margin:0; font-size:18px; color:#6b6258; }
+@media (min-width:700px){ .readerText{ font-size:20.5px; line-height:1.7; } .readerBody{ padding:22px 36px 8px; } }
+.readerResponse{ margin-top:16px; padding:10px 16px; border-radius:18px; background:#fffdf9; border:1px solid #eadfce; }
+.readerResponse p{ margin:0; font-size:16px; color:#6b6258; }
 .readerResponse .readerAmen{ margin-top:4px; color:#7d1113; font-weight:600; }
-.readerFoot{ flex:0 0 auto; padding:14px 24px calc(18px + env(safe-area-inset-bottom)); background:linear-gradient(180deg,rgba(246,239,226,0),#f6efe2 30%); }
+.readerFoot{ flex:0 0 auto; padding:10px 20px calc(var(--bottom-margin,24px) + env(safe-area-inset-bottom)); background:linear-gradient(180deg,rgba(246,239,226,0),#f6efe2 30%); }
 .readerClose{
  width:100%; min-height:52px; border:0; border-radius:999px; cursor:pointer; color:#f6e4b0;
  font-family:"Cinzel",serif; font-weight:700; font-size:13px; letter-spacing:.16em; text-transform:uppercase;

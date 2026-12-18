@@ -691,7 +691,7 @@
 /* ========================= */
 
 .pageSpacer{
-  height:var(--navbar-space);
+  height:var(--page-end);
 }
 
 /* ========================= */

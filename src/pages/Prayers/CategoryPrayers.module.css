@@ -13,7 +13,7 @@
   padding:
     calc(env(safe-area-inset-top) + 34px)
     18px
-    calc(env(safe-area-inset-bottom) + 10px);
+    0px;
 
   background:
     linear-gradient(
@@ -444,7 +444,7 @@ SPACER
 
 .pageSpacer{
 
-  height:var(--navbar-space);
+  height:var(--page-end);
 
   flex-shrink:0;
 
@@ -463,7 +463,7 @@ TABLET
     padding:
       calc(env(safe-area-inset-top) + 22px)
       14px
-      calc(env(safe-area-inset-bottom) + 12px);
+      0px;
 
   }
 

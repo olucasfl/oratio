@@ -261,7 +261,7 @@
 
 .removeBtn:hover { color: var(--oratio-primary); background: rgba(176, 24, 26, .05); }
 
-.pageSpacer { height: var(--navbar-space); }
+.pageSpacer { height: var(--page-end); }
 
 @media (max-width: 400px) {
   .container { padding-left: 14px; padding-right: 14px; }

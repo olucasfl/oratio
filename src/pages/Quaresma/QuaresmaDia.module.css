@@ -17,7 +17,7 @@ QUARESMA DE SÃO MIGUEL — tela do dia (passo a passo)
  padding:
   calc(16px + env(safe-area-inset-top))
   18px
-  calc(40px + env(safe-area-inset-bottom));
+  var(--page-end);
 
  display:flex;
  flex-direction:column;
