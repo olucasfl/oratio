@@ -21,6 +21,8 @@ const HONORIFICS = new Set([
   "santo","santa","sao","beato","beata","venerável","veneravel","nossa","senhora","de","da","do","das","dos","e","a","o",
 ])
 
+const STOPWORDS = new Set(["de","da","do","das","dos","e","a"])
+
 const SAINT_WORDS = /\b(santo|santa|santidade|cristianismo|cristão|mariana|mãe de deus|aparições|beato|beata|mártir|martir|papa|bispo|presbítero|presbitero|diácono|diacono|diaconisa|virgem|doutor da igreja|padroeiro|padroeira|canonizad|venerad|igreja|cristã|cristão|católic|ortodox|teólog|monge|monja|freira|religios|apóstolo|apostolo|evangelista|profeta)/i
 
 const memory = new Map<string, string | null>()
@@ -39,10 +41,15 @@ export function coreTokens(nome: string): string[] {
 
 export function titleMatches(nome: string, title: string): boolean {
   return nameVariants(nome).some((v) => {
-    const core = coreTokens(v)
+    let core = coreTokens(v)
+    // Nomes só de honoríficos ("Nossa Senhora do Ó"): usa as palavras inteiras, sem as preposições.
+    if (core.length === 0) {
+      const base = v.split(/[,(–—-]/)[0]
+      core = normalize(base).split(/[^a-z0-9]+/).filter((tok) => tok && !STOPWORDS.has(tok))
+    }
     if (core.length === 0) return false
-    const t = normalize(title)
-    return core.every((tok) => t.includes(tok))
+    const words = normalize(title).split(/[^a-z0-9]+/)
+    return core.every((tok) => words.includes(tok) || (tok.length > 1 && words.some((w) => w.includes(tok))))
   })
 }
 
