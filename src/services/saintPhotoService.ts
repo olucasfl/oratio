@@ -30,6 +30,22 @@ const SAINT_WORDS = /\b(santo|santa|santidade|arcebispo|padre|sacerdote|frade|fr
  (conferidos um a um). Chave: primeiro trecho do nome, sem acento, minúsculo.
  O título do artigo é aceito como está; o filtro de santo/lugar/construção continua valendo.
 */
+/* Arquivos do Wikimedia Commons conferidos à mão (retrato, quadro ou estátua do
+   próprio santo) para quem não tem artigo em português com imagem utilizável.
+   A API em português resolve "Arquivo:" do Commons, então não precisa liberar
+   outro host na CSP. Chave igual à de WIKI_TITLE_ALIASES. */
+const FILE_ALIASES: Record<string, string> = {
+  "sao raimundo de penyafort": "St._Raymond_of_Penyafort_(cropped).jpg",
+  "sao bernardo de corleone": "Fortunat_Bergant_-_Sv._Bernard_Korleonski.jpg",
+  "sao conrado confalonieri": "ConradPiacenza.jpg",
+  "santos luis versiglia e calisto caravario": "Luigi_Versiglia_(1873-1930).jpg",
+  "sao francisco e santa jacinta marto": "Saints_Francisco_and_Jacinta_Marto_double_portrait_(2).jpg",
+  "sao rosendo": "Estatua_no_frontal_do_Mosteiro_de_San_Salvador_de_Celanova_-_Galiza.jpg",
+  "sao bras de sebaste": "Św._Błażej_w_chwale_między_świętymi_Marią_Magdaleną_i_Janem_Nepomucenem.jpg",
+  "santa jacinta mariscotti": "Santa_Giacinta_Marescotti.jpg",
+  "santos timoteo e tito": "Saint_Titus_(Kosovo,_14th_c._Pech_Patriarch.,_S._Nicholas_church).jpg",
+}
+
 const WIKI_TITLE_ALIASES: Record<string, string[]> = {
   "santa luzia": ["Luzia de Siracusa"],
   "sao joao bosco": ["Dom Bosco"],
@@ -266,7 +282,13 @@ export async function fetchSaintPhoto(nome: string): Promise<string | null> {
   try {
     // 0) título conhecido por conferência manual
     const aliasKey = normalize(nome.split(/[,(]/)[0]).trim()
-    const alias = WIKI_TITLE_ALIASES[aliasKey]
+    const fileAlias = FILE_ALIASES[aliasKey]
+    if (fileAlias) {
+      const pages = await query({ prop: "imageinfo", titles: "File:" + fileAlias, iiprop: "url", iiurlwidth: "480" })
+      const thumb = pages[0]?.imageinfo?.[0]?.thumburl?.replace(/^https:\/\/thumb\.wikimedia\.org\//, "https://upload.wikimedia.org/")
+      if (thumb?.startsWith("https://upload.wikimedia.org/")) result = thumb
+    }
+    const alias = result ? undefined : WIKI_TITLE_ALIASES[aliasKey]
     if (alias) {
       const pages = await query({ titles: alias.join("|"), redirects: "1" })
       const ok = pages.filter((p) => p.title && alias.includes(p.title))
