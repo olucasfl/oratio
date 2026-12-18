@@ -9,6 +9,7 @@
  flex:1; min-width:0; border:0; outline:0; background:transparent; color:#3a0709;
  font:500 16px var(--oratio-font-text); -webkit-appearance:none; appearance:none;
 }
+.field .input:focus,.field .input:focus-visible{ outline:none; box-shadow:none; border:0; } /* o anel de foco é o do .field */
 .input::placeholder{ color:#a89878; }
 .input::-webkit-search-cancel-button{ display:none; }
 .kbd{
@@ -35,3 +36,8 @@
 .kind{ flex:none; font-size:9.5px; color:#8a6a1f; }
 .empty{ padding:14px; text-align:center; color:#8a7a62; font:italic 15px var(--oratio-font-title); }
 @media (prefers-reduced-motion:reduce){ .list{ animation:none; } }
+
+/* versão mínima do celular: uma linha baixa, sem atalho de teclado */
+.compact{ max-width:none; }
+.compact .field{ height:40px; padding:0 14px; gap:8px; border-radius:20px; }
+.compact .input{ font-size:16px; } /* 16px evita o zoom automático do iOS ao focar */
