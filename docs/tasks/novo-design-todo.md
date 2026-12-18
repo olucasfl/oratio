@@ -92,3 +92,6 @@
 
 ## Aprovações do Lucas (2026-12-17)
 CSP do `vercel.json` (`upload.wikimedia.org` em `img-src`, `pt.wikipedia.org` em `connect-src`) **aprovada** — verificar na Vercel depois do deploy (Home logada: foto do santo aparece, console sem "Refused to connect"). Dependências `motion`, `sonner`, `react-error-boundary` **aprovadas**.
+
+## Ajuste pós-merge (2026-12-18)
+Login, Cadastro e Consentimento no celular (<768 px): formulário **centralizado**, sem faixa vinho dividindo a tela (decisão do Lucas, testou no iPhone). Painel de marca dividido só em tablet e PC (≥768 px).
