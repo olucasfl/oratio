@@ -1,6 +1,6 @@
 # Spec: Latim nas orações (PT ⇄ LA)
 
-> Status: **rascunho** (2026-12-18) — nada implementado; falta aprovação das decisões da §"Decisões em aberto".
+> Status: **Fase 1 do Terço implementada** (2026-12-18) — latim das 5 orações aceitas (Credo, Pai Nosso, Ave Maria, Glória, Salve Rainha) em `src/data/latim.ts`; botão "Ver em latim" no `RosaryPage`. Faltam: Sinal da Cruz (forma longa sem fonte latina), Fátima (sem latim), biblioteca/ladainhas (precisa da lista de títulos).
 > Plano: `docs/tasks/latim-plan.md`
 > Backend pareado: pode precisar (ver Decisão 1) — `oratio-api` não é publicável daqui.
 

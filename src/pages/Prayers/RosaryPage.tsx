@@ -35,6 +35,8 @@ import {
   rosaryPrayers
 } from "../../utils/rosaryPrayers"
 
+import { latim } from "../../data/latim"
+
 import { isLoggedIn } from "../../utils/auth"
 
 import RosaryMap, { RosaryMini } from "./RosaryMap"
@@ -71,6 +73,8 @@ export default function RosaryPage(){
 
   const [searchParams,setSearchParams] =
     useSearchParams()
+
+  const [latinStep, setLatinStep] = useState<number | null>(null)
 
   const [steps,setSteps] =
     useState<{ type?:string; title:string; text?:string; [k:string]:unknown }[]>([])
@@ -796,6 +800,13 @@ export default function RosaryPage(){
 
   const step = steps[current]
 
+  // Latim: sempre começa em português; só aparece se a pessoa clicar (e volta ao PT ao mudar de passo).
+  const prayerKey = step?.type === "prayer"
+    ? step.title.replace(/\s\d+\/\d+/, "")
+    : ""
+  const latinPrayer = prayerKey ? latim[prayerKey] : undefined
+  const showLatin = !!latinPrayer && latinStep === current
+
   const isLastStep =
     current === steps.length - 1
 
@@ -1114,13 +1125,27 @@ export default function RosaryPage(){
 
               </h2>
 
+              {latinPrayer && (
+                <button
+                  type="button"
+                  className={styles.langToggle}
+                  aria-pressed={showLatin}
+                  onClick={() =>
+                    setLatinStep(showLatin ? null : current)
+                  }
+                >
+                  {showLatin ? "Ver em português" : "Ver em latim"}
+                </button>
+              )}
+
               <div
                 className={
                   styles.text
                 }
+                lang={showLatin ? "la" : undefined}
               >
 
-                {step.text ||
+                {showLatin ? latinPrayer.texto : step.text ||
 
                 rosaryPrayers[
                   step.title.replace(

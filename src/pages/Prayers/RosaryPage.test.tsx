@@ -104,6 +104,32 @@ describe("RosaryPage", () => {
     await waitFor(() => expect(m.start).toHaveBeenCalledWith("gozosos", true))
   })
 
+  it("mostra o texto em português por padrão e só troca para latim ao clicar", async () => {
+    renderPage()
+    await screen.findByText("A Anunciação")
+    fireEvent.click(screen.getByRole("button", { name: /Próximo/ }))
+    // passo "Pai Nosso 1/1": português primeiro
+    expect(await screen.findByText("Pai nosso que estais no céu")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Ver em latim" }))
+    expect(screen.getByText(/Pater noster, qui es in caelis/)).toHaveAttribute("lang", "la")
+    expect(screen.queryByText("Pai nosso que estais no céu")).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Ver em português" }))
+    expect(screen.getByText("Pai nosso que estais no céu")).toBeInTheDocument()
+  })
+
+  it("volta ao português ao mudar de passo e não oferece latim onde não há", async () => {
+    renderPage()
+    await screen.findByText("A Anunciação")
+    // mistério: sem botão de latim
+    expect(screen.queryByRole("button", { name: "Ver em latim" })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: /Próximo/ }))
+    fireEvent.click(await screen.findByRole("button", { name: "Ver em latim" }))
+    fireEvent.click(screen.getByRole("button", { name: /Próximo/ }))
+    // Salve Rainha: novo passo abre em português
+    expect(await screen.findByText("Salve, Rainha")).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Ver em latim" })).toBeInTheDocument()
+  })
+
   it("moves between steps with the Próximo / Anterior buttons", async () => {
     renderPage()
     await screen.findByText("Primeiro Mistério")
