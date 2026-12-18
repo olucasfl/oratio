@@ -91,13 +91,13 @@ export const SAINTS_OF_THE_DAY: SaintOfDayEntry[] = [
   { dia:25, mes:1, nome:"Conversão de São Paulo, Apóstolo", match:["conversao de sao paulo"], bioId:"conversao-de-sao-paulo" },
   { dia:26, mes:1, nome:"Santos Timóteo e Tito, bispos", match:["timoteo e tito"], bioId:"santos-timoteo-e-tito" },
   { dia:27, mes:1, nome:"Santa Ângela Merici, virgem", match:["angela merici"], bioId:"santa-angela-merici", opcional:true },
-  { dia:28, mes:1, nome:"São Tomás de Aquino, presbítero e doutor da Igreja", match:["tomas de aquino"] },
-  { dia:29, mes:1, nome:"São Sulpício Severo", match:["sulpicio severo"] },
-  { dia:30, mes:1, nome:"Santa Jacinta Mariscotti", match:["jacinta mariscotti"] },
-  { dia:31, mes:1, nome:"São João Bosco, presbítero", match:["joao bosco"] },
+  { dia:28, mes:1, nome:"São Tomás de Aquino, presbítero e doutor da Igreja", match:["tomas de aquino"], bioId:"sao-tomas-de-aquino" },
+  { dia:29, mes:1, nome:"São Constâncio de Perúgia, bispo e mártir", match:["constancio de perugia","costanzo di perugia"], bioId:"sao-constancio-de-perugia" },
+  { dia:30, mes:1, nome:"Santa Jacinta Mariscotti, virgem", match:["jacinta mariscotti"], bioId:"santa-jacinta-mariscotti" },
+  { dia:31, mes:1, nome:"São João Bosco, presbítero", match:["joao bosco"], bioId:"sao-joao-bosco" },
 
   // ---------- FEVEREIRO ----------
-  { dia:1, mes:2, nome:"Beata Ludovica Albertoni", match:["ludovica albertoni"] },
+  { dia:1, mes:2, nome:"Beata Ludovica Albertoni, viúva", match:["ludovica albertoni"], bioId:"beata-ludovica-albertoni" },
   { dia:2, mes:2, nome:"Apresentação do Senhor", match:["apresentacao do senhor"] },
   { dia:3, mes:2, nome:"São Brás de Sebaste, bispo e mártir", match:["bras de sebaste","sao bras"] },
   { dia:4, mes:2, nome:"São João de Brito, presbítero e mártir", match:["joao de brito"] },

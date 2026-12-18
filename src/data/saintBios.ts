@@ -2252,6 +2252,61 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "sao-tomas-de-aquino": {
+    titulo: "São Tomás de Aquino, presbítero e doutor da Igreja",
+    resumo: "Frade dominicano, grande teólogo e filósofo medieval, autor da Suma Teológica; chamado \"Doutor Angélico\".",
+    texto: [
+      "Tomás nasceu por volta de 1225, no castelo de Roccasecca, perto de Aquino, na Itália, o mais novo dos filhos de uma família nobre. Foi educado desde pequeno no mosteiro beneditino de Monte Cassino.",
+      "Aos dezenove anos decidiu entrar na Ordem dos Pregadores (dominicanos). Sua família se opôs e o manteve preso por quase um ano em castelos da região, mas ele permaneceu firme na vocação. Estudou em Paris e em Colônia, onde foi discípulo de Santo Alberto Magno, e lecionou teologia em Paris, em Nápoles, em Orvieto e em Roma.",
+      "Em Roma, no estudo de Santa Sabina, começou a escrever a Suma Teológica, sua obra mais conhecida, que ficou inacabada.",
+      "Em 1274, o Papa Gregório X o convocou para o Concílio de Lyon. Durante a viagem, adoeceu e morreu em Fossanova, em 7 de março de 1274. Foi canonizado em 1323 e proclamado Doutor da Igreja em 1567. Sua memória é celebrada em 28 de janeiro."
+    ]
+  },
+
+  "sao-constancio-de-perugia": {
+    titulo: "São Constâncio de Perúgia, bispo e mártir",
+    resumo: "Tradicionalmente o primeiro bispo de Perúgia (Itália), martirizado em Foligno; um dos padroeiros da cidade.",
+    texto: [
+      "Constâncio é um dos padroeiros de Perúgia, na Itália. A tradição o considera o primeiro bispo da cidade e o recorda como evangelizador e cuidador dos pobres. Há quatro versões antigas de sua história, que concordam no essencial.",
+      "Segundo a tradição, foi preso na perseguição dos imperadores romanos, por volta do ano 170, açoitado e submetido a suplícios de que saiu ileso. Na prisão converteu os guardas, que o ajudaram a fugir. Refugiou-se na casa de um cristão chamado Anastácio, mas foi preso de novo com ele e decapitado perto de Foligno.",
+      "Seu corpo foi levado para Perúgia e sepultado perto de onde hoje está a catedral. Suas relíquias repousam na igreja de San Costanzo, em Perúgia.",
+      "Seu nome consta já no antigo Martirológio Jeronimiano, no dia 29 de janeiro, em que é celebrada sua memória."
+    ]
+  },
+
+  "santa-jacinta-mariscotti": {
+    titulo: "Santa Jacinta Mariscotti, virgem",
+    resumo: "Religiosa franciscana de Viterbo que, após anos de vida mundana no convento, converteu-se e se dedicou aos doentes e aos pobres.",
+    texto: [
+      "Jacinta, batizada Clarice, nasceu em 1585, em Vignanello, na Itália, de família nobre. Foi educada no mosteiro das irmãs da Ordem Terceira Regular de São Francisco, em Viterbo.",
+      "Decepcionada num projeto de casamento, entrou nesse mesmo mosteiro, mas sem verdadeira vocação, e por cerca de dez anos viveu com comodidades contrárias ao espírito da vida religiosa. Uma grave doença e a advertência do confessor a fizeram mudar: abandonou o luxo, passou a viver na pobreza e na penitência, e a cuidar dos doentes, sobretudo durante uma epidemia.",
+      "Fundou duas confrarias, as Oblatas de Maria, uma para ajudar os necessitados e os presos e outra para amparar os idosos. É copadroeira de Viterbo, onde morreu em 30 de janeiro de 1640.",
+      "Sua memória é celebrada em 30 de janeiro."
+    ]
+  },
+
+  "sao-joao-bosco": {
+    titulo: "São João Bosco, presbítero",
+    resumo: "Sacerdote de Turim, pai e mestre da juventude, fundador dos Salesianos; criou o \"sistema preventivo\", baseado na amorosidade.",
+    texto: [
+      "João Melquior Bosco nasceu em 16 de agosto de 1815, em I Becchi, perto de Castelnuovo d'Asti, na Itália. Foi ordenado sacerdote em 1841 e foi para Turim, cidade em plena industrialização, onde muitos jovens viviam abandonados.",
+      "Dedicou a vida aos meninos pobres e de rua: reuniu-os num oratório, procurou-lhes trabalho e escola, e ensinou-os com um método fundado na razão, na religião e na amorosidade (o \"sistema preventivo\"), e não no castigo. Foi grande devoto de Nossa Senhora Auxiliadora.",
+      "Fundou a Sociedade de São Francisco de Sales, os Salesianos, e, com Santa Maria Domingas Mazzarello, as Filhas de Maria Auxiliadora. Foi também mestre de São Domingos Sávio.",
+      "Morreu em Turim, em 31 de janeiro de 1888. Foi beatificado em 1929 e canonizado em 1934 pelo Papa Pio XI. Sua memória é celebrada em 31 de janeiro."
+    ]
+  },
+
+  "beata-ludovica-albertoni": {
+    titulo: "Beata Ludovica Albertoni, viúva",
+    resumo: "Nobre romana que, viúva, ingressou na Ordem Terceira Franciscana e se dedicou aos pobres de Roma; conhecida como \"mãe dos pobres\".",
+    texto: [
+      "Ludovica nasceu em Roma, em 1473, de família nobre. Casou-se em 1494 com Giacomo della Cetera e teve três filhas. O marido morreu em 1506, e ela ficou viúva.",
+      "Depois de enfrentar na justiça o cunhado para defender a herança das filhas, entrou na Ordem Terceira de São Francisco, na igreja de San Francesco a Ripa, no bairro do Trastevere. Gastou seus bens e sua saúde no cuidado dos pobres e foi chamada de \"mãe dos pobres\", principalmente durante o saque de Roma, em 1527.",
+      "Era conhecida também por suas experiências de oração e êxtase. Morreu em 31 de janeiro de 1533 e foi sepultada em San Francesco a Ripa, onde, mais tarde, o escultor Gian Lorenzo Bernini fez a célebre escultura em sua homenagem.",
+      "Foi beatificada em 1671 pelo Papa Clemente X."
+    ]
+  },
+
 }
 
 export type MovableFeast = {

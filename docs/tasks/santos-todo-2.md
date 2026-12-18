@@ -75,13 +75,13 @@
 - [x] 27/jan — NOVO `santa-angela-merici` (facultativa). Fontes: en/es.wikipedia + Vatican News.
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 21 — 28/jan a 01/fev  ⬜
-- [ ] 28/jan — São Tomás de Aquino, presbítero e doutor da Igreja
-- [ ] 29/jan — São Sulpício Severo
-- [ ] 30/jan — Santa Jacinta Mariscotti
-- [ ] 31/jan — São João Bosco, presbítero
-- [ ] 01/fev — Beata Ludovica Albertoni — ⚠️ conferir Beata Ludovica Albertoni (a data tradicional é 31/jan)
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 21 — 28/jan a 01/fev  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 28/jan — NOVO `sao-tomas-de-aquino` (obrigatória). Fontes: en/pt.wikipedia. Ano de nascimento "por volta de 1225" (as duas dão c. 1225).
+- [x] 29/jan — **índice corrigido**: Sulpício Severo (sem data em 29/jan nas fontes) → `sao-constancio-de-perugia` (Martirológio Jeronimiano 29/jan; Vatican News). Fontes: en/es/it.wikipedia + Vatican News. Lenda; anos aproximados.
+- [x] 30/jan — NOVO `santa-jacinta-mariscotti`. Fontes: en.wikipedia + Vatican News (só 2). Canonização (1807) omitida: só en.
+- [x] 31/jan — NOVO `sao-joao-bosco` (obrigatória). Fontes: en/es.wikipedia.
+- [x] 01/fev — NOVO `beata-ludovica-albertoni`. Fontes: en.wikipedia + Vatican News. ⚠️ en diz que a memória fica no dia da morte (31/jan, dia de São João Bosco); o Vatican News lista em 1/fev. A bio não afirma a data da memória; **conferir no calendário franciscano**.
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 22 — 02/fev a 06/fev  ⬜
 - [ ] 02/fev — Apresentação do Senhor — ⚠️ Festa do Senhor (Apresentação) — conferir se já há texto de festa; não é biografia
