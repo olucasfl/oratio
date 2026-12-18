@@ -23,6 +23,7 @@ import { usePullToRefresh }
 from "../../hooks/usePullToRefresh"
 
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 /* =========================
 NORMALIZAR TEXTO
 ========================= */
@@ -50,6 +51,8 @@ export default function CategoryPrayers(){
       : "Orações"
 
   const navigate = useNavigate()
+
+  const goBack = useBackOrHome("/oratio/prayers")
 
   const [prayers,setPrayers] =
     useState<{ id?:string; title?:string; [k:string]:unknown }[]>([])
@@ -136,7 +139,7 @@ export default function CategoryPrayers(){
 
         <button
           className={styles.backButton}
-          onClick={()=>navigate("/oratio/prayers")}
+          onClick={()=>goBack()}
         >
 
           <ChevronLeft size={18}/>

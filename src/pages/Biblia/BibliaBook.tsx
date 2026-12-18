@@ -24,11 +24,14 @@ import {
 import { motion, useReducedMotion } from "motion/react"
 import { bookCategory, bookTestament } from "../../data/bibleCategories"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 export default function BibliaBook(){
 
  const { book } = useParams()
 
  const navigate = useNavigate()
+
+ const goBack = useBackOrHome("/oratio/biblia")
 
  const reduce = useReducedMotion()
 
@@ -77,7 +80,7 @@ export default function BibliaBook(){
 
     <button
       className={styles.backButton}
-      onClick={()=>navigate("/oratio/biblia")}
+      onClick={()=>goBack()}
     >
       <ChevronLeft size={18}/>
       Voltar

@@ -140,9 +140,9 @@ describe("BibliaChapter", () => {
   it("goes to the next and previous chapter and adjusts the letter size from the top bar", () => {
     renderPage("/oratio/biblia/Gênesis/2")
     fireEvent.click(screen.getByRole("button", { name: /Próximo/ }))
-    expect(navigateMock).toHaveBeenCalledWith("/oratio/biblia/G%C3%AAnesis/3")
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/biblia/G%C3%AAnesis/3", { replace: true })
     fireEvent.click(screen.getByRole("button", { name: /Anterior/ }))
-    expect(navigateMock).toHaveBeenCalledWith("/oratio/biblia/G%C3%AAnesis/1")
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/biblia/G%C3%AAnesis/1", { replace: true })
     fireEvent.click(screen.getByRole("button", { name: "Aumentar letra" }))
     expect(updateMock).toHaveBeenCalledWith({ fontSize: 21 })
     fireEvent.click(screen.getByRole("button", { name: "Fundo escuro" }))

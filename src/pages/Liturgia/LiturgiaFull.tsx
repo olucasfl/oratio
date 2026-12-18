@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import type { ReactNode, CSSProperties } from "react"
-import { useNavigate } from "react-router-dom"
+
 import { motion, useReducedMotion } from "motion/react"
 import { toast } from "sonner"
 import styles from "./LiturgiaFull.module.css"
@@ -10,6 +10,7 @@ import { useOffline } from "../../hooks/useOffline"
 import { usePullToRefresh } from "../../hooks/usePullToRefresh"
 import { getFerialColor } from "../../utils/liturgicalCelebration"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 /* cor do dia → degradê do herói (igual ao canvas: o folheto veste a cor litúrgica) */
 const HERO: Record<string,{ hero:string, deep:string, soft:string }> = {
   roxo:     { hero:"#6a4c93", deep:"#35204f", soft:"#efe8f5" },
@@ -53,7 +54,7 @@ export default function LiturgiaFull(){
 
   const reduce = useReducedMotion()
   const isOffline = useOffline()
-  const navigate = useNavigate()
+  const goBack = useBackOrHome("/oratio/home")
 
   const secoesRef = useRef<(HTMLElement | null)[]>([])
 
@@ -194,7 +195,7 @@ export default function LiturgiaFull(){
 
           <button
             className={styles.backButton}
-            onClick={()=>navigate("/oratio/home")}
+            onClick={()=>goBack()}
           >
             <ChevronLeft size={18}/>
             Voltar
@@ -225,7 +226,7 @@ export default function LiturgiaFull(){
     >
 
       {/* BOTÃO VOLTAR */}
-      <button className={styles.backButton} onClick={()=>navigate("/oratio/home")}>
+      <button className={styles.backButton} onClick={()=>goBack()}>
         <ChevronLeft size={18}/>
         Voltar
       </button>

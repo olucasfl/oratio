@@ -29,6 +29,7 @@ import { compareByBookOrder, testamentOf, type Testament } from "../../data/bibl
 
 import styles from "./CollectionDetail.module.css"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 const verseKey = (book: string, chapter: number, verse: number) =>
   `${book}|${chapter}|${verse}`
 
@@ -41,6 +42,7 @@ export default function CollectionDetail() {
 
   const { id } = useParams()
   const navigate = useNavigate()
+  const goBack = useBackOrHome("/oratio/biblia/minha")
   const isOffline = useOffline()
 
   const [collection, setCollection] = useState<BibleCollection | null>(null)
@@ -119,7 +121,7 @@ export default function CollectionDetail() {
   function handleBack() {
     if (selectedChapter !== null) { setSelectedChapter(null); return }
     if (selectedBook) { setSelectedBook(null); return }
-    navigate("/oratio/biblia/minha")
+    goBack()
   }
 
   async function handleRename(name: string) {
@@ -140,7 +142,7 @@ export default function CollectionDetail() {
     } catch {
       /* ignora */
     }
-    navigate("/oratio/biblia/minha")
+    goBack()
   }
 
   async function confirmRemoveItem() {
@@ -169,7 +171,7 @@ export default function CollectionDetail() {
   if (!collection) {
     return (
       <div className={styles.container}>
-        <button className={styles.backButton} onClick={() => navigate("/oratio/biblia/minha")}>
+        <button className={styles.backButton} onClick={() => goBack()}>
           <ChevronLeft size={18} /> Voltar
         </button>
         <div className={styles.stateBox}>

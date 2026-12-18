@@ -1,30 +1,34 @@
 .link{
- position:relative; display:flex; align-items:center; gap:12px; width:100%; padding:10px 14px; text-align:left; cursor:pointer; font-family:inherit;
- border-radius:18px; border:1px solid var(--o-paper-line,#eadfce);
- background:linear-gradient(180deg,#fffefb,var(--o-paper,#fffdf9)); box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 18px -14px rgba(58,7,9,.35);
+ position:relative; overflow:hidden; display:flex; align-items:center; gap:12px; width:100%; padding:11px 14px; text-align:left; cursor:pointer; font-family:inherit; color:#f4ead8;
+ border-radius:20px; border:1px solid rgba(217,178,85,.55);
+ background:
+  repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 1px,transparent 1px 5px),
+  radial-gradient(ellipse at 15% 0,#8a1416 0,#5a0a0d 55%,#35060a 100%);
+ box-shadow:0 1px 0 rgba(246,228,176,.18) inset,0 14px 26px -16px rgba(58,7,9,.75);
  transition:transform .2s, box-shadow .3s, border-color .3s;
 }
-/* medalhão: aro fino dourado, miolo claro — nada de bloco chapado */
+/* medalhão dourado: aro fino + miolo escuro, a estrela em ouro */
 .ico{
- position:relative; flex:none; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center;
- color:#a67c1c; background:radial-gradient(circle at 35% 30%,#fffaf0,#f6ecd6); border:1px solid rgba(195,154,53,.55);
+ position:relative; flex:none; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+ color:#f6e4b0; background:radial-gradient(circle at 35% 30%,rgba(246,228,176,.22),rgba(246,228,176,.05)); border:1px solid rgba(217,178,85,.8);
 }
 .grow{ flex:1; min-width:0; }
-.linkTitle{ display:block; font-size:17px; line-height:1.05; color:var(--o-wine-ink,#3a0709); letter-spacing:.005em; }
-.linkSub{ display:block; margin-top:2px; font-size:13px; color:#8a7a62; }
-.tag{ flex:none; font:700 9px var(--oratio-font-title); letter-spacing:.18em; text-transform:uppercase; color:#8a6a1f; padding:0; }
-.link:focus-visible{ outline:2px solid #7d1113; outline-offset:3px; }
+.linkTitle{ display:block; font-size:18px; line-height:1.05; color:#f6e4b0; letter-spacing:.01em; }
+.linkSub{ display:block; margin-top:2px; font-size:13px; color:rgba(244,234,216,.72); }
+.tag{ flex:none; font:700 9px var(--oratio-font-title); letter-spacing:.2em; text-transform:uppercase; color:#3a0709; background:linear-gradient(180deg,#f6e4b0,#d9b255); padding:4px 9px; border-radius:10px; }
+.link:focus-visible{ outline:2px solid #f6e4b0; outline-offset:3px; }
 
-/* NÃO LIDA: borda dourada fina e o anel do medalhão respirando */
-.nova{ border-color:rgba(195,154,53,.55); }
+/* NÃO LIDA: o aro de ouro respira e o cartão ganha um brilho dourado ao redor */
+.nova{ border-color:rgba(246,228,176,.85); box-shadow:0 1px 0 rgba(246,228,176,.25) inset,0 0 0 1px rgba(217,178,85,.25),0 14px 28px -14px rgba(217,178,85,.55); }
 .nova .ico::before{
- content:""; position:absolute; inset:-1px; border-radius:50%; border:1px solid rgba(195,154,53,.8); animation:frasePing 2.4s ease-out infinite;
+ content:""; position:absolute; inset:-1px; border-radius:50%; border:1px solid rgba(246,228,176,.9); animation:frasePing 2.4s ease-out infinite;
 }
-.nova .tag::before{ content:""; display:inline-block; width:5px; height:5px; margin-right:7px; vertical-align:middle; border-radius:50%; background:#c39a35; }
 
-/* JÁ LIDA: silenciosa, só um ✓ discreto que "assenta" uma vez */
-.lida .ico{ color:#6f8f78; border-color:rgba(111,143,120,.45); background:#f6f7f2; animation:fraseCheck .6s var(--ease-out) both; }
-.lida .linkSub{ color:#9a8e7a; }
+/* JÁ LIDA: mesmo cartão, mais quieto — ouro apagado e um ✓ */
+.lida{ border-color:rgba(217,178,85,.3); }
+.lida .ico{ color:rgba(246,228,176,.85); border-color:rgba(217,178,85,.45); animation:fraseCheck .6s var(--ease-out) both; }
+.lida .linkTitle{ color:rgba(246,228,176,.9); }
+.lida .linkSub{ color:rgba(244,234,216,.55); }
 
 @keyframes frasePing{ 0%{ transform:scale(1); opacity:.8 } 100%{ transform:scale(1.6); opacity:0 } }
 @keyframes fraseCheck{ 0%{ transform:scale(.4); opacity:0 } 70%{ transform:scale(1.15) } 100%{ transform:scale(1); opacity:1 } }

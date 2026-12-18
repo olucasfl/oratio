@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react"
 import OpeningState from "../../components/OpeningState/OpeningState"
 import ErrorState from "../../components/ErrorState/ErrorState"
-import { useNavigate, useSearchParams } from "react-router-dom"
+import { useSearchParams  } from "react-router-dom"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
 import styles from "./Catecismo.module.css"
@@ -13,6 +13,7 @@ import "react-pdf/dist/Page/AnnotationLayer.css"
 import { usePublishHeightVar } from "../../hooks/usePublishHeightVar"
 import { saveReadingProgress } from "../../services/readingProgressService"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 const PAGE_KEY  = "catecismo_page"
 const ZOOM_KEY  = "catecismo_zoom"
 
@@ -30,7 +31,8 @@ type ArtigoResultado = { pagina: number; preview: string }
 
 export default function Catecismo() {
 
-  const navigate     = useNavigate()
+
+  const goBack = useBackOrHome("/oratio/home")
   const [searchParams] = useSearchParams()
   const wrapRef      = useRef<HTMLDivElement>(null)
   const viewerRef    = useRef<HTMLDivElement>(null)
@@ -191,7 +193,7 @@ export default function Catecismo() {
       <div className={styles.header} ref={headerRef}>
 
         <div className={styles.headerTop}>
-          <button className={styles.backButton} onClick={() => navigate("/oratio/home")}><ChevronLeft size={20} /></button>
+          <button className={styles.backButton} onClick={() => goBack()}><ChevronLeft size={20} /></button>
           <span className={styles.title}>Catecismo da Igreja</span>
           <div style={{ width: 38 }} />
         </div>

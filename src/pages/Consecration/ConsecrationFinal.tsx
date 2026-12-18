@@ -15,6 +15,7 @@ import type { ConsecrationProgress } from "../../services/consecrationService"
 import { useOffline } from "../../hooks/useOffline"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 const TOTAL_DAYS = 33
 
 type ConfirmState = { message: string; onConfirm: () => void } | null
@@ -22,6 +23,8 @@ type ConfirmState = { message: string; onConfirm: () => void } | null
 export default function ConsecrationFinal() {
 
   const navigate    = useNavigate()
+
+  const goBack = useBackOrHome("/oratio/consecration")
   const isOffline   = useOffline()
 
   const [progress,      setProgress]      = useState<ConsecrationProgress | null>(
@@ -81,7 +84,7 @@ export default function ConsecrationFinal() {
   if (loading && !progress) {
     return (
       <div className={`${styles.container} page-enter`}>
-        <button className={styles.back} onClick={() => navigate("/oratio/consecration")}><ChevronLeft size={18}/>Voltar</button>
+        <button className={styles.back} onClick={() => goBack()}><ChevronLeft size={18}/>Voltar</button>
         <div className={styles.skHero}>
           <div className={`skeleton ${styles.skIcon}`} />
           <div className={`skeleton ${styles.skTitle}`} />
@@ -111,7 +114,7 @@ export default function ConsecrationFinal() {
         danger
       />
 
-      <button className={styles.back} onClick={() => navigate("/oratio/consecration")}><ChevronLeft size={18}/>Jornada</button>
+      <button className={styles.back} onClick={() => goBack()}><ChevronLeft size={18}/>Jornada</button>
 
       {/* HERO */}
       <header className={styles.hero}>

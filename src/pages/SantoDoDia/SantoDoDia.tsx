@@ -12,9 +12,12 @@ import type { LiturgyData } from "../../hooks/useLiturgy"
 import { resolveSaintOfDay } from "../../utils/saintOfDay"
 import { useSaintPhoto } from "../../hooks/useSaintPhoto"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 export default function SantoDoDia(){
 
   const navigate = useNavigate()
+
+  const goBack = useBackOrHome("/oratio/home")
   const location = useLocation()
 
   const navState = location.state as { liturgy?: LiturgyData; dateOffset?: number } | null
@@ -68,7 +71,7 @@ export default function SantoDoDia(){
           </button>
         )}
 
-        <button className={styles.backButton} onClick={()=>navigate("/oratio/home")}>
+        <button className={styles.backButton} onClick={()=>goBack()}>
           <OIcon name="back" size={18}/>
           Voltar
         </button>
