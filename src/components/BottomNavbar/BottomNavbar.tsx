@@ -35,7 +35,13 @@ export default function BottomNavbar(){
  */
  const keyboardOpen = useKeyboardOpen()
 
- const visible = isPWA()
+ /*
+ Tela de leitura da Bíblia (/oratio/biblia/:livro/:capítulo): a navbar some pra dar a tela toda ao texto.
+ "colecao/:id" tem o mesmo formato de caminho mas é uma lista, não leitura — mantém a navbar.
+ */
+ const reading = /^\/oratio\/biblia\/(?!colecao\/)[^/]+\/[^/]+\/?$/.test(location.pathname)
+
+ const visible = isPWA() && !reading
 
  /*
  Enquanto a navbar está na tela, <html data-navbar> faz as variáveis de
