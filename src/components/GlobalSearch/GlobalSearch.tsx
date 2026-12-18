@@ -100,7 +100,7 @@ export function __resetPrayersCache() {
   prayersPromise = null
 }
 
-export default function GlobalSearch({ className }: { className?: string }) {
+export default function GlobalSearch({ className, compact }: { className?: string; compact?: boolean }) {
   const navigate = useNavigate()
   const inputRef = useRef<HTMLInputElement>(null)
   const boxRef = useRef<HTMLDivElement>(null)
@@ -166,9 +166,9 @@ export default function GlobalSearch({ className }: { className?: string }) {
   const showList = open && q.trim().length > 0
 
   return (
-    <div className={`${styles.box} ${className ?? ""}`} ref={boxRef}>
+    <div className={`${styles.box} ${compact ? styles.compact : ""} ${className ?? ""}`} ref={boxRef}>
       <label className={styles.field}>
-        <OIcon name="search" size={18} />
+        <OIcon name="search" size={compact ? 16 : 18} />
         <input
           ref={inputRef}
           className={styles.input}
@@ -177,14 +177,14 @@ export default function GlobalSearch({ className }: { className?: string }) {
           aria-expanded={showList}
           aria-controls="gs-list"
           aria-autocomplete="list"
-          placeholder="Buscar oração, santo, livro…"
+          placeholder={compact ? "Buscar…" : "Buscar oração, santo, livro…"}
           aria-label="Buscar no Oratio"
           value={q}
           onChange={(e) => { setQ(e.target.value); setActive(0); setOpen(true) }}
           onFocus={() => { warm(); setOpen(true) }}
           onKeyDown={onKeyDown}
         />
-        <kbd className={styles.kbd} aria-hidden="true">Ctrl K</kbd>
+        {!compact && <kbd className={styles.kbd} aria-hidden="true">Ctrl K</kbd>}
       </label>
 
       {showList && (

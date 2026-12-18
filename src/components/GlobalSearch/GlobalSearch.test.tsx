@@ -49,4 +49,14 @@ describe("GlobalSearch", () => {
     fireEvent.keyDown(input, { key: "Escape" })
     expect(screen.queryByText(/Nada encontrado/)).toBeNull()
   })
+
+  it("versão compacta (celular): sem atalho de teclado e com placeholder curto", () => {
+    render(<MemoryRouter><GlobalSearch compact/></MemoryRouter>)
+    const input = screen.getByRole("combobox")
+    expect(input.getAttribute("placeholder")).toBe("Buscar…")
+    expect(screen.queryByText("Ctrl K")).toBeNull()
+    fireEvent.change(input, { target: { value: "confissao" } })
+    fireEvent.mouseDown(screen.getByRole("option", { name: /Confissão/ }))
+    expect(navigate).toHaveBeenCalledWith("/oratio/confissao")
+  })
 })
