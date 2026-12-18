@@ -44,7 +44,8 @@
 .wineHead :global(.o-eb){ color:#f6e4b0; }
 .flame{ color:#f6e4b0; }
 .big{ display:flex; align-items:flex-end; gap:12px; margin-top:6px; }
-.num{ font-size:88px; line-height:.9; font-weight:700; }
+/* line-height .9 cortava o gradiente (background-clip:text) no topo e na base do número */
+.num{ font-size:88px; line-height:1.25; margin:-.16em 0 -.2em; padding:.04em .06em; font-weight:700; }
 .bigText{ padding-bottom:10px; font-size:clamp(20px,5.6vw,26px); line-height:1.1; font-style:italic; color:#f6e4b0; }
 .week{ margin-top:18px; display:flex; justify-content:space-between; gap:4px; }
 .day{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:6px; font-family:"Cinzel",serif; font-weight:700; font-size:13px; color:#e8d5a8; }
