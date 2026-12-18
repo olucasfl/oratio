@@ -36,6 +36,7 @@ import {
  SlidersHorizontal
 } from "lucide-react"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 type SearchMode = "livros" | "versiculos"
 
 const FETCH_LIMIT = 200
@@ -44,6 +45,8 @@ const PAGE_SIZE = 24
 export default function BibliaHome(){
 
  const navigate = useNavigate()
+
+ const goBack = useBackOrHome("/oratio/home")
 
  const antigo = getOldTestament()
  const novo = getNewTestament()
@@ -226,7 +229,7 @@ export default function BibliaHome(){
 
    <button
     className={styles.backButton}
-    onClick={()=>navigate("/oratio/home")}
+    onClick={()=>goBack()}
    >
     <ChevronLeft size={18}/>
     Voltar

@@ -39,9 +39,12 @@ import {
  Check
 } from "lucide-react"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 export default function Profile(){
 
  const navigate = useNavigate()
+
+ const goBack = useBackOrHome("/oratio/home")
 
  const [profile,setProfile] = useState<UserProfile | null>(null)
  const [loading,setLoading] = useState(true)
@@ -533,7 +536,7 @@ export default function Profile(){
 
    <header className={p.topbar}>
 
-    <button className={p.round} onClick={()=>navigate("/oratio/home")} aria-label="Voltar">
+    <button className={p.round} onClick={()=>goBack()} aria-label="Voltar">
      <OIcon name="back" size={22}/>
     </button>
 

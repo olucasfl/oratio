@@ -21,6 +21,7 @@ import { usePullToRefresh }
 from "../../hooks/usePullToRefresh"
 
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 type Category = {
 
   id:string
@@ -32,6 +33,8 @@ type Category = {
 export default function PrayersCategories(){
 
   const navigate = useNavigate()
+
+  const goBack = useBackOrHome("/oratio/home")
 
   const [categories,setCategories] =
     useState<Category[]>([])
@@ -122,7 +125,7 @@ export default function PrayersCategories(){
 
         <button
           className={styles.backButton}
-          onClick={()=>navigate("/oratio/home")}
+          onClick={()=>goBack()}
         >
 
           <ChevronLeft size={18}/>

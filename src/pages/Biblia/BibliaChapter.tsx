@@ -1,4 +1,5 @@
 import { useParams,useNavigate,useSearchParams } from "react-router-dom"
+import useBackOrHome from "../../hooks/useBackOrHome"
 import { useState,useRef,useEffect,useCallback } from "react"
 import { createPortal } from "react-dom"
 
@@ -88,6 +89,7 @@ export default function BibliaChapter(){
  const { book,chapter } = useParams()
  const [searchParams]   = useSearchParams()
  const navigate         = useNavigate()
+ const goBack           = useBackOrHome(`/oratio/biblia/${book ?? ""}`)
 
  const targetVerse = Number(searchParams.get("verse")) || 0
 
@@ -305,7 +307,7 @@ export default function BibliaChapter(){
  },[book,chapter,chapterNum,capitulo,marks,buildReference])
 
  function goChapter(n:number){
-  navigate(`/oratio/biblia/${encodeURIComponent(book!)}/${n}`)
+  navigate(`/oratio/biblia/${encodeURIComponent(book!)}/${n}`, { replace: true })
  }
 
  /* as ações da barra flutuante valem para o versículo selecionado */
@@ -387,7 +389,7 @@ export default function BibliaChapter(){
 
     <button
       className={styles.backButton}
-      onClick={()=>navigate(`/oratio/biblia/${book}`)}
+      onClick={goBack}
     >
       <ChevronLeft size={18}/>
       Voltar

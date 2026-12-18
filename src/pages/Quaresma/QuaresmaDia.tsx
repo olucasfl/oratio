@@ -28,10 +28,12 @@ import type { QuaresmaProgress } from "../../services/quaresmaService"
 
 import { useOffline } from "../../hooks/useOffline"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 export default function QuaresmaDia() {
 
   const { day } = useParams()
   const navigate = useNavigate()
+  const goBack = useBackOrHome("/oratio/quaresma")
   const isOffline = useOffline()
 
   const dayNumber = Number(day)
@@ -190,7 +192,7 @@ export default function QuaresmaDia() {
 
       <button
         className={styles.back}
-        onClick={() => navigate("/oratio/quaresma")}
+        onClick={() => goBack()}
       >
         <ChevronLeft size={18} />
         Jornada

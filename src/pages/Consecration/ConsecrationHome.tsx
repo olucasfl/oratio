@@ -52,6 +52,7 @@ import { useOffline } from "../../hooks/useOffline"
 import { usePullToRefresh } from "../../hooks/usePullToRefresh"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 const TOTAL_DAYS = 33
 
 const MESES = [
@@ -82,6 +83,8 @@ type ConfirmState = { message: string; onConfirm: () => void } | null
 export default function ConsecrationHome() {
 
   const navigate  = useNavigate()
+
+  const goBack = useBackOrHome("/oratio/home")
   const isOffline = useOffline()
 
   const [tab, setTab] = useState<Tab>("jornada")
@@ -321,7 +324,7 @@ export default function ConsecrationHome() {
     return (
       <div className={`${styles.container} page-enter`}>
 
-        <button className={styles.back} onClick={() => navigate("/oratio/home")}>
+        <button className={styles.back} onClick={() => goBack()}>
           <ChevronLeft size={18}/>
           Voltar
         </button>
@@ -342,7 +345,7 @@ export default function ConsecrationHome() {
   if (loadFailed && progress === null) {
     return (
       <div className={`${styles.container} page-enter`}>
-        <button className={styles.back} onClick={() => navigate("/oratio/home")}>
+        <button className={styles.back} onClick={() => goBack()}>
           <ChevronLeft size={18}/>
           Voltar
         </button>
@@ -383,7 +386,7 @@ export default function ConsecrationHome() {
         danger
       />
 
-      <button className={styles.back} onClick={() => navigate("/oratio/home")}>
+      <button className={styles.back} onClick={() => goBack()}>
         <ChevronLeft size={18}/>
         Voltar
       </button>

@@ -30,6 +30,7 @@ import AdminHeatmap from "../../components/AdminHeatmap/AdminHeatmap"
 import AdminFilterSheet from "../../components/AdminFilterSheet/AdminFilterSheet"
 import styles from "./AdminPanel.module.css"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 type Tab          = "overview" | "users" | "charts" | "system" | "notifications"
 type ViewMode      = "cards" | "compact"
 type SortKey      = "createdAt" | "name" | "streak" | "prayers" | "rosaries"
@@ -161,6 +162,7 @@ function streakClass(streak: number) {
 
 export default function AdminPanel() {
   const navigate = useNavigate()
+  const goBack = useBackOrHome("/oratio/profile")
 
   const [activeTab, setActiveTab] = useState<Tab>("overview")
   const [viewMode,  setViewMode]  = useState<ViewMode>("cards")
@@ -608,7 +610,7 @@ export default function AdminPanel() {
     <div className={`${styles.page} page-enter`}>
       <div className={styles.backgroundGlow}/>
       <header className={styles.header}>
-        <button className={styles.backButton} onClick={() => navigate("/oratio/profile")}><ChevronLeft size={20}/></button>
+        <button className={styles.backButton} onClick={() => goBack()}><ChevronLeft size={20}/></button>
         <Skeleton height={22} width={160} radius={8}/>
       </header>
       <div style={{ padding: "0 18px", display: "flex", flexDirection: "column", gap: 16 }}>
@@ -634,7 +636,7 @@ export default function AdminPanel() {
       {/* HEADER */}
       <header className={styles.header}>
         <div className={styles.headerTop}>
-          <button className={styles.backButton} onClick={() => navigate("/oratio/profile")}>
+          <button className={styles.backButton} onClick={() => goBack()}>
             <ChevronLeft size={20}/>
           </button>
           <div>

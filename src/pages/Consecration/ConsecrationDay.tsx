@@ -20,12 +20,14 @@ import type { ConsecrationProgress, ConsecrationDay, DayPrayer } from "../../ser
 import { useOffline } from "../../hooks/useOffline"
 import { usePullToRefresh } from "../../hooks/usePullToRefresh"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 const TOTAL_DAYS = 33
 
 export default function ConsecrationDay(){
 
  const { day } = useParams()
  const navigate = useNavigate()
+ const goBack = useBackOrHome("/oratio/consecration")
  const isOffline = useOffline()
 
  const dayNumber = Number(day)
@@ -181,7 +183,7 @@ export default function ConsecrationDay(){
    return(
     <div className={`${styles.container} page-enter`}>
 
-     <button className={styles.back} onClick={()=>navigate("/oratio/consecration")}>
+     <button className={styles.back} onClick={()=>goBack()}>
       <ChevronLeft size={18}/>
       Jornada
      </button>
@@ -205,7 +207,7 @@ export default function ConsecrationDay(){
       ? "Você está offline e este dia ainda não foi carregado."
       : "Não foi possível carregar este dia."}
     </p>
-    <button className={styles.back} onClick={()=>navigate("/oratio/consecration")}>
+    <button className={styles.back} onClick={()=>goBack()}>
      <ChevronLeft size={18}/>
      Voltar
     </button>
@@ -221,7 +223,7 @@ export default function ConsecrationDay(){
 
    <div ref={topRef} />
 
-   <button className={styles.back} onClick={()=>navigate("/oratio/consecration")}>
+   <button className={styles.back} onClick={()=>goBack()}>
     <ChevronLeft size={18}/>
     Jornada
    </button>

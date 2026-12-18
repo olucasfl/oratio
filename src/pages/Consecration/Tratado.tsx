@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react"
 import OpeningState from "../../components/OpeningState/OpeningState"
-import { useNavigate } from "react-router-dom"
+
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
 import styles from "../Catecismo/Catecismo.module.css"
@@ -11,6 +11,7 @@ import "react-pdf/dist/Page/AnnotationLayer.css"
 import "../../utils/pdfConfig"
 import { usePublishHeightVar } from "../../hooks/usePublishHeightVar"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 const PAGE_KEY = "tratado_page"
 const ZOOM_KEY = "tratado_zoom"
 /* Mesmo racional do Catecismo: o tipo vem do react-pdf, nao do pdfjs-dist. */
@@ -19,7 +20,8 @@ type PdfDocument = Parameters<NonNullable<DocumentProps["onLoadSuccess"]>>[0]
 
 export default function Tratado() {
 
-  const navigate  = useNavigate()
+
+  const goBack = useBackOrHome("/oratio/consecration")
   const wrapRef   = useRef<HTMLDivElement>(null)
   const viewerRef = useRef<HTMLDivElement>(null)
   const headerRef = useRef<HTMLDivElement>(null)
@@ -125,7 +127,7 @@ export default function Tratado() {
       <div className={styles.header} ref={headerRef}>
 
         <div className={styles.headerTop}>
-          <button className={styles.backButton} onClick={() => navigate("/oratio/consecration")}><ChevronLeft size={20} /></button>
+          <button className={styles.backButton} onClick={() => goBack()}><ChevronLeft size={20} /></button>
           <span className={styles.title}>Tratado da Verdadeira Devoção</span>
           <div style={{ width: 38 }} />
         </div>
