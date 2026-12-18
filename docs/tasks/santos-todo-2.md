@@ -107,13 +107,13 @@
 - [x] 16/fev — NOVO `santa-juliana-virgem-martir`. Fontes: New Advent + Vatican News. Atos lendários — marcado no texto.
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 25 — 17/fev a 21/fev  ⬜
-- [ ] 17/fev — Sete Santos Fundadores da Ordem dos Servos de Maria
-- [ ] 18/fev — Beato João de Fiesole (Fra Angélico)
-- [ ] 19/fev — São Conrado Confalonieri
-- [ ] 20/fev — São Francisco e Santa Jacinta Marto, pastorinhos de Fátima
-- [ ] 21/fev — São Pedro Damião, bispo e doutor da Igreja
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 25 — 17/fev a 21/fev  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 17/fev — NOVO `santos-sete-fundadores-dos-servitas` (facultativa). Fontes: Vatican News (artigo completo) + New Advent + en.wikipedia. Canonização (1888) omitida: só en.
+- [x] 18/fev — NOVO `beato-joao-de-fiesole-fra-angelico`. Fontes: Vatican News (artigo completo) + New Advent + en.wikipedia. Ano de nascimento omitido (NA 1387 × VN "fins do séc. XIV").
+- [x] 19/fev — NOVO `sao-conrado-confalonieri`. Fontes: Vatican News + en.wikipedia. Lenda do incêndio marcada como tradição; beatificação/canonização omitidas (só en).
+- [x] 20/fev — NOVO `santos-francisco-e-jacinta-marto` (facultativa, adicionada ao Calendário Geral em 2022 — **conferir**). Fontes: en/pt.wikipedia.
+- [x] 21/fev — NOVO `sao-pedro-damiao` (facultativa). Fontes: Vatican News (artigo completo) + New Advent (+ pt.wikipedia). Ano do doutorado omitido (NA 1823 × VN 1828), mantido o Papa Leão XII (as duas coincidem).
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 26 — 22/fev a 26/fev  ⬜
 - [ ] 22/fev — Cátedra de São Pedro, Apóstolo — ⚠️ Festa (Cátedra de S. Pedro) — conferir texto de festa

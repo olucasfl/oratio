@@ -2471,6 +2471,61 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "santos-sete-fundadores-dos-servitas": {
+    titulo: "Santos Sete Fundadores da Ordem dos Servos de Maria",
+    resumo: "Sete mercadores de Florença que deixaram tudo no século XIII para viver em oração e fundaram a Ordem dos Servos de Maria (Servitas).",
+    texto: [
+      "No século XIII, em Florença, sete homens, mercadores e membros de uma confraria leiga dedicada à Virgem Maria (a Companhia dos Servos de Santa Maria, ou Laudenses), decidiram deixar a vida na cidade para se dedicar à oração, à penitência e ao serviço de Nossa Senhora. Eram Bonfiglio, Bonagiunta, Manetto, Amádio, Sostegno, Uguccione e Aleixo Falconieri.",
+      "Por volta de 1233, deixaram o comércio e as famílias e distribuíram seus bens aos pobres. Em 8 de setembro de 1233 começaram a viver juntos na Villa Camarzia, na periferia de Florença, e depois se retiraram para o Monte Senário, a cerca de dezoito quilômetros da cidade. Vestiam um manto e uma túnica de lã grossa, de cor cinzenta, e a jornada era feita de oração, trabalho e esmolas.",
+      "Sua fama de santidade atraiu novos companheiros e deu origem à Ordem dos Servos de Maria, dedicada à Virgem e à meditação das dores de Maria junto da Paixão de Cristo. A Ordem se espalhou depois pela Itália, pela França e pela Alemanha.",
+      "A Igreja os celebra juntos em 17 de fevereiro."
+    ]
+  },
+
+  "beato-joao-de-fiesole-fra-angelico": {
+    titulo: "Beato João de Fiesole (Fra Angélico), sacerdote",
+    resumo: "Frade dominicano e pintor, que fez da pintura uma oração; padroeiro dos artistas.",
+    texto: [
+      "Guido di Pietro nasceu em Vicchio del Mugello, na Toscana, no fim do século XIV. Desde criança mostrou grande talento para o desenho e as miniaturas. Com o irmão Bento, entrou para o convento dominicano de Fiesole e recebeu o nome de frei João (Giovanni da Fiesole).",
+      "Foi um dos grandes pintores do seu tempo. Pintava crucifixos, Anunciações, imagens de Nossa Senhora e retábulos de altar e, segundo se conta, não começava uma obra sem rezar, e muitas vezes pintava de joelhos. Os afrescos do convento de São Marcos, em Florença, estão entre suas obras mais conhecidas. O Papa Eugênio IV o chamou a Roma, onde pintou no Vaticano.",
+      "Foi prior do convento de Fiesole e recusou a oferta de ser bispo de Florença, pois sempre evitou o poder, a riqueza e a fama.",
+      "Morreu em Roma, em 18 de fevereiro de 1455, no convento de Santa Maria sopra Minerva. É chamado Beato Angélico e é considerado padroeiro dos artistas. Sua memória é celebrada em 18 de fevereiro."
+    ]
+  },
+
+  "sao-conrado-confalonieri": {
+    titulo: "São Conrado Confalonieri, eremita",
+    resumo: "Nobre de Piacenza que, depois de uma grave falta, viveu como eremita franciscano e morreu em Noto, na Sicília.",
+    texto: [
+      "Conrado Confalonieri nasceu por volta de 1290, numa das famílias nobres de Piacenza, na Itália. Casou-se jovem e levava a vida de corte e de caça.",
+      "Segundo uma tradição transmitida desde antigamente, num incêndio que acidentalmente provocou numa caçada e do qual outro homem foi injustamente acusado, Conrado reconheceu publicamente sua culpa. O casal ficou sem bens e viu aí um chamado de Deus: a esposa entrou para as Clarissas e ele se tornou terciário franciscano e eremita.",
+      "Passou cerca de quarenta anos como eremita, em oração e penitência, e atendeu doentes e visitantes, acabando por se fixar numa gruta perto de Noto, na Sicília, onde morreu em 19 de fevereiro de 1351.",
+      "Sua memória é celebrada em 19 de fevereiro."
+    ]
+  },
+
+  "santos-francisco-e-jacinta-marto": {
+    titulo: "São Francisco e Santa Jacinta Marto, pastorinhos de Fátima",
+    resumo: "Irmãos de Aljustrel (Portugal) que, com a prima Lúcia, viram Nossa Senhora em Fátima, em 1917; os santos mais jovens não mártires da Igreja.",
+    texto: [
+      "Francisco (1908–1919) e Jacinta (1910–1920) Marto eram irmãos, filhos de uma família de camponeses de Aljustrel, perto de Fátima, em Portugal. Pastoreavam ovelhas com a prima Lúcia dos Santos.",
+      "Em 1916 viram o Anjo da Paz; em 13 de maio de 1917 e, depois, nos dias 13 dos meses seguintes até outubro, contaram ter visto Nossa Senhora na Cova da Iria. Segundo Lúcia, ela os convidou a rezar o Rosário e a oferecer sacrifícios pela conversão dos pecadores. Jacinta ficou muito impressionada pela visão do inferno, e os dois irmãos passaram a viver em oração e penitência.",
+      "Na epidemia de gripe de 1918, os dois adoeceram. Francisco morreu em casa, em 4 de abril de 1919. Jacinta foi levada a hospitais e morreu em Lisboa, em 20 de fevereiro de 1920, com nove anos.",
+      "Foram beatificados em 13 de maio de 2000 pelo Papa João Paulo II e canonizados em 13 de maio de 2017 pelo Papa Francisco, em Fátima, no centenário das aparições. Estão sepultados na basílica do santuário. Sua memória (facultativa) é celebrada em 20 de fevereiro."
+    ]
+  },
+
+  "sao-pedro-damiao": {
+    titulo: "São Pedro Damião, bispo e doutor da Igreja",
+    resumo: "Monge camaldulense e cardeal-bispo de Óstia, grande reformador da Igreja no século XI.",
+    texto: [
+      "Pedro nasceu em Ravena, em 1007, o último de uma família numerosa e pobre; ficou órfão cedo. Foi acolhido por um irmão, Damião, arcipreste, que cuidou de sua educação e cujo nome Pedro acrescentou ao seu por gratidão.",
+      "Por volta de 1035, retirou-se para o convento camaldulense de Fonte Avellana, onde foi diretor espiritual e depois prior, e reorganizou a vida dos eremitas. Sua fama se espalhou, e foi chamado a Roma pelo Papa Estêvão IX, que o nomeou cardeal-bispo de Óstia, para ajudar na reforma do clero, que sofria com a simonia (a compra de cargos eclesiásticos) e com o abandono do celibato.",
+      "Foi enviado em missões a várias cidades e abadias, entre elas Milão e Cluny. Morreu em Faenza, em 21 de fevereiro de 1072, ao voltar de uma missão de paz em Ravena. Foi declarado Doutor da Igreja pelo Papa Leão XII.",
+      "Sua memória (facultativa) é celebrada em 21 de fevereiro."
+    ]
+  },
+
 }
 
 export type MovableFeast = {
