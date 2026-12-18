@@ -439,6 +439,12 @@ export default function Home(){
      )}
     </div>
 
+    {!desktop && (
+     <div className={`${v.full} o-r`} style={{ marginTop: 10 }}>
+      <GlobalSearch compact/>
+     </div>
+    )}
+
     {QUARESMA_ENABLED && (
      <QuaresmaCard
       guest={guest}
