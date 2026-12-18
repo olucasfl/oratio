@@ -3,13 +3,15 @@ import Spinner from "../../components/Spinner/Spinner"
 import { useNavigate } from "react-router-dom"
 import type { ComponentType } from "react"
 import {
+  ArrowRight,
+  Award,
   BookOpen,
   Check,
   ChevronLeft,
   Clock,
   Crown,
   Feather,
-  Flag,
+  FileText,
   Heart,
   Lock,
   Route,
@@ -552,11 +554,25 @@ export default function ConsecrationHome() {
 
             {/* Primeiro passo de todos, mesmo antes de iniciar: conhecer
                 o texto em que o método se baseia. */}
-            <button className={styles.linkCard} onClick={() => navigate("/oratio/tratado")}>
-              <span className={styles.linkCardIcon}><BookOpen size={18}/></span>
-              <span className={styles.linkCardBody}>
-                <strong>Leitura do Tratado</strong>
-                <span>O texto original de São Luís de Montfort, na íntegra</span>
+            <button
+              className={styles.bookCard}
+              onClick={() => navigate("/oratio/tratado")}
+              aria-label="Leitura do Tratado: abrir o livro de São Luís de Montfort em PDF"
+            >
+              <span className={styles.bookCover} aria-hidden="true">
+                <span className={styles.bookSpine}/>
+                <span className={styles.bookCoverArt}>
+                  <Crown size={18}/>
+                  <i>Tratado da Verdadeira Devoção</i>
+                  <b/>
+                </span>
+                <span className={styles.bookPdf}><FileText size={11}/> PDF</span>
+              </span>
+              <span className={styles.bookBody}>
+                <span className={styles.bookKicker}>Livro · Leitura</span>
+                <strong className={styles.bookTitle}>Leitura do Tratado</strong>
+                <span className={styles.bookMeta}>O texto original de São Luís de Montfort, na íntegra</span>
+                <span className={styles.bookCta}>Abrir o livro <ArrowRight size={16}/></span>
               </span>
             </button>
 
@@ -726,14 +742,24 @@ export default function ConsecrationHome() {
 
             {/* Último passo — a carta e o ato final, depois do dia 33. */}
             <button
-              className={`${styles.linkCard} ${finished ? styles.linkCardReady : ""}`}
+              className={`${styles.finalCard} ${finished ? styles.finalCardReady : ""}`}
               onClick={() => navigate("/oratio/consecration/finalizacao")}
+              aria-label={finished ? "Finalização: abrir minha carta de consagração" : "Finalização: a carta e o ato final, depois do dia 33"}
             >
-              <span className={styles.linkCardIcon}><Flag size={18}/></span>
-              <span className={styles.linkCardBody}>
-                <strong>Finalização</strong>
-                <span>{finished ? "Sua carta de consagração" : "A carta e o ato final, depois do dia 33"}</span>
+              <span className={styles.finalSeal} aria-hidden="true">
+                {finished ? <Award size={26}/> : <Lock size={22}/>}
               </span>
+              <span className={styles.finalBody}>
+                <span className={styles.finalKicker}>Último passo</span>
+                <strong className={styles.finalTitle}>Finalização</strong>
+                <span className={styles.finalMeta}>
+                  {finished ? "Sua carta de consagração" : "A carta e o ato final, depois do dia 33"}
+                </span>
+                <span className={styles.finalState}>
+                  {finished ? "Pronta para você" : "Disponível ao concluir a jornada"}
+                </span>
+              </span>
+              <ArrowRight size={20} className={styles.finalArrow} aria-hidden="true"/>
             </button>
 
           </>

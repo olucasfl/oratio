@@ -1639,3 +1639,86 @@ MOVIMENTO REDUZIDO
 @keyframes ringPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(45,107,130,.5); opacity:1 } 50%{ box-shadow:0 0 0 7px rgba(45,107,130,0); opacity:.75 } }
 .back{ color:#1d4a5c; }
 @media (min-width:960px){ .container{ max-width:none; width:100%; padding-inline:max(24px,calc((100% - 1100px)/2)); } }
+
+
+/* ===== Correções de contraste (Sobre) ===== */
+/* lema "Totus Tuus": o fundo claro do canvas deixava o texto branco ilegível — volta o fundo petróleo escuro */
+.motto{
+ border-color:rgba(159,211,224,.35);
+ background:radial-gradient(110% 130% at 50% -20%,rgba(159,211,224,.22) 0%,transparent 62%),linear-gradient(150deg,#2d6b82 0%,#1d4a5c 58%,#0c2733 100%);
+ box-shadow:0 18px 38px -22px rgba(12,39,51,.8);
+}
+.mottoIcon{ color:#f6e4b0; opacity:1; }
+.motto strong{ color:#fff; }
+.mottoTraducao{ color:rgba(255,255,255,.95); font-size:16px; }
+.mottoNota{ color:rgba(255,255,255,.82); font-size:13px; }
+/* ícones dos cartões "Sobre": fundo claro + traço petróleo (antes: traço escuro sobre fundo escuro) */
+.aboutIcon{ background:#dff0f4; color:#1d4a5c; box-shadow:inset 0 0 0 1px rgba(45,107,130,.25); }
+.milestoneIcon{ background:#fffdf9; color:#1d4a5c; }
+.tipIcon{ background:#dff0f4; color:#1d4a5c; }
+
+/* ===== Tratado: cartão com cara de livro em PDF ===== */
+.bookCard{
+ width:100%; display:flex; align-items:stretch; gap:16px; padding:14px; text-align:left; cursor:pointer;
+ border-radius:22px; background:linear-gradient(160deg,#fffdf9 0%,#eaf4f6 100%); border:1px solid #bcd6dc;
+ box-shadow:0 16px 30px -22px rgba(12,39,51,.65); transition:transform .18s ease,box-shadow .18s ease;
+}
+.bookCard:hover{ transform:translateY(-2px); box-shadow:0 20px 34px -22px rgba(12,39,51,.75); }
+.bookCard:active{ transform:scale(.985); }
+.bookCard:focus-visible,.finalCard:focus-visible{ outline:3px solid rgba(45,107,130,.55); outline-offset:3px; }
+.bookCover{
+ position:relative; flex:none; width:92px; min-height:128px; display:flex; border-radius:6px 12px 12px 6px; overflow:hidden;
+ background:linear-gradient(150deg,#2d6b82 0%,#1d4a5c 55%,#0c2733 100%);
+ box-shadow:0 14px 22px -12px rgba(12,39,51,.8),0 2px 0 rgba(255,255,255,.35) inset,6px 0 0 -2px rgba(0,0,0,.18);
+ transform:rotate(-2deg);
+}
+.bookSpine{ flex:none; width:9px; background:linear-gradient(90deg,#0c2733,#1d4a5c 60%,#2d6b82); box-shadow:1px 0 0 rgba(255,255,255,.18); }
+.bookCoverArt{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; padding:10px 6px 20px; text-align:center; color:#f6e4b0; }
+.bookCoverArt i{ font:600 italic 11.5px/1.2 var(--oratio-font-text); color:#f6e4b0; letter-spacing:0; }
+.bookCoverArt b{ width:32px; height:1.5px; background:#d9b255; border-radius:1px; }
+.bookPdf{
+ position:absolute; right:5px; bottom:5px; display:inline-flex; align-items:center; gap:3px; padding:3px 6px; border-radius:6px;
+ background:#fffdf9; color:#8a1416; font:800 10px/1 var(--oratio-font-title); letter-spacing:.08em; box-shadow:0 2px 6px rgba(0,0,0,.3);
+}
+.bookBody{ flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:3px; }
+.bookKicker{ font:700 11px var(--oratio-font-title); letter-spacing:.16em; text-transform:uppercase; color:#4d7584; }
+.bookTitle{ font:600 24px/1.1 var(--oratio-font-text); letter-spacing:0; color:#0c2733; }
+.bookMeta{ font:400 16px/1.35 var(--oratio-font-text); color:#3f5a64; }
+.bookCta{
+ align-self:flex-start; margin-top:8px; display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 16px; border-radius:20px;
+ background:linear-gradient(145deg,#2d6b82,#1d4a5c); color:#fff; font:700 15.5px var(--oratio-font-text); box-shadow:0 10px 18px -12px rgba(12,39,51,.8);
+}
+
+/* ===== Finalização: cartão com cara de certificado ===== */
+.finalCard{
+ width:100%; display:flex; align-items:center; gap:14px; padding:16px; text-align:left; cursor:pointer; position:relative;
+ border-radius:22px; background:linear-gradient(160deg,#fbfaf6 0%,#f1efe8 100%); border:1.5px dashed #b9c7ca; color:#3f5a64;
+ transition:transform .18s ease,box-shadow .18s ease;
+}
+.finalCard:hover{ transform:translateY(-1px); }
+.finalCard:active{ transform:scale(.985); }
+.finalSeal{
+ flex:none; width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+ background:#e4e9ea; color:#4d6872; box-shadow:inset 0 0 0 2px #c3d0d3;
+}
+.finalBody{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.finalKicker{ font:700 11px var(--oratio-font-title); letter-spacing:.16em; text-transform:uppercase; color:#5d7782; }
+.finalTitle{ font:600 24px/1.1 var(--oratio-font-text); letter-spacing:0; color:#1d3a45; }
+.finalMeta{ font:400 16px/1.35 var(--oratio-font-text); color:#3f5a64; }
+.finalState{
+ align-self:flex-start; margin-top:6px; padding:4px 10px; border-radius:999px; background:#e4e9ea; color:#3f5a64;
+ font:700 12.5px var(--oratio-font-text);
+}
+.finalArrow{ flex:none; color:#4d6872; }
+/* jornada concluída: certificado dourado, pronto para abrir */
+.finalCardReady{
+ border:1.5px solid #d9b255; background:linear-gradient(150deg,#fffbed 0%,#f7e7b3 100%);
+ box-shadow:0 18px 32px -20px rgba(164,124,34,.8),0 0 0 4px rgba(217,178,85,.18);
+}
+.finalCardReady .finalSeal{ background:linear-gradient(145deg,#f6e4b0,#d9b255 55%,#a47c22); color:#3a2a05; box-shadow:0 8px 16px -8px rgba(164,124,34,.9); }
+.finalCardReady .finalKicker{ color:#7a5a12; }
+.finalCardReady .finalTitle{ color:#3a2a05; }
+.finalCardReady .finalMeta{ color:#54410f; }
+.finalCardReady .finalState{ background:#3a2a05; color:#f6e4b0; }
+.finalCardReady .finalArrow{ color:#7a5a12; }
+@media (prefers-reduced-motion:reduce){ .bookCard,.finalCard{ transition:none; } .bookCard:hover,.finalCard:hover{ transform:none; } }
