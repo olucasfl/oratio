@@ -9,8 +9,8 @@ import GuestGateModal from "../GuestGateModal/GuestGateModal"
 import styles from "./FraseCard.module.css"
 
 /*
- Frase do dia: um cartão simples. Ainda não lida → dourado, com a estrela pulsando
- e um brilho passando ("Nova"). Já lida → calmo, com um ✓ e "Já lida · reler".
+ Frase do dia: um cartão simples. Ainda não lida → dourado, com o anel da estrela pulsando
+ e a etiqueta "Nova". Já lida → calmo, com um ✓ e "Já lida · reler".
  Ao tocar abre um pop-up com a frase (entra por partes); fecha no X, no fundo ou
  no Esc e pode ser aberto de novo. A primeira abertura do dia "resgata" a frase e
  solta faíscas; as seguintes abrem sem festa. Visitante: o toque convida a criar conta.
@@ -51,11 +51,11 @@ export default function FraseCard() {
         aria-label="Ver a frase do dia"
       >
         <span className={styles.ico}>
-          <OIcon name={resgatada ? "check" : "star"} size={20} />
+          <OIcon name={resgatada ? "check" : "star"} size={16} />
         </span>
         <span className={styles.grow}>
           <strong className={`o-dp ${styles.linkTitle}`}>Frase do dia</strong>
-          <span className={styles.linkSub}>{resgatada ? "Já lida · toque para reler" : "Toque para ler a frase de hoje"}</span>
+          <span className={styles.linkSub}>{resgatada ? "Já lida · reler" : "Toque para ler"}</span>
         </span>
         {!resgatada && <span className={styles.tag}>Nova</span>}
       </button>
