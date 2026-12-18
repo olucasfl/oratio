@@ -404,12 +404,8 @@ export default function Home(){
 
      {desktop && <GlobalSearch className={v.search}/>}
 
-     {guest ? (
-      <span className={v.guestBtns}>
-       <button className={v.ghost} onClick={()=>navigate("/login")} aria-label="Entrar">Entrar</button>
-       <button className={v.solid} onClick={()=>navigate("/register")} aria-label="Criar conta">Criar conta</button>
-      </span>
-     ) : (
+     {/* Visitante: sem botões aqui — a faixa "Você está navegando sem conta" já leva ao cadastro. */}
+     {!guest && (
       <span className={v.tools}>
        <NotificationBell inline/>
        <button
