@@ -1,32 +1,30 @@
 .link{
- position:relative; overflow:hidden; display:flex; align-items:center; gap:10px; width:100%; padding:9px 12px; text-align:left; cursor:pointer; font-family:inherit;
- border-radius:18px; border:1px solid var(--o-paper-line,#eadfce); background:var(--o-paper,#fffdf9);
- transition:transform .2s, box-shadow .3s, background .4s;
+ position:relative; display:flex; align-items:center; gap:12px; width:100%; padding:10px 14px; text-align:left; cursor:pointer; font-family:inherit;
+ border-radius:18px; border:1px solid var(--o-paper-line,#eadfce);
+ background:linear-gradient(180deg,#fffefb,var(--o-paper,#fffdf9)); box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 18px -14px rgba(58,7,9,.35);
+ transition:transform .2s, box-shadow .3s, border-color .3s;
 }
+/* medalhão: aro fino dourado, miolo claro — nada de bloco chapado */
 .ico{
- position:relative; flex:none; width:34px; height:34px; border-radius:17px; display:flex; align-items:center; justify-content:center;
- background:var(--o-cream,#f4ead8); color:var(--o-wine,#7d1113);
+ position:relative; flex:none; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+ color:#a67c1c; background:radial-gradient(circle at 35% 30%,#fffaf0,#f6ecd6); border:1px solid rgba(195,154,53,.55);
 }
 .grow{ flex:1; min-width:0; }
-.linkTitle{ display:block; font-size:17px; line-height:1.05; color:var(--o-wine-ink,#3a0709); }
-.linkSub{ display:block; margin-top:1px; font-size:13.5px; color:#6b6258; }
-.tag{ flex:none; font:700 9px var(--oratio-font-title); letter-spacing:.12em; text-transform:uppercase; color:#6b4f12; background:rgba(195,154,53,.22); padding:3px 8px; border-radius:10px; }
+.linkTitle{ display:block; font-size:17px; line-height:1.05; color:var(--o-wine-ink,#3a0709); letter-spacing:.005em; }
+.linkSub{ display:block; margin-top:2px; font-size:13px; color:#8a7a62; }
+.tag{ flex:none; font:700 9px var(--oratio-font-title); letter-spacing:.18em; text-transform:uppercase; color:#8a6a1f; padding:0; }
 .link:focus-visible{ outline:2px solid #7d1113; outline-offset:3px; }
 
-/* NÃO LIDA: dourada, com o anel da estrela pulsando */
-.nova{
- background:linear-gradient(120deg,#fff6dc,#f8e6b0 55%,#f3d98f); border-color:rgba(195,154,53,.6);
- box-shadow:0 4px 12px -8px rgba(195,154,53,.7);
-}
-.nova .ico{ background:linear-gradient(145deg,#d9b255,#b8891f); color:#fff8e4; }
+/* NÃO LIDA: borda dourada fina e o anel do medalhão respirando */
+.nova{ border-color:rgba(195,154,53,.55); }
 .nova .ico::before{
- content:""; position:absolute; inset:0; border-radius:50%; border:2px solid rgba(217,178,85,.9); animation:frasePing 2s ease-out infinite;
+ content:""; position:absolute; inset:-1px; border-radius:50%; border:1px solid rgba(195,154,53,.8); animation:frasePing 2.4s ease-out infinite;
 }
+.nova .tag::before{ content:""; display:inline-block; width:5px; height:5px; margin-right:7px; vertical-align:middle; border-radius:50%; background:#c39a35; }
 
-/* JÁ LIDA: calma, com ✓ que "assenta" uma vez */
-.lida{ background:var(--o-paper,#fffdf9); }
-.lida .ico{ background:rgba(46,125,80,.12); color:#2e7d50; animation:fraseCheck .6s var(--ease-out) both; }
-.lida .linkSub{ color:#7a7164; }
+/* JÁ LIDA: silenciosa, só um ✓ discreto que "assenta" uma vez */
+.lida .ico{ color:#6f8f78; border-color:rgba(111,143,120,.45); background:#f6f7f2; animation:fraseCheck .6s var(--ease-out) both; }
+.lida .linkSub{ color:#9a8e7a; }
 
 @keyframes frasePing{ 0%{ transform:scale(1); opacity:.8 } 100%{ transform:scale(1.6); opacity:0 } }
 @keyframes fraseCheck{ 0%{ transform:scale(.4); opacity:0 } 70%{ transform:scale(1.15) } 100%{ transform:scale(1); opacity:1 } }
