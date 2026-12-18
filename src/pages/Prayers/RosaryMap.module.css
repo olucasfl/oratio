@@ -26,7 +26,7 @@
 @media (max-width:520px){ .overlay{ padding:0; align-items:flex-end; } .sheet{ max-width:none; max-height:94dvh; border-radius:26px 26px 0 0; } }
 
 /* telas muito estreitas: nunca menor que isso (rola na horizontal em vez de espremer) */
-@media (max-width:340px){ .map{ min-width:300px; } .head strong{ font-size:24px; } .head span{ font-size:14px; } }
+@media (max-width:340px){ .head strong{ font-size:24px; } .head span{ font-size:14px; } }
 /* celular: folga embaixo (barra do iPhone / gestos) para o rodapé não ficar colado na borda */
 @media (max-width:520px){ .sheet{ padding-bottom:calc(30px + env(safe-area-inset-bottom, 0px)); } }
 /* tablet e PC: painel maior, mapa com mais respiro */
