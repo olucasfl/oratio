@@ -91,13 +91,13 @@
 - [x] 06/fev — NOVO `sao-paulo-miki-e-companheiros`. Fontes: en/pt.wikipedia + Vatican News. Ano de nascimento omitido (en c.1562 × VN 1556).
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 23 — 07/fev a 11/fev  ⬜
-- [ ] 07/fev — Beato Pio IX, Papa
-- [ ] 08/fev — Santa Josefina Bakhita, virgem
-- [ ] 09/fev — Santa Apolônia, virgem e mártir
-- [ ] 10/fev — Santa Escolástica, virgem
-- [ ] 11/fev — Nossa Senhora de Lourdes
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 23 — 07/fev a 11/fev  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 07/fev — NOVO `beato-pio-ix-papa`. Fontes: en/pt.wikipedia + Vatican News (lista Pio IX em 7/fev).
+- [x] 08/fev — NOVO `santa-josefina-bakhita` (facultativa). Fontes: en/pt.wikipedia. Beatificação e papa omitidos (só pt traz); sem detalhes de violência.
+- [x] 09/fev — NOVO `santa-apolonia-virgem-martir`. Fontes: en/pt.wikipedia (ambas sobre a carta de Dionísio em Eusébio) + Vatican News. Data da memória é a do índice.
+- [x] 10/fev — NOVO `santa-escolastica`. Fontes: en/pt.wikipedia (+ Diálogos de São Gregório Magno, via en). Ano da morte omitido (en 543 × pt 547); "gêmea" omitido (tradição tardia).
+- [x] 11/fev — NOVO `nossa-senhora-de-lourdes` (facultativa). Fontes: en/pt.wikipedia. Ano da declaração do bispo omitido (en 1860 × pt 1862).
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 24 — 12/fev a 16/fev  ⬜
 - [ ] 12/fev — Santa Eulália de Barcelona, virgem e mártir

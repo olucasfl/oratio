@@ -2361,6 +2361,61 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "beato-pio-ix-papa": {
+    titulo: "Beato Pio IX, Papa",
+    resumo: "Papa de 1846 a 1878, o de pontificado mais longo da história depois de São Pedro; proclamou o dogma da Imaculada Conceição e convocou o Concílio Vaticano I.",
+    texto: [
+      "Giovanni Maria Mastai-Ferretti nasceu em Senigallia, na Itália, em 13 de maio de 1792, de família nobre. Foi eleito Papa em 16 de junho de 1846 e adotou o nome de Pio IX.",
+      "Seu pontificado, de quase 32 anos, é o mais longo da história depois do de São Pedro. Em 8 de dezembro de 1854, proclamou o dogma da Imaculada Conceição de Maria, na bula Ineffabilis Deus. Convocou o Concílio Vaticano I, que definiu o dogma da infalibilidade do Papa quando fala em matéria de fé e de moral.",
+      "Foi também o último soberano dos Estados Pontifícios: depois da tomada de Roma, em 1870, passou a viver no Vaticano. Canonizou grandes figuras, entre elas os mártires do Japão, em 1862.",
+      "Morreu em Roma, em 7 de fevereiro de 1878. Foi beatificado pelo Papa João Paulo II em 3 de setembro de 2000."
+    ]
+  },
+
+  "santa-josefina-bakhita": {
+    titulo: "Santa Josefina Bakhita, virgem",
+    resumo: "Sudanesa que, depois de sofrer a escravidão na infância, tornou-se religiosa canossiana na Itália; canonizada em 2000.",
+    texto: [
+      "Bakhita nasceu por volta de 1869, na região de Darfur, no atual Sudão, no povo Daju, numa família respeitada e feliz. Aos sete ou oito anos, foi sequestrada por traficantes de escravos. O nome Bakhita, que significa \"afortunada\", foi dado por eles; ela havia esquecido o nome de nascimento. Durante cerca de doze anos foi vendida várias vezes e sofreu maus-tratos.",
+      "Levada para a Itália, conheceu a fé cristã, recebeu o Batismo e, depois, obteve a liberdade. Em 1893 entrou no Instituto das Filhas da Caridade (Canossianas) e, em 1896, em Verona, consagrou-se definitivamente a Deus. Nunca voltou à África.",
+      "Viveu cerca de cinquenta anos na Itália e, a partir de 1902, no convento de Schio, onde trabalhou como cozinheira, sacristã e porteira, amada pelo povo, que a chamava de \"Madre Moreta\". Morreu em 8 de fevereiro de 1947.",
+      "Foi canonizada em 1º de outubro de 2000. Sua memória (facultativa) é celebrada em 8 de fevereiro."
+    ]
+  },
+
+  "santa-apolonia-virgem-martir": {
+    titulo: "Santa Apolônia, virgem e mártir",
+    resumo: "Mulher consagrada de Alexandria, martirizada numa revolta popular contra os cristãos, por volta de 249; invocada contra a dor de dentes.",
+    texto: [
+      "Apolônia foi uma das virgens mártires de Alexandria, no Egito. Em Alexandria, pouco antes da perseguição de Décio, uma multidão revoltada atacou os cristãos, e as autoridades nada fizeram para protegê-los.",
+      "Seu martírio é narrado por Dionísio, bispo de Alexandria, numa carta preservada por Eusébio, na \"História Eclesiástica\". Apolônia era uma mulher consagrada muito respeitada. Os agressores lhe quebraram os dentes a pancadas e a ameaçaram queimar viva se não renegasse a fé. Ela preferiu a morte e entregou-se às chamas.",
+      "Por causa do suplício dos dentes, é considerada padroeira dos dentistas e invocada pelos que sofrem de dor de dente.",
+      "Sua memória é celebrada em 9 de fevereiro."
+    ]
+  },
+
+  "santa-escolastica": {
+    titulo: "Santa Escolástica, virgem",
+    resumo: "Irmã de São Bento, consagrada a Deus desde jovem; é considerada a fundadora das monjas beneditinas.",
+    texto: [
+      "Escolástica nasceu por volta do ano 480, em Núrsia, na Itália, de família rica, e era irmã de São Bento. Segundo São Gregório Magno, que escreveu sua vida nos \"Diálogos\", foi consagrada a Deus desde jovem. A tradição a considera a fundadora das monjas beneditinas e diz que viveu perto do mosteiro de Monte Cassino.",
+      "Gregório conta que, uma vez por ano, ela visitava o irmão, e os dois passavam o dia em oração e conversa espiritual. Na última visita, sentindo que a morte se aproximava, pediu a Bento que ficasse até o amanhecer. Ele recusou, para voltar ao mosteiro. Escolástica orou, e logo uma tempestade impediu Bento de sair. Ela disse: \"Pedi a ti e não me ouviste; pedi a Deus e ele me ouviu\". Os dois passaram a noite conversando sobre as coisas de Deus.",
+      "Três dias depois, Bento viu, da sua cela, a alma da irmã subir ao céu em forma de pomba. Mandou sepultá-la no túmulo que preparara para si.",
+      "Sua memória é celebrada em 10 de fevereiro."
+    ]
+  },
+
+  "nossa-senhora-de-lourdes": {
+    titulo: "Nossa Senhora de Lourdes",
+    resumo: "Invocação de Maria ligada às dezoito aparições a Santa Bernadette Soubirous, em 1858, na gruta de Massabielle, em Lourdes (França).",
+    texto: [
+      "A partir de 11 de fevereiro de 1858, uma menina de catorze anos, Bernadette Soubirous, contou ter visto, em dezoito aparições, uma Senhora na gruta de Massabielle, perto de Lourdes, no sul da França. A primeira aparição foi em 11 de fevereiro, quando Bernadette ia buscar lenha com a irmã e uma amiga.",
+      "Segundo Bernadette, a Senhora a convidou a rezar e pediu que ela fosse à gruta durante quinze dias. Em uma das aparições, pediu que cavasse a terra e bebesse da fonte que ali surgiu, e que logo se tornou meta de peregrinações. Em 25 de março, à pergunta de Bernadette sobre o seu nome, a Senhora respondeu: \"Eu sou a Imaculada Conceição\", palavras que lembram o dogma proclamado por Pio IX quatro anos antes.",
+      "A Igreja examinou os fatos com rigor, por meio de uma comissão de inquérito, e reconheceu a veneração de Nossa Senhora de Lourdes. Bernadette foi canonizada em 1933.",
+      "Lourdes é hoje um dos maiores santuários marianos do mundo, procurado especialmente por doentes. A memória de Nossa Senhora de Lourdes (facultativa) é celebrada em 11 de fevereiro."
+    ]
+  },
+
 }
 
 export type MovableFeast = {
