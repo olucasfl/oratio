@@ -8,6 +8,7 @@ import { motion, useReducedMotion } from "motion/react"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import type { LiturgyData, LiturgyReading } from "../../hooks/useLiturgy"
 import { buildQuickReadingShareText } from "../../utils/liturgyShareText"
+import { splitParagraphs } from "../../utils/liturgyParagraphs"
 import { isLoggedIn } from "../../utils/auth"
 import GuestGateModal from "../GuestGateModal/GuestGateModal"
 import OIcon from "../OIcon/OIcon"
@@ -44,7 +45,7 @@ vem da API pública de liturgia (terceiro, fora do nosso controle), então
 montar uma string HTML e injetar via dangerouslySetInnerHTML abriria XSS
 pra quem abrir essa leitura rápida caso a API devolva algo malicioso.
 */
-export function formatVerses(text:string): ReactNode[]{
+export function formatVerses(text:string, withCapitular = true): ReactNode[]{
 
  const value = text || ""
  const nodes: ReactNode[] = []
@@ -70,7 +71,7 @@ export function formatVerses(text:string): ReactNode[]{
   nodes.push(value.slice(lastIndex))
  }
 
- if(typeof nodes[0] === "string" && /^[A-Za-zÀ-ÿ]/.test(nodes[0])){
+ if(withCapitular && typeof nodes[0] === "string" && /^[A-Za-zÀ-ÿ]/.test(nodes[0])){
 
   const first = nodes[0]
 
@@ -329,6 +330,7 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
    </div>
 
    {(()=>{
+    const Card = activeTab.disabled ? motion.div : motion.button
     const reading =
      active === "extra" ? L?.extras?.[0] :
      active === "primeira" ? L?.primeiraLeitura?.[0] :
@@ -336,36 +338,35 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
      active === "salmo" ? L?.salmo?.[0] :
      L?.evangelho?.[0]
     return(
-     <motion.div
+     <Card
       className={h.card}
       key={active}
       initial={reduce ? false : { opacity:0, x:dir*28 }}
       animate={{ opacity:1, x:0 }}
       transition={{ duration:0.38, ease:[0.16,1,0.3,1] }}
+      {...(activeTab.disabled ? {} : {
+       type:"button" as const,
+       onClick:()=>openModal(active),
+       "aria-label":`Ler ${activeTab.label}`
+      })}
      >
       {activeTab.disabled ? (
        <p className={h.cardOff}>Não há {activeTab.label.toLowerCase()} hoje — só aos domingos e solenidades.</p>
       ) : (
-       <>
-        <div className={h.cardTop}>
-         <div className={h.cardId}>
-          <span className={`o-eb ${h.cardEb}`}>{activeTab.label}</span>
-          <span className={`o-dp ${h.cardRef}`}>{activeTab.ref || "Abrir"}</span>
-          {reading?.titulo && reading.titulo.trim().toLowerCase() !== activeTab.label.toLowerCase() && (
-           <span className={h.cardBook}>{reading.titulo}</span>
-          )}
-         </div>
-         <button
-          className={`${h.readBtn} o-press`}
-          onClick={()=>openModal(active)}
-          aria-label={`Ler ${activeTab.label}`}
-         >
-          Ler<ArrowRight size={16}/>
-         </button>
-        </div>
-       </>
+       <div className={h.cardTop}>
+        <span className={h.cardId}>
+         <span className={`o-eb ${h.cardEb}`}>{activeTab.label}</span>
+         <span className={`o-dp ${h.cardRef}`}>{activeTab.ref || "Abrir"}</span>
+         {reading?.titulo && reading.titulo.trim().toLowerCase() !== activeTab.label.toLowerCase() && (
+          <span className={h.cardBook}>{reading.titulo}</span>
+         )}
+        </span>
+        <span className={`${h.readBtn} o-press`} aria-hidden="true">
+         Ler<ArrowRight size={16}/>
+        </span>
+       </div>
       )}
-     </motion.div>
+     </Card>
     )
    })()}
 
@@ -541,7 +542,11 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
        )}
 
        <div className={`${styles.modalText} ${h.readerText}`}>
-        {formatVerses(modal.texto || "")}
+        {modal.tipoLeitura === "salmo"
+         ? formatVerses(modal.texto || "")
+         : splitParagraphs(modal.texto || "").map((par,i)=>(
+          <p key={i} className={h.readerPara}>{formatVerses(par, i === 0)}</p>
+         ))}
        </div>
 
        {(() => {
