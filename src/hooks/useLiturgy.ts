@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { getLiturgia } from "../services/liturgiaService"
+import { isValidOffset } from "../utils/liturgyDate"
 
 export type LiturgyReading = {
  tipo?: string
@@ -70,7 +71,52 @@ function isNotFound(err: unknown){
 
 }
 
-export function useLiturgy(initialOffset = 0){
+/*
+Dia escolhido na Home: vive na sessionStorage, então sobrevive a navegar entre
+telas (o hook é remontado) mas some quando o app é fechado — aí volta pra "hoje".
+Guarda o dia em que foi escolhido: passou da meia-noite, o offset já não vale.
+*/
+const OFFSET_SESSION_KEY = "liturgy_offset_session"
+
+function readSessionOffset(){
+ try{
+  const raw = sessionStorage.getItem(OFFSET_SESSION_KEY)
+  if(!raw) return 0
+  const p = JSON.parse(raw)
+  const today = new Date().toLocaleDateString("pt-BR")
+  if(p?.day !== today || !isValidOffset(p?.offset)) return 0
+  return p.offset as number
+ }catch{
+  return 0
+ }
+}
+
+/* Rotas em que o dia escolhido na Home continua valendo. Qualquer outra
+   (terço, Bíblia, perfil…) zera: ao voltar pro menu, volta pra hoje. */
+const LITURGY_PATHS = ["/oratio/home","/oratio/liturgia-completa","/oratio/santo-do-dia"]
+
+export function resetSessionOffsetOutsideLiturgy(pathname: string){
+ if(LITURGY_PATHS.includes(pathname.replace(/\/+$/,""))) return
+ try{ sessionStorage.removeItem(OFFSET_SESSION_KEY) }catch{ /* ignora */ }
+}
+
+function writeSessionOffset(offset: number){
+ try{
+  if(offset === 0){
+   sessionStorage.removeItem(OFFSET_SESSION_KEY)
+   return
+  }
+  sessionStorage.setItem(OFFSET_SESSION_KEY, JSON.stringify({
+   day: new Date().toLocaleDateString("pt-BR"),
+   offset
+  }))
+ }catch{
+  /* storage indisponível: só não persiste */
+ }
+}
+
+/* persist=false: telas que sempre querem "hoje" (ex.: Santo do Dia aberto direto). */
+export function useLiturgy(initialOffset = 0, persist = true){
 
  const today = useMemo(
   ()=>new Date().toLocaleDateString("pt-BR"),
@@ -86,7 +132,11 @@ export function useLiturgy(initialOffset = 0){
   useState<string | null>(null)
 
  const [dateOffset,setDateOffset] =
-  useState(initialOffset)
+  useState(()=>initialOffset !== 0 || !persist ? initialOffset : readSessionOffset())
+
+ useEffect(()=>{
+  if(persist) writeSessionOffset(dateOffset)
+ },[dateOffset,persist])
 
  const [liturgyErrorKind,setLiturgyErrorKind] =
   useState<LiturgyErrorKind | null>(null)

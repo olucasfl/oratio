@@ -168,6 +168,7 @@ describe("LiturgyCard + useLiturgy + calendário (fluxo completo)", () => {
 
   beforeEach(() => {
     localStorage.clear()
+    sessionStorage.clear()
     // sábado, 12/12/2026 — só a data é falsa; os timers do waitFor continuam reais
     vi.useFakeTimers({ toFake: ["Date"] })
     vi.setSystemTime(new Date(2026, 11, 12, 12, 0, 0))

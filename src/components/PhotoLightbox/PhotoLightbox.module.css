@@ -1,0 +1,19 @@
+.overlay{
+ position:fixed; inset:0; z-index:1000;
+ display:flex; align-items:center; justify-content:center;
+ padding:56px 16px 24px;
+ background:rgba(20,3,4,.88);
+ backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+ animation:o-fade .25s var(--ease-out) both;
+ cursor:zoom-out;
+}
+.fig{ margin:0; max-width:min(92vw,900px); max-height:100%; display:flex; flex-direction:column; align-items:center; gap:12px; cursor:default; }
+.img{ max-width:100%; max-height:calc(100vh - 150px); max-height:calc(100dvh - 150px); object-fit:contain; border-radius:14px; box-shadow:0 12px 48px rgba(0,0,0,.5); background:#2a0608; }
+.cap{ color:#f6e4b0; font-family:"Cormorant Garamond",serif; font-size:19px; font-style:italic; text-align:center; }
+.close{
+ position:absolute; top:max(14px,env(safe-area-inset-top)); right:14px;
+ width:44px; height:44px; border-radius:50%; border:1px solid rgba(246,228,176,.4);
+ background:rgba(58,7,9,.55); color:#f6e4b0; cursor:pointer;
+ display:flex; align-items:center; justify-content:center;
+}
+.close:focus-visible{ outline:2px solid #f6e4b0; outline-offset:2px; }

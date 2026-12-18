@@ -8,13 +8,22 @@
  gap:14px;
  min-height:96px;
  padding:14px 18px 18px;
- border:0;
- background:none;
  color:var(--hf,#fff);
  text-align:left;
- cursor:pointer;
  font-family:inherit;
 }
+
+/* área clicável do nome → abre os detalhes */
+.main{
+ flex:1; min-width:0;
+ display:flex; align-items:center; gap:14px;
+ padding:0; border:0; background:none; cursor:pointer;
+ color:inherit; text-align:left; font:inherit;
+}
+
+/* foto → abre ampliada */
+.badgeBtn{ border:0; padding:0; cursor:zoom-in; }
+.badgeBtn:focus-visible{ outline:2px solid var(--ha,#f6e4b0); outline-offset:3px; }
 
 .badge{
  flex:none;
@@ -46,8 +55,8 @@
  color:var(--ha,#f6e4b0);
 }
 
-.row:focus-visible{ outline:none; box-shadow:inset 0 0 0 3px var(--ha,#f6e4b0); border-radius:0 0 30px 30px; }
-.row:hover .go{ transform:translateX(2px); }
+.main:focus-visible{ outline:none; box-shadow:0 0 0 3px var(--ha,#f6e4b0); border-radius:12px; }
+.main:hover .go{ transform:translateX(2px); }
 .go{ transition:transform .3s var(--ease-out); }
 
 @media (max-width:360px){ .goText{ display:none; } }
@@ -58,6 +67,7 @@
 /* celular: nome longo não espreme mais — selo menor, só a seta à direita */
 @media (max-width:560px){
  .row{ gap:12px; padding:12px 14px 16px; min-height:0; }
+ .main{ gap:12px; }
  .badge{ width:56px; height:56px; border-radius:28px; font-size:19px; }
  .nome{ font-size:21px; line-height:1.1; text-wrap:balance; overflow-wrap:break-word; }
  .tag{ font-size:14.5px; }

@@ -12,7 +12,7 @@ vi.mock("../services/liturgiaService", () => ({
   getLiturgiaFull: vi.fn(),
 }))
 
-import { useLiturgy } from "./useLiturgy"
+import { useLiturgy, resetSessionOffsetOutsideLiturgy } from "./useLiturgy"
 import { getLiturgia } from "../services/liturgiaService"
 
 const mockedGetLiturgia = getLiturgia as unknown as ReturnType<typeof vi.fn>
@@ -24,7 +24,63 @@ function today() {
 
 beforeEach(() => {
   localStorage.clear()
+  sessionStorage.clear()
   mockedGetLiturgia.mockReset()
+})
+
+describe("useLiturgy — dia escolhido persiste na sessão", () => {
+
+  it("remontar o hook mantém o dia escolhido (sair e voltar à Home)", async () => {
+    mockedGetLiturgia.mockResolvedValue({ liturgia: "X" })
+
+    const first = renderHook(() => useLiturgy())
+    await waitFor(() => expect(first.result.current.loadingLiturgy).toBe(false))
+    act(() => first.result.current.setDateOffset(3))
+    first.unmount()
+
+    const second = renderHook(() => useLiturgy())
+    expect(second.result.current.dateOffset).toBe(3)
+    await waitFor(() => expect(second.result.current.loadingLiturgy).toBe(false))
+  })
+
+  it("voltar para hoje limpa a escolha", async () => {
+    mockedGetLiturgia.mockResolvedValue({ liturgia: "X" })
+
+    const first = renderHook(() => useLiturgy())
+    act(() => first.result.current.setDateOffset(2))
+    act(() => first.result.current.setDateOffset(0))
+    first.unmount()
+
+    const second = renderHook(() => useLiturgy())
+    expect(second.result.current.dateOffset).toBe(0)
+    await waitFor(() => expect(second.result.current.loadingLiturgy).toBe(false))
+  })
+
+  it("sair para fora da liturgia zera; dentro dela mantém", async () => {
+    mockedGetLiturgia.mockResolvedValue({ liturgia: "X" })
+    const first = renderHook(() => useLiturgy())
+    act(() => first.result.current.setDateOffset(3))
+    first.unmount()
+
+    resetSessionOffsetOutsideLiturgy("/oratio/santo-do-dia")
+    resetSessionOffsetOutsideLiturgy("/oratio/liturgia-completa")
+    expect(renderHook(() => useLiturgy()).result.current.dateOffset).toBe(3)
+
+    resetSessionOffsetOutsideLiturgy("/oratio/rosary")
+    const again = renderHook(() => useLiturgy())
+    expect(again.result.current.dateOffset).toBe(0)
+    await waitFor(() => expect(again.result.current.loadingLiturgy).toBe(false))
+  })
+
+  it("escolha de outro dia (virou a meia-noite) é descartada", async () => {
+    mockedGetLiturgia.mockResolvedValue({ liturgia: "X" })
+    sessionStorage.setItem("liturgy_offset_session", JSON.stringify({ day: "01/01/2000", offset: 4 }))
+
+    const { result } = renderHook(() => useLiturgy())
+    expect(result.current.dateOffset).toBe(0)
+    await waitFor(() => expect(result.current.loadingLiturgy).toBe(false))
+  })
+
 })
 
 describe("useLiturgy", () => {
