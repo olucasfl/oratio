@@ -67,13 +67,13 @@
 - [x] 22/jan — **índice corrigido**: Vicente Pallotti → `sao-vicente-de-saragoca` (facultativa no Calendário Geral). Fontes: en/pt.wikipedia + Vatican News. Pallotti (22/jan no VN) fica sem bio.
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 20 — 23/jan a 27/jan  ⬜
-- [ ] 23/jan — Santo Ildefonso de Toledo
-- [ ] 24/jan — São Francisco de Sales
-- [ ] 25/jan — Conversão de São Paulo, Apóstolo — ⚠️ Festa (Conversão de S. Paulo) — conferir texto de festa
-- [ ] 26/jan — Santos Timóteo e Tito, bispos
-- [ ] 27/jan — Santa Ângela Merici
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 20 — 23/jan a 27/jan  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 23/jan — NOVO `santo-ildefonso-de-toledo` (Martirológio/Espanha; VN lista). Fontes: en/pt.wikipedia + Vatican News. Data da aparição (en 665 × VN 660) omitida.
+- [x] 24/jan — NOVO `sao-francisco-de-sales` (obrigatória). Fontes: en/es.wikipedia + Vatican News.
+- [x] 25/jan — NOVO `conversao-de-sao-paulo` (festa; texto da festa, não biografia). Fontes: en.wikipedia (Atos/cartas) + Vatican News.
+- [x] 26/jan — NOVO `santos-timoteo-e-tito` (memória obrigatória). Fontes: en.wikipedia (Timóteo, Tito) + Vatican News.
+- [x] 27/jan — NOVO `santa-angela-merici` (facultativa). Fontes: en/es.wikipedia + Vatican News.
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 21 — 28/jan a 01/fev  ⬜
 - [ ] 28/jan — São Tomás de Aquino, presbítero e doutor da Igreja

@@ -2198,6 +2198,60 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "santo-ildefonso-de-toledo": {
+    titulo: "Santo Ildefonso de Toledo, bispo",
+    resumo: "Monge e arcebispo de Toledo (Espanha) no século VII, grande devoto de Nossa Senhora, autor de um tratado sobre a virgindade de Maria.",
+    texto: [
+      "Ildefonso nasceu em Toledo, por volta do ano 607, numa família importante do reino visigodo. Seu tio Eugênio, depois bispo de Toledo, cuidou de sua formação. Contra os planos da família para sua carreira, tornou-se monge e, ainda simples monge, fundou e sustentou um mosteiro de religiosas. Mais tarde foi eleito abade do mosteiro de Agali.",
+      "Quando o tio, o bispo Eugênio II, morreu, em 657, Ildefonso foi eleito bispo de Toledo, cargo que aceitou contra a vontade, por insistência do rei. Governou a Igreja de Toledo por cerca de dez anos.",
+      "Foi grande devoto de Maria e escreveu um conhecido tratado sobre a virgindade de Nossa Senhora, contra os que a negavam. Segundo uma antiga tradição, a Virgem lhe apareceu e lhe entregou uma casula, que ele usava nos dias de festa.",
+      "Morreu em Toledo, em 667. Sua memória é celebrada em 23 de janeiro."
+    ]
+  },
+
+  "sao-francisco-de-sales": {
+    titulo: "São Francisco de Sales, bispo e doutor da Igreja",
+    resumo: "Bispo de Genebra e mestre de vida espiritual, conhecido pela mansidão; padroeiro dos jornalistas e escritores.",
+    texto: [
+      "Francisco nasceu em 21 de agosto de 1567, no castelo de Sales, na Saboia, numa família nobre. Estudou em Paris e doutorou-se em Direito e Teologia em Pádua, em 1592. Abandonou a carreira que o pai planejava para ele e foi ordenado sacerdote.",
+      "Enviado a pregar numa região da Saboia onde o calvinismo se espalhava, ganhou muitos pela paciência e pelo diálogo, e chegou a imprimir folhas soltas com a sua pregação para distribuir. Em 1602 foi ordenado bispo de Genebra e passou a viver em Annecy.",
+      "Escreveu a \"Introdução à Vida Devota\", que ensina que a santidade é para todos, em qualquer estado de vida, e o \"Tratado do Amor de Deus\". Com Santa Joana de Chantal fundou, em 1610, a Ordem da Visitação.",
+      "Morreu em Lyon, em 28 de dezembro de 1622. Foi canonizado em 1665 pelo Papa Alexandre VII e declarado Doutor da Igreja em 1877 pelo Papa Pio IX. É padroeiro dos jornalistas e escritores. Sua memória é celebrada em 24 de janeiro."
+    ]
+  },
+
+  "conversao-de-sao-paulo": {
+    titulo: "Conversão de São Paulo, Apóstolo",
+    resumo: "Festa do encontro de Saulo, o perseguidor dos cristãos, com Cristo ressuscitado no caminho de Damasco.",
+    texto: [
+      "A Igreja celebra, em 25 de janeiro, a conversão de São Paulo, narrada nos Atos dos Apóstolos e lembrada pelo próprio Paulo em suas cartas. Saulo de Tarso era fariseu e perseguia com zelo os seguidores de Jesus.",
+      "Segundo os Atos, quando se aproximava de Damasco, uma luz do céu o envolveu, ele caiu por terra e ouviu uma voz: \"Saulo, Saulo, por que me persegues?\". Ao se levantar, estava cego e foi levado pela mão até a cidade.",
+      "Em Damasco, Ananias, avisado numa visão, impôs-lhe as mãos; Saulo recuperou a vista e foi batizado.",
+      "Aquele que perseguia a Igreja tornou-se Paulo, o Apóstolo dos Gentios, e fez da sua conversão um sinal da graça de Deus que transforma uma vida."
+    ]
+  },
+
+  "santos-timoteo-e-tito": {
+    titulo: "Santos Timóteo e Tito, bispos",
+    resumo: "Colaboradores de São Paulo, destinatários de cartas do Novo Testamento: Timóteo em Éfeso, Tito em Creta.",
+    texto: [
+      "Timóteo e Tito foram colaboradores próximos do apóstolo Paulo, a quem as cartas pastorais do Novo Testamento são dirigidas.",
+      "Timóteo era de Listra, na Ásia Menor, filho de mãe judia, Eunice, e de pai grego. Paulo o conheceu na segunda viagem missionária e o fez companheiro de missão. Foi escolhido para dirigir a comunidade de Éfeso, e as duas cartas a Timóteo lhe são dirigidas.",
+      "Tito era grego, convertido por Paulo, de quem foi secretário e intérprete; acompanhou o apóstolo ao concílio de Jerusalém e foi enviado a Corinto em missões delicadas. Paulo o confiou à Igreja de Creta, onde organizou as comunidades, e a carta a Tito lhe é dirigida.",
+      "A Igreja celebra os dois, em memória, no dia 26 de janeiro."
+    ]
+  },
+
+  "santa-angela-merici": {
+    titulo: "Santa Ângela Merici, virgem",
+    resumo: "Fundadora da Companhia de Santa Úrsula (Ursulinas), dedicada à educação cristã das meninas.",
+    texto: [
+      "Ângela nasceu em 21 de março de 1474, perto de Desenzano del Garda, na Itália. Ficou órfã aos dez anos e foi viver com um tio em Salò. Ligou-se à Ordem Terceira de São Francisco e se consagrou a Deus.",
+      "Percebeu que as meninas precisavam de uma boa formação cristã. Reuniu em torno de si mulheres que se dedicavam a ensiná-las e, em Brescia, no dia 25 de novembro de 1535, fundou com um grupo de jovens a Companhia de Santa Úrsula, escolhendo como padroeira a mártir Santa Úrsula. As Ursulinas foram a primeira ordem feminina dedicada ao ensino.",
+      "Ângela morreu em Brescia, em 27 de janeiro de 1540. Foi canonizada pelo Papa Pio VII, em 1807. Sua memória (facultativa) é celebrada em 27 de janeiro."
+    ]
+  },
+
 }
 
 export type MovableFeast = {
