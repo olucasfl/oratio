@@ -46,6 +46,7 @@ const WIKI_TITLE_ALIASES: Record<string, string[]> = {
   "santa teresinha do menino jesus": ["Teresa de Lisieux"],
   "sao joao paulo ii": ["João Paulo II"],
   "beata maria vitoria de fornari strata": ["Maria Vittoria De Fornari Strata"],
+  "sagrada familia de jesus": ["Tondo Doni"], // Michelangelo: Jesus, Maria e José
   "santa margarida da hungria": ["Margarida da Hungria"],
   "sao jose moscati": ["Giuseppe Moscati"],
   "santo afonso maria de ligorio": ["Afonso de Ligório"],
