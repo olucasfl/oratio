@@ -49,8 +49,8 @@ describe("saintPhotoService", () => {
     mockWiki({ title: "Santa Luzia", extract: "Santa mártir" })
     expect(await fetchSaintPhoto("Santa Luzia")).toBeNull()
     await fetchSaintPhoto("Santa Luzia")
-    // 2 chamadas na 1ª vez (título + busca); a 2ª sai do cache
-    expect(globalThis.fetch).toHaveBeenCalledTimes(2)
+    // 3 chamadas na 1ª vez (título conhecido + título + busca); a 2ª sai do cache
+    expect(globalThis.fetch).toHaveBeenCalledTimes(3)
   })
 
   it("usa a busca quando o título direto não existe", async () => {
@@ -64,6 +64,30 @@ describe("saintPhotoService", () => {
     }) as unknown as typeof fetch
     expect(await fetchSaintPhoto("Santo Ambrósio, bispo e doutor da Igreja")).toBe(IMG)
     expect(calls).toHaveLength(2)
+  })
+
+  it("recusa foto de construção (basílica) em nome de Nossa Senhora", async () => {
+    mockWiki({ title: "Nossa Senhora de Loreto", extract: "Nossa Senhora de Loreto é um título de Maria, mãe de Jesus, venerado pela Igreja católica", thumbnail: { source: "https://upload.wikimedia.org/x/500px-Basilica_Pontificia_della_Santa_Casa_di_Loreto.jpg" } })
+    expect(await fetchSaintPhoto("Nossa Senhora de Loreto")).toBeNull()
+  })
+
+  it("aceita imagem da Virgem em nome de Nossa Senhora", async () => {
+    mockWiki({ title: "Nossa Senhora de Guadalupe", extract: "Nossa Senhora de Guadalupe é um título de Maria, venerado pela Igreja católica", thumbnail: { source: "https://upload.wikimedia.org/x/500px-Virgen_de_guadalupe1.jpg" } })
+    expect(await fetchSaintPhoto("Nossa Senhora de Guadalupe")).toContain("Virgen_de_guadalupe1")
+  })
+
+  it("nome da liturgia 'Bem-aventurada Virgem Maria de X' vira 'Nossa Senhora de X'", () => {
+    expect(titleMatches("Bem-aventurada Virgem Maria de Guadalupe, Padroeira principal da América", "Nossa Senhora de Guadalupe")).toBe(true)
+  })
+
+  it("recusa página que descreve um lugar", async () => {
+    mockWiki({ title: "Santa Luzia", extract: "Santa Luzia é um município brasileiro do estado da Paraíba, católico", thumbnail: { source: IMG } })
+    expect(await fetchSaintPhoto("Santa Luzia")).toBeNull()
+  })
+
+  it("usa título conferido à mão (Santa Luzia → Luzia de Siracusa)", async () => {
+    mockWiki({ title: "Luzia de Siracusa", extract: "Santa Luzia de Siracusa foi uma virgem e mártir", thumbnail: { source: IMG } })
+    expect(await fetchSaintPhoto("Santa Luzia, virgem e mártir")).toBe(IMG)
   })
 
   it("falha de rede devolve null e não cacheia", async () => {
