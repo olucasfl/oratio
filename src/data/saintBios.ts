@@ -2416,6 +2416,61 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "santa-eulalia-de-barcelona": {
+    titulo: "Santa Eulália de Barcelona, virgem e mártir",
+    resumo: "Jovem cristã martirizada em Barcelona na perseguição de Diocleciano; padroeira da cidade.",
+    texto: [
+      "Eulália viveu em Barcelona, no fim do século III e início do século IV, e era muito jovem quando foi martirizada, segundo a tradição com treze anos, durante a perseguição do imperador Diocleciano. Pertencia a uma família nobre.",
+      "Os relatos de sua paixão, de origem tradicional, contam que ela enfrentou publicamente o governador Daciano e foi submetida a torturas, mantendo-se firme na fé até a morte. A tradição popular guardou muitos detalhes, que não têm comprovação histórica.",
+      "Seu corpo foi sepultado primeiro na igreja de Santa Maria de les Arenes (hoje Santa Maria del Mar), escondido em 713 durante a invasão muçulmana e reencontrado em 878. Hoje repousa na cripta da catedral de Barcelona, da qual é padroeira. Seu nome é muito presente na cidade, que faz grandes festas em sua honra.",
+      "Sua memória é celebrada em 12 de fevereiro."
+    ]
+  },
+
+  "beato-jordao-da-saxonia": {
+    titulo: "Beato Jordão da Saxônia, presbítero",
+    resumo: "Frade dominicano, sucessor de São Domingos à frente da Ordem dos Pregadores; pregador de grande eloquência.",
+    texto: [
+      "Jordão nasceu por volta de 1190, na Alemanha, de família nobre. Estudou na Universidade de Paris, onde conheceu São Domingos, fundador da Ordem dos Pregadores, e, em 1220, recebeu o hábito dominicano.",
+      "Foi logo nomeado provincial da Lombardia e, em 1222, depois da morte de São Domingos, foi eleito mestre da Ordem. Governou-a com firmeza e bondade, corrigindo os irmãos mais com a mansidão do que com o rigor. Sob sua direção a Ordem cresceu muito: foram fundados muitos conventos e novos frades entraram, atraídos pela sua eloquência, entre eles estudantes e professores universitários.",
+      "Escreveu a história dos primeiros tempos da Ordem e cartas espirituais, entre elas as dirigidas à Beata Diana d'Andaló, uma das primeiras monjas dominicanas.",
+      "Morreu em 1237, na viagem de volta de uma peregrinação à Terra Santa. Sua memória é celebrada em 13 de fevereiro."
+    ]
+  },
+
+  "santos-cirilo-e-metodio": {
+    titulo: "Santos Cirilo, monge, e Metódio, bispo",
+    resumo: "Irmãos de Tessalônica, apóstolos dos eslavos, criadores do alfabeto glagolítico; co-padroeiros da Europa.",
+    texto: [
+      "Cirilo (batizado Constantino) e Metódio (batizado Miguel) eram irmãos, nascidos em Tessalônica, no Império Bizantino, no século IX. Cirilo recebeu educação refinada em Constantinopla; Metódio chegou a exercer um cargo administrativo antes de entrar para a vida monástica.",
+      "Por volta de 863, a pedido do príncipe Rostislau, foram enviados à Grande Morávia para evangelizar os eslavos. Para pregar na língua do povo, traduziram textos sagrados para o eslavo e criaram um alfabeto, o glagolítico, o primeiro usado para escrever o eslavo eclesiástico antigo.",
+      "Chamados a Roma, foram bem recebidos pelo Papa. Cirilo, que adoeceu, fez-se monge e morreu em Roma, em 14 de fevereiro de 869. Metódio foi consagrado bispo e continuou a missão, enfrentando incompreensões, até morrer em 885.",
+      "Em 1980, o Papa João Paulo II os proclamou co-padroeiros da Europa, junto com São Bento. Sua memória é celebrada em 14 de fevereiro."
+    ]
+  },
+
+  "santo-onesimo": {
+    titulo: "Santo Onésimo, discípulo de São Paulo",
+    resumo: "Escravo de Filêmon que fugiu e foi convertido por Paulo na prisão; assunto da carta de Paulo a Filêmon.",
+    texto: [
+      "Onésimo era escravo de Filêmon, cristão de Colossos, na Ásia Menor. Segundo a carta de São Paulo a Filêmon, fugiu da casa do seu senhor e chegou até onde Paulo estava preso. Ali ouviu o Evangelho e se converteu.",
+      "Paulo o enviou de volta a Filêmon, com uma carta em que pede que o receba \"não mais como escravo, mas como irmão amado\". O nome Onésimo significa \"útil\", e Paulo faz um jogo de palavras com ele: aquele que fora inútil tornara-se útil a todos.",
+      "Na carta aos Colossenses, um Onésimo é citado como companheiro de Tíquico, enviado para visitar a comunidade. Uma tradição o identifica com o bispo Onésimo de Éfeso, mencionado por Santo Inácio de Antioquia, e diz que evangelizou a Ásia Menor.",
+      "Sua memória é celebrada em 15 de fevereiro."
+    ]
+  },
+
+  "santa-juliana-virgem-martir": {
+    titulo: "Santa Juliana, virgem e mártir",
+    resumo: "Mártir da perseguição de Diocleciano, venerada em Cumas, na Campânia (Itália), e em Nicomédia.",
+    texto: [
+      "Juliana sofreu o martírio na perseguição de Diocleciano. Seu nome já consta no antigo Martirológio Jeronimiano, no dia 16 de fevereiro, com Cumas, na Campânia, como lugar de origem, e São Gregório Magno atesta o culto que lhe davam na região de Nápoles.",
+      "Os Atos de sua vida, de caráter lendário, dizem que ela vivia em Nicomédia e foi prometida em casamento a um senador, Eleusio. Seu pai, Africano, era pagão. Ela aceitou o casamento se ele se convertesse. Denunciada como cristã, foi presa, torturada e decapitada, na perseguição do imperador Maximiano. Uma nobre senhora teria levado seu corpo para a Itália, onde foi sepultado na Campânia.",
+      "Seu culto se espalhou muito, especialmente nos Países Baixos, e suas relíquias foram levadas para Nápoles no início do século XIII.",
+      "Sua memória é celebrada em 16 de fevereiro."
+    ]
+  },
+
 }
 
 export type MovableFeast = {

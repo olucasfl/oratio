@@ -99,13 +99,13 @@
 - [x] 11/fev — NOVO `nossa-senhora-de-lourdes` (facultativa). Fontes: en/pt.wikipedia. Ano da declaração do bispo omitido (en 1860 × pt 1862).
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 24 — 12/fev a 16/fev  ⬜
-- [ ] 12/fev — Santa Eulália de Barcelona, virgem e mártir
-- [ ] 13/fev — São Martiniano — ⚠️ conferir quem é celebrado
-- [ ] 14/fev — Santos Cirilo, monge, e Metódio, bispo
-- [ ] 15/fev — Santo Onésimo, discípulo de São Paulo
-- [ ] 16/fev — Santa Juliana, virgem e mártir
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 24 — 12/fev a 16/fev  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 12/fev — NOVO `santa-eulalia-de-barcelona`. Fontes: en/pt.wikipedia + New Advent. Detalhes dos suplícios omitidos (tradição sem comprovação).
+- [x] 13/fev — **índice corrigido**: São Martiniano → `beato-jordao-da-saxonia` (único santo do dia 13/fev no Vatican News; en.wikipedia: festa em 13/fev). Fontes: Vatican News (artigo completo) + en.wikipedia. Ano de nascimento ("c. 1190") só en — texto diz "por volta de 1190".
+- [x] 14/fev — NOVO `santos-cirilo-e-metodio` (obrigatória). Fontes: en.wikipedia + Vatican News + New Advent. Anos de nascimento omitidos (divergem).
+- [x] 15/fev — NOVO `santo-onesimo`. Fontes: en.wikipedia + Vatican News (+ Carta a Filêmon, citada em en).
+- [x] 16/fev — NOVO `santa-juliana-virgem-martir`. Fontes: New Advent + Vatican News. Atos lendários — marcado no texto.
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 25 — 17/fev a 21/fev  ⬜
 - [ ] 17/fev — Sete Santos Fundadores da Ordem dos Servos de Maria
