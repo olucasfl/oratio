@@ -183,8 +183,13 @@
 /* logo SEMPRE centralizada: três colunas (☰ | logo | sino + perfil) */
 .head{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px; }
 .head > .brand{ justify-self:center; }
+/* o que fica no centro EXATO da tela é o texto "ORATIO"; o ícone dourado fica ao lado esquerdo dele,
+   fora do fluxo, para não empurrar o texto para a direita */
+.brand{ position:relative; }
+.brandLogo{ position:absolute; right:100%; top:50%; margin-right:10px; transform:translateY(-50%); }
 .head > .tools{ justify-self:end; }
 @media (max-width:389px){ .brandWm{ font-size:16px; } .brandLogo{ height:28px; width:auto; } .tools{ gap:6px; } }
+@media (max-width:339px){ .brandWm{ font-size:14px; } .brandLogo{ height:24px; margin-right:8px; } }
 @media (min-width:700px){
  .head{ display:flex; }
  .head > .search{ margin-left:auto; }
