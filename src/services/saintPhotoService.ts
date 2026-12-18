@@ -15,7 +15,7 @@
 */
 
 const API = "https://pt.wikipedia.org/w/api.php"
-const KEY = "saint_photo_v9:"
+const KEY = "saint_photo_v10:"
 
 const HONORIFICS = new Set([
   "santo","santa","sao","beato","beata","venerável","veneravel","nossa","senhora","de","da","do","das","dos","e","a","o",
@@ -66,12 +66,13 @@ const FILE_ALIASES: Record<string, string> = {
   "santos nereu": "Nereusachilleusdomitilla_rubens.jpg",
   "sao paulo": "Paul_of_Thebes.jpg",
   "santa angela merici": "Saint_Angela_Merici.jpg",
+  "santa helena": "Helena of Constantinople (Cima da Conegliano).jpg",
   "santos timoteo e tito": "Saint_Titus_(Kosovo,_14th_c._Pech_Patriarch.,_S._Nicholas_church).jpg",
 }
 
 /* Dias em que a busca achava imagem de OUTRA coisa/pessoa (manuscrito, outro
    Constantino) e não há retrato válido: ficam sem foto, só a inicial. */
-const NO_PHOTO = new Set(["santas perpetua e felicidade", "sao constantino", "santo alberto"])
+const NO_PHOTO = new Set(["santas perpetua e felicidade", "sao constantino", "santo alberto", "santa juliana"])
 
 const WIKI_TITLE_ALIASES: Record<string, string[]> = {
   "santa luzia": ["Luzia de Siracusa"],
