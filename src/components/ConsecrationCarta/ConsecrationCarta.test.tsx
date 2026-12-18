@@ -56,7 +56,7 @@ describe("ConsecrationCarta", () => {
   it("goes back to the finalization page", () => {
     renderPage()
     fireEvent.click(screen.getByRole("button", { name: "←" }))
-    expect(navigateMock).toHaveBeenCalledWith("/oratio/consecration/finalizacao")
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/consecration/finalizacao", { replace: true })
   })
 
 })

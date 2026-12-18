@@ -83,7 +83,7 @@ describe("Prayers", () => {
     await screen.findByText("Ave-Maria")
     fireEvent.click(screen.getByRole("button", { name: /Concluir oração/ }))
     await waitFor(() => expect(completePrayerMock).toHaveBeenCalled())
-    expect(navigateMock).toHaveBeenCalledWith("/oratio/prayers")
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/prayers", { replace: true })
   })
 
   it("shows the guest gate instead of completing for anonymous users", async () => {

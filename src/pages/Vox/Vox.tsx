@@ -75,6 +75,7 @@ import VoxMarkdown from "../../components/VoxMarkdown/VoxMarkdown"
 import VoxSettingsPanel from "../../components/VoxSettingsPanel/VoxSettingsPanel"
 import VoxProfilesIntroModal from "../../components/VoxProfilesIntroModal/VoxProfilesIntroModal"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 interface Message{
  id:string
  // "system-note" = marcador local (ex.: "Perfil alterado para X"); não é
@@ -275,6 +276,8 @@ function ChatSkeleton(){
 export default function Vox(){
 
  const navigate = useNavigate()
+
+ const goBack = useBackOrHome("/oratio/home")
  const location = useLocation()
  const { liturgy } = useLiturgy()
 
@@ -1288,7 +1291,7 @@ useEffect(()=>{
 
      <button
       className={styles.backButton}
-      onClick={()=>navigate("/oratio/home")}
+      onClick={()=>goBack()}
       aria-label="Voltar para início"
      >
       <ChevronLeft size={18}/>

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react"
-import { useNavigate } from "react-router-dom"
+
 
 import styles from "./ConsecrationCarta.module.css"
 
@@ -9,9 +9,11 @@ import "react-pdf/dist/Page/AnnotationLayer.css"
 import "../../utils/pdfConfig"
 import { usePublishHeightVar } from "../../hooks/usePublishHeightVar"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 export default function ConsecrationCarta() {
 
-  const navigate      = useNavigate()
+
+  const goBack = useBackOrHome("/oratio/consecration/finalizacao")
   const containerRef  = useRef<HTMLDivElement>(null)
   const wrapRef       = useRef<HTMLDivElement>(null)
   const headerRef     = useRef<HTMLDivElement>(null)
@@ -53,7 +55,7 @@ export default function ConsecrationCarta() {
       <div className={styles.header} ref={headerRef}>
 
         <div className={styles.headerTop}>
-          <button className={styles.backButton} onClick={() => navigate("/oratio/consecration/finalizacao")}>←</button>
+          <button className={styles.backButton} onClick={() => goBack()}>←</button>
           <span className={styles.title}>Carta de Consagração</span>
           <div style={{ width: 38 }} />
         </div>

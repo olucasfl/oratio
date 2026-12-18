@@ -1,10 +1,8 @@
 import { toast } from "sonner"
 import { useEffect,useState } from "react"
 
-import {
-  useNavigate,
-  useParams
-} from "react-router-dom"
+import { useParams
+ } from "react-router-dom"
 
 import {
   ChevronLeft,
@@ -33,12 +31,14 @@ from "../../components/GuestGateModal/GuestGateModal"
 import ShareReadingButton
 from "../../components/ShareReadingButton/ShareReadingButton"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 export default function Prayers(){
 
   const { id } =
     useParams<{ id:string }>()
 
-  const navigate = useNavigate()
+
+  const goBack = useBackOrHome("/oratio/prayers")
 
   const [prayer,setPrayer] =
     useState<{ title:string; content?:string; [k:string]:unknown } | null>(null)
@@ -106,7 +106,7 @@ export default function Prayers(){
 
       await completePrayer()
 
-      navigate("/oratio/prayers")
+      goBack()
 
     }catch{
 
@@ -138,7 +138,7 @@ export default function Prayers(){
 
         <section className={styles.container}>
 
-          <button className={styles.backButton} onClick={()=>navigate("/oratio/prayers")}>
+          <button className={styles.backButton} onClick={()=>goBack()}>
             <ChevronLeft size={18}/>
             <span>Voltar</span>
           </button>
@@ -203,7 +203,7 @@ export default function Prayers(){
 
         <button
           className={styles.backButton}
-          onClick={()=>navigate("/oratio/prayers")}
+          onClick={()=>goBack()}
         >
 
           <ChevronLeft size={18}/>

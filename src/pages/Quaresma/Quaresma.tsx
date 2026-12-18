@@ -53,6 +53,7 @@ import type { QuaresmaProgress } from "../../services/quaresmaService"
 import { useOffline } from "../../hooks/useOffline"
 import { usePullToRefresh } from "../../hooks/usePullToRefresh"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 type Tab = "jornada" | "penitencias" | "sobre"
 
 const TABS: { id: Tab; label: string }[] = [
@@ -85,6 +86,8 @@ function parsePenances(content: string | null | undefined): string[] {
 export default function Quaresma() {
 
   const navigate = useNavigate()
+
+  const goBack = useBackOrHome("/oratio/home")
   const isOffline = useOffline()
 
   const janela = useMemo(() => getQuaresmaWindow(), [])
@@ -322,7 +325,7 @@ export default function Quaresma() {
 
       <div className={styles.aurora} aria-hidden="true" />
 
-      <button className={styles.back} onClick={() => navigate("/oratio/home")}>
+      <button className={styles.back} onClick={() => goBack()}>
         <ChevronLeft size={18} />
         Voltar
       </button>

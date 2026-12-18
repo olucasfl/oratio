@@ -185,7 +185,7 @@ describe("CollectionDetail", () => {
     const confirmBtns = await screen.findAllByRole("button", { name: "Excluir" })
     fireEvent.click(confirmBtns[confirmBtns.length - 1])
     await waitFor(() => expect(deleteMock).toHaveBeenCalledWith("c1"))
-    expect(navigateMock).toHaveBeenCalledWith("/oratio/biblia/minha")
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/biblia/minha", { replace: true })
   })
 
   /*

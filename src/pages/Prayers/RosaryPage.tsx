@@ -46,6 +46,7 @@ import Skeleton from "../../components/Skeleton/Skeleton"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 import GuestGateModal from "../../components/GuestGateModal/GuestGateModal"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 /* =========================
 FORMATAR TEMPO
 ========================= */
@@ -72,6 +73,8 @@ export default function RosaryPage(){
     useParams<{ type:string }>()
 
   const navigate = useNavigate()
+
+  const goBack = useBackOrHome("/oratio/rosary")
 
   const [searchParams,setSearchParams] =
     useSearchParams()
@@ -719,7 +722,7 @@ export default function RosaryPage(){
         <div style={{padding:"20px 20px 0"}}>
           <button
             style={{background:"none",border:"none",display:"flex",alignItems:"center",gap:6,color:"var(--oratio-primary)",fontSize:15,cursor:"pointer",fontFamily:"var(--oratio-font-text)"}}
-            onClick={()=>navigate("/oratio/rosary")}
+            onClick={()=>goBack()}
           >
             <ChevronLeft size={18}/>
             Voltar
@@ -786,7 +789,7 @@ export default function RosaryPage(){
             <button
               type="button"
               className={styles.errorBack}
-              onClick={()=>navigate("/oratio/rosary")}
+              onClick={()=>goBack()}
             >
               Voltar
             </button>

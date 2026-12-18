@@ -19,6 +19,7 @@ import {
  Pencil
 } from "lucide-react"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 /*
  Lê o `hasPassword` do cache que a tela de Perfil já gravou (`oratio-profile`)
  pra decidir na primeira renderização entre "Definir senha" e "Trocar senha"
@@ -77,6 +78,8 @@ function updateCachedName(name:string){
 export default function AccountSettings(){
 
  const navigate = useNavigate()
+
+ const goBack = useBackOrHome("/oratio/profile")
  const [searchParams] = useSearchParams()
 
  const [changePasswordOpen,setChangePasswordOpen] = useState(false)
@@ -166,7 +169,7 @@ export default function AccountSettings(){
 
     <button
      className={styles.backButton}
-     onClick={()=>navigate("/oratio/profile")}
+     onClick={()=>goBack()}
     >
 
      <ChevronLeft size={22}/>

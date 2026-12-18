@@ -41,6 +41,7 @@ from "../../utils/rosaryShareText"
 import ShareReadingButton
 from "../../components/ShareReadingButton/ShareReadingButton"
 
+import useBackOrHome from "../../hooks/useBackOrHome"
 /* =========================
 NORMALIZAR TEXTO
 ========================= */
@@ -62,6 +63,8 @@ function normalizeText(
 export default function RosaryHome(){
 
   const navigate = useNavigate()
+
+  const goBack = useBackOrHome("/oratio/home")
 
   const [search,setSearch] =
     useState("")
@@ -190,7 +193,7 @@ export default function RosaryHome(){
 
         <button
           className={styles.backButton}
-          onClick={()=>navigate("/oratio/home")}
+          onClick={()=>goBack()}
         >
 
           <ChevronLeft size={18}/>

@@ -118,7 +118,7 @@ describe("AccountSettings", () => {
   it("goes back to the profile", () => {
     renderSettings()
     fireEvent.click(screen.getAllByRole("button")[0]) // seta de voltar (só ícone)
-    expect(navigateMock).toHaveBeenCalledWith("/oratio/profile")
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/profile", { replace: true })
   })
 
 })
