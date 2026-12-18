@@ -42,4 +42,27 @@ describe("FraseCard", () => {
     const { container } = render(<FraseCard />)
     expect(container).toBeEmptyDOMElement()
   })
+
+  it("não lida: cartão dourado com 'Nova'; abrir solta as faíscas", async () => {
+    isLoggedIn.mockReturnValue(true)
+    const { container } = render(<FraseCard />)
+    expect(screen.getByText("Nova")).toBeInTheDocument()
+    expect(screen.getByText(/Toque para ler/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Ver a frase do dia" }))
+    await screen.findByText(/Texto de exemplo/)
+    expect(document.body.querySelectorAll("i").length).toBe(6)
+    expect(container).toBeTruthy()
+  })
+
+  it("já lida: sem 'Nova', diz 'Já lida' e reabre sem faíscas", async () => {
+    isLoggedIn.mockReturnValue(true)
+    state.resgatada = true
+    render(<FraseCard />)
+    expect(screen.queryByText("Nova")).toBeNull()
+    expect(screen.getByText(/Já lida/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Ver a frase do dia" }))
+    await screen.findByText(/Texto de exemplo/)
+    expect(document.body.querySelectorAll("i").length).toBe(0)
+    expect(resgatar).not.toHaveBeenCalled()
+  })
 })

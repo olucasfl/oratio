@@ -9,15 +9,17 @@ import GuestGateModal from "../GuestGateModal/GuestGateModal"
 import styles from "./FraseCard.module.css"
 
 /*
- Frase do dia: só um link discreto ("Frase do dia"), sem bloco. Ao tocar abre um
- pop-up com a frase; fecha no X, no fundo ou no Esc e pode ser aberto de novo
- quantas vezes quiser. A primeira abertura do dia "resgata" a frase (some o
- pontinho). Visitante: o toque convida a criar conta.
+ Frase do dia: um cartão simples. Ainda não lida → dourado, com a estrela pulsando
+ e um brilho passando ("Nova"). Já lida → calmo, com um ✓ e "Já lida · reler".
+ Ao tocar abre um pop-up com a frase (entra por partes); fecha no X, no fundo ou
+ no Esc e pode ser aberto de novo. A primeira abertura do dia "resgata" a frase e
+ solta faíscas; as seguintes abrem sem festa. Visitante: o toque convida a criar conta.
 */
 export default function FraseCard() {
   const { frase, resgatada, resgatar } = useFraseDiaria()
   const [aberta, setAberta] = useState(false)
   const [gate, setGate] = useState(false)
+  const [primeira, setPrimeira] = useState(false)
 
   useLockBodyScroll(aberta)
 
@@ -35,17 +37,25 @@ export default function FraseCard() {
       setGate(true)
       return
     }
+    setPrimeira(!resgatada)
     if (!resgatada) resgatar()
     setAberta(true)
   }
 
   return (
     <>
-      <button type="button" className={`${styles.link} o-paper o-press`} onClick={abrir} aria-label="Ver a frase do dia">
-        <span className={styles.ico}><OIcon name="star" size={20} /></span>
+      <button
+        type="button"
+        className={`${styles.link} ${resgatada ? styles.lida : styles.nova} o-press`}
+        onClick={abrir}
+        aria-label="Ver a frase do dia"
+      >
+        <span className={styles.ico}>
+          <OIcon name={resgatada ? "check" : "star"} size={20} />
+        </span>
         <span className={styles.grow}>
           <strong className={`o-dp ${styles.linkTitle}`}>Frase do dia</strong>
-          <span className={styles.linkSub}>{resgatada ? "Toque para reler a frase de hoje" : "Toque para ler a frase de hoje"}</span>
+          <span className={styles.linkSub}>{resgatada ? "Já lida · toque para reler" : "Toque para ler a frase de hoje"}</span>
         </span>
         {!resgatada && <span className={styles.tag}>Nova</span>}
       </button>
@@ -62,6 +72,11 @@ export default function FraseCard() {
             <button type="button" className={styles.close} onClick={() => setAberta(false)} aria-label="Fechar a frase do dia">
               <OIcon name="x" size={18} />
             </button>
+            {primeira && (
+              <span className={styles.sparks} aria-hidden="true">
+                {[0, 1, 2, 3, 4, 5].map((n) => <i key={n} style={{ ["--n" as string]: n }} />)}
+              </span>
+            )}
             <span className={`o-eb ${styles.eb}`}>Frase do dia</span>
             <blockquote className={`o-dp ${styles.text}`}>“{frase.texto}”</blockquote>
             <span className={styles.author}>
