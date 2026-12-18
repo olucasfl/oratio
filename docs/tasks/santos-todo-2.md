@@ -59,13 +59,13 @@
 - [x] 17/jan — NOVO `santo-antao-abade` (memória obrigatória). Fontes: en/pt.wikipedia + Vatican News.
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 19 — 18/jan a 22/jan  ⬜
-- [ ] 18/jan — Santa Margarida da Hungria
-- [ ] 19/jan — São Canuto
-- [ ] 20/jan — São Sebastião, mártir
-- [ ] 21/jan — Santa Inês, virgem e mártir
-- [ ] 22/jan — São Vicente Pallotti
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 19 — 18/jan a 22/jan  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 18/jan — NOVO `santa-margarida-da-hungria` (morreu em 18/jan/1271). Fontes: pt/es.wikipedia. Canonização omitida (equipolente; sem 2ª fonte clara). Vatican News lista Santa Prisca neste dia (só tradição; 1 fonte) — não escrita.
+- [x] 19/jan — **índice corrigido**: Canuto (festa em 10/jul) → `santos-mario-marta-audifaz-abaco`. Fontes: es.wikipedia + Vatican News. Época omitida (es: Cláudio II × VN: início do séc. IV).
+- [x] 20/jan — NOVO `sao-sebastiao-martir` (facultativa). Fontes: en.wikipedia + Vatican News. Forma da morte (pauladas × açoites) omitida.
+- [x] 21/jan — NOVO `santa-ines-virgem-martir` (obrigatória). Fontes: en/pt.wikipedia + Vatican News.
+- [x] 22/jan — **índice corrigido**: Vicente Pallotti → `sao-vicente-de-saragoca` (facultativa no Calendário Geral). Fontes: en/pt.wikipedia + Vatican News. Pallotti (22/jan no VN) fica sem bio.
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 20 — 23/jan a 27/jan  ⬜
 - [ ] 23/jan — Santo Ildefonso de Toledo

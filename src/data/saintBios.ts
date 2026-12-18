@@ -2144,6 +2144,60 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "santa-margarida-da-hungria": {
+    titulo: "Santa Margarida da Hungria, virgem",
+    resumo: "Princesa húngara, filha do rei Bela IV, consagrada a Deus desde criança como religiosa dominicana.",
+    texto: [
+      "Margarida nasceu em 27 de janeiro de 1242, na fortaleza de Klis, na Croácia, filha do rei Bela IV da Hungria e de Maria Lascarina. Seus pais estavam exilados por causa da invasão dos mongóis e prometeram que, se o país fosse libertado, a filha seria consagrada a Deus.",
+      "O reino se libertou e, ainda criança, Margarida foi entregue ao convento dominicano de Veszprém. Mais tarde passou a viver no convento que o pai fundou numa ilha do rio Danúbio, junto de Buda, hoje chamada Ilha Margarida em sua homenagem.",
+      "Viveu ali como religiosa dominicana, em oração e penitência, e morreu em 18 de janeiro de 1271, com 28 anos. Seu culto na Hungria começou logo após a morte e nunca foi interrompido.",
+      "Sua memória é celebrada em 18 de janeiro."
+    ]
+  },
+
+  "santos-mario-marta-audifaz-abaco": {
+    titulo: "Santos Mário, Marta, Audifaz e Ábaco, mártires",
+    resumo: "Família cristã vinda da Pérsia a Roma que sepultou mártires e acabou ela própria martirizada.",
+    texto: [
+      "Mário, sua esposa Marta e os dois filhos, Audifaz e Ábaco, eram uma família cristã da Pérsia. Foram a Roma para venerar as relíquias dos mártires e os túmulos dos apóstolos.",
+      "Em Roma, durante uma perseguição, socorreram os cristãos presos e ajudaram a dar sepultura aos que haviam sido martirizados. Por isso foram presos e, como não renegaram a fé, condenados à morte.",
+      "A Igreja os venera como mártires e celebra sua memória em 19 de janeiro."
+    ]
+  },
+
+  "sao-sebastiao-martir": {
+    titulo: "São Sebastião, mártir",
+    resumo: "Oficial do exército romano que ajudou os cristãos presos e foi martirizado sob Diocleciano; invocado contra a peste e padroeiro dos atletas.",
+    texto: [
+      "Segundo a tradição, Sebastião era natural de Milão e serviu no exército romano, chegando a oficial da guarda do imperador Diocleciano, que não sabia que ele era cristão. Aproveitou a posição para ajudar os cristãos presos e fortalecê-los na fé.",
+      "Denunciado, foi condenado a ser morto a flechadas. Sobreviveu e, segundo a tradição, foi tratado por uma mulher cristã, Irene. Depois, apresentou-se de novo ao imperador para denunciar a perseguição e foi então morto.",
+      "A veneração a Sebastião é muito antiga: seu nome já aparece, com a data de 20 de janeiro, num calendário romano de 354, e Santo Ambrósio, bispo de Milão, fala dele num comentário ao Salmo 118. Na Idade Média tornou-se um santo invocado contra a peste e é padroeiro dos atletas.",
+      "Sua memória (facultativa) é celebrada em 20 de janeiro."
+    ]
+  },
+
+  "santa-ines-virgem-martir": {
+    titulo: "Santa Inês, virgem e mártir",
+    resumo: "Jovem romana de cerca de doze ou treze anos que preferiu a morte a renegar Cristo, durante a perseguição de Diocleciano.",
+    texto: [
+      "Inês nasceu em Roma, de família nobre, e foi educada na fé cristã. Era muito jovem, com cerca de doze ou treze anos, quando, durante a perseguição do imperador Diocleciano, no início do século IV, foi denunciada como cristã.",
+      "Pediram-lhe que renegasse a Cristo, mas ela se manteve firme e foi condenada à morte. A tradição a recorda como símbolo de pureza e de fidelidade; seu nome em latim lembra o cordeiro, e por isso é representada com um cordeiro.",
+      "Santo Ambrósio escreveu sobre ela no século IV. Seu nome é citado no Cânon Romano da Missa, e seus restos repousam numa igreja construída sobre seu túmulo, em Roma.",
+      "Sua memória é celebrada em 21 de janeiro."
+    ]
+  },
+
+  "sao-vicente-de-saragoca": {
+    titulo: "São Vicente de Saragoça, diácono e mártir",
+    resumo: "Diácono de Saragoça (Espanha), martirizado sob Diocleciano; padroeiro de Lisboa e do Algarve.",
+    texto: [
+      "Vicente nasceu em Huesca, na Espanha, e viveu em Saragoça, onde foi ordenado diácono pelo bispo Valério. Como o bispo tinha dificuldade para falar, era Vicente quem pregava em seu nome.",
+      "Na perseguição de Diocleciano, o governador Daciano mandou prender os dois. Vicente recusou renegar a fé e foi submetido a duras torturas, até morrer, por volta do ano 304.",
+      "Segundo a tradição, corvos protegeram seu corpo. Suas relíquias foram veneradas no cabo que hoje leva seu nome e, em 1173, levadas para Lisboa, de que é padroeiro, assim como do Algarve.",
+      "Sua memória (facultativa) é celebrada em 22 de janeiro."
+    ]
+  },
+
 }
 
 export type MovableFeast = {
