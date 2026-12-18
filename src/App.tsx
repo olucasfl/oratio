@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom"
 import { QUARESMA_ENABLED } from "./config/features"
+import { resetSessionOffsetOutsideLiturgy } from "./hooks/useLiturgy"
 import { useState, useEffect, useCallback, lazy, Suspense } from "react"
 import ScrollToTop from "./components/ScrollToTop"
 
@@ -88,6 +89,8 @@ const [splashGone,setSplashGone] = useState(false)
 const endSplash = useCallback(()=>setSplashGone(true),[])
 const location = useLocation()
 const navigate = useNavigate()
+
+useEffect(()=>{ resetSessionOffsetOutsideLiturgy(location.pathname) },[location.pathname])
 
 useEffect(()=>{
 

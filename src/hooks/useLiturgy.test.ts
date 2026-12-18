@@ -12,7 +12,7 @@ vi.mock("../services/liturgiaService", () => ({
   getLiturgiaFull: vi.fn(),
 }))
 
-import { useLiturgy } from "./useLiturgy"
+import { useLiturgy, resetSessionOffsetOutsideLiturgy } from "./useLiturgy"
 import { getLiturgia } from "../services/liturgiaService"
 
 const mockedGetLiturgia = getLiturgia as unknown as ReturnType<typeof vi.fn>
@@ -54,6 +54,22 @@ describe("useLiturgy — dia escolhido persiste na sessão", () => {
     const second = renderHook(() => useLiturgy())
     expect(second.result.current.dateOffset).toBe(0)
     await waitFor(() => expect(second.result.current.loadingLiturgy).toBe(false))
+  })
+
+  it("sair para fora da liturgia zera; dentro dela mantém", async () => {
+    mockedGetLiturgia.mockResolvedValue({ liturgia: "X" })
+    const first = renderHook(() => useLiturgy())
+    act(() => first.result.current.setDateOffset(3))
+    first.unmount()
+
+    resetSessionOffsetOutsideLiturgy("/oratio/santo-do-dia")
+    resetSessionOffsetOutsideLiturgy("/oratio/liturgia-completa")
+    expect(renderHook(() => useLiturgy()).result.current.dateOffset).toBe(3)
+
+    resetSessionOffsetOutsideLiturgy("/oratio/rosary")
+    const again = renderHook(() => useLiturgy())
+    expect(again.result.current.dateOffset).toBe(0)
+    await waitFor(() => expect(again.result.current.loadingLiturgy).toBe(false))
   })
 
   it("escolha de outro dia (virou a meia-noite) é descartada", async () => {

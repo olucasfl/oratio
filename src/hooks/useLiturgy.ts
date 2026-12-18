@@ -91,6 +91,15 @@ function readSessionOffset(){
  }
 }
 
+/* Rotas em que o dia escolhido na Home continua valendo. Qualquer outra
+   (terço, Bíblia, perfil…) zera: ao voltar pro menu, volta pra hoje. */
+const LITURGY_PATHS = ["/oratio/home","/oratio/liturgia-completa","/oratio/santo-do-dia"]
+
+export function resetSessionOffsetOutsideLiturgy(pathname: string){
+ if(LITURGY_PATHS.includes(pathname.replace(/\/+$/,""))) return
+ try{ sessionStorage.removeItem(OFFSET_SESSION_KEY) }catch{ /* ignora */ }
+}
+
 function writeSessionOffset(offset: number){
  try{
   if(offset === 0){
