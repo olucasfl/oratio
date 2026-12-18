@@ -23,7 +23,49 @@ const HONORIFICS = new Set([
 
 const STOPWORDS = new Set(["de","da","do","das","dos","e","a"])
 
-const SAINT_WORDS = /\b(santo|santa|santidade|cristianismo|cristão|mariana|mãe de deus|aparições|beato|beata|mártir|martir|papa|bispo|presbítero|presbitero|diácono|diacono|diaconisa|virgem|doutor da igreja|padroeiro|padroeira|canonizad|venerad|igreja|cristã|cristão|católic|ortodox|teólog|monge|monja|freira|religios|apóstolo|apostolo|evangelista|profeta)/i
+const SAINT_WORDS = /\b(santo|santa|santidade|arcebispo|padre|sacerdote|frade|freira|abade|abadessa|fundador|fundadora|missionári|beatific|ordem d|congregação|dominican|franciscan|jesuít|carmelit|capuchinh|cristianismo|cristão|mariana|mãe de deus|aparições|beato|beata|mártir|martir|papa|bispo|presbítero|presbitero|diácono|diacono|diaconisa|virgem|doutor da igreja|padroeiro|padroeira|canonizad|venerad|igreja|cristã|cristão|católic|ortodox|teólog|monge|monja|freira|religios|apóstolo|apostolo|evangelista|profeta)/i
+
+/*
+ Nomes do calendário cujo artigo da Wikipédia tem outra grafia ou título
+ (conferidos um a um). Chave: primeiro trecho do nome, sem acento, minúsculo.
+ O título do artigo é aceito como está; o filtro de santo/lugar/construção continua valendo.
+*/
+const WIKI_TITLE_ALIASES: Record<string, string[]> = {
+  "santa luzia": ["Luzia de Siracusa"],
+  "sao joao bosco": ["Dom Bosco"],
+  "santos cirilo": ["Cirilo e Metódio"],
+  "santa catarina de sena": ["Catarina de Siena"],
+  "santa teresa de jesus": ["Teresa de Ávila"],
+  "santa catarina laboure": ["Catarina Labouré"],
+  "sao jose": ["José de Nazaré"],
+  "santa rafaela maria do sagrado coracao de jesus": ["Rafaela Maria"],
+  "sao joao": ["João, o Apóstolo"],
+  "natividade de sao joao batista": ["João Batista"],
+  "martirio de sao joao batista": ["João Batista"],
+  "santos cosme e damiao": ["Cosme e Damião"],
+  "santa teresinha do menino jesus": ["Teresa de Lisieux"],
+  "sao joao paulo ii": ["João Paulo II"],
+  "santa margarida da hungria": ["Margarida da Hungria"],
+  "sao jose moscati": ["Giuseppe Moscati"],
+  "santo afonso maria de ligorio": ["Afonso de Ligório"],
+  "santa joana francisca de chantal": ["Joana de Chantal"],
+  "beata alexandrina maria da costa": ["Alexandrina de Balazar"],
+  "sao leao magno": ["Papa Leão I"],
+  "sao josafa kuncewicz": ["Josafá Kuntsevytch"],
+  "santa clotilde": ["Clotilde da Borgonha"],
+  "santa dulce dos pobres": ["Irmã Dulce", "Dulce Lopes Pontes"],
+  "sao carlos de foucauld": ["Charles de Foucauld"],
+  "sao wilibrordo": ["Willibrord"],
+  "santos basilio magno e gregorio nazianzeno": ["Basílio de Cesareia", "Gregório de Nazianzo"],
+  "sao raimundo de penyafort": ["Raimundo de Penaforte"],
+  "sao toribio de mogrovejo": ["Toríbio de Mongrovejo"],
+  "santa luiza de marillac": ["Luísa de Marillac"],
+  "santa bernadete soubirous": ["Bernadette Soubirous"],
+  "sao fidelis de sigmaringa": ["Fiel de Sigmaringa"],
+  "santa ines da boemia": ["Inês de Praga"],
+  "frei goncalo de amarante": ["Gonçalo de Amarante"],
+  "sao gabriel da virgem dolorosa": ["Gabriel Possenti"],
+}
 
 const memory = new Map<string, string | null>()
 
@@ -60,7 +102,8 @@ export function titleMatches(nome: string, title: string): boolean {
  ("Beato João de Fiesole (Fra Angélico)"). Cada variante continua
  exigindo TODAS as suas palavras no título — não afrouxa a checagem.
 */
-export function nameVariants(nome: string): string[] {
+export function nameVariants(nomeOriginal: string): string[] {
+  const nome = canonicalMarian(nomeOriginal)
   const out: string[] = []
   const paren = nome.match(/\(([^)]+)\)/)
   let base = nome.split(/[,(]/)[0].trim()
@@ -84,6 +127,21 @@ interface WikiPage {
 /* arquivos que não são retrato: logos, bandeiras, mapas, ícones, assinaturas */
 const NOT_PORTRAIT = /(logo|flag|bandeira|icon|ícone|ambox|symbol|s[ií]mbolo|commons|wiki|stub|map|mapa|coat|bras[aã]o|signature|assinatura|firma|crest|escudo|cross|cruz|disambig|question|edit|padlock)/i
 const IMAGE_EXT = /\.(jpe?g|png|webp)$/i
+
+/* foto de construção/paisagem: não serve de retrato (santa, santo ou imagem de Nossa Senhora) */
+const BUILDING_FILE = /(basilica|bas[ií]lica|cathedral|catedral|church|chiesa|igreja|santu[aá]rio|santuario|sanctuary|shrine|chapel|capela|duomo|dom_|tower|torre|campanile|building|facade|fachada|exterior|interior|panoram|skyline|vista|view|mosteiro|monastery|convent|abbey|abadia|templo|temple|cidade|city|town|aerial|alto_|memoria|casa_de|santa_casa|esterno|interno|palace|pal[aá]cio|plaza|praca|pra[cç]a|cemetery|cemit)/i
+
+/* o resumo do artigo abre descrevendo um lugar/edifício, não uma pessoa ou uma imagem sacra */
+const PLACE_INTRO = /(pode referir-se|(?:^|\s)(é|foi|são)\s+(um|uma|o|a)\s+(\S+\s+){0,1}?(munic[ií]pio|freguesia|localidade|aldeia|bairro|distrito|vila|comuna|cidade|bas[ií]lica|santu[aá]rio|catedral|igreja|capela|mosteiro|convento|templo)\b)/i
+
+/* Nossa Senhora / Virgem Maria: só aceita arquivo que parece imagem da Virgem */
+const MARIAN_NAME = /^\s*(nossa senhora|imaculada|bem-aventurada virgem|visita[cç][aã]o de nossa|natividade da virgem|assun[cç][aã]o d[ae]|santa maria,? m[aã]e|santa maria rainha)/i
+const MARIAN_FILE = /(virgen|virgem|nossa|senhora|madonna|our[_ ]lady|nuestra|notre[_ -]dame|mar[ií]a|mary|icon|ic[oô]ne|imagem|statue|est[aá]tua|escultura|sculpture|pintura|painting|image|immaculate|imaculada|conception|concepci|ns_|aparecida|fatima|f[aá]tima|lourdes|guadalupe|carmo|merc[eê]s|rosario|ros[aá]rio|dolorosa|piet[aà]|assun)/i
+
+/* "Bem-aventurada Virgem Maria de Guadalupe, Padroeira…" (nome da liturgia) → "Nossa Senhora de Guadalupe" */
+function canonicalMarian(nome: string): string {
+  return nome.replace(/^\s*(bem-aventurada|bem aventurada)\s+virgem\s+maria\s+(d[eao]s?)\s+/i, "Nossa Senhora $2 ")
+}
 
 export async function fetchSaintPhoto(nome: string): Promise<string | null> {
   const key = normalize(nome).trim()
@@ -132,13 +190,26 @@ export async function fetchSaintPhoto(nome: string): Promise<string | null> {
     return Object.values(data.query?.pages ?? {})
   }
 
+  const marian = MARIAN_NAME.test(canonicalMarian(nome))
+
+  /* nome do arquivo da miniatura: nunca construção; para Nossa Senhora, tem de parecer imagem da Virgem */
+  function goodFile(src: string): boolean {
+    let file = src
+    try { file = decodeURIComponent(src.split("?")[0]) } catch { /* mantém */ }
+    file = file.replace(/\/\d+px-/, "/").split("/").pop() ?? file
+    if (BUILDING_FILE.test(file)) return false
+    return !marian || MARIAN_FILE.test(file)
+  }
+
   function accept(pages: WikiPage[]): string | null {
     for (const page of pages) {
       if (
         page && !page.missing && page.title &&
         titleMatches(nome, page.title) &&
         SAINT_WORDS.test(page.extract ?? "") &&
-        page.thumbnail?.source
+        !PLACE_INTRO.test(page.extract ?? "") &&
+        page.thumbnail?.source &&
+        goodFile(page.thumbnail.source)
       ) {
         // só https de upload.wikimedia.org (é o que a CSP libera)
         // a API devolve miniaturas em thumb.wikimedia.org ou upload.wikimedia.org;
@@ -154,11 +225,11 @@ export async function fetchSaintPhoto(nome: string): Promise<string | null> {
   function portraitFiles(pages: WikiPage[]): string[] {
     const files: string[] = []
     for (const page of pages) {
-      if (!page || page.missing || !page.title || !titleMatches(nome, page.title) || !SAINT_WORDS.test(page.extract ?? "")) continue
+      if (!page || page.missing || !page.title || !titleMatches(nome, page.title) || !SAINT_WORDS.test(page.extract ?? "") || PLACE_INTRO.test(page.extract ?? "")) continue
       for (const im of page.images ?? []) {
         const t = im.title ?? ""
         const file = t.replace(/^[^:]+:/, "")
-        if (IMAGE_EXT.test(t) && !NOT_PORTRAIT.test(file) && !files.includes(t)) files.push(t)
+        if (IMAGE_EXT.test(t) && !NOT_PORTRAIT.test(file) && !BUILDING_FILE.test(file) && (!marian || MARIAN_FILE.test(file)) && !files.includes(t)) files.push(t)
       }
     }
     return files.slice(0, 6)
@@ -179,9 +250,21 @@ export async function fetchSaintPhoto(nome: string): Promise<string | null> {
 
   let result: string | null = null
   try {
+    // 0) título conhecido por conferência manual
+    const aliasKey = normalize(nome.split(/[,(]/)[0]).trim()
+    const alias = WIKI_TITLE_ALIASES[aliasKey]
+    if (alias) {
+      const pages = await query({ titles: alias.join("|"), redirects: "1" })
+      const ok = pages.filter((p) => p.title && alias.includes(p.title))
+      for (const page of ok) {
+        if (page.missing || PLACE_INTRO.test(page.extract ?? "")) continue
+        const src = page.thumbnail?.source?.replace(/^https:\/\/thumb\.wikimedia\.org\//, "https://upload.wikimedia.org/")
+        if (src?.startsWith("https://upload.wikimedia.org/") && goodFile(src)) { result = src; break }
+      }
+    }
     // 1) título direto (com redirecionamentos)
-    const direct = await query({ titles, redirects: "1" })
-    result = accept(direct)
+    const direct = result ? [] : await query({ titles, redirects: "1" })
+    if (!result) result = accept(direct)
     let withFiles = portraitFiles(direct)
     // 2) busca — pega santos cujo artigo tem outro título ("Ambrósio de Milão")
     if (!result) {
