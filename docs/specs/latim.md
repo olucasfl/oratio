@@ -54,7 +54,7 @@ O Lucas não lê latim: não há quem revise de cabeça, então a fonte é a ún
 
 ## Decisões em aberto (precisam do Lucas)
 
-1. **Onde mora o latim.** (A) arquivo estático no frontend (`src/data/latim.ts`), casado com a
+1. ✅ **DECIDIDO pelo Lucas (2026-12-18): frontend (opção A).** ~~Onde mora o latim.~~ (A) arquivo estático no frontend (`src/data/latim.ts`), casado com a
    oração por chave estável — rápido, offline, nada de backend; (B) coluna `contentLa` no
    `oratio-api` — mais "certo" para a biblioteca de orações, mas é mudança de backend que eu não
    consigo publicar. Recomendação: **A para o Terço e afins; B só se a biblioteca (que é do
@@ -64,3 +64,17 @@ O Lucas não lê latim: não há quem revise de cabeça, então a fonte é a ún
    export do admin) para a Fase 0.
 3. **Lembrar a escolha?** Sim/não. Se sim: `sessionStorage` (some ao fechar o app; sem
    "Perguntar antes") ou `localStorage` (sobrevive; exige decidir `KEEP_ON_LOGOUT`/`APP_VERSION`).
+
+## Cruzamento de fontes — Compêndio do Catecismo (vatican.va), 2026-12-18
+
+Edições PO / ES / IT do Apêndice "Orações comuns" (`vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_{po,sp,it}.html`), comparadas por script (texto normalizado). **Nada abaixo está aprovado nem commitado em `src/`** — aguarda "aceito" do Lucas (RULES §3).
+
+| Oração | PO × ES × IT | Observação |
+|---|---|---|
+| Glória ao Pai | idênticos | 2 fontes ok |
+| Credo (Símbolo dos Apóstolos) | ES = IT idênticos; PO não traz | 2 fontes ok |
+| Ave Maria | PO = ES (IT só traz italiano) | 2 fontes ok |
+| Pai Nosso | idênticos, exceto `cotidianum` (PO/IT) × `quotidianum` (ES); ES traz "Amen" | variante legítima — Lucas decide a grafia |
+| Sinal da Cruz | ES traz "Sancti"; PO **e** IT trazem "Sancii" (erro de transcrição nas duas) | usar "Sancti" só com 2ª fonte independente (ex.: Catecismo em latim) |
+| Salve Rainha | ES "post … Eva"; PO "posi … Evae" (erro de transcrição) | falta 2ª fonte limpa |
+| Jaculatória de Fátima | nenhum latim oficial encontrado | fica sem latim |
