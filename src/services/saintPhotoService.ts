@@ -15,7 +15,7 @@
 */
 
 const API = "https://pt.wikipedia.org/w/api.php"
-const KEY = "saint_photo_v5:"
+const KEY = "saint_photo_v9:"
 
 const HONORIFICS = new Set([
   "santo","santa","sao","beato","beata","venerável","veneravel","nossa","senhora","de","da","do","das","dos","e","a","o",
@@ -50,8 +50,28 @@ const FILE_ALIASES: Record<string, string> = {
   "santa maria josefina do coracao de jesus sancho de guerra": "MSanchodeGuerra.jpg",
   "apresentacao do senhor": "Ambrogio Lorenzetti - Presentazione di Gesù al tempio - Google Art Project.jpg",
   "sete santos fundadores da ordem dos servos de maria": "SetServitesFondatori.jpg",
+  "sao casimiro": "Šventasis Kazimieras, 1520.jpg",
+  "sao eulogio": "EulogioCordovamart.JPG",
+  "santo inocencio": "40-St.Innocent I.jpg",
+  "sao zacarias": "91-St.Zachary.jpg",
+  "sao ruperto": "Rupert-Salzburg.jpg",
+  "santa ludovina": "Heilige Liduina van Schiedam.jpg",
+  "beata maria da encarnacao": "MmeAcarie.jpg",
+  "sao matias": "Rubens_apostle_Matthias_grt.jpg",
+  "sao bernardino de sena": "San_Bernardino_(El_Greco).jpg",
+  "sao germano": "Saintgermanusofparis.jpg",
+  "santo agostinho de cantuaria": "Augustinus_van_Canterbury.jpg",
+  "sao simao stock": "Manoel da Costa Ataíde - Nossa Senhora do Carmo e São Simão Stock.jpg",
+  "sao filipe e sao tiago": "Rubens_apostel_philippus.jpg",
+  "santos nereu": "Nereusachilleusdomitilla_rubens.jpg",
+  "sao paulo": "Paul_of_Thebes.jpg",
+  "santa angela merici": "Saint_Angela_Merici.jpg",
   "santos timoteo e tito": "Saint_Titus_(Kosovo,_14th_c._Pech_Patriarch.,_S._Nicholas_church).jpg",
 }
+
+/* Dias em que a busca achava imagem de OUTRA coisa/pessoa (manuscrito, outro
+   Constantino) e não há retrato válido: ficam sem foto, só a inicial. */
+const NO_PHOTO = new Set(["santas perpetua e felicidade", "sao constantino", "santo alberto"])
 
 const WIKI_TITLE_ALIASES: Record<string, string[]> = {
   "santa luzia": ["Luzia de Siracusa"],
@@ -290,6 +310,10 @@ export async function fetchSaintPhoto(nome: string): Promise<string | null> {
   try {
     // 0) título conhecido por conferência manual
     const aliasKey = normalize(nome.split(/[,(]/)[0]).trim()
+    if (NO_PHOTO.has(aliasKey)) {
+      memory.set(key, null)
+      return null
+    }
     const fileAlias = FILE_ALIASES[aliasKey]
     if (fileAlias) {
       const pages = await query({ prop: "imageinfo", titles: "File:" + fileAlias, iiprop: "url", iiurlwidth: "480" })
