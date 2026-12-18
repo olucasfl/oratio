@@ -776,3 +776,10 @@ VERY SMALL DEVICES
 .cardInfo strong::after{ display:none !important; }
 .cardInfo{ min-width:0; }
 .card{ min-height:96px; }
+
+
+/* fonte grande do Perfil / telas estreitas: o selo e o título dos cartões quebram linha em vez de sair da tela */
+.badge{ max-width:100%; width:auto; }
+.badge span{ min-width:0; overflow-wrap:anywhere; }
+.card{ min-width:0; }
+.cardInfo strong{ overflow-wrap:anywhere; }
