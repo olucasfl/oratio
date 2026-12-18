@@ -83,13 +83,13 @@
 - [x] 01/fev — NOVO `beata-ludovica-albertoni`. Fontes: en.wikipedia + Vatican News. ⚠️ en diz que a memória fica no dia da morte (31/jan, dia de São João Bosco); o Vatican News lista em 1/fev. A bio não afirma a data da memória; **conferir no calendário franciscano**.
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 22 — 02/fev a 06/fev  ⬜
-- [ ] 02/fev — Apresentação do Senhor — ⚠️ Festa do Senhor (Apresentação) — conferir se já há texto de festa; não é biografia
-- [ ] 03/fev — São Brás de Sebaste, bispo e mártir
-- [ ] 04/fev — São João de Brito, presbítero e mártir
-- [ ] 05/fev — Santa Águeda, virgem e mártir
-- [ ] 06/fev — São Paulo Miki e companheiros, mártires
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 22 — 02/fev a 06/fev  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 02/fev — NOVO `apresentacao-do-senhor` (festa do Senhor — texto da festa, não biografia). Fontes: pt/es.wikipedia (+ Lc 2,22-40).
+- [x] 03/fev — NOVO `sao-bras-de-sebaste` (facultativa). Fontes: pt/en.wikipedia + Vatican News. Poucos dados históricos; o texto marca o que é tradição.
+- [x] 04/fev — NOVO `sao-joao-de-brito` (índice mantido: festa em 4/fev nas fontes; o Vatican News lista José de Leonessa neste dia — não escrito). Fontes: en/es.wikipedia.
+- [x] 05/fev — NOVO `santa-agueda-virgem-martir`. Fontes: en/pt.wikipedia + Vatican News. Detalhes dos suplícios omitidos (lenda tardia).
+- [x] 06/fev — NOVO `sao-paulo-miki-e-companheiros`. Fontes: en/pt.wikipedia + Vatican News. Ano de nascimento omitido (en c.1562 × VN 1556).
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Lote 23 — 07/fev a 11/fev  ⬜
 - [ ] 07/fev — Beato Pio IX, Papa

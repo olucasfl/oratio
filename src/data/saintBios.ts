@@ -2307,6 +2307,60 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "apresentacao-do-senhor": {
+    titulo: "Apresentação do Senhor",
+    resumo: "Festa do Senhor: quarenta dias após o Natal, Maria e José levam o Menino Jesus ao Templo de Jerusalém; é também a festa da luz (Candelária).",
+    texto: [
+      "A Igreja celebra, em 2 de fevereiro, a Apresentação do Senhor, quarenta dias depois do Natal. O episódio é narrado no Evangelho de Lucas (Lc 2,22-40): Maria e José levaram o Menino Jesus ao Templo de Jerusalém para cumprir o que a Lei de Moisés mandava, a purificação da mãe e a apresentação do primogênito. Como ofertas, levaram o que era previsto para os pobres: um par de rolas ou dois pombinhos.",
+      "No Templo, o idoso Simeão, homem justo, guiado pelo Espírito Santo, tomou o Menino nos braços e bendisse a Deus com o cântico conhecido como \"Nunc dimittis\", em que reconhece em Jesus a salvação preparada para todos os povos. A profetisa Ana, que vivia no Templo, também deu graças a Deus e falava do Menino a todos os que esperavam a libertação de Jerusalém.",
+      "A festa é conhecida também como Festa da Luz ou de Nossa Senhora das Candeias (Candelária), por causa da bênção das velas, e já foi chamada de Purificação de Nossa Senhora. A Apresentação é o quarto mistério gozoso do Rosário."
+    ]
+  },
+
+  "sao-bras-de-sebaste": {
+    titulo: "São Brás de Sebaste, bispo e mártir",
+    resumo: "Bispo de Sebaste, na Armênia, martirizado no início do século IV; invocado contra os males da garganta.",
+    texto: [
+      "Brás foi bispo de Sebaste, na Armênia, entre os séculos III e IV. Os dados históricos seguros sobre ele são poucos: sabe-se que foi bispo e foi martirizado, provavelmente por volta do ano 316.",
+      "A tradição conta que, quando era levado ao martírio, salvou uma criança que estava sufocada por uma espinha na garganta. Por isso é invocado contra as doenças da garganta, e em 3 de fevereiro, em muitos lugares, é feita a bênção da garganta.",
+      "Seu culto se espalhou pelo Oriente e pelo Ocidente. É também padroeiro dos cardadores de lã.",
+      "Sua memória (facultativa) é celebrada em 3 de fevereiro."
+    ]
+  },
+
+  "sao-joao-de-brito": {
+    titulo: "São João de Brito, presbítero e mártir",
+    resumo: "Jesuíta português que evangelizou o sul da Índia, onde foi martirizado em 1693.",
+    texto: [
+      "João de Brito nasceu em Lisboa, em 1º de março de 1647, de uma família nobre; o pai chegou a ser governador do Brasil. Estudou com os jesuítas e entrou na Companhia de Jesus em 1662. Estudou também na Universidade de Coimbra.",
+      "Foi enviado como missionário ao sul da Índia e chegou em 1673. Adotou o modo de vida dos ascetas da região, vestido de amarelo e com alimentação muito simples, para falar da fé em categorias que o povo compreendesse, e passou a ser chamado Arul Anandar. Foi preso e expulso uma vez, voltou a Lisboa e, em 1690, regressou à Índia.",
+      "Seu trabalho levou muitos à fé, entre eles um príncipe da região. Isso provocou uma perseguição aos cristãos. João foi preso e decapitado em Oriyur, em 4 de fevereiro de 1693.",
+      "Foi beatificado em 1853 por Pio IX e canonizado em 1947 por Pio XII. Sua memória é celebrada em 4 de fevereiro."
+    ]
+  },
+
+  "santa-agueda-virgem-martir": {
+    titulo: "Santa Águeda, virgem e mártir",
+    resumo: "Jovem de Catânia, na Sicília, martirizada por volta do ano 251; padroeira de Catânia.",
+    texto: [
+      "Águeda (também chamada Ágata) nasceu em Catânia, na Sicília, e é uma das mais veneradas virgens mártires da Antiguidade. Foi martirizada, segundo a tradição, na perseguição do imperador Décio, por volta do ano 251.",
+      "Os relatos de seu martírio vêm de textos antigos de valor histórico limitado. Contam que, ainda jovem — a Legenda Áurea fala em quinze anos —, ela se manteve fiel a Cristo diante dos interrogatórios e das torturas.",
+      "Seu culto é muito antigo: ela aparece já no Martirológio Jeronimiano e seu nome é citado no Cânon Romano da Missa. É padroeira de Catânia e de Malta, entre outros lugares.",
+      "Sua memória é celebrada em 5 de fevereiro."
+    ]
+  },
+
+  "sao-paulo-miki-e-companheiros": {
+    titulo: "São Paulo Miki e companheiros, mártires",
+    resumo: "Jesuíta japonês e vinte e cinco companheiros crucificados em Nagasaki, em 1597.",
+    texto: [
+      "Paulo Miki nasceu numa família rica do Japão, foi educado pelos jesuítas, ingressou na Companhia de Jesus e se tornou um pregador conhecido, que levou muitos à fé católica.",
+      "Quando o governante Toyotomi Hideyoshi começou a perseguir os cristãos, Paulo foi preso com outros católicos. Os condenados foram obrigados a caminhar cerca de novecentos quilômetros, de Kyoto a Nagasaki. Eram vinte e seis ao todo, entre franciscanos, jesuítas e leigos.",
+      "Em 5 de fevereiro de 1597, em Nagasaki, foram crucificados. Do alto da cruz, Paulo ainda pregou e perdoou seus algozes.",
+      "Os vinte e seis foram canonizados em 1862 pelo Papa Pio IX. A memória é celebrada em 6 de fevereiro."
+    ]
+  },
+
 }
 
 export type MovableFeast = {

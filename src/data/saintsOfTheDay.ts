@@ -98,11 +98,11 @@ export const SAINTS_OF_THE_DAY: SaintOfDayEntry[] = [
 
   // ---------- FEVEREIRO ----------
   { dia:1, mes:2, nome:"Beata Ludovica Albertoni, viúva", match:["ludovica albertoni"], bioId:"beata-ludovica-albertoni" },
-  { dia:2, mes:2, nome:"Apresentação do Senhor", match:["apresentacao do senhor"] },
-  { dia:3, mes:2, nome:"São Brás de Sebaste, bispo e mártir", match:["bras de sebaste","sao bras"] },
-  { dia:4, mes:2, nome:"São João de Brito, presbítero e mártir", match:["joao de brito"] },
-  { dia:5, mes:2, nome:"Santa Águeda, virgem e mártir", match:["agueda"] },
-  { dia:6, mes:2, nome:"São Paulo Miki e companheiros, mártires", match:["paulo miki"] },
+  { dia:2, mes:2, nome:"Apresentação do Senhor", match:["apresentacao do senhor"], bioId:"apresentacao-do-senhor" },
+  { dia:3, mes:2, nome:"São Brás de Sebaste, bispo e mártir", match:["bras de sebaste","sao bras"], bioId:"sao-bras-de-sebaste", opcional:true },
+  { dia:4, mes:2, nome:"São João de Brito, presbítero e mártir", match:["joao de brito"], bioId:"sao-joao-de-brito" },
+  { dia:5, mes:2, nome:"Santa Águeda, virgem e mártir", match:["agueda"], bioId:"santa-agueda-virgem-martir" },
+  { dia:6, mes:2, nome:"São Paulo Miki e companheiros, mártires", match:["paulo miki"], bioId:"sao-paulo-miki-e-companheiros" },
   { dia:7, mes:2, nome:"Beato Pio IX, Papa", match:["pio ix"] },
   { dia:8, mes:2, nome:"Santa Josefina Bakhita, virgem", match:["josefina bakhita"] },
   { dia:9, mes:2, nome:"Santa Apolônia, virgem e mártir", match:["apolonia"] },
