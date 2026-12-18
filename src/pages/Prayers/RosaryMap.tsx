@@ -19,6 +19,15 @@ interface Decade { from:number; to:number } // índices de conta (no círculo), 
 
 const TAIL_GAP = 34
 
+/*
+ Início de dezena/mistério. O terço tradicional marca com type:"mystery", mas os terços do
+ Sagrado Coração, da Misericórdia, das Lágrimas de Maria e do Espírito Santo mandam a dezena
+ como type:"prayer" com título "1ª Dezena" — sem isso eles caíam no desenho em linha.
+*/
+export function isDecadeStart(s:Step){
+  return s.type === "mystery" || /^\s*\d+\s*[ºª°]\s*dezena\b/i.test(s.title || "")
+}
+
 function baseTitle(t:string){
   return (t || "").replace(/\s\d+\/\d+$/, "").replace(/\d+/g, "").trim().toLowerCase()
 }
@@ -33,7 +42,7 @@ function smallFlags(steps:Step[]){
   let i = 0
   while(i < steps.length){
     let j = i
-    while(j + 1 < steps.length && steps[j + 1].type !== "mystery" && steps[i].type !== "mystery" &&
+    while(j + 1 < steps.length && !isDecadeStart(steps[j + 1]) && !isDecadeStart(steps[i]) &&
           baseTitle(steps[j + 1].title || "") === baseTitle(steps[i].title || "")) j++
     if(j - i + 1 >= 3) for(let k = i; k <= j; k++) flags[k] = true
     i = j + 1
@@ -69,12 +78,14 @@ function mysteryLabel(t:string, n:number){
 }
 
 export function describeFormation(steps:Step[]){
-  const mysteries = steps.filter(s => s.type === "mystery").length
+  const mysteries = steps.filter(isDecadeStart).length
   const small = smallFlags(steps)
   const smallCount = small.filter(Boolean).length
   if(mysteries === 0) return `${steps.length} passos em sequência`
   const per = Math.round(smallCount / mysteries)
-  return `${mysteries} ${mysteries === 1 ? "mistério" : "mistérios"}` + (per ? ` · ${per} contas pequenas em cada` : "")
+  const dezenas = steps.some(s => s.type !== "mystery" && isDecadeStart(s))
+  const noun = dezenas ? (mysteries === 1 ? "dezena" : "dezenas") : (mysteries === 1 ? "mistério" : "mistérios")
+  return `${mysteries} ${noun}` + (per ? ` · ${per} contas pequenas em cada` : "")
 }
 
 function layoutRosary(steps:Step[]){
@@ -82,7 +93,7 @@ function layoutRosary(steps:Step[]){
   const small = smallFlags(steps)
   const isBig = (i:number) => !small[i]
 
-  const firstMystery = steps.findIndex(s => s.type === "mystery")
+  const firstMystery = steps.findIndex(isDecadeStart)
 
   const beads:Bead[] = []
   const guides:Guide[] = []
@@ -126,7 +137,7 @@ function layoutRosary(steps:Step[]){
     const y = CY + R*Math.sin(a)
     beads.push({ i:tailCount + k, x, y, r:isBig(tailCount + k) ? 8 : 4.5 })
 
-    if(s.type === "mystery"){
+    if(isDecadeStart(s)){
       mysteryN++
       if(openDecade >= 0) decades[openDecade].to = k - 1
       decades.push({ from:k, to:loopCount - 1 })

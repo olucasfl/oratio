@@ -90,4 +90,19 @@ describe("RosaryMap", () => {
     expect(x(17)).toBeLessThan(cx)
   })
 
+
+  it("terço com dezenas type:prayer (Sagrado Coração etc.) também vira círculo", () => {
+    const dez: { type: string; title: string }[] = [
+      { type: "prayer", title: "Sinal da Cruz" }, { type: "prayer", title: "Credo" }, { type: "prayer", title: "Pai Nosso" },
+    ]
+    for (let d = 1; d <= 5; d++) {
+      dez.push({ type: "prayer", title: `${d}ª Dezena` })
+      for (let i = 0; i < 10; i++) dez.push({ type: "prayer", title: `Ave Maria ${i + 1}` })
+      dez.push({ type: "prayer", title: "Glória ao Pai" })
+    }
+    const { container } = render(<RosaryMap steps={dez} current={0} onPick={()=>{}} onClose={()=>{}}/>)
+    expect(screen.getByText(/5 dezenas/)).toBeInTheDocument()
+    expect(container.querySelectorAll("path[stroke-width='26']")).toHaveLength(5)
+    expect(screen.getAllByText("1ª Dezena").length).toBeGreaterThan(0)
+  })
 })
