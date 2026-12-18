@@ -36,8 +36,3 @@
 .kind{ flex:none; font-size:9.5px; color:#8a6a1f; }
 .empty{ padding:14px; text-align:center; color:#8a7a62; font:italic 15px var(--oratio-font-title); }
 @media (prefers-reduced-motion:reduce){ .list{ animation:none; } }
-
-/* versão mínima do celular: uma linha baixa, sem atalho de teclado */
-.compact{ max-width:none; }
-.compact .field{ height:40px; padding:0 14px; gap:8px; border-radius:20px; }
-.compact .input{ font-size:16px; } /* 16px evita o zoom automático do iOS ao focar */

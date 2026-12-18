@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from "react-router-dom"
 
 import MenuDrawer from "../MenuDrawer/MenuDrawer"
+import SearchFab from "../SearchSheet/SearchSheet"
 import BottomNavbar from "../BottomNavbar/BottomNavbar"
 import SideRail from "../SideRail/SideRail"
 
@@ -25,6 +26,7 @@ export default function AppShell() {
     <div className={noRail ? undefined : "o-with-rail"}>
       {!noRail && <SideRail />}
       {MENU_FAB_PATHS.includes(pathname) && <MenuDrawer />}
+      {MENU_FAB_PATHS.includes(pathname) && <SearchFab />}
       <Outlet />
       <BottomNavbar />
     </div>

@@ -29,6 +29,8 @@
 
 /* ===== saudação ===== */
 .hello{ display:flex; justify-content:space-between; align-items:flex-end; gap:10px; margin-top:6px; animation-delay:.06s; }
+/* celular: a lupa flutuante fica sob o ☰, então a saudação desce uma linha para não ficar por baixo dela */
+@media (max-width:699px){ .hello{ margin-top:56px; } }
 .date{ color:var(--o-gold-ink,#8a6a1f); }
 .hi{ margin:6px 0 0; font-size:38px; line-height:1; color:var(--o-wine-ink,#3a0709); }
 .streak{
