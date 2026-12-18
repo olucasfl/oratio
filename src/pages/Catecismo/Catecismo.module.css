@@ -83,6 +83,7 @@ fora da área visível e só rolando a página toda dava pra alcançar. */
 
 .searchGroup input{
   flex:1;
+  min-width:0;
   border:none;
   outline:none;
   padding:10px 12px;
