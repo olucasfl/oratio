@@ -115,18 +115,18 @@
 - [x] 21/fev — NOVO `sao-pedro-damiao` (facultativa). Fontes: Vatican News (artigo completo) + New Advent (+ pt.wikipedia). Ano do doutorado omitido (NA 1823 × VN 1828), mantido o Papa Leão XII (as duas coincidem).
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 26 — 22/fev a 26/fev  ⬜
-- [ ] 22/fev — Cátedra de São Pedro, Apóstolo — ⚠️ Festa (Cátedra de S. Pedro) — conferir texto de festa
-- [ ] 23/fev — São Policarpo, bispo e mártir
-- [ ] 24/fev — São Sérgio, monge eremita — ⚠️ conferir quem é celebrado
-- [ ] 25/fev — Santos Luís Versiglia e Calisto Caravario, mártires
-- [ ] 26/fev — Santo Alexandre do Egito
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 26 — 22/fev a 26/fev  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 22/fev — NOVO `catedra-de-sao-pedro` (**texto de festa**, não biografia). Fontes: New Advent ("Chair of Peter") + en.wikipedia ("Chair of Saint Peter"). Doação do trono (875) e citação de Bento XVI omitidas (só en).
+- [x] 23/fev — NOVO `sao-policarpo-de-esmirna`. Fontes: Vatican News (artigo completo) + en.wikipedia. Ano do martírio omitido (155/156 × 166–167, discutido); idade omitida (a frase "86 anos" pode ser tempo de serviço).
+- [x] 24/fev — **índice corrigido**: "São Sérgio, monge eremita" (sem fonte) → Santos Evécio e Pedro, mártires de Nicomédia (Vatican News "Santo do dia"). **Sem bioId**: só uma fonte consultada, nenhuma segunda encontrada.
+- [x] 25/fev — NOVO `santos-luis-versiglia-e-calisto-caravario`. Fontes: en.wikipedia + pt.wikipedia. Mês/dia da partida de 1906 omitido (en 7/jan × pt 19/jan) e número de mártires canonizados juntos omitido (120 × 119). Memorial **conferir** (não está no Calendário Geral; Vatican News lista Nestor de Magido neste dia).
+- [x] 26/fev — **índice corrigido**: "Santo Alexandre do Egito" (New Advent: festa em 17/abril) → São Faustiniano, bispo de Bolonha (Vatican News). **Sem bioId**: só uma fonte e dados de tradição.
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
-## Lote 27 — 27/fev a 28/fev  ⬜
-- [ ] 27/fev — São Gabriel da Virgem Dolorosa
-- [ ] 28/fev — São Romão, Abade
-- [ ] Aceito pelo Lucas · [ ] commit do lote
+## Lote 27 — 27/fev a 28/fev  ✅ (escrito em 2026-12-18; aceite humano dispensado por Lucas, revisão pendente)
+- [x] 27/fev — NOVO `sao-gabriel-da-virgem-dolorosa`. Fontes: Vatican News (artigo completo) + en.wikipedia. Idade (23 × 24), canonização por Bento XV (1920, só en) omitidas.
+- [x] 28/fev — NOVO `sao-romao-de-condat` (bio curta). Fontes: New Advent ("Romanus, Saints") + Vatican News (resumo); en.wikipedia repete a New Advent (não conta como independente). Anos, ordenação por Hilário de Arles e lendas de curas e demais mosteiros omitidos (fonte única).
+- [ ] Aceito pelo Lucas · [x] commit do lote
 
 ## Conferência das trocas de calendário (2026-12-17)
 Lucas decidiu: vale o que a Igreja manda para cada dia. Conferido contra o Calendário Romano Geral (en.wikipedia "General Roman Calendar", que cita os decretos da Santa Sé): 7/jan = São Raimundo de Penyafort (memória facultativa) · 23/dez = São João de Kęty (memória facultativa) · São Charbel = 24/**jul** (não 24/dez) · 29/dez = São Tomás Becket (facultativa) · 30/dez = dia da Oitava do Natal (a Sagrada Família é o domingo da oitava; só cai em 30/dez se não houver domingo). 24/dez = Vigília do Natal (sem santo). Aceite humano das biografias dos Lotes 12–17: registrado por Lucas ("biografias está tudo certo"). Lote 18+ (13/jan → 28/fev): retomar depois do lançamento. Observação: 24/jul no app traz Santa Cristina; o calendário geral traz São Charbel (facultativa) — a conferir quando o Lucas quiser.

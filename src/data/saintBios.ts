@@ -2526,6 +2526,59 @@ export const SAINT_BIOS: Record<string, SaintBio> = {
     ]
   },
 
+  "catedra-de-sao-pedro": {
+    titulo: "Cátedra de São Pedro, Apóstolo",
+    resumo: "Festa da Igreja que celebra o ministério de Pedro como pastor e fundamento da unidade, simbolizado pela sua cátedra (cadeira) em Roma.",
+    texto: [
+      "Neste dia a Igreja celebra uma festa, e não a lembrança de um santo em particular: a Cátedra de São Pedro. \"Cátedra\" é a palavra latina para a cadeira do mestre e do bispo, o lugar de onde ele ensina e preside a assembleia dos fiéis. Celebrar a cátedra de Pedro é celebrar o ministério que Cristo confiou ao apóstolo, de ser a rocha sobre a qual edifica a sua Igreja e de apascentar o seu rebanho.",
+      "A Enciclopédia Católica recorda que, em Roma, essa festa é antiquíssima e era celebrada em 22 de fevereiro. Naquela cidade se veneravam cadeiras que a tradição ligava a Pedro, uma na Basílica do Vaticano e outra num cemitério da Via Salaria. Segundo a mesma fonte, a data era associada à memória da confissão de fé de Pedro e da missão que o Senhor lhe confiou como a pedra da sua Igreja.",
+      "Hoje a cadeira venerada como a de Pedro é conservada na Basílica de São Pedro, no Vaticano, no altar da abside, dentro do grande relicário de bronze projetado por Gian Lorenzo Bernini. A cadeira é sinal do ministério de Pedro e dos seus sucessores."
+    ]
+  },
+
+  "sao-policarpo-de-esmirna": {
+    titulo: "São Policarpo, bispo de Esmirna e mártir",
+    resumo: "Discípulo do apóstolo São João, bispo de Esmirna e um dos Padres Apostólicos; morreu mártir, fiel a Cristo até o fim.",
+    texto: [
+      "Policarpo foi bispo de Esmirna, cidade da Ásia Menor, no atual território da Turquia. Santo Irineu, que o ouviu pregar quando jovem, testemunha que ele foi discípulo do apóstolo São João e conviveu com muitos que tinham visto o Senhor. Por isso Policarpo é contado entre os Padres Apostólicos, os grandes cristãos que fizeram a ligação entre os apóstolos e as gerações seguintes.",
+      "Policarpo foi amigo de Santo Inácio de Antioquia, que passou por Esmirna quando era levado preso para Roma e depois lhe escreveu uma carta. A única obra sua que chegou até nós é a Carta aos Filipenses.",
+      "Numa visita a Roma, Policarpo conversou com o Papa Aniceto sobre diferenças entre as Igrejas do Oriente e de Roma, sobretudo quanto à data da Páscoa. Os dois não chegaram a um acordo sobre esse ponto, mas mantiveram boas relações e a comunhão entre as Igrejas.",
+      "Numa perseguição, Policarpo foi preso e levado ao procônsul, que o pressionou a renegar a Cristo e a amaldiçoá-lo, em troca da liberdade. Segundo o relato de seu martírio, ele respondeu: \"Por oitenta e seis anos eu O servi, e Ele nunca me fez mal algum. Como poderia blasfemar contra o meu Rei e meu Salvador?\". Foi condenado e morto, e a Igreja o recorda em 23 de fevereiro. O Martírio de Policarpo é um dos mais antigos relatos de martírio cristão.",
+      "O ano exato do martírio é discutido pelos estudiosos e por isso não é indicado aqui."
+    ]
+  },
+
+  "santos-luis-versiglia-e-calisto-caravario": {
+    titulo: "Santos Luís Versiglia e Calisto Caravario, mártires",
+    resumo: "Missionários salesianos na China, mortos em 25 de fevereiro de 1930 ao defender jovens que viajavam com eles.",
+    texto: [
+      "Luís (Luigi) Versiglia nasceu em Oliva Gessi, na Itália, em 5 de junho de 1873. Aos 12 anos foi estudar com os salesianos de Dom Bosco, em Turim, com a intenção de ser veterinário, mas acabou por se tornar salesiano. Foi ordenado sacerdote em 21 de dezembro de 1895 e foi mestre de noviços em Genzano, perto de Roma.",
+      "Em 1906 chefiou a primeira expedição de missionários salesianos à China, com base em Macau. Fundou obras na província de Guangdong e, em 1920, a missão de Shaoguan (Shiu Chow) foi elevada a Vicariato Apostólico, tendo Versiglia como primeiro vigário apostólico. Recebeu a ordenação episcopal em janeiro de 1921. Em 1922, na Itália, o jovem salesiano Calisto (Callisto) Caravario ofereceu-se para ajudá-lo na missão.",
+      "Em 25 de fevereiro de 1930, os dois seguiam de barco para a missão de Lianzhou (Linchow), com professores e jovens alunas do colégio, quando foram atacados por bandoleiros. Tentaram proteger as jovens que viajavam com eles. Foram espancados e levados para uma mata perto da aldeia, onde os agressores disseram que queriam eliminar os \"diabos estrangeiros\" e os mataram a tiros.",
+      "Foram beatificados pelo Papa São João Paulo II em 15 de maio de 1983 e canonizados por ele em 1º de outubro de 2000, entre os mártires da China."
+    ]
+  },
+
+  "sao-gabriel-da-virgem-dolorosa": {
+    titulo: "São Gabriel da Virgem Dolorosa (Gabriel de Nossa Senhora das Dores)",
+    resumo: "Jovem passionista que trocou a vida mundana pela religiosa, viveu a devoção a Nossa Senhora das Dores e morreu aos 23 anos, antes de ser ordenado sacerdote.",
+    texto: [
+      "Francesco Possenti nasceu em Assis, em 1º de março de 1838, décimo primeiro de treze filhos. A família mudou-se para Spoleto, onde o pai trabalhava como funcionário, e ainda criança Francesco perdeu a mãe. Estudou com os jesuítas e era conhecido pelo bom desempenho, pela elegância e pela vivacidade. Gostava da vida social de Spoleto, dos bailes e do teatro.",
+      "Várias perdas na família o marcaram, entre elas a morte da irmã Maria Luísa, que cuidara dele depois da morte da mãe. Depois disso voltou a pensar na vida religiosa. A decisão veio durante uma procissão com a imagem de Nossa Senhora venerada na catedral de Spoleto: ao ver a imagem passar, sentiu-se interpelado a seguir a sua vocação. O pai tentou dissuadi-lo, mas ele deixou Spoleto aos 18 anos e entrou no noviciado dos Passionistas, em Morrovalle.",
+      "Ao receber o hábito, tomou o nome de Gabriel de Nossa Senhora das Dores. Fez a profissão religiosa no ano seguinte e continuou os estudos em Pieve Torina e depois no convento de Isola del Gran Sasso, com especial devoção a Nossa Senhora das Dores.",
+      "Adoeceu de tuberculose. Morreu em 27 de fevereiro de 1862, segurando junto ao peito a imagem de Nossa Senhora das Dores, sem chegar a ser ordenado sacerdote. Seu túmulo, no santuário de Isola del Gran Sasso, recebe peregrinos, sobretudo jovens e estudantes que o invocam, razão pela qual é lembrado como o santo dos jovens."
+    ]
+  },
+
+  "sao-romao-de-condat": {
+    titulo: "São Romão, abade de Condat",
+    resumo: "Monge do século V que se retirou como eremita para o Jura e, com o irmão Lupicino, deu origem à vida monástica nessa região.",
+    texto: [
+      "Romão viveu no século V e é recordado como abade e fundador de mosteiros na região do Jura, no leste da França. Retirou-se para uma região solitária chamada Condat, onde viveu como eremita. Depois de algum tempo juntou-se a ele o irmão mais novo, Lupicino.",
+      "Os dois irmãos deram início, em Condat, à primeira comunidade monástica da região. A Igreja recorda São Romão em 28 de fevereiro."
+    ]
+  },
+
 }
 
 export type MovableFeast = {
