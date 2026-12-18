@@ -1,0 +1,43 @@
+.toggle{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  margin:0 auto 18px;
+  width:fit-content;
+  max-width:100%;
+  padding:4px;
+  border:1px solid currentColor;
+  border-radius:999px;
+  color:inherit;
+}
+.lang{
+  min-width:92px;
+  padding:8px 16px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  font-size:14px;
+  cursor:pointer;
+  opacity:.65;
+  transition:background .2s, color .2s, opacity .2s;
+}
+.lang:hover{ opacity:1; }
+.active{
+  background:#3a1226;
+  color:#fff;
+  opacity:1;
+}
+.swap{
+  border:0;
+  background:transparent;
+  color:inherit;
+  font-size:18px;
+  line-height:1;
+  padding:4px 6px;
+  cursor:pointer;
+  opacity:.8;
+}
+.swap:hover{ opacity:1; }

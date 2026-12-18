@@ -1048,3 +1048,4 @@ botões. */
 .errorRetry:active,.errorBack:active{ transform:scale(.96); }
 .errorRetry{ background:linear-gradient(180deg,#a04a68,#7a3550); color:#fff; border:0; box-shadow:0 14px 24px -14px rgba(58,18,38,.7); }
 .errorBack{ background:#fffdf9; color:#7a3550; border:1px solid #ecd2db; }
+

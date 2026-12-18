@@ -22,6 +22,8 @@ import {
 
 import { isLoggedIn } from "../../utils/auth"
 
+import { latim } from "../../data/latim"
+import LanguageToggle from "../../components/LanguageToggle/LanguageToggle"
 import { buildPrayerShareText } from "../../utils/prayerShareText"
 
 
@@ -43,6 +45,10 @@ export default function Prayers(){
 
   const [loading,setLoading] =
     useState(true)
+
+  // Latim: sempre começa em português; só aparece se a pessoa clicar.
+  const [showLatin,setShowLatin] =
+    useState(false)
 
   const [completing,setCompleting] =
     useState(false)
@@ -254,9 +260,18 @@ export default function Prayers(){
 
         <div className={styles.prayerBox}>
 
-          <pre className={styles.text}>
+          {latim[prayer.title] && (
+            <LanguageToggle latin={showLatin} onChange={setShowLatin}/>
+          )}
 
-            {prayer.content || ""}
+          <pre
+            className={styles.text}
+            lang={showLatin && latim[prayer.title] ? "la" : undefined}
+          >
+
+            {showLatin && latim[prayer.title]
+              ? latim[prayer.title].texto
+              : prayer.content || ""}
 
           </pre>
 
