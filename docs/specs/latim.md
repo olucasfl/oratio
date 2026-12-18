@@ -62,7 +62,7 @@ O Lucas não lê latim: não há quem revise de cabeça, então a fonte é a ún
 2. **Biblioteca de orações e Ladainhas.** O texto delas está no banco (tabela `GeneralPrayer`),
    fora do repositório — não consigo auditar sem a lista. Preciso da lista de títulos (ou de um
    export do admin) para a Fase 0.
-3. **Lembrar a escolha?** Sim/não. Se sim: `sessionStorage` (some ao fechar o app; sem
+3. ✅ **DECIDIDO pelo Lucas (2026-12-18): sem lembrar.** Português sempre por padrão; o latim só aparece quando a pessoa clica para traduzir, por oração/passo, e volta ao português ao reabrir. Nenhuma chave de armazenamento nova. ~~Lembrar a escolha?~~ Sim/não. Se sim: `sessionStorage` (some ao fechar o app; sem
    "Perguntar antes") ou `localStorage` (sobrevive; exige decidir `KEEP_ON_LOGOUT`/`APP_VERSION`).
 
 ## Cruzamento de fontes — Compêndio do Catecismo (vatican.va), 2026-12-18
@@ -78,3 +78,11 @@ Edições PO / ES / IT do Apêndice "Orações comuns" (`vatican.va/archive/comp
 | Sinal da Cruz | ES traz "Sancti"; PO **e** IT trazem "Sancii" (erro de transcrição nas duas) | usar "Sancti" só com 2ª fonte independente (ex.: Catecismo em latim) |
 | Salve Rainha | ES "post … Eva"; PO "posi … Evae" (erro de transcrição) | falta 2ª fonte limpa |
 | Jaculatória de Fátima | nenhum latim oficial encontrado | fica sem latim |
+
+### 2ª rodada de fontes (2026-12-18) — edições EN, DE (`ge`) e RO do mesmo Compêndio
+
+- **Sinal da Cruz:** "Sancti" = ES + EN (2 fontes limpas); "Sancii" só em PO/IT (erro de transcrição).
+- **Salve Rainha:** "post hoc exsilium" = EN + DE + RO + ES (PO/IT "posi" = erro). "filii **Evae**" = PO, IT, EN, DE, RO (5); só o ES traz "Eva". Proposta: "Evae".
+- **Pai Nosso:** `cotidianum` = PO, IT, EN, RO; `quotidianum` = ES, DE. Mesma palavra ("de cada dia"), só grafia (c × qu). Proposta: `cotidianum` (maioria).
+- Catecismo em latim (`catechism_lt`, 110 páginas) não traz essas orações — não serve de fonte.
+- Pendente: "aceito" do Lucas (Glória, Credo e Ave Maria já aceitos em 2026-12-18; demais aguardam).
