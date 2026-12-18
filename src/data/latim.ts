@@ -259,4 +259,41 @@ Amen.`,
     segundaFonte: "(fonte única aceita pelo Lucas em 2026-12-18; sem 2ª fonte oficial)",
     consultadoEm: DATA,
   },
+
+  "Benedictus": {
+    texto: `Benedictus Dominus, Deus Israel,
+quia visitavit et fecit redemptionem plebi suae
+et erexit cornu salutis nobis
+in domo David pueri sui,
+sicut locutus est per os sanctorum,
+qui a saeculo sunt, prophetarum eius,
+salutem ex inimicis nostris
+et de manu omnium, qui oderunt nos;
+ad faciendam misericordiam cum patribus nostris
+et memorari testamenti sui sancti,
+iusiurandum, quod iuravit ad Abraham patrem nostrum,
+daturum se nobis,
+ut sine timore, de manu inimicorum liberati,
+serviamus illi
+in sanctitate et iustitia coram ipso
+omnibus diebus nostris.
+Et tu, puer, propheta Altissimi vocaberis:
+praeibis enim ante faciem Domini parare vias eius,
+ad dandam scientiam salutis plebi eius
+in remissionem peccatorum eorum,
+per viscera misericordiae Dei nostri,
+in quibus visitabit nos oriens ex alto,
+illuminare his, qui in tenebris et in umbra mortis sedent,
+ad dirigendos pedes nostros in viam pacis.
+
+Gloria Patri et Filio
+et Spiritui Sancto.
+Sicut erat in principio,
+et nunc et semper,
+et in saecula saeculorum.
+Amen.`,
+    fonte: "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-lucam_lt.html",
+    segundaFonte: BASE + "en.html",
+    consultadoEm: DATA,
+  },
 }
