@@ -111,7 +111,7 @@
 - [x] 17/fev — NOVO `santos-sete-fundadores-dos-servitas` (facultativa). Fontes: Vatican News (artigo completo) + New Advent + en.wikipedia. Canonização (1888) omitida: só en.
 - [x] 18/fev — NOVO `beato-joao-de-fiesole-fra-angelico`. Fontes: Vatican News (artigo completo) + New Advent + en.wikipedia. Ano de nascimento omitido (NA 1387 × VN "fins do séc. XIV").
 - [x] 19/fev — NOVO `sao-conrado-confalonieri`. Fontes: Vatican News + en.wikipedia. Lenda do incêndio marcada como tradição; beatificação/canonização omitidas (só en).
-- [x] 20/fev — NOVO `santos-francisco-e-jacinta-marto` (facultativa, adicionada ao Calendário Geral em 2022 — **conferir**). Fontes: en/pt.wikipedia.
+- [x] 20/fev — NOVO `santos-francisco-e-jacinta-marto` (facultativa, adicionada ao Calendário Geral em 2022 segundo en/pt.wikipedia). Conferido em 2026-12-18: o GCatholic (Brasil 2030, 20/fev em Tempo Comum) e o Vatican News (Leão de Catânia) **não** listam os Marto neste dia — inconclusivo; mantidos até o Lucas conferir no Missal/CNBB. Fontes: en/pt.wikipedia.
 - [x] 21/fev — NOVO `sao-pedro-damiao` (facultativa). Fontes: Vatican News (artigo completo) + New Advent (+ pt.wikipedia). Ano do doutorado omitido (NA 1823 × VN 1828), mantido o Papa Leão XII (as duas coincidem).
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
@@ -119,7 +119,7 @@
 - [x] 22/fev — NOVO `catedra-de-sao-pedro` (**texto de festa**, não biografia). Fontes: New Advent ("Chair of Peter") + en.wikipedia ("Chair of Saint Peter"). Doação do trono (875) e citação de Bento XVI omitidas (só en).
 - [x] 23/fev — NOVO `sao-policarpo-de-esmirna`. Fontes: Vatican News (artigo completo) + en.wikipedia. Ano do martírio omitido (155/156 × 166–167, discutido); idade omitida (a frase "86 anos" pode ser tempo de serviço).
 - [x] 24/fev — **índice corrigido**: "São Sérgio, monge eremita" (sem fonte) → Santos Evécio e Pedro, mártires de Nicomédia (Vatican News "Santo do dia"). **Sem bioId**: só uma fonte consultada, nenhuma segunda encontrada.
-- [x] 25/fev — NOVO `santos-luis-versiglia-e-calisto-caravario`. Fontes: en.wikipedia + pt.wikipedia. Mês/dia da partida de 1906 omitido (en 7/jan × pt 19/jan) e número de mártires canonizados juntos omitido (120 × 119). Memorial **conferir** (não está no Calendário Geral; Vatican News lista Nestor de Magido neste dia).
+- [x] 25/fev — NOVO `santos-luis-versiglia-e-calisto-caravario`. Fontes: en.wikipedia + pt.wikipedia. Mês/dia da partida de 1906 omitido (en 7/jan × pt 19/jan) e número de mártires canonizados juntos omitido (120 × 119). Conferido em 2026-12-18: o Calendário Litúrgico do Brasil (GCatholic, 2026/2028/2030) não traz santo neste dia (féria) e o Vatican News lista Nestor de Magido; Versiglia e Caravario são santos canonizados (2000) com memória própria salesiana — **mantidos** (nenhuma fonte oficial consultada os contradiz; Nestor ficou sem bio).
 - [x] 26/fev — **índice corrigido**: "Santo Alexandre do Egito" (New Advent: festa em 17/abril) → São Faustiniano, bispo de Bolonha (Vatican News). **Sem bioId**: só uma fonte e dados de tradição.
 - [ ] Aceito pelo Lucas · [x] commit do lote
 
