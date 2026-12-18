@@ -171,6 +171,18 @@ describe("Profile", () => {
     expect(tile).toHaveTextContent("Começa em 05/01")
   })
 
+  it("marcada como iniciada mas com início no futuro: mostra 'Começa em', não 'Começou hoje'", async () => {
+    getProfileMock.mockResolvedValue({
+      ...BASE_PROFILE,
+      spiritualProgress: { ...BASE_PROFILE.spiritualProgress, consecrationStarted: true, daysCompleted: 0 },
+    })
+    getConsecrationProgressMock.mockResolvedValue({ started: true, startDate: "2099-04-28T00:00:00.000Z", daysUntilStart: 120 })
+    renderProfile()
+    const tile = await screen.findByRole("button", { name: /Consagração/ })
+    await waitFor(() => expect(tile).toHaveTextContent("Começa em 28/04/2099"))
+    expect(tile).not.toHaveTextContent("Começou hoje")
+  })
+
   it("mostra o cartão único de Consagração quando já iniciada", async () => {
     getProfileMock.mockResolvedValue({
       ...BASE_PROFILE,
