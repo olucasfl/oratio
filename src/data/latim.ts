@@ -8,7 +8,7 @@
  * divergem entre si nos acentos, então não os incluímos. Escolhas aceitas onde as
  * edições divergem: "Sancti", "Evae", "cotidianum".
  *
- * A chave é o mesmo título usado em `rosaryPrayers`. Sem entrada = sem latim (não há
+ * A chave é o mesmo título usado em `rosaryPrayers` e na biblioteca de orações (`GeneralPrayer.title`). Sem entrada = sem latim (não há
  * botão): Sinal da Santa Cruz (a forma longa em PT não tem fonte latina oficial
  * encontrada) e Jaculatória de Fátima.
  */
@@ -110,6 +110,153 @@ nobis, post hoc exsilium, ostende.
 O clemens, o pia, o dulcis Virgo Maria!`,
     fonte: BASE + "en.html",
     segundaFonte: BASE + "ge.html",
+    consultadoEm: DATA,
+  },
+
+  "Credo Niceno-Constantinopolitano": {
+    texto: `Credo in unum Deum,
+Patrem omnipotentem,
+Factorem caeli et terrae,
+visibilium omnium et invisibilium.
+Et in unum Dominum Iesum Christum,
+Filium Dei unigenitum
+et ex Patre natum ante omnia saecula:
+Deum de Deo, Lumen de Lumine,
+Deum verum de Deo vero,
+genitum, non factum, consubstantialem Patri:
+per quem omnia facta sunt;
+qui propter nos homines
+et propter nostram salutem,
+descendit de caelis,
+et incarnatus est de Spiritu Sancto ex Maria Virgine
+et homo factus est,
+crucifixus etiam pro nobis sub Pontio Pilato,
+passus et sepultus est,
+et resurrexit tertia die secundum Scripturas,
+et ascendit in caelum, sedet ad dexteram Patris,
+et iterum venturus est cum gloria,
+iudicare vivos et mortuos,
+cuius regni non erit finis.
+Credo in Spiritum Sanctum, Dominum et vivificantem,
+qui ex Patre Filioque procedit,
+qui cum Patre et Filio simul adoratur et conglorificatur,
+qui locutus est per prophetas.
+Et unam sanctam catholicam et apostolicam Ecclesiam.
+Confiteor unum Baptisma in remissionem peccatorum.
+Et exspecto resurrectionem mortuorum,
+et vitam venturi saeculi.
+
+Amen.`,
+    fonte: BASE + "ge.html",
+    segundaFonte: BASE + "en.html",
+    consultadoEm: DATA,
+  },
+
+  "Magnificat": {
+    texto: `Magnificat anima mea Dominum,
+et exsultavit spiritus meus
+in Deo salvatore meo,
+quia respexit humilitatem ancillae suae.
+Ecce enim ex hoc beatam me dicent omnes generationes,
+quia fecit mihi magna, qui potens est,
+et sanctum nomen eius,
+et misericordia eius in progenies et progenies
+timentibus eum.
+Fecit potentiam in brachio suo,
+dispersit superbos mente cordis sui;
+deposuit potentes de sede
+et exaltavit humiles.
+Esurientes implevit bonis
+et divites dimisit inanes.
+Suscepit Israel puerum suum,
+recordatus misericordiae,
+sicut locutus est ad patres nostros,
+Abraham et semini eius in saecula.
+
+Gloria Patri et Filio
+et Spiritui Sancto.
+Sicut erat in principio,
+et nunc et semper,
+et in saecula saeculorum.
+Amen.`,
+    fonte: BASE + "en.html",
+    segundaFonte: BASE + "sp.html",
+    consultadoEm: DATA,
+  },
+
+  "Regina Caeli": {
+    texto: `Regina caeli laetare, alleluia.
+Quia quem meruisti portare, alleluia.
+Resurrexit, sicut dixit, alleluia.
+Ora pro nobis Deum, alleluia.
+Gaude et laetare, Virgo Maria, alleluia.
+Quia surrexit Dominus vere, alleluia.
+
+Oremus.
+Deus, qui per resurrectionem Filii tui Domini nostri Iesu Christi mundum laetificare dignatus es, praesta, quaesumus, ut per eius Genetricem Virginem Mariam perpetuae capiamus gaudia vitae.
+Per Christum Dominum nostrum. Amen.`,
+    fonte: BASE + "en.html",
+    segundaFonte: BASE + "sp.html",
+    consultadoEm: DATA,
+  },
+
+  "Angelus": {
+    texto: `Angelus Domini nuntiavit Mariae.
+Et concepit de Spiritu Sancto.
+Ave, Maria...
+
+Ecce ancilla Domini.
+Fiat mihi secundum verbum tuum.
+Ave, Maria...
+
+Et Verbum caro factum est.
+Et habitavit in nobis.
+Ave, Maria...
+
+Ora pro nobis, sancta Dei Genetrix.
+Ut digni efficiamur promissionibus Christi.
+
+Oremus.
+Gratiam tuam, quaesumus, Domine, mentibus nostris infunde;
+ut qui, Angelo nuntiante, Christi Filii tui incarnationem cognovimus,
+per passionem eius et crucem, ad resurrectionis gloriam perducamur.
+Per eundem Christum Dominum nostrum. Amen.`,
+    fonte: BASE + "en.html",
+    segundaFonte: BASE + "po.html",
+    consultadoEm: DATA,
+  },
+
+  "Santo Anjo do Senhor": {
+    texto: `Angele Dei,
+qui custos es mei,
+me, tibi commissum pietate superna,
+illumina, custodi,
+rege et guberna.
+
+Amen.`,
+    fonte: BASE + "en.html",
+    segundaFonte: BASE + "po.html",
+    consultadoEm: DATA,
+  },
+
+  "Anima Christi": {
+    texto: `Anima Christi, sanctifica me.
+Corpus Christi, salva me.
+Sanguis Christi, inebria me.
+Aqua lateris Christi, lava me.
+Passio Christi, conforta me.
+O bone Iesu, exaudi me.
+Intra tua vulnera absconde me.
+Ne permittas me separari a te.
+Ab hoste maligno defende me.
+In hora mortis meae voca me:
+et iube me venire ad te,
+ut cum Sanctis tuis laudem te,
+in saecula saeculorum.
+
+Amen.`,
+    fonte: "https://www.vatican.va/roman_curia/tribunals/apost_penit/documents/rc_trib_appen_doc_20020826_enchiridion-indulgentiarum_lt.html",
+    segundaFonte: "(fonte única aceita pelo Lucas em 2026-12-18; sem 2ª fonte oficial)",
     consultadoEm: DATA,
   },
 }
