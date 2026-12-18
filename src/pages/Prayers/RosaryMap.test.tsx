@@ -55,4 +55,39 @@ describe("RosaryMap", () => {
     expect(screen.getByText(/14 passos em sequência/)).toBeInTheDocument()
   })
 
+
+  it("labels each mystery only as 'Nº Mistério' and keeps guide labels short", () => {
+    const full = [
+      { type:"prayer", title:"Sinal da Santa Cruz" },
+      { type:"prayer", title:"Glória ao Pai" },
+      { type:"mystery", title:"1º Mistério - A Anunciação do Anjo a Maria" },
+      ...Array.from({ length:3 }, (_, i)=>({ type:"prayer", title:`Ave-Maria ${i + 1}/3` })),
+      { type:"mystery", title:"2º Mistério - A Visitação" },
+      ...Array.from({ length:3 }, (_, i)=>({ type:"prayer", title:`Ave-Maria ${i + 1}/3` }))
+    ]
+    const { container } = render(<RosaryMap steps={full} current={0} onPick={()=>{}} onClose={()=>{}}/>)
+    const text = Array.from(container.querySelectorAll("svg text")).map(t=>t.textContent).join("|")
+    expect(text).toMatch(/1º\s*Mistério/)
+    expect(text).toMatch(/2º\s*Mistério/)
+    expect(text).not.toMatch(/Anunciação|Visitação|Santa Cruz|Glória ao Pai/)
+    expect(text).toContain("Glória")
+  })
+
+  it("runs counter-clockwise: the first decade starts on the right side", () => {
+    const loop = [
+      { type:"mystery", title:"1º Mistério" },
+      ...Array.from({ length:11 }, (_, i)=>({ type:"prayer", title:`Ave-Maria ${i + 1}/11` })),
+      { type:"mystery", title:"2º Mistério" },
+      ...Array.from({ length:11 }, (_, i)=>({ type:"prayer", title:`Ave-Maria ${i + 1}/11` }))
+    ]
+    const { container } = render(<RosaryMap steps={loop} current={0} onPick={()=>{}} onClose={()=>{}}/>)
+    const beads = Array.from(container.querySelectorAll("g[role='button'] circle:nth-child(2)"))
+    const x = (n:number) => Number(beads[n].getAttribute("cx"))
+    const cx = x(0)
+    // a 1ª conta fica logo na base; a 6ª (um quarto do caminho) já está à direita do centro
+    expect(x(5)).toBeGreaterThan(cx)
+    // e a 18ª (três quartos) está à esquerda
+    expect(x(17)).toBeLessThan(cx)
+  })
+
 })
