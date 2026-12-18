@@ -23,6 +23,7 @@ import {
 import { isLoggedIn } from "../../utils/auth"
 
 import { latim } from "../../data/latim"
+import LanguageToggle from "../../components/LanguageToggle/LanguageToggle"
 import { buildPrayerShareText } from "../../utils/prayerShareText"
 
 
@@ -260,14 +261,7 @@ export default function Prayers(){
         <div className={styles.prayerBox}>
 
           {latim[prayer.title] && (
-            <button
-              type="button"
-              className={styles.langToggle}
-              aria-pressed={showLatin}
-              onClick={()=>setShowLatin(v=>!v)}
-            >
-              {showLatin ? "Ver em português" : "Ver em latim"}
-            </button>
+            <LanguageToggle latin={showLatin} onChange={setShowLatin}/>
           )}
 
           <pre

@@ -37,6 +37,8 @@ import {
 
 import { latim } from "../../data/latim"
 
+import LanguageToggle from "../../components/LanguageToggle/LanguageToggle"
+
 import { isLoggedIn } from "../../utils/auth"
 
 import RosaryMap, { RosaryMini } from "./RosaryMap"
@@ -1126,16 +1128,10 @@ export default function RosaryPage(){
               </h2>
 
               {latinPrayer && (
-                <button
-                  type="button"
-                  className={styles.langToggle}
-                  aria-pressed={showLatin}
-                  onClick={() =>
-                    setLatinStep(showLatin ? null : current)
-                  }
-                >
-                  {showLatin ? "Ver em português" : "Ver em latim"}
-                </button>
+                <LanguageToggle
+                  latin={showLatin}
+                  onChange={(l) => setLatinStep(l ? current : null)}
+                />
               )}
 
               <div
