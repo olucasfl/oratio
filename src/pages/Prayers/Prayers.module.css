@@ -584,3 +584,8 @@ VERY SMALL DEVICES
 .completeButton:hover:not(:disabled){ transform:translateY(-2px); }
 .completeButton:active:not(:disabled){ transform:scale(.985); }
 @media (max-width:480px){ .prayerBox{ padding:22px 18px; } .header{ gap:10px; } }
+
+
+/* Botão PT ⇄ LA (latim só por clique) */
+.langToggle{ display:inline-block; margin:0 0 14px; padding:6px 14px; border:1px solid currentColor; border-radius:999px; background:transparent; color:inherit; font:inherit; font-size:14px; cursor:pointer; opacity:.85; }
+.langToggle:hover,.langToggle[aria-pressed="true"]{ opacity:1; }

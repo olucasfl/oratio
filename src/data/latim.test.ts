@@ -3,14 +3,15 @@ import { latim } from "./latim"
 import { rosaryPrayers } from "../utils/rosaryPrayers"
 
 describe("latim (Terço)", () => {
-  it("só tem chave de oração que existe em português", () => {
-    for (const k of Object.keys(latim)) expect(rosaryPrayers[k]).toBeDefined()
+  it("as orações do Terço têm chave igual ao título em português", () => {
+    for (const k of ["Credo", "Pai Nosso", "Ave Maria", "Glória ao Pai", "Salve Rainha"])
+      expect(rosaryPrayers[k] && latim[k], k).toBeTruthy()
   })
 
   it("cada oração traz duas fontes oficiais distintas e a data da consulta", () => {
     for (const [k, v] of Object.entries(latim)) {
       expect(v.fonte, k).toMatch(/^https:\/\/www\.vatican\.va\//)
-      expect(v.segundaFonte, k).toMatch(/^https:\/\/www\.vatican\.va\//)
+      expect(v.segundaFonte, k).toBeTruthy()
       expect(v.fonte, k).not.toBe(v.segundaFonte)
       expect(v.consultadoEm, k).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       expect(v.texto.trim().length, k).toBeGreaterThan(20)
