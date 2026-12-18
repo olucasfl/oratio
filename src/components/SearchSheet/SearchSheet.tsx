@@ -61,6 +61,27 @@ export function SearchSheet({
   const [prayers, setPrayers] = useState<Entry[]>(cachedPrayers())
   const [tried, setTried] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
+  const dragFrom = useRef<number | null>(null)
+
+  // arrastar a alça (ou o topo) para baixo fecha a folha
+  function dragStart(e: React.PointerEvent) {
+    dragFrom.current = e.clientY
+    rootRef.current?.setAttribute("data-drag", "true")
+    ;(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId)
+  }
+  function dragMove(e: React.PointerEvent) {
+    if (dragFrom.current === null) return
+    const dy = Math.max(0, e.clientY - dragFrom.current)
+    rootRef.current?.style.setProperty("--drag", `${dy}px`)
+  }
+  function dragEnd(e: React.PointerEvent) {
+    if (dragFrom.current === null) return
+    const dy = Math.max(0, e.clientY - dragFrom.current)
+    dragFrom.current = null
+    rootRef.current?.removeAttribute("data-drag")
+    rootRef.current?.style.removeProperty("--drag")
+    if (dy > 90) onClose()
+  }
 
   useLockBodyScroll(open)
 
@@ -149,6 +170,16 @@ export function SearchSheet({
       <div className={styles.backdrop} onClick={onClose} />
 
       <section className={styles.sheet} role="dialog" aria-modal="true" aria-label="Buscar no Oratio">
+        <div
+          className={styles.grab}
+          aria-hidden="true"
+          onPointerDown={dragStart}
+          onPointerMove={dragMove}
+          onPointerUp={dragEnd}
+          onPointerCancel={dragEnd}
+        >
+          <i />
+        </div>
         <header className={styles.top}>
           <label className={styles.field}>
             <OIcon name="search" size={18} />
