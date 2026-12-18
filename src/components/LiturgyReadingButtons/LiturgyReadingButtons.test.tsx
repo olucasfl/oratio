@@ -81,6 +81,14 @@ describe("LiturgyReadingButtons", () => {
     expect(document.querySelector('[class*=modalText]')?.textContent).toContain("No princípio")
   })
 
+  it("abre a leitura clicando em qualquer parte do cartão, não só no \"Ler\"", () => {
+    renderButtons()
+    fireEvent.click(screen.getByRole("tab", { name: "1ª Leitura" }))
+    const card = screen.getByRole("button", { name: "Ler 1ª Leitura" })
+    fireEvent.click(card.querySelector("span") as Element)
+    expect(document.querySelector('[class*=modalText]')?.textContent).toContain("No princípio")
+  })
+
   it("shows the priest/assembly response for the gospel", () => {
     renderButtons()
     fireEvent.click(screen.getByRole("button", { name: "Ler Evangelho" }))
