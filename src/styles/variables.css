@@ -100,7 +100,8 @@
    então estas variáveis acompanham a navbar de verdade, tela a tela.
 
    --safe-bottom     área segura do aparelho (barra de gestos do iPhone).
-   --navbar-h        altura real da navbar (0 quando não há navbar).
+   --navbar-h        altura real da navbar + o botão da casinha que sobe acima dela
+                     (0 quando não há navbar).
    --bottom-inset    distância da borda de baixo até onde a área livre começa:
                      a navbar, ou a área segura quando não há navbar.
                      Elementos position:fixed na base usam: bottom: calc(var(--bottom-inset) + 14px).
@@ -113,6 +114,7 @@
 
 --bottom-margin:24px;
 --safe-bottom:env(safe-area-inset-bottom, 0px);
+--navbar-bump:40px; /* o botão redondo da casinha sobe ~36px acima da navbar e cobriria o conteúdo do centro */
 --navbar-h:0px;
 --bottom-inset:max(var(--safe-bottom), var(--navbar-h));
 --navbar-space:var(--bottom-inset);
@@ -179,5 +181,5 @@
 
 /* a navbar aparece (BottomNavbar.tsx marca <html data-navbar>): reserva a altura dela.
    78px até 768px de largura, 88px acima (mesmos valores do BottomNavbar.module.css) */
-:root[data-navbar]{ --navbar-h:78px; }
-@media (min-width:769px){ :root[data-navbar]{ --navbar-h:88px; } }
+:root[data-navbar]{ --navbar-h:calc(78px + var(--navbar-bump)); }
+@media (min-width:769px){ :root[data-navbar]{ --navbar-h:calc(88px + var(--navbar-bump)); } }
