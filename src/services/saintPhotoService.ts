@@ -15,7 +15,7 @@
 */
 
 const API = "https://pt.wikipedia.org/w/api.php"
-const KEY = "saint_photo_v7:"
+const KEY = "saint_photo_v8:"
 
 const HONORIFICS = new Set([
   "santo","santa","sao","beato","beata","venerável","veneravel","nossa","senhora","de","da","do","das","dos","e","a","o",
@@ -57,6 +57,13 @@ const FILE_ALIASES: Record<string, string> = {
   "sao ruperto": "Rupert-Salzburg.jpg",
   "santa ludovina": "Heilige Liduina van Schiedam.jpg",
   "beata maria da encarnacao": "MmeAcarie.jpg",
+  "sao matias": "Rubens_apostle_Matthias_grt.jpg",
+  "sao bernardino de sena": "San_Bernardino_(El_Greco).jpg",
+  "sao germano": "Saintgermanusofparis.jpg",
+  "santo agostinho de cantuaria": "Augustinus_van_Canterbury.jpg",
+  "sao simao stock": "Manoel da Costa Ataíde - Nossa Senhora do Carmo e São Simão Stock.jpg",
+  "sao filipe e sao tiago": "Rubens_apostel_philippus.jpg",
+  "santos nereu": "Nereusachilleusdomitilla_rubens.jpg",
   "santos timoteo e tito": "Saint_Titus_(Kosovo,_14th_c._Pech_Patriarch.,_S._Nicholas_church).jpg",
 }
 
