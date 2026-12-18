@@ -14,10 +14,18 @@ import styles from "./RosaryMap.module.css"
 interface Step { type?:string; title?:string }
 
 interface Bead { i:number; x:number; y:number; r:number }
-interface Guide { x:number; y:number; text:string; anchor:"start" | "end" | "middle"; lx?:number; ly?:number; stack?:boolean }
+/* legenda: (x,y) é o ponto junto da conta; (lx,ly) a ponta do traço-guia; (tx,ty) onde o texto começa.
+   `lines` = texto já quebrado (1 ou 2 linhas). Sem `lines`, é uma legenda simples em (x,y). */
+interface Guide { x:number; y:number; text:string; anchor:"start" | "end" | "middle"; lx?:number; ly?:number; tx?:number; ty?:number; lines?:string[] }
 interface Decade { from:number; to:number } // índices de conta (no círculo), inclusive
 
 const TAIL_GAP = 34
+/* tamanho máximo de fonte das legendas (ver guideFs no componente): o layout reserva espaço pra ele */
+const FS = 18
+/* distância do centro do círculo até onde o texto pode começar: faixa (13) + conta grande (8) + folga */
+const LABEL_PAD = 27
+/* acima disso o mapa vira "estações" (Via Sacra): legenda só com o número, senão não cabe */
+const MANY_DECADES = 10
 
 /*
  Início de dezena/mistério. O terço tradicional marca com type:"mystery", mas os terços do
@@ -84,7 +92,10 @@ export function describeFormation(steps:Step[]){
   if(mysteries === 0) return `${steps.length} passos em sequência`
   const per = Math.round(smallCount / mysteries)
   const dezenas = steps.some(s => s.type !== "mystery" && isDecadeStart(s))
-  const noun = dezenas ? (mysteries === 1 ? "dezena" : "dezenas") : (mysteries === 1 ? "mistério" : "mistérios")
+  const estacoes = steps.some(st => /^\s*\d+\s*[ºª°]\s*esta[çc][ãa]o\b/i.test(st.title || ""))
+  const noun = estacoes ? (mysteries === 1 ? "estação" : "estações")
+    : dezenas ? (mysteries === 1 ? "dezena" : "dezenas")
+    : (mysteries === 1 ? "mistério" : "mistérios")
   return `${mysteries} ${noun}` + (per ? ` · ${per} contas pequenas em cada` : "")
 }
 
@@ -130,6 +141,7 @@ function layoutRosary(steps:Step[]){
   // (sentido anti-horário na tela)
   let openDecade = -1
   let mysteryN = 0
+  const pendingLabels:{ x:number; y:number; a:number; title:string; n:number }[] = []
   for(let k = 0; k < loopCount; k++){
     const a = Math.PI/2 - (2*Math.PI*(k + 0.5))/Math.max(loopCount,1)
     const s = steps[tailCount + k]
@@ -142,25 +154,48 @@ function layoutRosary(steps:Step[]){
       if(openDecade >= 0) decades[openDecade].to = k - 1
       decades.push({ from:k, to:loopCount - 1 })
       openDecade = decades.length - 1
-      const c = Math.cos(a)
-      const bottom = Math.sin(a) > 0.8
-      // junto da ponta (embaixo) a legenda vai para o lado, longe das orações da ponta
-      const lx = bottom ? x - 26 : CX + (R + 16)*c
-      const ly = bottom ? y + 6 : CY + (R + 16)*Math.sin(a)
-      guides.push({
-        x:x + 12*c,
-        y:y + 12*Math.sin(a),
-        lx,
-        ly,
-        text:mysteryLabel(s.title || "", mysteryN),
-        stack:!bottom && Math.abs(c) > 0.25,
-        anchor:bottom ? "end" : c > 0.25 ? "start" : c < -0.25 ? "end" : "middle"
-      })
+      pendingLabels.push({ x, y, a, title:s.title || "", n:mysteryN })
+    }
+  }
+
+  /* legendas das dezenas: fora do círculo, sempre afastadas das contas */
+  const many = decades.length >= MANY_DECADES
+  for(const m of pendingLabels){
+    const c = Math.cos(m.a)
+    const sn = Math.sin(m.a)
+    let label = mysteryLabel(m.title, m.n)
+    if(many) label = label.split(" ")[0]
+    const words = label.split(" ")
+    const lines = words.length > 1 && !many && Math.abs(c) > 0.25 ? [words[0], words.slice(1).join(" ")] : [label]
+    const px0 = m.x + 12*c
+    const py0 = m.y + 12*sn
+
+    if(sn > 0.8 && m.n === 1){
+      // junto da ponta (embaixo): fora do círculo, à direita da ponta, abaixo das contas
+      const tx = CX + 34
+      const ty = CY + Math.sqrt(Math.max(R*R - 34*34, 0)) + LABEL_PAD - 2 + FS*0.8
+      guides.push({ x:m.x + 5, y:m.y + 11, lx:tx - 4, ly:ty - FS*0.35, tx, ty, anchor:"start", lines, text:label })
+    } else if(Math.abs(c) > 0.25){
+      const dir = c > 0 ? 1 : -1
+      const yc = CY + (R + 16)*sn
+      const ty = yc + FS*0.3 - (lines.length > 1 ? FS*0.45 : 0)
+      const top = ty - FS*0.8
+      const bot = ty + (lines.length - 1)*FS*0.95 + FS*0.3
+      // a linha do texto mais próxima do eixo horizontal é a que mais encosta no círculo
+      const dyMin = top <= CY && bot >= CY ? 0 : Math.min(Math.abs(top - CY), Math.abs(bot - CY))
+      const edge = Math.sqrt(Math.max((R + LABEL_PAD)*(R + LABEL_PAD) - dyMin*dyMin, 0))
+      const tx = CX + dir*edge
+      guides.push({ x:px0, y:py0, lx:tx - dir*3, ly:ty - FS*0.3, tx, ty, anchor:dir > 0 ? "start" : "end", lines, text:label })
+    } else {
+      // em cima: centralizada, acima do círculo
+      const ty = CY + (R + LABEL_PAD)*sn - 6
+      guides.push({ x:px0, y:py0, tx:CX + (R + LABEL_PAD)*c, ty, anchor:"middle", lines, text:label })
     }
   }
 
   // ponta: do medalhão (em cima) até a cruz (embaixo)
-  const top = CY + R + 34
+  // a legenda da 1ª dezena fica logo abaixo do círculo, à direita da ponta: a ponta começa mais embaixo
+  const top = CY + R + 66
   const bottom = top + Math.max(tailCount - 1, 0)*TAIL_GAP
   for(let k = 0; k < tailCount; k++){
     beads.push({ i:k, x:CX, y:bottom - k*TAIL_GAP, r:isBig(k) ? 8 : 4.5 })
@@ -373,21 +408,17 @@ export default function RosaryMap({ steps, current, onPick, onClose }:MapProps){
           {guides.map((g, n)=>(
             <g key={n} className={styles.guide}>
               {g.lx !== undefined && g.ly !== undefined && (
-                <line x1={g.x - 10*Math.sign(g.x - CX || 1)*0} y1={g.y} x2={g.lx} y2={g.ly} stroke="#a04a68" strokeOpacity={0.4} strokeWidth={1.5}/>
+                <line x1={g.x} y1={g.y} x2={g.lx} y2={g.ly} stroke="#a04a68" strokeOpacity={0.4} strokeWidth={1.5}/>
               )}
-              <text
-                x={g.lx ?? g.x}
-                y={(g.ly ?? g.y) + (g.anchor === "middle" ? (g.ly ?? 0) > CY ? 14 : -6 : 4)}
-                textAnchor={g.anchor}
-                style={{ fontSize:guideFs }}
-              >
-                {g.stack && g.text.includes(" ")
-                  ? (<>
-                      <tspan x={g.lx ?? g.x} dy={-guideFs*0.4}>{g.text.split(" ")[0]}</tspan>
-                      <tspan x={g.lx ?? g.x} dy={guideFs*0.95}>{g.text.split(" ").slice(1).join(" ")}</tspan>
-                    </>)
-                  : g.text}
-              </text>
+              {g.lines ? (
+                <text x={g.tx} y={g.ty} textAnchor={g.anchor} style={{ fontSize:guideFs }}>
+                  {g.lines.map((ln, i)=>(
+                    <tspan key={i} x={g.tx} dy={i === 0 ? 0 : guideFs*0.95}>{ln}</tspan>
+                  ))}
+                </text>
+              ) : (
+                <text x={g.x} y={g.y + 4} textAnchor={g.anchor} style={{ fontSize:guideFs }}>{g.text}</text>
+              )}
             </g>
           ))}
 
