@@ -508,7 +508,8 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
         {modal.titulo || modal.referencia}
        </h2>
 
-       {modal.referencia && (
+       {/* só mostra a referência separada quando o título é outro texto (senão repetia "Sl 71(72)" duas vezes) */}
+       {modal.referencia && modal.referencia !== (modal.titulo || modal.referencia) && (
         <p className={h.readerRef}>{modal.referencia}</p>
        )}
 

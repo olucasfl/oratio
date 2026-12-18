@@ -73,7 +73,7 @@
 .emptyIcon{ width:56px; height:56px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 50% 30%,#7d1113,#3a0709); color:#f6e4b0; box-shadow:0 0 0 3px #f6efe2,0 0 0 4px #d9b255; }
 .empty p{ margin:0; font-size:19px; font-style:italic; color:#6b6258; max-width:30ch; }
 
-.pageSpacer{ height:calc(40px + env(safe-area-inset-bottom)); }
+.pageSpacer{ height:var(--page-end); }
 
 @media (min-width:1100px){
  .hero{ min-height:420px; border-radius:0 0 44px 44px; }

@@ -91,14 +91,32 @@
 
 
 /* =========================
-   ESPAÇO DA NAVBAR INFERIOR
-   0 no navegador (não há navbar); a altura real dela só no PWA
-   instalado. As páginas reservam este espaço no fim do conteúdo
-   (via .pageSpacer ou padding-bottom do container) em vez de um valor
-   fixo que sobrava ~120px de vazio pra quem abre pelo link.
+   BORDA DE BAIXO: navbar, área segura e margem
+   Regra única do app inteiro:
+   - com navbar na tela  → margem entre o texto e o TOPO da navbar;
+   - sem navbar          → a mesma margem entre o texto e o limite do celular.
+   A navbar só existe no app instalado (PWA) e só nas telas dentro do AppShell:
+   ela mesma marca <html data-navbar> enquanto está montada (BottomNavbar.tsx),
+   então estas variáveis acompanham a navbar de verdade, tela a tela.
+
+   --safe-bottom     área segura do aparelho (barra de gestos do iPhone).
+   --navbar-h        altura real da navbar (0 quando não há navbar).
+   --bottom-inset    distância da borda de baixo até onde a área livre começa:
+                     a navbar, ou a área segura quando não há navbar.
+                     Elementos position:fixed na base usam: bottom: calc(var(--bottom-inset) + 14px).
+   --navbar-space    o que o conteúdo reserva embaixo (= --bottom-inset). Não dá pra contar
+                     com o padding do <body>: quando o conteúdo estoura a altura dele,
+                     esse padding não aparece no fim da rolagem.
+   --page-end        o que reservar no fim de uma página (espaçador ou padding-bottom):
+                     já inclui a margem. É o valor para usar na maioria dos casos.
 ========================= */
 
---navbar-space:0px;
+--bottom-margin:24px;
+--safe-bottom:env(safe-area-inset-bottom, 0px);
+--navbar-h:0px;
+--bottom-inset:max(var(--safe-bottom), var(--navbar-h));
+--navbar-space:var(--bottom-inset);
+--page-end:calc(var(--navbar-space) + var(--bottom-margin));
 
 
 /* =========================
@@ -158,9 +176,8 @@
 
 }
 
-/* PWA instalado: a navbar inferior existe — reserva a altura dela */
-@media (display-mode:standalone){
-  :root{
-    --navbar-space:calc(92px + env(safe-area-inset-bottom));
-  }
-}
+
+/* a navbar aparece (BottomNavbar.tsx marca <html data-navbar>): reserva a altura dela.
+   78px até 768px de largura, 88px acima (mesmos valores do BottomNavbar.module.css) */
+:root[data-navbar]{ --navbar-h:78px; }
+@media (min-width:769px){ :root[data-navbar]{ --navbar-h:88px; } }

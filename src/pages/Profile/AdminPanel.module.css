@@ -4,7 +4,7 @@
 
 .page {
   min-height: 100dvh;
-  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  padding-bottom: var(--page-end);
   background: linear-gradient(180deg, #faf7f3 0%, #f5ede3 100%);
   position: relative;
   overflow: hidden;
