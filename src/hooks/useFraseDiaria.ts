@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import frasesData from "../data/frases-diarias.json";
 
 interface Frase {
@@ -64,10 +64,8 @@ function sortearFrase(frases: Frase[]): Frase {
 export function useFraseDiaria() {
   const frases = frasesData.frases as Frase[];
 
-  const [frase, setFrase] = useState<Frase | null>(null);
-  const [resgatada, setResgatada] = useState(false);
-
-  useEffect(() => {
+  // estado do dia lido (e, se preciso, sorteado) uma única vez na montagem
+  const [initial] = useState(() => {
     const hoje = getDataHoje();
     const raw = localStorage.getItem(STORAGE_KEY);
     let state: FraseDiariaState | null = raw ? JSON.parse(raw) : null;
@@ -79,9 +77,10 @@ export function useFraseDiaria() {
     }
 
     const fraseDodia = frases.find((f) => f.id === state!.fraseId) ?? null;
-    setFrase(fraseDodia);
-    setResgatada(state.resgatada);
-  }, []);
+    return { frase: fraseDodia, resgatada: state.resgatada };
+  });
+  const frase = initial.frase;
+  const [resgatada, setResgatada] = useState(initial.resgatada);
 
   function resgatar() {
     const raw = localStorage.getItem(STORAGE_KEY);

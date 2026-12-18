@@ -1,3 +1,4 @@
+import { toast } from "sonner"
 import { useEffect,useState } from "react"
 
 import {
@@ -23,8 +24,6 @@ import { isLoggedIn } from "../../utils/auth"
 
 import { buildPrayerShareText } from "../../utils/prayerShareText"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
 import GuestGateModal
 from "../../components/GuestGateModal/GuestGateModal"
@@ -40,7 +39,7 @@ export default function Prayers(){
   const navigate = useNavigate()
 
   const [prayer,setPrayer] =
-    useState<any>(null)
+    useState<{ title:string; content?:string; [k:string]:unknown } | null>(null)
 
   const [loading,setLoading] =
     useState(true)
@@ -78,6 +77,8 @@ export default function Prayers(){
         "Erro ao carregar oração"
       )
 
+      toast.error("Não foi possível carregar a oração.")
+
     }finally{
 
       setLoading(false)
@@ -106,6 +107,8 @@ export default function Prayers(){
       console.log(
         "Erro ao registrar oração"
       )
+
+      toast.error("Não foi possível registrar a oração. Tente de novo.")
 
     }finally{
 
@@ -170,6 +173,14 @@ export default function Prayers(){
             Oração não encontrada
           </p>
 
+          <button
+            type="button"
+            className={styles.errorRetry}
+            onClick={()=>{ if(id){ setLoading(true); loadPrayer(id) } }}
+          >
+            Tentar novamente
+          </button>
+
         </div>
 
       </div>
@@ -222,17 +233,20 @@ export default function Prayers(){
 
           </div>
 
-        </div>
+          <div className={styles.shareWrap}>
+            <ShareReadingButton
+              compact
+              label="oração"
+              buildText={()=>
+                buildPrayerShareText(
+                  prayer.title,
+                  `${window.location.origin}/oratio/prayer/${encodeURIComponent(id!)}`
+                )
+              }
+            />
+          </div>
 
-        <ShareReadingButton
-          label="oração"
-          buildText={()=>
-            buildPrayerShareText(
-              prayer.title,
-              `${window.location.origin}/oratio/prayer/${encodeURIComponent(id!)}`
-            )
-          }
-        />
+        </div>
 
         {/* =========================
         PRAYER
@@ -288,8 +302,6 @@ export default function Prayers(){
       </section>
 
       <div className={styles.pageSpacer}/>
-
-      <BottomNavbar/>
 
       <GuestGateModal
         open={showGate}

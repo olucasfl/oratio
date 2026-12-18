@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
+import Spinner from "../../components/Spinner/Spinner"
 import { useNavigate, useParams } from "react-router-dom"
 import {
   ChevronLeft,
   ChevronRight,
-  Loader2,
   NotebookPen,
   Pencil,
   Trash2,
@@ -11,7 +11,6 @@ import {
   BookOpen,
 } from "lucide-react"
 
-import BottomNavbar from "../../components/BottomNavbar/BottomNavbar"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 import PromptModal from "../../components/PromptModal/PromptModal"
 import NoteViewerModal from "../../components/NoteViewerModal/NoteViewerModal"
@@ -162,7 +161,7 @@ export default function CollectionDetail() {
   if (loading) {
     return (
       <div className={styles.stateBox}>
-        <Loader2 size={26} className={styles.spinner} />
+        <Spinner size={26} className={styles.spinner} />
       </div>
     )
   }
@@ -178,7 +177,6 @@ export default function CollectionDetail() {
             ? "Você está sem conexão. Reconecte para ver esta coleção."
             : "Coleção não encontrada."}
         </div>
-        <BottomNavbar />
       </div>
     )
   }
@@ -308,8 +306,6 @@ export default function CollectionDetail() {
       )}
 
       <div className={styles.pageSpacer} />
-
-      <BottomNavbar />
 
       <ConfirmModal
         open={confirmDelete}

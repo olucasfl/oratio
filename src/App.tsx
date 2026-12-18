@@ -1,16 +1,24 @@
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom"
-import { useState, useEffect, lazy, Suspense } from "react"
+import { QUARESMA_ENABLED } from "./config/features"
+import { useState, useEffect, useCallback, lazy, Suspense } from "react"
 import ScrollToTop from "./components/ScrollToTop"
 
 /* Sempre carregados (boot + guard) */
+import AppShell from "./components/AppShell/AppShell"
+import PageTransition from "./components/PageTransition/PageTransition"
+import NotFound from "./pages/NotFound/NotFound"
+import RouteFallback from "./components/RouteFallback/RouteFallback"
 import Splash from "./components/Splash/Splash"
 import ProtectedRoute from "./components/ProtectedRoute"
 import AdminRoute from "./components/AdminRoute"
 import OfflineBanner from "./components/OfflineBanner/OfflineBanner"
 import UpdateBanner from "./components/UpdateBanner/UpdateBanner"
+import NewDesignNotice from "./components/NewDesignNotice/NewDesignNotice"
 import PullToRefresh from "./components/PullToRefresh/PullToRefresh"
 import InstallAppNudge from "./components/InstallAppNudge/InstallAppNudge"
 import FlashToast from "./components/FlashToast/FlashToast"
+import { MotionConfig } from "motion/react"
+import AppToaster from "./components/AppToaster/AppToaster"
 import LegalTermsGate from "./components/LegalTermsGate/LegalTermsGate"
 import WelcomeGate from "./components/WelcomeGate/WelcomeGate"
 import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary"
@@ -53,10 +61,6 @@ const Confissao        = lazy(() => import("./pages/Confissao/Confissao"))
 const Quaresma         = lazy(() => import("./pages/Quaresma/Quaresma"))
 const QuaresmaDia      = lazy(() => import("./pages/Quaresma/QuaresmaDia"))
 const WelcomeGuide     = lazy(() => import("./pages/WelcomeGuide/WelcomeGuide"))
-const PoteHome         = lazy(() => import("./pages/Pote/PoteHome"))
-const PotePlayer       = lazy(() => import("./pages/Pote/PotePlayer"))
-const PoteLeader       = lazy(() => import("./pages/Pote/PoteLeader"))
-const PoteScreen       = lazy(() => import("./pages/Pote/PoteScreen"))
 
 /*
 Decide de forma declarativa (na hora do match da rota, sem efeito nem
@@ -79,6 +83,9 @@ function LoginGate(){
 function App(){
 
 const [loading,setLoading] = useState(true)
+/* a cortina do splash continua sobre o app já montado até terminar de subir */
+const [splashGone,setSplashGone] = useState(false)
+const endSplash = useCallback(()=>setSplashGone(true),[])
 const location = useLocation()
 const navigate = useNavigate()
 
@@ -238,9 +245,15 @@ ROTAS
 
 return(
 
-<Suspense fallback={<div className="oratio-loading" />}>
+<MotionConfig reducedMotion="user">
+
+{!splashGone && <Splash leaving onDone={endSplash} />}
+
+<Suspense fallback={<RouteFallback />}>
 
 <OfflineBanner />
+
+<AppToaster />
 
 <UpdateBanner />
 
@@ -254,6 +267,8 @@ return(
 <LegalTermsGate>
 {(cleared)=>(
 <>
+
+{cleared && <NewDesignNotice />}
 
 {cleared && <InstallAppNudge />}
 
@@ -273,6 +288,8 @@ return(
 <ErrorBoundary key={location.pathname} onReset={()=>navigate("/oratio/home")}>
 
 <PullToRefresh>
+
+<PageTransition>
 
 <Routes>
 
@@ -299,10 +316,7 @@ return(
  }
 />
 
-<Route
-path="/oratio/home"
-element={<Home />}
-/>
+
 
 {/*
   Guia de boas-vindas — tela cheia, FORA de qualquer layout com bottom nav
@@ -319,14 +333,7 @@ element={
 }
 />
 
-<Route
-path="/oratio/consecration"
-element={
-<ProtectedRoute>
-<ConsecrationHome />
-</ProtectedRoute>
-}
-/>
+
 
 <Route
 path="/oratio/consecration/day/:day"
@@ -337,14 +344,7 @@ element={
 }
 />
 
-<Route
-  path="/oratio/consecration/finalizacao"
-  element={
-    <ProtectedRoute>
-      <ConsecrationFinal />
-    </ProtectedRoute>
-  }
-/>
+
 
 <Route
   path="/oratio/consecration/carta"
@@ -355,30 +355,24 @@ element={
   }
 />
 
-<Route path="/oratio/prayers" element={<PrayersCategories/>}/>
 
-<Route path="/oratio/prayers/:slug" element={<CategoryPrayers/>}/>
 
-<Route
- path="/oratio/prayer/:id"
- element={<Prayers/>}
-/>
 
-<Route
- path="/oratio/rosary"
- element={<RosaryHome/>}
-/>
+
+
+
+
 
 <Route
  path="/oratio/rosary/:type"
  element={<RosaryPage/>}
 />
 
-<Route path="/oratio/biblia" element={<BibliaHome/>}/>
-<Route path="/oratio/biblia/minha" element={<MinhaBiblia/>}/>
-<Route path="/oratio/biblia/colecao/:id" element={<CollectionDetail/>}/>
-<Route path="/oratio/biblia/:book" element={<BibliaBook/>}/>
-<Route path="/oratio/biblia/:book/:chapter" element={<BibliaChapter/>}/>
+
+
+
+
+
 
 <Route
  path="/oratio/catecismo"
@@ -391,16 +385,9 @@ element={
 
 <Route path="/oratio/tratado" element={<Tratado />} />
 
-<Route path="/oratio/liturgia-completa" element={<LiturgiaFull />} />
 
-<Route
- path="/oratio/santo-do-dia"
- element={
-  <ProtectedRoute>
-   <SantoDoDia />
-  </ProtectedRoute>
- }
-/>
+
+
 
 <Route
  path="/oratio/vox"
@@ -411,14 +398,7 @@ element={
  }
 />
 
-<Route
- path="/oratio/profile"
- element={
-  <ProtectedRoute>
-   <Profile/>
-  </ProtectedRoute>
- }
-/>
+
 
 <Route
  path="/oratio/profile/settings"
@@ -440,48 +420,60 @@ element={
  }
 />
 
-{/*
-  "O Pote" (spec oratio-api/docs/specs/pote.md). Criar/conduzir/telão: SÓ admin
-  (AdminRoute). Jogar: qualquer usuário logado, mas o servidor só aceita quem
-  foi convidado (o convite chega no sino) — sem convite a tela mostra "Sem
-  convite". Não entram no preload: é uso pontual, de uma noite.
-*/}
 <Route
- path="/oratio/dinamicas"
+ path="/oratio/quaresma/dia/:day"
  element={
-  <ProtectedRoute>
-   <AdminRoute>
-    <PoteHome/>
-   </AdminRoute>
-  </ProtectedRoute>
+  QUARESMA_ENABLED
+   ? <ProtectedRoute><QuaresmaDia/></ProtectedRoute>
+   : <Navigate to="/oratio/home" replace/>
  }
 />
+
+<Route element={<AppShell />}>
+
 <Route
- path="/oratio/dinamicas/pote/:code"
- element={
-  <ProtectedRoute>
-   <PotePlayer/>
-  </ProtectedRoute>
- }
+path="/oratio/home"
+element={<Home />}
 />
+
 <Route
- path="/oratio/dinamicas/pote/:code/lider"
- element={
-  <ProtectedRoute>
-   <AdminRoute>
-    <PoteLeader/>
-   </AdminRoute>
-  </ProtectedRoute>
- }
+ path="/oratio/prayer/:id"
+ element={<Prayers/>}
 />
+
+<Route path="/oratio/prayers" element={<PrayersCategories/>}/>
+
+<Route path="/oratio/prayers/:slug" element={<CategoryPrayers/>}/>
+
 <Route
- path="/oratio/dinamicas/pote/:code/telao"
+ path="/oratio/rosary"
+ element={<RosaryHome/>}
+/>
+
+<Route
+path="/oratio/consecration"
+element={
+<ProtectedRoute>
+<ConsecrationHome />
+</ProtectedRoute>
+}
+/>
+
+<Route
+  path="/oratio/consecration/finalizacao"
+  element={
+    <ProtectedRoute>
+      <ConsecrationFinal />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+ path="/oratio/quaresma"
  element={
-  <ProtectedRoute>
-   <AdminRoute>
-    <PoteScreen/>
-   </AdminRoute>
-  </ProtectedRoute>
+  QUARESMA_ENABLED
+   ? <ProtectedRoute><Quaresma/></ProtectedRoute>
+   : <Navigate to="/oratio/home" replace/>
  }
 />
 
@@ -494,27 +486,45 @@ element={
  }
 />
 
+<Route path="/oratio/liturgia-completa" element={<LiturgiaFull />} />
+
 <Route
- path="/oratio/quaresma"
+ path="/oratio/santo-do-dia"
  element={
   <ProtectedRoute>
-   <Quaresma/>
+   <SantoDoDia />
   </ProtectedRoute>
  }
 />
 
 <Route
- path="/oratio/quaresma/dia/:day"
+ path="/oratio/profile"
  element={
   <ProtectedRoute>
-   <QuaresmaDia/>
+   <Profile/>
   </ProtectedRoute>
  }
 />
 
-<Route path="*" element={<Navigate to="/login" replace />} />
+<Route path="/oratio/biblia" element={<BibliaHome/>}/>
+
+<Route path="/oratio/biblia/minha" element={<MinhaBiblia/>}/>
+
+<Route path="/oratio/biblia/colecao/:id" element={<CollectionDetail/>}/>
+
+<Route path="/oratio/biblia/:book" element={<BibliaBook/>}/>
+
+<Route path="/oratio/biblia/:book/:chapter" element={<BibliaChapter/>}/>
+
+{/*SHELL_END*/}
+
+</Route>
+
+<Route path="*" element={<NotFound />} />
 
 </Routes>
+
+</PageTransition>
 
 </PullToRefresh>
 
@@ -525,6 +535,8 @@ element={
 </LegalTermsGate>
 
 </Suspense>
+
+</MotionConfig>
 
 )
 

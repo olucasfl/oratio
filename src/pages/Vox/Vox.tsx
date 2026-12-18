@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect, useMemo } from "react"
+import Spinner from "../../components/Spinner/Spinner"
 import { useNavigate, useLocation } from "react-router-dom"
 
 import styles from "./Vox.module.css"
@@ -16,7 +17,6 @@ import {
  Search,
  X,
  ArrowUp,
- Loader2,
  RotateCcw,
  CircleAlert,
  ShieldAlert,
@@ -48,7 +48,9 @@ import {
  Infinity as InfinityIcon,
  BookOpenCheck,
  HeartCrack,
- Settings
+ Settings,
+ Copy,
+ Check,
 } from "lucide-react"
 
 import {
@@ -301,6 +303,14 @@ export default function Vox(){
 
  const [error,setError] = useState<string | null>(null)
  const [errorCode,setErrorCode] = useState<string | null>(null)
+ const [offline,setOffline] = useState<boolean>(() => typeof navigator !== "undefined" && navigator.onLine === false)
+ useEffect(()=>{
+  const on=()=>setOffline(false)
+  const off=()=>setOffline(true)
+  window.addEventListener("online",on)
+  window.addEventListener("offline",off)
+  return ()=>{ window.removeEventListener("online",on); window.removeEventListener("offline",off) }
+ },[])
 
  const [copiedId,setCopiedId] = useState<string | null>(null)
 
@@ -328,6 +338,23 @@ export default function Vox(){
 
  const initialized = useRef(false)
  const openConversationRequest = useRef(0)
+
+ /*
+  Pergunta vinda da Home (PC): abre uma conversa NOVA e já envia o texto.
+  Fica num ref porque o state da navegação é limpo logo no mount.
+ */
+ const askRef = useRef<string | null>(
+  ((location.state as { ask?: string } | null)?.ask || "").trim() || null
+ )
+ const [askToSend,setAskToSend] = useState<string | null>(null)
+ const [askArmed,setAskArmed] = useState(false)
+
+ useEffect(()=>{
+  if(askRef.current){
+   navigate(location.pathname, { replace:true, state:null })
+  }
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[])
  const sendingRef = useRef(false)
 
  /*
@@ -364,6 +391,21 @@ export default function Vox(){
  const lastUserMessageId = useMemo(()=>{
   for(let i = messages.length - 1; i >= 0; i--){
    if(messages[i].role === "user") return messages[i].id
+  }
+  return null
+ },[messages])
+
+ // "Refazer": só a última resposta da IA, e só se ela veio depois da última
+ // pergunta — refazer uma resposta antiga não faria sentido.
+ const lastAssistantId = useMemo(()=>{
+  const last = messages[messages.length - 1]
+  return last && last.role === "assistant" ? last.id : null
+ },[messages])
+
+ // última pergunta que falhou (para "Copiar pergunta" no aviso de erro)
+ const failedQuestion = useMemo(()=>{
+  for(let i = messages.length - 1; i >= 0; i--){
+   if(messages[i].role === "user") return messages[i].status === "failed" ? messages[i].content : null
   }
   return null
  },[messages])
@@ -542,7 +584,17 @@ useEffect(()=>{
       setVoxProfileState(bootstrap.profile ?? null)
       setShowVoxIntro(bootstrap.showVoxIntro === true)
 
-      await openConversation(bootstrap.active.id)
+      const ask = askRef.current
+
+      if(ask){
+        askRef.current = null
+        const fresh = await createConversation()
+        if(!fresh?.id) throw new Error()
+        await openConversation(fresh.id)
+        setAskToSend(ask)
+      }else{
+        await openConversation(bootstrap.active.id)
+      }
 
     }catch{
       setError("Não foi possível carregar suas conversas.")
@@ -768,6 +820,23 @@ useEffect(()=>{
   }
  }
 
+ // 1) conversa nova pronta -> coloca o texto no campo
+ useEffect(()=>{
+  if(!askToSend || !conversationId || loadingConversation) return
+  setInput(askToSend)
+  setAskToSend(null)
+  setAskArmed(true)
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[askToSend, conversationId, loadingConversation])
+
+ // 2) campo já preenchido -> envia
+ useEffect(()=>{
+  if(!askArmed || !input.trim()) return
+  setAskArmed(false)
+  sendMessage()
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[askArmed, input])
+
  async function sendMessage(){
 
   const text = input.replace(/\r/g,"")
@@ -810,6 +879,43 @@ useEffect(()=>{
   scrollToBottom()
 
   await deliverMessage(userMessage)
+ }
+
+ // Refaz a resposta: reenvia a última pergunta como uma nova mensagem. Não
+ // há endpoint de "regenerar" no backend — a pergunta repetida fica no
+ // histórico, como se a pessoa a tivesse enviado de novo.
+ async function regenerateAnswer(){
+
+  if(loading || loadingConversation || !conversationId || sendingRef.current) return
+
+  const lastUser = [...messages].reverse().find(m => m.role === "user")
+  if(!lastUser) return
+
+  sendingRef.current = true
+
+  const userMessage:Message = {
+   id:crypto.randomUUID(),
+   role:"user",
+   content:lastUser.content,
+   createdAt:new Date().toISOString(),
+   status:"sending"
+  }
+
+  setMessages(prev => [...prev,userMessage])
+  scrollToBottom()
+
+  await deliverMessage(userMessage)
+ }
+
+ async function copyFailedQuestion(){
+  if(!failedQuestion) return
+  try{
+   await navigator.clipboard.writeText(failedQuestion)
+   setCopiedId("failed-question")
+   setTimeout(()=> setCopiedId(null), 2000)
+  }catch{
+   /* sem permissão de área de transferência: o texto segue na conversa */
+  }
  }
 
  async function retryMessage(id:string){
@@ -1064,7 +1170,7 @@ useEffect(()=>{
         disabled={loadingConversation}
       >
         {loadingConversation ? (
-          <Loader2 size={18} className={styles.spinIcon} />
+          <Spinner size={18} className={styles.spinIcon} />
         ) : (
           <>
             <Plus size={18} />
@@ -1185,24 +1291,20 @@ useEffect(()=>{
       onClick={()=>navigate("/oratio/home")}
       aria-label="Voltar para início"
      >
-      <ChevronLeft size={20}/>
-     </button>
-
-     <button
-      className={styles.menuButton}
-      onClick={()=>setMenuOpen(prev => !prev)}
-      aria-label="Abrir menu de conversas"
-     >
-      <Menu size={32} strokeWidth={3} />
+      <ChevronLeft size={18}/>
+      <span className={styles.backLabel}>Voltar</span>
      </button>
 
     </div>
 
     <h1>
      <span className={styles.titleBadge}>
-      <Sparkles size={14} className={styles.titleIcon} />
+      <Sparkles size={15} className={styles.titleIcon} />
      </span>
-     <span className={styles.titleText}>VoxAI</span>
+     <span className={styles.titleStack}>
+      <span className={styles.titleText}>VoxAI</span>
+      <span className={styles.titleSub}>Assistente católico · online</span>
+     </span>
     </h1>
 
     <button
@@ -1215,6 +1317,15 @@ useEffect(()=>{
 
    </header>
 
+   <button
+    className={styles.menuButton}
+    onClick={()=>setMenuOpen(prev => !prev)}
+    aria-label="Abrir menu de conversas"
+    aria-expanded={menuOpen}
+   >
+    <Menu size={24} strokeWidth={2.4} />
+   </button>
+
    {gearHint && (
     <>
      <div className={styles.gearHintBackdrop} onClick={()=>setGearHint(false)} />
@@ -1225,10 +1336,25 @@ useEffect(()=>{
     </>
    )}
 
+   {offline && (
+    <div className={styles.offlineNotice} role="status">
+     Você está sem conexão. As conversas já abertas continuam aqui; novas perguntas precisam de internet.
+    </div>
+   )}
+
    {error && (
     <div className={styles.errorBox} role="status" aria-live="polite">
      <errorCopy.icon size={16} className={styles.errorIcon} />
      <span>{error}</span>
+     {failedQuestion && (
+      <button
+       type="button"
+       className={styles.retryButton}
+       onClick={()=>void copyFailedQuestion()}
+      >
+       {copiedId === "failed-question" ? "Pergunta copiada" : "Copiar pergunta"}
+      </button>
+     )}
      {errorCode !== "LIMIT_EXCEEDED" && errorCode !== "INVALID_CONVERSATION" && errorCode !== "MESSAGE_TOO_LONG" && errorCode !== "EMPTY_MESSAGE" && (
       <button
        className={styles.retryButton}
@@ -1367,7 +1493,7 @@ useEffect(()=>{
 
             {msg.status === "sending" && (
              <span className={styles.statusRow}>
-              <Loader2 size={11} className={styles.spinIcon} />
+              <Spinner size={11} className={styles.spinIcon} />
               Aguardando resposta
              </span>
             )}
@@ -1411,6 +1537,8 @@ useEffect(()=>{
 
           <div className={styles.aiMessageHeader}>
 
+            <span className={styles.aiAvatar} aria-hidden="true"><Sparkles size={13} /></span>
+
             <button
               className={styles.copyButton}
               onClick={async ()=>{
@@ -1425,7 +1553,7 @@ useEffect(()=>{
 
               }}
             >
-              {copiedId === msg.id ? "Copiado!" : "Copiar"}
+              {copiedId === msg.id ? <><Check size={13} /> Copiado!</> : <><Copy size={13} /> Copiar</>}
             </button>
 
           </div>
@@ -1435,6 +1563,17 @@ useEffect(()=>{
           <small className={styles.messageTime}>
             {formatTime(msg.createdAt)}
           </small>
+
+          {msg.id === lastAssistantId && !loading && (
+            <button
+              type="button"
+              className={styles.regenButton}
+              onClick={()=>void regenerateAnswer()}
+            >
+              <RotateCcw size={12} />
+              Refazer resposta
+            </button>
+          )}
 
         </>
 
@@ -1454,7 +1593,9 @@ useEffect(()=>{
         <span></span>
         <span></span>
       </div>
-      <small className={styles.typingLabel}>Vox está refletindo...</small>
+      <small className={styles.typingLabel}>Vox está escrevendo…</small>
+      <span className={`o-sk ${styles.typingLine}`} aria-hidden="true" />
+      <span className={`o-sk ${styles.typingLine} ${styles.typingShort}`} aria-hidden="true" />
      </div>
 
     )}
@@ -1503,13 +1644,15 @@ useEffect(()=>{
         aria-label="Enviar mensagem"
       >
       {loading ? (
-        <Loader2 size={18} className={styles.spinIcon} />
+        <Spinner size={18} className={styles.spinIcon} />
       ) : (
         <ArrowUp size={20} strokeWidth={2.5} />
       )}
      </button>
 
     </div>
+
+    <p className={styles.disclaimer}>O Vox pode errar. Confira sempre nas fontes da Igreja.</p>
 
    </div>
 

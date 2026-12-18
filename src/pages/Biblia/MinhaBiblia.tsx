@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
+import Spinner from "../../components/Spinner/Spinner"
+import { toast } from "sonner"
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom"
 import {
   ChevronLeft,
@@ -10,10 +12,8 @@ import {
   Plus,
   Search,
   BookOpen,
-  Loader2,
-} from "lucide-react"
+  } from "lucide-react"
 
-import BottomNavbar from "../../components/BottomNavbar/BottomNavbar"
 import GuestGateModal from "../../components/GuestGateModal/GuestGateModal"
 import PromptModal from "../../components/PromptModal/PromptModal"
 import NoteViewerModal from "../../components/NoteViewerModal/NoteViewerModal"
@@ -105,6 +105,10 @@ export default function MinhaBiblia() {
       setMarks(m)
       setCollections(c)
       setLoading(false)
+    }).catch(() => {
+      if (!alive) return
+      setLoading(false)
+      toast.error("Não foi possível carregar a sua Bíblia. Verifique a conexão.")
     })
     return () => { alive = false }
   }, [])
@@ -186,7 +190,7 @@ export default function MinhaBiblia() {
       await createCollection(name)
       refreshCollections()
     } catch {
-      /* ignora — o usuário tenta de novo */
+      toast.error("Não foi possível criar a coleção. Tente de novo.")
     } finally {
       setCreating(false)
     }
@@ -243,25 +247,45 @@ export default function MinhaBiblia() {
 
       <div className={styles.glow} />
 
-      <button className={styles.backButton} onClick={handleBack}>
-        <ChevronLeft size={18} />
-        {selectedChapter !== null ? "Capítulos" : selectedBook ? "Livros" : "Voltar"}
-      </button>
+      <div className={styles.wrap}>
 
-      <div className={styles.hero}>
-        <h1 className={styles.title}>
-          {selectedChapter !== null
-            ? `${selectedBook} ${selectedChapter}`
-            : selectedBook ?? "Minha Bíblia"}
-        </h1>
-        <p className={styles.subtitle}>
-          {selectedChapter !== null
-            ? `${versesOfSelectedChapter.length} versículo${versesOfSelectedChapter.length === 1 ? "" : "s"}`
-            : selectedBook
-              ? `${versesOfSelectedBook.length} versículo${versesOfSelectedBook.length === 1 ? "" : "s"}`
-              : "Seus versículos grifados, favoritos, anotados e suas coleções."}
-        </p>
-      </div>
+      <header className={styles.banner}>
+        <button className={styles.backButton} onClick={handleBack}>
+          <ChevronLeft size={18} />
+          {selectedChapter !== null ? "Capítulos" : selectedBook ? "Livros" : "Voltar"}
+        </button>
+        <div className={styles.hero}>
+          <h1 className={styles.title}>
+            {selectedChapter !== null
+              ? `${selectedBook} ${selectedChapter}`
+              : selectedBook ?? "Minha Bíblia"}
+          </h1>
+          <p className={styles.subtitle}>
+            {selectedChapter !== null
+              ? `${versesOfSelectedChapter.length} versículo${versesOfSelectedChapter.length === 1 ? "" : "s"}`
+              : selectedBook
+                ? `${versesOfSelectedBook.length} versículo${versesOfSelectedBook.length === 1 ? "" : "s"}`
+                : "Seus versículos grifados, favoritos, anotados e suas coleções."}
+          </p>
+        </div>
+      </header>
+
+      {!selectedBook && !loading && isLoggedIn() && (
+        <div className={styles.stats}>
+          <button className={`${styles.stat} ${styles.statGreen}`} onClick={() => changeTab("grifados")}>
+            <span className={styles.statLabel}>Grifos</span>
+            <strong className={styles.statNum}>{marks.filter((m) => m.highlighted).length}</strong>
+          </button>
+          <button className={`${styles.stat} ${styles.statWine}`} onClick={() => changeTab("anotacoes")}>
+            <span className={styles.statLabel}>Notas</span>
+            <strong className={styles.statNum}>{marks.filter((m) => !!m.note).length}</strong>
+          </button>
+          <button className={`${styles.stat} ${styles.statGold}`} onClick={() => changeTab("colecoes")}>
+            <span className={styles.statLabel}>Pastas</span>
+            <strong className={styles.statNum}>{collections.length}</strong>
+          </button>
+        </div>
+      )}
 
       {readingState?.readingBook && readingState.readingChapter && (
         <button
@@ -303,7 +327,7 @@ export default function MinhaBiblia() {
 
       {loading ? (
         <div className={styles.stateBox}>
-          <Loader2 size={26} className={styles.spinner} />
+          <Spinner size={26} className={styles.spinner} />
         </div>
       ) : tab === "colecoes" ? (
         <div className={styles.list}>
@@ -408,9 +432,9 @@ export default function MinhaBiblia() {
         </div>
       )}
 
-      <div className={styles.pageSpacer} />
+      </div>
 
-      <BottomNavbar />
+      <div className={styles.pageSpacer} />
 
       <GuestGateModal
         open={gate}

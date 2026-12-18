@@ -2,6 +2,8 @@ import { useState } from "react"
 import { createPortal } from "react-dom"
 import { ChevronLeft } from "lucide-react"
 
+import Logo from "../Logo/Logo"
+import OIcon from "../OIcon/OIcon"
 import TermsOfUseContent from "../TermsOfUseContent/TermsOfUseContent"
 import PrivacyPolicyContent from "../PrivacyPolicyContent/PrivacyPolicyContent"
 import DeleteAccountModal from "../DeleteAccountModal/DeleteAccountModal"
@@ -139,6 +141,11 @@ export default function LegalConsentGate({
 
     <div className={styles.overlay}>
 
+      <div className={styles.brand}>
+        <Logo size={52} animated />
+        <span className={`o-cz o-gt ${styles.brandWord}`}>ORATIO</span>
+      </div>
+
       <div className={styles.card}>
 
         {declined ? (
@@ -175,11 +182,26 @@ export default function LegalConsentGate({
 
           <>
 
-            <h2>Termos de Uso e Política de Privacidade</h2>
+            <p className={`o-eb ${styles.eyebrow}`}>Antes de começar</p>
+
+            <h2>Sua privacidade em primeiro lugar</h2>
 
             <p className={styles.hint}>
-              Para usar o Oratio, você precisa aceitar os dois documentos abaixo.
+              Suas intenções e sua caminhada de fé são dados pessoais sensíveis. Leia os documentos e marque os dois campos para continuar.
             </p>
+
+            <div className={styles.docs}>
+              <button type="button" className={styles.doc} onClick={()=>setView("terms")}>
+                <span className={styles.docIcon}><OIcon name="confissao" size={26} /></span>
+                <span className={styles.docText}><strong>Termos de Uso</strong><small>Como o Oratio funciona</small></span>
+                <OIcon name="ch" size={18} />
+              </button>
+              <button type="button" className={styles.doc} onClick={()=>setView("privacy")}>
+                <span className={styles.docIcon}><OIcon name="lock" size={26} /></span>
+                <span className={styles.docText}><strong>Política de Privacidade</strong><small>Como cuidamos dos seus dados</small></span>
+                <OIcon name="ch" size={18} />
+              </button>
+            </div>
 
             {error && <p className={styles.errorText}>{error}</p>}
 

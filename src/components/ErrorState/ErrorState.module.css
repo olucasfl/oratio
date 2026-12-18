@@ -1,0 +1,23 @@
+.box{
+ display:flex; flex-direction:column; align-items:center; gap:6px;
+ padding:28px 20px; text-align:center; color:#3a0709;
+ animation:o-rise .6s var(--ease-out) both;
+}
+.compact{ padding:18px 12px; gap:4px; }
+.badge{
+ width:58px; height:58px; border-radius:50%; display:grid; place-items:center; margin-bottom:8px;
+ background:radial-gradient(circle at 50% 30%,#7d1113,#3a0709); color:#f6e4b0;
+ box-shadow:0 0 0 3px #f6efe2, 0 0 0 4px #d9b255, 0 12px 24px -10px rgba(58,7,9,.6);
+}
+.compact .badge{ width:42px; height:42px; }
+.title{ margin:0; font-family:"Cormorant Garamond",serif; font-weight:600; font-size:26px; line-height:1.1; }
+.compact .title{ font-size:20px; }
+.message{ margin:0; max-width:32ch; font-size:16px; color:#6b6258; font-style:italic; line-height:1.35; }
+.retry{
+ margin-top:12px; min-height:46px; padding:0 26px; border:0; border-radius:999px; cursor:pointer;
+ font-family:"Cinzel",serif; font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:#3a0709;
+ background:linear-gradient(180deg,#f6e4b0,#d9b255 46%,#a47c22); box-shadow:0 8px 18px -8px rgba(92,12,14,.5);
+ transition:transform .15s;
+}
+.retry:active{ transform:scale(.96); }
+.retry:focus-visible{ outline:2px solid #7d1113; outline-offset:3px; }

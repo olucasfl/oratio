@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
+import Spinner from "../Spinner/Spinner"
 import { createPortal } from "react-dom"
-import { Loader2 } from "lucide-react"
 
 import type { VoxProfileMeta } from "../../services/voxService"
 import { markOverlayOpen, markOverlayClosed } from "../../utils/overlayCoordinator"
@@ -89,7 +89,7 @@ export default function VoxProfilesIntroModal({
 
           {loadingProfiles ? (
             <p className={styles.pitch}>
-              <Loader2 size={16} className={styles.spin} /> Carregando perfis...
+              <Spinner size={16} className={styles.spin} /> Carregando perfis...
             </p>
           ) : (
             <VoxProfileList
@@ -120,7 +120,7 @@ export default function VoxProfilesIntroModal({
               onClick={handleChoose}
               disabled={busy || loadingProfiles}
             >
-              {busy && <Loader2 size={15} className={styles.spin} />}
+              {busy && <Spinner size={15} className={styles.spin} />}
               Usar este perfil
             </button>
           </div>

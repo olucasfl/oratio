@@ -2,16 +2,20 @@ import { useEffect, useRef, useState } from "react"
 import type { ReactNode } from "react"
 import { createPortal } from "react-dom"
 import { useNavigate, useSearchParams } from "react-router-dom"
-import { BookOpen, ChevronRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import type { LiturgyData, LiturgyReading } from "../../hooks/useLiturgy"
 import { buildQuickReadingShareText } from "../../utils/liturgyShareText"
+import { splitParagraphs } from "../../utils/liturgyParagraphs"
 import { isLoggedIn } from "../../utils/auth"
 import GuestGateModal from "../GuestGateModal/GuestGateModal"
+import OIcon from "../OIcon/OIcon"
 import ShareReadingButton from "../ShareReadingButton/ShareReadingButton"
 
 import styles from "../../pages/Home/Home.module.css"
+import h from "../LiturgyCard/LiturgyHero.module.css"
 
 const TIPO_LABEL: Record<string, string> = {
  primeira: "1ª Leitura",
@@ -41,7 +45,7 @@ vem da API pública de liturgia (terceiro, fora do nosso controle), então
 montar uma string HTML e injetar via dangerouslySetInnerHTML abriria XSS
 pra quem abrir essa leitura rápida caso a API devolva algo malicioso.
 */
-export function formatVerses(text:string): ReactNode[]{
+export function formatVerses(text:string, withCapitular = true): ReactNode[]{
 
  const value = text || ""
  const nodes: ReactNode[] = []
@@ -67,7 +71,7 @@ export function formatVerses(text:string): ReactNode[]{
   nodes.push(value.slice(lastIndex))
  }
 
- if(typeof nodes[0] === "string" && /^[A-Za-zÀ-ÿ]/.test(nodes[0])){
+ if(withCapitular && typeof nodes[0] === "string" && /^[A-Za-zÀ-ÿ]/.test(nodes[0])){
 
   const first = nodes[0]
 
@@ -103,6 +107,10 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
   useState<ReadingType | null>(null)
 
  const [showGate,setShowGate] = useState(false)
+
+ const [tab,setTab] = useState<ReadingType>("evangelho")
+ const [dir,setDir] = useState(1)
+ const reduce = useReducedMotion()
 
  useLockBodyScroll(!!(modal || selector))
 
@@ -275,110 +283,111 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
 
  if(!liturgy) return null
 
+ const L = liturgy.leituras
+ const tabs: { type:ReadingType; label:string; ref?:string; disabled?:boolean }[] = [
+  ...((L?.extras?.length ?? 0) > 0
+   ? [{ type:"extra" as ReadingType, label:"Extra", ref:L?.extras?.[0]?.referencia }]
+   : []),
+  { type:"primeira", label:"1ª Leitura", ref:L?.primeiraLeitura?.[0]?.referencia },
+  { type:"segunda", label:"2ª Leitura", ref:L?.segundaLeitura?.[0]?.referencia,
+    disabled:(L?.segundaLeitura?.length ?? 0) === 0 },
+  { type:"salmo", label:"Salmo", ref:L?.salmo?.[0]?.referencia },
+  { type:"evangelho", label:"Evangelho", ref:L?.evangelho?.[0]?.referencia }
+ ]
+ const activeTab = tabs.find((t)=>t.type === tab && !t.disabled) ?? tabs[tabs.length - 1]
+ const active = activeTab.type
+
  return(
 
   <>
 
-   <div className={styles.readingsGrid}>
+   <div className={h.tabs} role="tablist" aria-label="Leituras">
 
-    {(liturgy.leituras?.extras?.length ?? 0) > 0 && (
-
+    {tabs.map((t)=>(
      <button
-      className={`${styles.readingCard} ${styles.readingCardWide}`}
-      onClick={()=>openModal("extra")}
+      key={t.type}
+      role="tab"
+      aria-selected={active === t.type}
+      aria-disabled={t.disabled || undefined}
+      disabled={t.disabled}
+      className={`${h.tab} ${active === t.type ? h.tabOn : ""} ${t.disabled ? h.tabOff : ""}`}
+      onClick={()=>{
+       setDir(tabs.findIndex(x=>x.type === t.type) >= tabs.findIndex(x=>x.type === active) ? 1 : -1)
+       setTab(t.type)
+      }}
      >
-      <span className={styles.readingLabel}>Leitura extra</span>
-      <span className={styles.readingRef}>
-       {liturgy.leituras?.extras?.[0]?.referencia || "Abrir"}
-      </span>
-      <span className={styles.readingCta}>
-       Ler <ChevronRight size={12}/>
-      </span>
+      {t.label}
+      {active === t.type && (
+       <motion.span
+        layoutId="reading-tab-underline"
+        className={h.tabLine}
+        transition={reduce ? { duration:0 } : { type:"spring", stiffness:520, damping:40 }}
+       />
+      )}
      </button>
-
-    )}
-
-    <button
-     className={styles.readingCard}
-     onClick={()=>openModal("primeira")}
-    >
-     <span className={styles.readingLabel}>1ª Leitura</span>
-     <span className={styles.readingRef}>
-      {liturgy.leituras?.primeiraLeitura?.[0]?.referencia || "Abrir"}
-     </span>
-     <span className={styles.readingCta}>
-      Ler <ChevronRight size={12}/>
-     </span>
-    </button>
-
-    <button
-     className={styles.readingCard}
-     onClick={()=>openModal("salmo")}
-    >
-     <span className={styles.readingLabel}>Salmo</span>
-     <span className={styles.readingRef}>
-      {liturgy.leituras?.salmo?.[0]?.referencia || "Abrir"}
-     </span>
-     <span className={styles.readingCta}>
-      Ler <ChevronRight size={12}/>
-     </span>
-    </button>
-
-    {(liturgy.leituras?.segundaLeitura?.length ?? 0) > 0 ? (
-
-     <button
-      className={styles.readingCard}
-      onClick={()=>openModal("segunda")}
-     >
-      <span className={styles.readingLabel}>2ª Leitura</span>
-      <span className={styles.readingRef}>
-       {liturgy.leituras?.segundaLeitura?.[0]?.referencia || "Abrir"}
-      </span>
-      <span className={styles.readingCta}>
-       Ler <ChevronRight size={12}/>
-      </span>
-     </button>
-
-    ) : (
-
-     <div
-      className={`${styles.readingCard} ${styles.readingCardDisabled}`}
-      aria-hidden="true"
-     >
-      <span className={styles.readingLabel}>2ª Leitura</span>
-      <span className={styles.readingRef}>— só domingos</span>
-     </div>
-
-    )}
-
-    <button
-     className={styles.readingCard}
-     onClick={()=>openModal("evangelho")}
-    >
-     <span className={styles.readingLabel}>Evangelho</span>
-     <span className={styles.readingRef}>
-      {liturgy.leituras?.evangelho?.[0]?.referencia || "Abrir"}
-     </span>
-     <span className={styles.readingCta}>
-      Ler <ChevronRight size={12}/>
-     </span>
-    </button>
-
-    <button
-     className={styles.massButton}
-     onClick={()=>{
-      if(!isLoggedIn()){
-       setShowGate(true)
-       return
-      }
-      navigate("/oratio/liturgia-completa")
-     }}
-    >
-     <BookOpen size={17}/>
-     Ler a Missa completa
-    </button>
+    ))}
 
    </div>
+
+   {(()=>{
+    const Card = activeTab.disabled ? motion.div : motion.button
+    const reading =
+     active === "extra" ? L?.extras?.[0] :
+     active === "primeira" ? L?.primeiraLeitura?.[0] :
+     active === "segunda" ? L?.segundaLeitura?.[0] :
+     active === "salmo" ? L?.salmo?.[0] :
+     L?.evangelho?.[0]
+    return(
+     <Card
+      className={h.card}
+      key={active}
+      initial={reduce ? false : { opacity:0, x:dir*28 }}
+      animate={{ opacity:1, x:0 }}
+      transition={{ duration:0.38, ease:[0.16,1,0.3,1] }}
+      {...(activeTab.disabled ? {} : {
+       type:"button" as const,
+       onClick:()=>openModal(active),
+       "aria-label":`Ler ${activeTab.label}`
+      })}
+     >
+      {activeTab.disabled ? (
+       <p className={h.cardOff}>Não há {activeTab.label.toLowerCase()} hoje — só aos domingos e solenidades.</p>
+      ) : (
+       <div className={h.cardTop}>
+        <span className={h.cardId}>
+         <span className={`o-eb ${h.cardEb}`}>{activeTab.label}</span>
+         <span className={`o-dp ${h.cardRef}`}>{activeTab.ref || "Abrir"}</span>
+         {reading?.titulo && reading.titulo.trim().toLowerCase() !== activeTab.label.toLowerCase() && (
+          <span className={h.cardBook}>{reading.titulo}</span>
+         )}
+        </span>
+        <span className={`${h.readBtn} o-press`} aria-hidden="true">
+         Ler<ArrowRight size={16}/>
+        </span>
+       </div>
+      )}
+     </Card>
+    )
+   })()}
+
+   <button
+    className={`${h.mass} o-press`}
+    aria-label="Ler a Missa completa"
+    onClick={()=>{
+     if(!isLoggedIn()){
+      setShowGate(true)
+      return
+     }
+     navigate("/oratio/liturgia-completa")
+    }}
+   >
+    <span className={h.massIcon}><OIcon name="lit" size={20} gold="currentColor"/></span>
+    <span className={h.massText}>
+     <span className={`o-eb ${h.massEb}`}>Do início ao fim</span>
+     <span className={`o-dp ${h.massTitle}`}>Missa completa do dia</span>
+    </span>
+    <span className={h.massGo}><ArrowRight size={20}/></span>
+   </button>
 
    {/* SELECTOR */}
 
@@ -474,117 +483,94 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
 
    )}
 
-   {/* MODAL */}
+   {/* MODAL (folha de leitura) */}
 
    {modal && createPortal(
 
-    <div
-     className={styles.modalOverlay}
-     onClick={()=>
-      setModal(null)
-     }
-    >
+    <div className={h.readerOverlay} onClick={()=>setModal(null)}>
 
      <div
-      className={styles.modal}
-      onClick={(e)=>
-       e.stopPropagation()
-      }
+      className={h.reader}
+      role="dialog"
+      aria-modal="true"
+      aria-label={modal.titulo || modal.referencia || "Leitura"}
+      onClick={(e)=>e.stopPropagation()}
      >
 
-      <h2 className={styles.modalTitle}>
-       {modal.titulo ||
-        modal.referencia}
-      </h2>
+      <header className={h.readerHead}>
 
-      <p className={styles.modalReference}>
-       {modal.referencia}
-      </p>
+       <span className={h.readerRingA} aria-hidden="true"/>
 
-      {modal.tipoLeitura &&
-       modal.texto !== "Hoje não há leitura disponível" && (
-
-        <ShareReadingButton
-         label={
-          TIPO_LABEL[modal.tipoLeitura] || "Leitura"
-         }
-         buildText={()=>
-          buildQuickReadingShareText(
-           TIPO_LABEL[modal.tipoLeitura!] || "Leitura",
-           modal,
-           getRespostaFinal(modal.tipoLeitura),
-           `${window.location.origin}/oratio/home?leitura=${encodeURIComponent(modal.tipoLeitura!)}${dateOffset ? `&offset=${encodeURIComponent(String(dateOffset))}` : ""}`
-          )
-         }
-        />
-
+       {modal.tipoLeitura && (
+        <span className={`o-eb ${h.readerEb}`}>{TIPO_LABEL[modal.tipoLeitura] || "Leitura"}</span>
        )}
 
-      {modal.refrao && (
+       <h2 className={`o-dp ${h.readerTitle}`}>
+        {modal.titulo || modal.referencia}
+       </h2>
 
-       <p className={styles.modalRefrao}>
-        {modal.refrao}
-       </p>
+       {/* só mostra a referência separada quando o título é outro texto (senão repetia "Sl 71(72)" duas vezes) */}
+       {modal.referencia && modal.referencia !== (modal.titulo || modal.referencia) && (
+        <p className={h.readerRef}>{modal.referencia}</p>
+       )}
 
-      )}
+      </header>
 
-      <div className={styles.modalText}>
-       {formatVerses(modal.texto || "")}
+      <div className={h.readerBody}>
+
+       {modal.tipoLeitura &&
+        modal.texto !== "Hoje não há leitura disponível" && (
+
+         <div className={h.readerShare}>
+          <ShareReadingButton
+           label={TIPO_LABEL[modal.tipoLeitura] || "Leitura"}
+           buildText={()=>
+            buildQuickReadingShareText(
+             TIPO_LABEL[modal.tipoLeitura!] || "Leitura",
+             modal,
+             getRespostaFinal(modal.tipoLeitura),
+             `${window.location.origin}/oratio/home?leitura=${encodeURIComponent(modal.tipoLeitura!)}${dateOffset ? `&offset=${encodeURIComponent(String(dateOffset))}` : ""}`
+            )
+           }
+          />
+         </div>
+
+        )}
+
+       {modal.refrao && (
+        <p className={h.readerRefrao}>{modal.refrao}</p>
+       )}
+
+       <div className={`${styles.modalText} ${h.readerText}`}>
+        {modal.tipoLeitura === "salmo"
+         ? formatVerses(modal.texto || "")
+         : splitParagraphs(modal.texto || "").map((par,i)=>(
+          <p key={i} className={h.readerPara}>{formatVerses(par, i === 0)}</p>
+         ))}
+       </div>
+
+       {(() => {
+
+        const resposta = getRespostaFinal(modal.tipoLeitura)
+
+        if(!resposta) return null
+
+        return(
+         <div className={h.readerResponse}>
+          <p><strong>P.</strong> {resposta.padre}</p>
+          <p className={h.readerAmen}><strong>R.</strong> {resposta.assembleia}</p>
+         </div>
+        )
+
+       })()}
+
       </div>
 
-      {(() => {
-
-       const resposta =
-       getRespostaFinal(
-        modal.tipoLeitura
-       )
-
-       if(!resposta) return null
-
-       return(
-
-        <div
-         className={
-          styles.responseBox
-         }
-        >
-
-         <p>
-
-          <strong>P.</strong>
-          {" "}
-          {resposta.padre}
-
-         </p>
-
-         <p
-          className={
-           styles.responseText
-          }
-         >
-
-          <strong>R.</strong>
-          {" "}
-          {resposta.assembleia}
-
-         </p>
-
-        </div>
-
-       )
-
-      })()}
-
-      <button
-       className={styles.closeButton}
-       onClick={()=>
-        setModal(null)
-       }
-      >
-
-       Fechar
-
-      </button>
+      <footer className={h.readerFoot}>
+       <button className={h.readerClose} onClick={()=>setModal(null)}>
+        Fechar
+       </button>
+      </footer>
 
      </div>
 

@@ -1,14 +1,12 @@
 import styles from "./Home.module.css"
+import { QUARESMA_ENABLED } from "../../config/features"
+import v from "./HomeV2.module.css"
 import { useNavigate, useSearchParams } from "react-router-dom"
-import { useEffect, useMemo, useCallback, useState } from "react"
+import { useEffect, useMemo, useCallback, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import type { ComponentType } from "react"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
-import MenuDrawer
-from "../../components/MenuDrawer/MenuDrawer"
 
 import NotificationBell
 from "../../components/NotificationBell/NotificationBell"
@@ -29,32 +27,17 @@ import QuaresmaNudge
 from "../../components/QuaresmaNudge/QuaresmaNudge"
 
 import {
- LogOut,
- Loader2,
- User,
- LogIn,
- UserPlus,
  Sparkles,
  ChevronRight,
- Calendar,
- Flame,
  Circle,
- HandHeart,
  Bell,
- Heart,
- Cross,
- BookOpen,
- Book,
- MessageCircleHeart,
  Sun,
- Moon
+ Moon,
+ BookOpen,
+ Book
 } from "lucide-react"
 
-import { isPWA } from "../../utils/isPwa"
-
 import { isLoggedIn } from "../../utils/auth"
-
-import { logout as authLogout } from "../../services/authService"
 
 import {
  preloadConsecration,
@@ -74,7 +57,13 @@ import {
  getMomentoConvite
 } from "../../utils/greeting"
 
-import { FraseDiaria } from "../../components/FraseDiaria/FraseDiaria"
+import FraseCard from "../../components/FraseCard/FraseCard"
+import OIcon from "../../components/OIcon/OIcon"
+import type { OIconName } from "../../components/OIcon/icons"
+import Wordmark from "../../components/Wordmark/Wordmark"
+import Logo from "../../components/Logo/Logo"
+import GlobalSearch from "../../components/GlobalSearch/GlobalSearch"
+import { useBreakpoint } from "../../hooks/useBreakpoint"
 
 import LiturgyCard from "../../components/LiturgyCard/LiturgyCard"
 
@@ -87,35 +76,53 @@ import { usePullToRefresh } from "../../hooks/usePullToRefresh"
 TIPAGENS
 ========================= */
 
-type Shortcut = {
- label:string
- path:string
- icon:ComponentType<{ size?: number }>
- locked?:boolean
- gateMessage?:string
- featured?:boolean
-}
 
 /* =========================
-ATALHOS (todos os recursos)
+ATALHOS — bento do novo visual (Liturgia e Santo do dia moram no cartão da liturgia)
 ========================= */
 
-const SHORTCUTS:Shortcut[] = [
- { label:"VoxAI", path:"/oratio/vox", icon:MessageCircleHeart, locked:true, featured:true,
+type Tile = {
+ label:string
+ sub?:string
+ path:string
+ icon:OIconName
+ tone:"tVox" | "tTerco" | "tOracao" | "tBiblia" | "tConsag" | "tConf" | "tCat"
+ cols:"s2" | "s3" | "s4"
+ tall?:boolean
+ art?:"stars" | "beads"
+ locked?:boolean
+ gateMessage?:string
+}
+
+/* cor do ícone de cada atalho — a mesma do tema da funcionalidade */
+const TONE_ICON:Record<Tile["tone"],string> = {
+ tVox:"#f6e4b0", tTerco:"#f6e4b0", tOracao:"#7a3550", tBiblia:"#1f4a39",
+ tConsag:"#f6e4b0", tConf:"#5f3d82", tCat:"#2f5d62"
+}
+
+const TILES:Tile[] = [
+ { label:"VoxAI", sub:"Converse e estude a fé", path:"/oratio/vox", icon:"vox", tone:"tVox", cols:"s3", tall:true, art:"stars", locked:true,
    gateMessage:"Crie uma conta para conversar com o VoxAI, seu assistente espiritual católico." },
- { label:"Liturgia", path:"/oratio/liturgia-completa", icon:Calendar },
- { label:"Santo do dia", path:"/oratio/santo-do-dia", icon:Flame, locked:true,
-   gateMessage:"Crie uma conta para ver os detalhes do Santo do Dia." },
- { label:"Terço", path:"/oratio/rosary", icon:Circle },
- { label:"Orações", path:"/oratio/prayers", icon:HandHeart },
- { label:"Consagração", path:"/oratio/consecration", icon:Heart, locked:true,
+ { label:"Terços", sub:"Reze com as contas", path:"/oratio/rosary", icon:"terco", tone:"tTerco", cols:"s3", art:"beads" },
+ { label:"Orações", path:"/oratio/prayers", icon:"oracoes", tone:"tOracao", cols:"s3" },
+ { label:"Bíblia", sub:"Antigo e Novo Testamento", path:"/oratio/biblia", icon:"biblia", tone:"tBiblia", cols:"s4" },
+ { label:"Consagração a Nossa Senhora", path:"/oratio/consecration", icon:"consagracao", tone:"tConsag", cols:"s2", art:"stars", locked:true,
    gateMessage:"Crie uma conta para iniciar a Consagração de 33 dias e acompanhar seu progresso." },
- { label:"Confissão", path:"/oratio/confissao", icon:Cross, locked:true,
+ { label:"Guia de Confissão", path:"/oratio/confissao", icon:"confissao", tone:"tConf", cols:"s3", locked:true,
    gateMessage:"Crie uma conta para acessar o Guia de Confissão." },
- { label:"Bíblia", path:"/oratio/biblia", icon:BookOpen },
- { label:"Catecismo", path:"/oratio/catecismo", icon:Book, locked:true,
+ { label:"Catecismo", path:"/oratio/catecismo", icon:"catecismo", tone:"tCat", cols:"s3", locked:true,
    gateMessage:"Crie uma conta para acessar o Catecismo completo." }
 ]
+
+function initials(name:string | null){
+ const parts = (name ?? "").trim().split(/\s+/).filter(Boolean)
+ if(parts.length === 0) return "•"
+ return ((parts[0][0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase()
+}
+
+function openMenu(){
+ window.dispatchEvent(new Event("oratio:open-menu"))
+}
 
 /* =========================
 COMPONENTE
@@ -127,8 +134,6 @@ export default function Home(){
 
  const [searchParams] = useSearchParams()
 
- const pwa = isPWA()
-
  const guest = !isLoggedIn()
 
  const [showWelcome, setShowWelcome] = useState(false)
@@ -136,6 +141,11 @@ export default function Home(){
  const [gateMessage, setGateMessage] = useState<string | null>(null)
 
  const [userName, setUserName] = useState<string | null>(null)
+ const desktop = useBreakpoint() !== "mobile"
+ const [ask,setAsk] = useState("")
+ const askRef = useRef<HTMLTextAreaElement>(null)
+
+ const [streak, setStreak] = useState<number | null>(null)
 
  const [progress, setProgress] = useState<ConsecrationProgress | null>(null)
 
@@ -195,7 +205,7 @@ export default function Home(){
    .catch(()=>{})
 
   getProfile()
-   .then((u)=>{ setUserName(u?.name ?? null) })
+   .then((u)=>{ setUserName(u?.name ?? null); setStreak(u?.spiritualProgress?.prayerStreak ?? null) })
    .catch(()=>{})
 
   getHomeFeed()
@@ -227,24 +237,6 @@ export default function Home(){
  usePullToRefresh(handleRefresh)
 
  /* =========================
- LOGOUT
- ========================= */
-
- const [loggingOut,setLoggingOut] = useState(false)
-
- const handleLogout = useCallback(async ()=>{
-
-  if(loggingOut) return
-
-  navigator.vibrate?.(15)
-
-  setLoggingOut(true)
-
-  await authLogout("/oratio/home")
-
- },[loggingOut])
-
- /* =========================
  CONTINUAR (consagração em andamento)
  ========================= */
 
@@ -255,8 +247,6 @@ export default function Home(){
   progress.currentDay >= 1
 
  const consecrationDone = Number(progress?.completedDays ?? 0)
- const consecrationPct = Math.min((consecrationDone / 33) * 100, 100)
- const ringOffset = 157 - (157 * consecrationPct) / 100
 
  const MomentoIcon =
   momento === "manha" ? Sun :
@@ -300,10 +290,35 @@ export default function Home(){
 
   }
 
-  // Critério: no máximo 3 — um por tema (devoção, liturgia, leitura).
-  return list.slice(0, 3)
+  return list
 
  },[suggestions, liturgy])
+
+ /*
+ "Para você hoje": UM bloco só, no máximo 2 itens. O convite do momento
+ (oferecer o dia / pausa / exame) entra no mesmo conjunto das sugestões e os
+ dois escolhidos giram a cada dia, pra não ser sempre a mesma dupla.
+ */
+ const picks = useMemo(()=>{
+
+  type Pick = { id:string; title:string; subtitle:string; why:string; Icon:ComponentType<{ size?: number }>; path:string }
+
+  const pool:Pick[] = [
+   { id:"momento", title:convite.titulo, subtitle:convite.sub, why:convite.acaoLabel, Icon:MomentoIcon, path:convite.path },
+   ...(guest ? [] : forYou.map((s):Pick=>({
+    id:s.id, title:s.title, subtitle:s.subtitle, why:s.why, Icon:SUG_ICON[s.icon] ?? Circle, path:s.path
+   })))
+  ]
+
+  const day = Math.floor(Date.now() / 86400000)
+  const start = day % pool.length
+
+  return pool.length === 1
+   ? pool
+   : [pool[start], pool[(start + 1) % pool.length]]
+
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[convite, forYou, guest])
 
  /* =========================
  JSX
@@ -311,72 +326,10 @@ export default function Home(){
 
  return(
 
-  <div className={`${styles.container} page-enter`}>
+  <div className={`${v.page} page-enter`}>
 
-   <MenuDrawer/>
-
-   {!guest && <NotificationBell/>}
 
    {!guest && <NotificationNudge/>}
-
-   {!pwa && (
-
-    <div className={styles.topButtons}>
-
-     {guest ? (
-
-      <>
-
-       <button
-        className={styles.profileButton}
-        onClick={()=>navigate("/login")}
-        aria-label="Entrar"
-       >
-        <LogIn size={18}/>
-       </button>
-
-       <button
-        className={styles.logoutButton}
-        onClick={()=>navigate("/register")}
-        aria-label="Criar conta"
-       >
-        <UserPlus size={18}/>
-       </button>
-
-      </>
-
-     ) : (
-
-      <>
-
-       <button
-        className={styles.profileButton}
-        onClick={()=>navigate("/oratio/profile")}
-        aria-label="Abrir perfil"
-       >
-        <User size={18}/>
-       </button>
-
-       <button
-        className={styles.logoutButton}
-        onClick={handleLogout}
-        disabled={loggingOut}
-        aria-label="Sair da conta"
-       >
-        {loggingOut ? (
-         <Loader2 size={18} className={styles.spinIcon}/>
-        ) : (
-         <LogOut size={18}/>
-        )}
-       </button>
-
-      </>
-
-     )}
-
-    </div>
-
-   )}
 
    {guest && (
 
@@ -429,189 +382,250 @@ export default function Home(){
     onClose={()=>setGateMessage(null)}
    />
 
-   <QuaresmaNudge
-    guest={guest}
-    blocked={showWelcome || gateMessage !== null}
-   />
-
-   {/* SAUDAÇÃO */}
-
-   <div className={styles.greeting}>
-    <div className={styles.greetingText}>
-     <span className={styles.greetingHi}>{saudacao}</span>
-     <span className={styles.greetingDate}>{dataLonga}</span>
-    </div>
-    <FraseDiaria />
-   </div>
-
-   {/* HERO */}
-
-   <section className={styles.hero}>
-
-    <div className={styles.logoWrapper}>
-     <span className={styles.logoLeft}>ORA</span>
-     <div className={styles.cross}></div>
-     <span className={styles.logoRight}>IO</span>
-    </div>
-
-   </section>
-
-   {/* QUARESMA DE SÃO MIGUEL — faixa sazonal, só durante a devoção.
-       Fica depois do logo de propósito: é um convite visível de cara,
-       mas a marca é que abre a Home. */}
-
-   <QuaresmaCard
-    guest={guest}
-    onGuestClick={()=>setGateMessage(
-     "Crie uma conta para acompanhar a Quaresma de São Miguel — os dias, suas penitências e seu progresso ficam salvos."
-    )}
-   />
-
-   {/* LITURGIA (inclui Santo do Dia) */}
-
-   <LiturgyCard
-    liturgy={liturgy}
-    loadingLiturgy={loadingLiturgy}
-    liturgyError={liturgyError}
-    liturgyErrorKind={liturgyErrorKind}
-    reloadLiturgy={reloadLiturgy}
-    dateOffset={dateOffset}
-    setDateOffset={setDateOffset}
-    displayDateLabel={displayDateLabel}
-   />
-
-   {/* NESTE MOMENTO */}
-
-   <div className={styles.momentWrap}>
-
-    <div className={styles.momentHead}>
-     <h3>Neste momento</h3>
-    </div>
-
-    <button
-     className={styles.moment}
-     onClick={()=>handleShortcut({ path:convite.path })}
-    >
-     <span className={styles.momentIcon}>
-      <MomentoIcon size={20}/>
-     </span>
-     <span className={styles.momentText}>
-      <strong>{convite.titulo}</strong>
-      <span>{convite.sub}</span>
-     </span>
-     <span className={styles.momentGo}>
-      {convite.acaoLabel}
-      <ChevronRight size={16}/>
-     </span>
-    </button>
-
-   </div>
-
-   {/* CONTINUAR DE ONDE PAROU */}
-
-   {hasConsecration && (
-
-    <button
-     className={styles.continueCard}
-     onClick={()=>navigate(`/oratio/consecration/day/${progress.currentDay}`)}
-    >
-
-     <span className={styles.continueRing}>
-      <svg width="58" height="58" viewBox="0 0 58 58">
-       <circle cx="29" cy="29" r="25" fill="none" stroke="rgba(176,24,26,.15)" strokeWidth="6"/>
-       <circle
-        cx="29" cy="29" r="25" fill="none"
-        stroke="var(--oratio-primary)" strokeWidth="6" strokeLinecap="round"
-        strokeDasharray="157" strokeDashoffset={ringOffset}
-        transform="rotate(-90 29 29)"
-       />
-      </svg>
-      <span className={styles.continueNum}>{progress.currentDay}</span>
-     </span>
-
-     <span className={styles.continueInfo}>
-      <span className={styles.continueKicker}>Continue de onde parou</span>
-      <strong>Consagração · Dia {progress.currentDay}</strong>
-      <span className={styles.continueSub}>
-       {consecrationDone} de 33 dias concluídos
-      </span>
-     </span>
-
-     <ChevronRight size={20} className={styles.continueChevron}/>
-
-    </button>
-
+   {QUARESMA_ENABLED && (
+    <QuaresmaNudge
+     guest={guest}
+     blocked={showWelcome || gateMessage !== null}
+    />
    )}
 
-   {/* PARA VOCÊ HOJE */}
+   <div className={v.col}>
 
-   {!guest && forYou.length > 0 && (
+    {/* CABEÇALHO */}
 
-    <div className={styles.forYouWrap}>
+    <div className={`${v.head} ${v.full} o-r`}>
 
-     <div className={styles.forYouHead}>
-      <h3>Para você hoje</h3>
-     </div>
+     <span className={v.headSpace} aria-hidden="true"/>
 
-     <div className={styles.suggestions}>
+     <span className={v.brand}>
+      <Logo size={30} className={v.brandLogo}/>
+      <Wordmark className={v.brandWm}/>
+     </span>
 
-      {forYou.map((s)=>{
-       const Icon = SUG_ICON[s.icon] ?? Circle
-       return(
-        <button
-         key={s.id}
-         className={styles.suggestion}
-         onClick={()=>navigate(s.path)}
-        >
-         <span className={styles.suggestionIcon}>
-          <Icon size={19}/>
-         </span>
-         <span className={styles.suggestionBody}>
-          <span className={styles.suggestionTitle}>{s.title}</span>
-          <span className={styles.suggestionSub}>{s.subtitle}</span>
-         </span>
-         <span className={styles.suggestionWhy}>{s.why}</span>
-        </button>
-       )
-      })}
+     {desktop && <GlobalSearch className={v.search}/>}
 
-     </div>
-
-    </div>
-
-   )}
-
-   {/* ATALHOS (tudo) */}
-
-   <div className={styles.shortcutsWrap}>
-
-    <div className={styles.shortcutsHead}>
-     <h3>Atalhos</h3>
-    </div>
-
-    <div className={styles.shortcutsGrid}>
-
-     {SHORTCUTS.map((item)=>{
-      const Icon = item.icon
-      return(
+     {/* Visitante: sem botões aqui — a faixa "Você está navegando sem conta" já leva ao cadastro. */}
+     {!guest && (
+      <span className={v.tools}>
+       <NotificationBell inline/>
        <button
-        key={item.label}
-        className={`${styles.shortcut} ${item.featured ? styles.shortcutFeatured : ""}`}
-        onClick={()=>handleShortcut(item)}
+        className={`${v.avatar} ${v.me} o-press`}
+        onClick={()=>navigate("/oratio/profile")}
+        aria-label="Abrir perfil"
        >
-        <span className={`${styles.shortcutIcon} ${item.featured ? styles.shortcutIconVox : ""}`}>
-         <Icon size={20}/>
-        </span>
-        <span className={styles.shortcutLabel}>{item.label}</span>
+        <span className={v.avatarDot}>{initials(userName)}</span>
+        {desktop && userName && <span className={v.meName}>{userName.trim().split(/\s+/)[0]}</span>}
        </button>
-      )
-     })}
+      </span>
+     )}
 
     </div>
 
-   </div>
+    {/* SAUDAÇÃO */}
 
-   <BottomNavbar/>
+    <div className={`${v.hello} ${v.full} o-r`}>
+     <div>
+      <div className={`o-eb ${v.date}`}>{dataLonga}</div>
+      <h1 className={`o-dp ${v.hi}`}>{saudacao}</h1>
+     </div>
+     {!guest && streak !== null && streak > 0 && (
+      <button
+       className={`${v.streak} o-press`}
+       onClick={()=>navigate("/oratio/profile")}
+       aria-label={`${streak} ${streak === 1 ? "dia" : "dias"} de oração seguidos`}
+      >
+       <OIcon name="chama" size={26}/>{streak}
+      </button>
+     )}
+    </div>
+
+    {QUARESMA_ENABLED && (
+     <QuaresmaCard
+      guest={guest}
+      onGuestClick={()=>setGateMessage(
+       "Crie uma conta para acompanhar a Quaresma de São Miguel — os dias, suas penitências e seu progresso ficam salvos."
+      )}
+     />
+    )}
+
+    {/* LITURGIA + SANTO DO DIA */}
+
+    {/* FRASE DO DIA — cartão no mesmo padrão dos demais */}
+
+    <div className={`${v.right} ${v.fraseRow}`}>
+     <FraseCard />
+    </div>
+
+    <div className={v.left}>
+     <LiturgyCard
+      liturgy={liturgy}
+      loadingLiturgy={loadingLiturgy}
+      liturgyError={liturgyError}
+      liturgyErrorKind={liturgyErrorKind}
+      reloadLiturgy={reloadLiturgy}
+      dateOffset={dateOffset}
+      setDateOffset={setDateOffset}
+      displayDateLabel={displayDateLabel}
+     />
+
+    </div>
+
+    {/* ATALHOS (bento) — fora da coluna esquerda: no PC ocupa a largura toda */}
+
+    <div className={v.shortcuts}>
+
+     <div className={v.sectionHead}>
+      <span className={`o-eb ${v.sectionEb}`}>Atalhos</span>
+      <button className={v.seeAll} onClick={openMenu}>
+       Ver tudo<ChevronRight size={18}/>
+      </button>
+     </div>
+
+     <div className={v.bento} style={{ marginTop:10 }}>
+
+      {TILES.map((t,k)=>(
+       <button
+        key={t.label}
+        className={`${v.tile} ${v[t.tone]} ${v[t.cols]} ${t.tall ? v.r2 : ""} o-r o-press`}
+        style={{ animationDelay:`${0.3 + k*0.05}s` }}
+        onClick={()=>handleShortcut(t)}
+        aria-label={t.label}
+       >
+        {t.art === "stars" && (
+         <span className={v.stars} aria-hidden="true">
+          {[[62,12],[78,28],[88,10],[70,40],[92,36],[55,26],[84,52]].map(([x,y],n)=>(
+           <i key={n} style={{ left:`${x}%`, top:`${y}%`, animationDelay:`${n*0.4}s` }}/>
+          ))}
+         </span>
+        )}
+        {t.art === "beads" && (
+         <svg className={v.beadArt} viewBox="0 0 120 60" width="112" height="56" aria-hidden="true">
+          <path d="M4 56C30 52 70 34 116 6" fill="none" stroke="rgba(246,228,176,.35)" strokeWidth="1.4"/>
+          {Array.from({ length:10 }).map((_,n)=>{
+           const x = n/9
+           return <circle key={n} cx={4 + x*112} cy={56 - x*50 + x*(1-x)*14} r={n%5 ? 4 : 6} fill="#e6c36c"/>
+          })}
+         </svg>
+        )}
+        <span className={v.tIcon}><OIcon name={t.icon} size={t.tall ? 26 : 24} gold={TONE_ICON[t.tone]}/></span>
+        <span className={v.tText}>
+         <span className={`o-dp ${v.tName}`}>{t.label}</span>
+         {t.sub && <span className={v.tSub}>{t.sub}</span>}
+        </span>
+       </button>
+      ))}
+
+     </div>
+
+     <button className={`${v.all} o-press`} onClick={openMenu}>
+      <OIcon name="menu" size={22}/>Ver tudo no Oratio
+     </button>
+
+    </div>
+
+    {/* CONTINUAR DE ONDE PAROU */}
+
+    {hasConsecration && (
+
+     <button
+      className={`${v.paper} o-paper o-r o-press ${v.right}`}
+      onClick={()=>navigate(`/oratio/consecration/day/${progress.currentDay}`)}
+      style={{ animationDelay:".2s" }}
+     >
+
+      <span className={v.ring}>
+       <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+        <circle cx="28" cy="28" r="23" fill="none" stroke="#eadfce" strokeWidth="5"/>
+        <circle
+         cx="28" cy="28" r="23" fill="none" stroke="#b0181a" strokeWidth="5" strokeLinecap="round"
+         strokeDasharray="144.5" strokeDashoffset={144.5 * (1 - consecrationDone / 33)}
+         transform="rotate(-90 28 28)"
+        />
+        <circle cx="28" cy="5" r="3" fill="#c39a35"/>
+       </svg>
+       <span className={v.ringNum}>{progress.currentDay}</span>
+      </span>
+
+      <span className={v.grow}>
+       <span className={`o-eb ${v.paperEb}`}>Continue de onde parou</span>
+       <strong className={`o-dp ${v.paperTitle}`}>Consagração · Dia {progress.currentDay}</strong>
+       <span className={v.paperSub}>{consecrationDone} de 33 dias concluídos</span>
+      </span>
+
+      <span className={v.go}><OIcon name="play" size={24}/></span>
+
+     </button>
+
+    )}
+
+    {/* PARA VOCÊ HOJE — bloco único (máx. 2) */}
+
+    <div className={`${v.list} ${v.right}`}>
+
+     <div className={v.sectionHead}>
+      <span className={`o-eb ${v.sectionEb}`}>Para você hoje</span>
+     </div>
+
+     {picks.map((s)=>(
+      <button
+       key={s.id}
+       className={`${v.paper} ${s.id === "momento" ? v.moment : ""} o-paper o-r o-press`}
+       onClick={()=>s.id === "momento" ? handleShortcut({ path:s.path }) : navigate(s.path)}
+      >
+       <span className={v.iconBox}><s.Icon size={20}/></span>
+       <span className={v.grow}>
+        <strong className={`o-dp ${v.paperTitle}`} style={{ fontSize:20 }}>{s.title}</strong>
+        <span className={v.paperSub}>{s.subtitle}</span>
+       </span>
+       <span className={v.sugWhy}>{s.why}</span>
+      </button>
+     ))}
+
+    </div>
+
+    {/* PERGUNTE AO VOXAI (PC, abaixo do resto na coluna da direita) */}
+
+    {desktop && !guest && (
+     <form
+      className={`${v.askVox} ${v.right} o-r`}
+      onSubmit={(e)=>{
+       e.preventDefault()
+       const text = ask.trim()
+       if(!text) return
+       navigate("/oratio/vox", { state:{ ask:text } })
+      }}
+     >
+      <span className={`o-eb ${v.askEb}`}>Pergunte ao VoxAI</span>
+      <span className={v.askHint}>Converse e estude a fé com seu assistente católico.</span>
+      <span className={v.askField}>
+       <textarea
+        ref={askRef}
+        className={v.askInput}
+        rows={1}
+        maxLength={1000}
+        placeholder="Escreva sua dúvida…"
+        aria-label="Escreva sua dúvida ao VoxAI"
+        value={ask}
+        onChange={(e)=>{
+         setAsk(e.target.value)
+         e.currentTarget.style.height = "auto"
+         e.currentTarget.style.height = Math.min(e.currentTarget.scrollHeight, 180) + "px"
+        }}
+        onKeyDown={(e)=>{
+         if(e.key === "Enter" && !e.shiftKey){
+          e.preventDefault()
+          e.currentTarget.form?.requestSubmit()
+         }
+        }}
+       />
+       <button type="submit" className={`${v.askSend} o-press`} aria-label="Enviar para o VoxAI" disabled={!ask.trim()}>
+        <OIcon name="send" size={16}/>
+       </button>
+      </span>
+     </form>
+    )}
+
+   </div>
 
   </div>
 

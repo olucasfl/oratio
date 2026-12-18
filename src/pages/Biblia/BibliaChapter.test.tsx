@@ -94,10 +94,10 @@ describe("BibliaChapter", () => {
     expect(updateMock).toHaveBeenCalledWith({ fontSize: 21 })
   })
 
-  it("highlights a verse with a chosen colour through the action sheet", async () => {
+  it("highlights the selected verse with a colour from the floating bar", async () => {
     renderPage()
     fireEvent.click(screen.getByText(/A terra era sem forma/))
-    fireEvent.click(await screen.findByRole("button", { name: "Grifar de verde" }))
+    fireEvent.click(screen.getByRole("button", { name: "Grifar de verde" }))
     await waitFor(() =>
       expect(upsertMarkMock).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -110,9 +110,17 @@ describe("BibliaChapter", () => {
     )
   })
 
-  it("favorites a verse with the one-tap heart", async () => {
+  it("asks to pick a verse first when none is selected", async () => {
     renderPage()
-    fireEvent.click(screen.getAllByRole("button", { name: "Favoritar versículo" })[1])
+    fireEvent.click(screen.getByRole("button", { name: "Grifar de verde" }))
+    expect(await screen.findByText(/Toque num versículo/)).toBeInTheDocument()
+    expect(upsertMarkMock).not.toHaveBeenCalled()
+  })
+
+  it("favorites the selected verse from the floating bar", async () => {
+    renderPage()
+    fireEvent.click(screen.getByText(/A terra era sem forma/))
+    fireEvent.click(screen.getByRole("button", { name: "Favoritar versículo" }))
     await waitFor(() =>
       expect(upsertMarkMock).toHaveBeenCalledWith(
         expect.objectContaining({ verse: 2, favorite: true }),
@@ -124,8 +132,21 @@ describe("BibliaChapter", () => {
     isLoggedInReturn = false
     renderPage()
     fireEvent.click(screen.getByText(/A terra era sem forma/))
-    expect(screen.queryByRole("button", { name: "Grifar de verde" })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Grifar de verde" }))
+    expect(await screen.findByText(/Crie uma conta/)).toBeInTheDocument()
     expect(upsertMarkMock).not.toHaveBeenCalled()
+  })
+
+  it("goes to the next and previous chapter and adjusts the letter size from the top bar", () => {
+    renderPage("/oratio/biblia/Gênesis/2")
+    fireEvent.click(screen.getByRole("button", { name: /Próximo/ }))
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/biblia/G%C3%AAnesis/3")
+    fireEvent.click(screen.getByRole("button", { name: /Anterior/ }))
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/biblia/G%C3%AAnesis/1")
+    fireEvent.click(screen.getByRole("button", { name: "Aumentar letra" }))
+    expect(updateMock).toHaveBeenCalledWith({ fontSize: 21 })
+    fireEvent.click(screen.getByRole("button", { name: "Fundo escuro" }))
+    expect(updateMock).toHaveBeenCalledWith({ theme: "escuro" })
   })
 
   it("shows an evident 'Minha Bíblia' link next to Voltar, carrying the book/chapter being read", async () => {
@@ -140,7 +161,7 @@ describe("BibliaChapter", () => {
   it("shows a 'Ver' shortcut to Minha Bíblia right after highlighting a verse", async () => {
     renderPage()
     fireEvent.click(screen.getByText(/A terra era sem forma/))
-    fireEvent.click(await screen.findByRole("button", { name: "Grifar de verde" }))
+    fireEvent.click(screen.getByRole("button", { name: "Grifar de verde" }))
 
     expect(await screen.findByText("Grifo salvo")).toBeInTheDocument()
     fireEvent.click(screen.getByRole("button", { name: "Ver" }))

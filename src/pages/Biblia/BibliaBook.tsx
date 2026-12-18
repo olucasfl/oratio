@@ -15,22 +15,22 @@ import {
 } from "../../services/bibliaService"
 import type { BibleChapter } from "../../services/bibliaService"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
 import {
  ChevronLeft,
- Search,
- BookOpen,
- ChevronRight,
- Sparkles
+ Search
 } from "lucide-react"
+
+import { motion, useReducedMotion } from "motion/react"
+import { bookCategory, bookTestament } from "../../data/bibleCategories"
 
 export default function BibliaBook(){
 
  const { book } = useParams()
 
  const navigate = useNavigate()
+
+ const reduce = useReducedMotion()
 
  const livro = getBook(book!)
 
@@ -66,79 +66,53 @@ export default function BibliaBook(){
 
   })
 
+ const categoria = bookCategory(livro.nome)
+
  return(
 
-  <div className={`${styles.container} page-enter`}>
+  <div
+    className={`${styles.container} page-enter`}
+    style={{ "--cat":categoria.color } as React.CSSProperties}
+  >
 
-    {/* GLOW */}
-    <div className={styles.glowTop}></div>
-    <div className={styles.glowBottom}></div>
+    <button
+      className={styles.backButton}
+      onClick={()=>navigate("/oratio/biblia")}
+    >
+      <ChevronLeft size={18}/>
+      Voltar
+    </button>
 
-    {/* PARTICLES */}
-    <div className={styles.particles}>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
+    {/* CABEÇALHO DO LIVRO */}
 
-    {/* HERO */}
+    <motion.header
+      className={styles.bookHead}
+      initial={reduce ? false : { opacity:0, y:22 }}
+      animate={{ opacity:1, y:0 }}
+      transition={{ duration:.55, ease:[.16,1,.3,1] }}
+    >
 
-    <div className={styles.hero}>
+      <motion.i
+        className={styles.bookSpine}
+        initial={reduce ? false : { rotateY:-70, opacity:0 }}
+        animate={{ rotateY:0, opacity:1 }}
+        transition={{ duration:.7, delay:.15, ease:[.16,1,.3,1] }}
+      />
 
-      <button
-        className={styles.backButton}
-        onClick={()=>navigate("/oratio/biblia")}
-      >
-        <ChevronLeft size={18}/>
-        Voltar
-      </button>
-
-      <div className={styles.heroIcon}>
-        <BookOpen size={34}/>
-      </div>
-
-      <span className={styles.badge}>
-        Bíblia Sagrada
-      </span>
-
-      <h1 className={styles.title}>
-        {livro.nome}
-      </h1>
-
-      <p className={styles.subtitle}>
-        Escolha um capítulo para iniciar
-        sua leitura espiritual.
-      </p>
-
-      <div className={styles.infoBadge}>
-        {livro.capitulos.length} capítulos
-      </div>
-
-    </div>
-
-    {/* SEARCH */}
-
-    <div className={styles.searchCard}>
-
-      <div className={styles.searchHeader}>
-
-        <Sparkles size={15}/>
-
-        <span>
-          Buscar capítulo
+      <div className={styles.bookInfo}>
+        <span className={styles.bookEyebrow}>
+          {bookTestament(livro.nome)} · {categoria.label}
         </span>
-
+        <h1 className={styles.bookTitle}>
+          {livro.nome}
+        </h1>
+        <div className={styles.infoBadge}>
+          {livro.capitulos.length} capítulos
+        </div>
       </div>
 
-      <div className={styles.searchWrapper}>
-
-        <Search
-          size={18}
-          className={styles.searchIcon}
-        />
-
+      <label className={styles.searchWrapper}>
+        <Search size={16} className={styles.searchIcon}/>
         <input
           type="number"
           placeholder="Número do capítulo"
@@ -147,60 +121,49 @@ export default function BibliaBook(){
           onWheel={(e)=>e.currentTarget.blur()}
           className={styles.searchInput}
         />
+      </label>
 
-      </div>
-
-    </div>
+    </motion.header>
 
     {/* CAPÍTULOS */}
 
-    <div className={styles.card}>
+    <div className={styles.chapterSection}>
 
-      <div className={styles.cardHeader}>
-
-        <BookOpen size={18}/>
-
-        <span>
-          Capítulos
-        </span>
-
-      </div>
+      <span className={styles.chooseLabel}>
+        Escolha o capítulo
+      </span>
 
       <div className={styles.chapterGrid}>
 
+        {capitulosFiltrados.length === 0 && (
+          <p className={styles.noChapter}>
+            Nenhum capítulo com esse número.
+          </p>
+        )}
+
         {capitulosFiltrados.map((cap:BibleChapter,index:number)=>(
 
-          <button
+          <motion.button
             key={cap.capitulo}
             className={styles.chapterButton}
-            style={{
-              animationDelay:`${index * 0.04}s`
-            }}
+            initial={reduce ? false : { opacity:0, scale:.86, y:10 }}
+            animate={{ opacity:1, scale:1, y:0 }}
+            transition={{ duration:.35, delay:Math.min(index, 30) * 0.018, ease:[.16,1,.3,1] }}
+            whileHover={reduce ? undefined : { y:-3 }}
+            whileTap={reduce ? undefined : { scale:.94 }}
             onClick={()=>
               navigate(
                 `/oratio/biblia/${book}/${cap.capitulo}`
               )
             }
           >
-
-            <div className={styles.chapterLeft}>
-
-              <div className={styles.chapterNumber}>
-                {cap.capitulo}
-              </div>
-
-              <span>
-                Capítulo {cap.capitulo}
-              </span>
-
-            </div>
-
-            <ChevronRight
-              size={18}
-              className={styles.arrow}
-            />
-
-          </button>
+            <span className={styles.chapterNumber}>
+              {cap.capitulo}
+            </span>
+            <span className={styles.srOnly}>
+              Capítulo {cap.capitulo}
+            </span>
+          </motion.button>
 
         ))}
 
@@ -209,8 +172,6 @@ export default function BibliaBook(){
     </div>
 
     <div className={styles.pageSpacer}></div>
-
-    <BottomNavbar/>
 
   </div>
 

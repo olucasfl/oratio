@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
+import Spinner from "../Spinner/Spinner"
 import { createPortal } from "react-dom"
-import { X, Loader2, AlertTriangle } from "lucide-react"
+import { X, AlertTriangle } from "lucide-react"
 
 import type { VoxProfileMeta } from "../../services/voxService"
 import VoxProfileList from "../VoxProfileList/VoxProfileList"
@@ -99,7 +100,7 @@ export default function VoxSettingsPanel({
 
             {loadingProfiles ? (
               <p className={styles.loading}>
-                <Loader2 size={16} className={styles.spin} /> Carregando perfis...
+                <Spinner size={16} className={styles.spin} /> Carregando perfis...
               </p>
             ) : (
               <VoxProfileList

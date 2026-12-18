@@ -1,4 +1,5 @@
 import { apiErrorMessage } from "../../utils/authErrors"
+import Spinner from "../../components/Spinner/Spinner"
 import { useEffect, useMemo, useState } from "react"
 import AdminNotifications from "../../components/AdminNotifications/AdminNotifications"
 import { createPortal } from "react-dom"
@@ -9,8 +10,8 @@ import {
   RefreshCcw, ChevronLeft, Flame, X, BadgeCheck, BadgeX,
   BookHeart, ChevronDown, ChevronUp, ArrowUpDown, CalendarDays,
   SortAsc, Bot, LogIn, Gem, Heart, Pin, Check, AlertCircle,
-  Loader2, Cross, RotateCcw, LayoutGrid, List, SlidersHorizontal,
-  BarChart3, Terminal, Cpu, Database, Clock, AlertTriangle, Bell,
+  Cross, RotateCcw, LayoutGrid, List, SlidersHorizontal,
+  BarChart3, Terminal, Cpu, Database, AlertTriangle, Bell,
   Mail, Chrome
 } from "lucide-react"
 
@@ -498,7 +499,7 @@ export default function AdminPanel() {
           disabled={isLoadingThis}
           title="Ver detalhes"
         >
-          {isLoadingThis ? <Loader2 size={size} className={styles.spinIcon}/> : <Eye size={size}/>}
+          {isLoadingThis ? <Spinner size={size} className={styles.spinIcon}/> : <Eye size={size}/>}
         </button>
         <button
           className={`${user.isAdmin ? styles.btnAdminOn : styles.btnAdminOff} ${isUpdatingAdmin ? styles.btnLoading : ""}`}
@@ -506,7 +507,7 @@ export default function AdminPanel() {
           onClick={() => !isUpdatingAdmin && toggleAdmin(user.id, user.isAdmin)}
           title={user.isAdmin ? "Remover admin" : "Tornar admin"}
         >
-          {isUpdatingAdmin ? <Loader2 size={size} className={styles.spinIcon}/> : <Crown size={size}/>}
+          {isUpdatingAdmin ? <Spinner size={size} className={styles.spinIcon}/> : <Crown size={size}/>}
         </button>
         {user.id !== currentUserId && (
           <button
@@ -637,6 +638,7 @@ export default function AdminPanel() {
             <ChevronLeft size={20}/>
           </button>
           <div>
+            <span className={`o-eb ${styles.headerEyebrow}`}>Administração</span>
             <h1>Painel Admin</h1>
             <p>Gerencie usuários e estatísticas</p>
           </div>
@@ -703,10 +705,9 @@ export default function AdminPanel() {
 
         {/* ── VISÃO GERAL ── */}
         {activeTab === "overview" && (
-          <section className={styles.section}>
-            <div className={styles.sectionTitle}>
-              <Activity size={17}/>
-              <h2>Visão Geral</h2>
+          <section className={styles.flat} >
+            <div className={styles.flatHead}>
+              <h2 className={`o-eb ${styles.flatTitle}`}>Visão Geral</h2>
               {health && (
                 <span className={`${styles.healthPill} ${health.status === "OK" ? styles.healthOk : styles.healthDown}`}>
                   <span className={styles.healthDot}/>
@@ -714,106 +715,90 @@ export default function AdminPanel() {
                 </span>
               )}
             </div>
-            <p className={styles.sectionHint}>Toque num indicador pra ver a evolução dele nos Gráficos.</p>
 
-            <div className={styles.statsGrid}>
-              <button className={styles.statCard} onClick={() => goToChart("users")}>
-                <div className={styles.statIcon}><Users size={17}/></div>
-                <span className={styles.statLabel}>Usuários</span>
-                <strong className={styles.statValue}>{stats?.totalUsers ?? "–"}</strong>
-                <Delta value={stats?.thisWeek?.newUsers}/>
-              </button>
+            <button className={styles.hero} onClick={() => goToChart("users")}>
+              <span className="o-eb">Usuários</span>
+              <strong className={styles.heroNum}>{stats?.totalUsers ?? "–"}</strong>
+              <Delta value={stats?.thisWeek?.newUsers}/>
+              <span className={styles.heroBar} aria-hidden="true"><i style={{ width: `${stats ? verifiedPct : 0}%` }}/></span>
+              <span className={styles.heroFoot}>
+                {stats ? `${stats.totalVerified} verificados · ${verifiedPct}%` : ""}
+              </span>
+            </button>
 
-              <button className={styles.statCard} onClick={() => goToChart("users")}>
-                <div className={styles.statIcon}><BadgeCheck size={17}/></div>
-                <span className={styles.statLabel}>Verificados</span>
-                <strong className={styles.statValue}>{stats?.totalVerified ?? "–"}</strong>
-                <em className={styles.statDelta}>
-                  {stats ? `de ${stats.totalUsers} · ${verifiedPct}%` : ""}
-                </em>
-              </button>
-
-              <button className={styles.statCard} onClick={() => goToChart("prayers")}>
-                <div className={styles.statIcon}><Heart size={17}/></div>
-                <span className={styles.statLabel}>Orações</span>
-                <strong className={styles.statValue}>{stats?.prayersPrayed ?? "–"}</strong>
+            <div className={styles.tileGrid}>
+              <button className={styles.tile} onClick={() => goToChart("prayers")}>
+                <span className={styles.tileIcon}><Heart size={17}/></span>
+                <strong className={styles.tileNum}>{stats?.prayersPrayed ?? "–"}</strong>
+                <span className={styles.tileLabel}>Orações</span>
                 <Delta value={stats?.thisWeek?.prayers}/>
               </button>
-
-              <button className={styles.statCard} onClick={() => goToChart("rosaries")}>
-                <div className={styles.statIcon}><BookHeart size={17}/></div>
-                <span className={styles.statLabel}>Terços</span>
-                <strong className={styles.statValue}>{stats?.rosariesPrayed ?? "–"}</strong>
+              <button className={styles.tile} onClick={() => goToChart("rosaries")}>
+                <span className={styles.tileIcon}><BookHeart size={17}/></span>
+                <strong className={styles.tileNum}>{stats?.rosariesPrayed ?? "–"}</strong>
+                <span className={styles.tileLabel}>Terços</span>
                 <Delta value={stats?.thisWeek?.rosaries}/>
               </button>
-
-              <div className={styles.statCard}>
-                <div className={styles.statIcon}><Crown size={17}/></div>
-                <span className={styles.statLabel}>Consagrações</span>
-                <strong className={styles.statValue}>{stats?.consecrationStarted ?? "–"}</strong>
-                <em className={styles.statDelta}>
-                  {stats ? `${stats.consecrationCompleted ?? 0} concluídas` : ""}
-                </em>
+              <div className={styles.tile}>
+                <span className={styles.tileIcon}><Crown size={17}/></span>
+                <strong className={styles.tileNum}>{stats?.consecrationStarted ?? "–"}</strong>
+                <span className={styles.tileLabel}>Consagrações</span>
+                <em className={styles.statDelta}>{stats ? `${stats.consecrationCompleted ?? 0} concluídas` : ""}</em>
               </div>
-
-              <button className={styles.statCard} onClick={() => goToChart("logins")}>
-                <div className={styles.statIcon}><LogIn size={17}/></div>
-                <span className={styles.statLabel}>Logins</span>
-                <strong className={styles.statValue}>{stats?.thisWeek?.logins ?? "–"}</strong>
+              <button className={styles.tile} onClick={() => goToChart("logins")}>
+                <span className={styles.tileIcon}><LogIn size={17}/></span>
+                <strong className={styles.tileNum}>{stats?.thisWeek?.logins ?? "–"}</strong>
+                <span className={styles.tileLabel}>Logins</span>
                 <em className={styles.statDelta}>essa semana</em>
               </button>
             </div>
 
-            <div className={styles.highlightsGrid}>
-
-              <div className={styles.highlightCol}>
-                <h3 className={styles.highlightTitle}>
-                  <Flame size={14}/> Top engajamento
-                </h3>
+            <div className={styles.listCols}>
+              <div>
+                <div className={styles.flatHead}><span className="o-eb">Top engajamento</span></div>
                 {topEngaged.length === 0 ? (
                   <p className={styles.highlightEmpty}>Sem dados ainda.</p>
-                ) : topEngaged.map((u, i) => (
-                  <div key={u.id} className={styles.compactRow}>
-                    <span className={styles.highlightRank}>{i + 1}</span>
-                    <div className={styles.compactAvatar}>{u.name?.charAt(0)}</div>
-                    <div className={styles.compactInfo}>
-                      <div className={styles.compactNameRow}>
-                        <strong>{u.name}</strong>
+                ) : (
+                  <div className={styles.rows}>
+                    {topEngaged.map((u, i) => (
+                      <div key={u.id} className={styles.row}>
+                        <span className={styles.rank}>{i + 1}</span>
+                        <div className={styles.compactAvatar}>{u.name?.charAt(0)}</div>
+                        <div className={styles.rowInfo}>
+                          <strong>{u.name}</strong>
+                          <span>{u.spiritualStats?.prayersPrayed || 0} orações · {u.spiritualStats?.rosariesPrayed || 0} terços</span>
+                        </div>
+                        <span className={`${styles.compactStreak} ${streakClass(u.spiritualStats?.prayerStreak || 0)}`}>
+                          <Flame size={12}/> {u.spiritualStats?.prayerStreak || 0}
+                        </span>
                       </div>
-                      <span className={styles.compactEmail}>
-                        {u.spiritualStats?.prayersPrayed || 0} orações · {u.spiritualStats?.rosariesPrayed || 0} terços
-                      </span>
-                    </div>
-                    <span className={`${styles.compactStreak} ${streakClass(u.spiritualStats?.prayerStreak || 0)}`}>
-                      <Flame size={12}/> {u.spiritualStats?.prayerStreak || 0}
-                    </span>
+                    ))}
                   </div>
-                ))}
+                )}
               </div>
 
-              <div className={styles.highlightCol}>
-                <h3 className={styles.highlightTitle}>
-                  <CalendarDays size={14}/> Últimos cadastros
-                </h3>
+              <div>
+                <div className={styles.flatHead}><span className="o-eb">Últimos cadastros</span></div>
                 {recentSignups.length === 0 ? (
                   <p className={styles.highlightEmpty}>Sem dados ainda.</p>
-                ) : recentSignups.map(u => (
-                  <div key={u.id} className={styles.compactRow}>
-                    <div className={styles.compactAvatar}>{u.name?.charAt(0)}</div>
-                    <div className={styles.compactInfo}>
-                      <div className={styles.compactNameRow}>
-                        <strong>{u.name}</strong>
+                ) : (
+                  <div className={styles.rows}>
+                    {recentSignups.map(u => (
+                      <div key={u.id} className={styles.row}>
+                        <div className={styles.compactAvatar}>{u.name?.charAt(0)}</div>
+                        <div className={styles.rowInfo}>
+                          <strong>{u.name}</strong>
+                          <span>{fmtDate(u.createdAt)}</span>
+                        </div>
                         {u.emailVerified
                           ? <span className={styles.verifiedDot} title="Verificado"><Check size={9}/></span>
                           : <span className={styles.unverifiedDot} title="Não verificado"><AlertCircle size={9}/></span>
                         }
                       </div>
-                      <span className={styles.compactEmail}>{fmtDate(u.createdAt)}</span>
-                    </div>
+                    ))}
                   </div>
-                ))}
+                )}
               </div>
-
             </div>
           </section>
         )}
@@ -822,11 +807,8 @@ export default function AdminPanel() {
         {activeTab === "users" && (
           <section className={styles.section}>
 
-            <div className={styles.usersHeader}>
-              <div className={styles.sectionTitle}>
-                <Users size={17}/>
-                <h2>Usuários</h2>
-              </div>
+            <div className={styles.flatHead}>
+              <h2 className={`o-eb ${styles.flatTitle}`}>Usuários</h2>
               <div className={styles.viewToggle}>
                 <button
                   className={`${styles.viewBtn} ${viewMode === "cards" ? styles.viewBtnActive : ""}`}
@@ -846,6 +828,16 @@ export default function AdminPanel() {
                 </button>
               </div>
             </div>
+
+            {stats && (
+              <div className={styles.summary}>
+                <span><strong>{stats.totalUsers}</strong> contas</span>
+                <i aria-hidden="true"/>
+                <span><strong>{stats.totalVerified}</strong> verificadas</span>
+                <i aria-hidden="true"/>
+                <span><strong>{stats.thisWeek?.newUsers ?? 0}</strong> novas na semana</span>
+              </div>
+            )}
 
             {/* SEARCH + FILTROS */}
             <div className={styles.searchRow}>
@@ -896,7 +888,7 @@ export default function AdminPanel() {
             <div className={styles.subHeader}>
               <span>
                 {usersLoading
-                  ? <Loader2 size={13} className={styles.spinIcon}/>
+                  ? <Spinner size={13} className={styles.spinIcon}/>
                   : `${sortedUsers.length} encontrados`
                 }
               </span>
@@ -927,9 +919,8 @@ export default function AdminPanel() {
         {/* ── GRÁFICOS ── */}
         {activeTab === "charts" && (
           <section className={styles.section}>
-            <div className={styles.sectionTitle}>
-              <BarChart3 size={17}/>
-              <h2>Gráficos</h2>
+            <div className={styles.flatHead}>
+              <h2 className={`o-eb ${styles.flatTitle}`}>Gráficos</h2>
             </div>
             <p className={styles.sectionHint}>
               {chartView === "evolution"
@@ -1013,9 +1004,8 @@ export default function AdminPanel() {
 
         {activeTab === "system" && (
           <section className={styles.section}>
-            <div className={styles.sectionTitle}>
-              <Terminal size={17}/>
-              <h2>Sistema</h2>
+            <div className={styles.flatHead}>
+              <h2 className={`o-eb ${styles.flatTitle}`}>Sistema</h2>
             </div>
             <p className={styles.sectionHint}>
               Informações técnicas do backend — só pra quem for mexer no código.
@@ -1028,24 +1018,20 @@ export default function AdminPanel() {
               </div>
             ) : systemStatus ? (
               <>
-                <div className={styles.systemGrid}>
-                  <div className={styles.systemCard}>
-                    <Database size={16}/>
-                    <span>Banco de dados</span>
-                    <strong className={systemStatus.database === "up" ? styles.systemOk : styles.systemDown}>
-                      {systemStatus.database === "up" ? "Conectado" : "Indisponível"}
-                    </strong>
-                  </div>
-                  <div className={styles.systemCard}>
-                    <Clock size={16}/>
-                    <span>No ar há</span>
-                    <strong>{fmtUptime(systemStatus.uptimeSeconds)}</strong>
-                  </div>
-                  <div className={styles.systemCard}>
-                    <Cpu size={16}/>
-                    <span>Memória (RSS)</span>
+                <div className={`${styles.hero} ${styles.heroStatic}`}>
+                  <span className="o-eb"><Database size={13}/> Banco de dados</span>
+                  <strong className={styles.heroState}>
+                    {systemStatus.database === "up" ? "Conectado" : "Indisponível"}
+                  </strong>
+                  <span className={styles.heroFoot}>No ar há {fmtUptime(systemStatus.uptimeSeconds)}</span>
+                </div>
+
+                <div className={styles.tileGrid}>
+                  <div className={styles.tile}>
+                    <span className={styles.tileIcon}><Cpu size={17}/></span>
+                    <span className={styles.tileLabel}>Memória (RSS)</span>
                     <div className={styles.systemMemoryRow}>
-                      <strong>{systemStatus.memory?.rssMB} MB</strong>
+                      <strong className={styles.tileSmall}>{systemStatus.memory?.rssMB} MB</strong>
                       {(() => {
                         const sev = memorySeverity(systemStatus.memory?.rssMB || 0)
                         const title = sev === "good" ? "Tranquilo" : sev === "warn" ? "Acompanhar" : "Alto"
@@ -1062,10 +1048,10 @@ export default function AdminPanel() {
                       heap {systemStatus.memory?.heapUsedMB} / {systemStatus.memory?.heapTotalMB} MB
                     </span>
                   </div>
-                  <div className={styles.systemCard}>
-                    <Terminal size={16}/>
-                    <span>Node / ambiente</span>
-                    <strong className={styles.systemSmall}>
+                  <div className={styles.tile}>
+                    <span className={styles.tileIcon}><Terminal size={17}/></span>
+                    <span className={styles.tileLabel}>Node / ambiente</span>
+                    <strong className={styles.tileSmall}>
                       {systemStatus.nodeVersion} · {systemStatus.environment}
                     </strong>
                   </div>
@@ -1264,7 +1250,7 @@ export default function AdminPanel() {
                 onClick={() => deleteModal.userId && performDelete(deleteModal.userId)}
               >
                 {deleteLoading
-                  ? <><Loader2 size={14} className={styles.spinIcon}/> Deletando…</>
+                  ? <><Spinner size={14} className={styles.spinIcon}/> Deletando…</>
                   : "Deletar"
                 }
               </button>
@@ -1295,7 +1281,7 @@ export default function AdminPanel() {
                 onClick={() => pwdModal.userId && performToggleAdmin(pwdModal.userId, pwdModal.current, adminPassword)}
               >
                 {adminLoading
-                  ? <><Loader2 size={14} className={styles.spinIcon}/> Verificando…</>
+                  ? <><Spinner size={14} className={styles.spinIcon}/> Verificando…</>
                   : "Confirmar"
                 }
               </button>

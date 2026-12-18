@@ -1,0 +1,21 @@
+.wm{ display:inline-block; line-height:1; vertical-align:middle; }
+.row{
+ position:relative; display:inline-flex; align-items:flex-end; padding:.32em .12em .24em;
+ font-family:"Cinzel",serif; font-weight:600; letter-spacing:.14em; line-height:1;
+}
+.row > span{ display:inline-block; }
+.dark{ color:#5c0c0e; --gold:linear-gradient(180deg,#c39a35,#8a6a1f); }
+.light{ color:#f4ead8; --gold:linear-gradient(180deg,#f6e4b0,#d9b255 60%,#a47c22); }
+
+/* o T: só a haste (o braço é a barra única que cruza a palavra) */
+.t{ position:relative; width:.72em; height:.7em; margin-right:-.14em; }
+.stem{
+ position:absolute; left:50%; bottom:-.22em; width:.1em; margin-left:-.05em;
+ top:-.42em; /* passa do braço: a ponta da cruz */
+ background:var(--gold); border-radius:.02em;
+}
+/* braço da cruz: atravessa toda a palavra, um pouco acima das letras */
+.bar{
+ position:absolute; left:-.04em; right:-.18em; top:.17em; height:.055em; border-radius:.03em; background:var(--gold);
+ /* alinhado à haste: a haste sobe até aqui e passa do braço */
+}

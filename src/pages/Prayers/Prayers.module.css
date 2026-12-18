@@ -13,7 +13,7 @@
   padding:
     calc(env(safe-area-inset-top) + 28px)
     18px
-    calc(env(safe-area-inset-bottom) + 10px);
+    0px;
 
   background:
     linear-gradient(
@@ -382,7 +382,7 @@ SPACER
 
 .pageSpacer{
 
-  height:var(--navbar-space);
+  height:var(--page-end);
 
   flex-shrink:0;
 
@@ -401,7 +401,7 @@ TABLET
     padding:
       calc(env(safe-area-inset-top) + 22px)
       14px
-      calc(env(safe-area-inset-bottom) + 12px);
+      0px;
 
   }
 
@@ -536,3 +536,51 @@ VERY SMALL DEVICES
   }
 
 }
+/* ===== botão voltar — pílula (seta + texto) ===== */
+.backButton{ display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; height:42px; min-height:42px; padding:0 18px 0 12px; border-radius:21px; align-self:flex-start;
+ background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; font:700 16px/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; box-shadow:0 6px 14px -8px rgba(92,12,14,.35); cursor:pointer; transition:transform .25s,border-color .2s; }
+.backButton:hover{ border-color:#d9b255; transform:translateX(-2px); }
+.backButton:active{ transform:scale(.96); }
+.backButton span{ display:inline; }
+
+/* ===== MISSAL ILUMINADO — leitura de oração ===== */
+.page{ background:radial-gradient(120% 50% at 50% 0%,#fbf4e6 0%,#f4ead8 70%); }
+.container{ background:transparent; backdrop-filter:none; border:0; box-shadow:none; padding:0; }
+.header h1,.header h2{ font:600 clamp(36px,9vw,48px)/1 var(--oratio-font-text); letter-spacing:0; text-transform:none; color:#3a0709; }
+.header p{ font:400 1.15rem var(--oratio-font-text); color:#6b6258; }
+.iconBox{ border-radius:50%; background:#f4ead8; color:#7d1113; box-shadow:none; }
+.prayerBox{ background:#fffdf9; border:1px solid #eadfce; border-radius:26px; box-shadow:0 14px 30px -22px rgba(92,12,14,.45); }
+.text{ font:400 1.35rem/1.75 var(--oratio-font-text); color:#2b2420; }
+.completeButton{ min-height:54px; border-radius:27px; border:0; background:linear-gradient(145deg,#b0181a,#6f0e10); color:#fff; font:700 15px var(--oratio-font-title); letter-spacing:.14em; text-transform:uppercase; box-shadow:0 12px 22px -10px rgba(125,17,19,.6); }
+
+/* ===== NOVO DESIGN — rosa: página da oração ===== */
+@keyframes novoRise{ from{ opacity:0; transform:translateY(14px) } to{ opacity:1; transform:none } }
+.page{ background:linear-gradient(180deg,#fbf3f5 0%,#f5e8ec 100%); }
+.backButton{ color:#3a1226; border-color:#ecd2db; }
+.iconBox{ background:#f7e6ec; color:#7a3550; }
+.header h1,.header h2{ color:#3a1226; }
+.header p{ color:#a0788a; }
+.prayerBox{ border:1px solid #ecd2db; box-shadow:0 24px 44px -30px rgba(58,18,38,.6); animation:novoRise .6s cubic-bezier(.16,1,.3,1) both; }
+.completeButton{ background:linear-gradient(145deg,#a04a68,#3a1226); box-shadow:0 12px 22px -10px rgba(58,18,38,.6); }
+@media (prefers-reduced-motion:reduce){ .prayerBox{ animation:none } }
+
+/* ===== erro ao carregar ===== */
+.errorBox{ width:100%; max-width:420px; margin:28px auto; padding:26px 20px; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; border-radius:24px; background:#fffdf9; border:1px solid #ecd2db; box-shadow:0 24px 44px -30px rgba(58,18,38,.5); color:#7a3550; animation:novoRise .5s cubic-bezier(.16,1,.3,1) both; }
+.errorBox p{ margin:0; font:600 24px/1.15 var(--oratio-font-text); color:#3a1226; }
+.errorRetry{ min-height:44px; padding:0 22px; border-radius:22px; border:0; background:linear-gradient(180deg,#a04a68,#7a3550); color:#fff; font:700 12px var(--oratio-font-title); letter-spacing:.14em; text-transform:uppercase; cursor:pointer; box-shadow:0 14px 24px -14px rgba(58,18,38,.7); transition:transform .2s; }
+.errorRetry:active{ transform:scale(.96); }
+
+/* ===== Canvas: título + compartilhar redondo à direita, cartão, botão Concluir ===== */
+.container{ width:100%; max-width:720px; margin:0 auto; display:flex; flex-direction:column; gap:16px; padding:8px 4px 0; }
+.header{ display:flex; align-items:center; gap:14px; margin:6px 0 4px; }
+.header > div:nth-child(2){ flex:1; min-width:0; }
+.header h1{ margin:0; }
+.shareWrap{ flex-shrink:0; margin-left:auto; }
+.shareWrap button{ width:46px; height:46px; margin:0; padding:0; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid #ecd2db; background:#fffdf9; color:#7a3550; box-shadow:0 8px 16px -10px rgba(58,18,38,.5); transition:transform .2s, background .2s; }
+.shareWrap button:hover{ transform:translateY(-2px); background:#f7e6ec; }
+.prayerBox{ padding:30px 28px; }
+.text{ white-space:pre-wrap; word-break:break-word; margin:0; font-family:var(--oratio-font-text); }
+.completeButton{ width:100%; display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; transition:transform .2s, box-shadow .2s; }
+.completeButton:hover:not(:disabled){ transform:translateY(-2px); }
+.completeButton:active:not(:disabled){ transform:scale(.985); }
+@media (max-width:480px){ .prayerBox{ padding:22px 18px; } .header{ gap:10px; } }

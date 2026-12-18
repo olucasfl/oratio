@@ -1,40 +1,23 @@
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { toast } from "sonner";
 
 import { readFlash } from "../../utils/flash";
-import styles from "./FlashToast.module.css";
 
 /*
-Mostra a mensagem "flash" (utils/flash.ts) da navegação atual e some sozinho.
-Montado no App fora das Routes — sobrevive ao navigate() que dispara o flash.
-Hoje só o E4 do login com Google usa isto ("Sua conta Google foi conectada").
+Mostra a mensagem "flash" (utils/flash.ts) da navegação atual como toast
+(sonner, tema do canvas em AppToaster). Montado no App fora das Routes —
+sobrevive ao navigate() que dispara o flash. Hoje só o E4 do login com Google
+usa isto ("Sua conta Google foi conectada"). Não renderiza nada por si.
 */
 export default function FlashToast() {
   const location = useLocation();
-  const [message, setMessage] = useState<string | null>(null);
 
-  // a cada troca de rota, consome uma mensagem pendente (se houver). O
-  // setState vai num microtask pra não ser síncrono dentro do effect.
+  // a cada troca de rota, consome uma mensagem pendente (se houver)
   useEffect(() => {
     const pending = readFlash();
-    if (!pending) return;
-    const id = setTimeout(() => setMessage(pending), 0);
-    return () => clearTimeout(id);
+    if (pending) toast.success(pending);
   }, [location.pathname]);
 
-  useEffect(() => {
-    if (!message) return;
-    const timer = setTimeout(() => setMessage(null), 4000);
-    return () => clearTimeout(timer);
-  }, [message]);
-
-  if (!message) return null;
-
-  return createPortal(
-    <div className={styles.toast} role="status">
-      {message}
-    </div>,
-    document.body,
-  );
+  return null;
 }

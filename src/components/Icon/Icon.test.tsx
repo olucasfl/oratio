@@ -65,4 +65,14 @@ describe("ícones do Google no index.html", () => {
     expect(new Set(UI_ICONS).size).toBe(UI_ICONS.length)
     for (const name of ALL_ICON_NAMES) expect(name).toMatch(/^[a-z0-9_]+$/)
   })
+
+  it("duotone vira disco com o glifo preenchido; plain não muda", () => {
+    const { container, rerender } = render(<Icon name="favorite" tone="duotone" size={20} />)
+    const el = container.firstElementChild as HTMLElement
+    expect(el.className).toMatch(/duotone/)
+    expect(el.className).toMatch(/filled/)
+    expect(el.style.width).toBe("34px")
+    rerender(<Icon name="favorite" />)
+    expect((container.firstElementChild as HTMLElement).className).not.toMatch(/duotone/)
+  })
 })

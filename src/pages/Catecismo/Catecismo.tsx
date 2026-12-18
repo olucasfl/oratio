@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react"
+import OpeningState from "../../components/OpeningState/OpeningState"
+import ErrorState from "../../components/ErrorState/ErrorState"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
@@ -42,6 +44,7 @@ export default function Catecismo() {
   usePublishHeightVar(footerRef, viewerRef, "--pdf-footer-height")
 
   const [page,         setPage]         = useState(1)
+  const [docKey,       setDocKey]       = useState(0)
   const [numPages,     setNumPages]     = useState(0)
   const [baseWidth,    setBaseWidth]    = useState<number | undefined>(undefined)
   const [zoomLevel,    setZoomLevel]    = useState(1.0)
@@ -267,15 +270,19 @@ export default function Catecismo() {
         <div ref={viewerRef} className={styles.viewer}>
 
           <Document
+            key={docKey}
             file="/catecismo.pdf"
             onLoadSuccess={onLoadSuccess}
             loading={
-              <div className={styles.pdfLoading}>
-                <div className={styles.spinner} />
-                <span>Carregando catecismo...</span>
-              </div>
+              <OpeningState label="Abrindo o Catecismo…" />
             }
-            error={<div className={styles.pdfError}>Erro ao carregar o PDF.</div>}
+            error={
+              <ErrorState
+                kind={typeof navigator !== "undefined" && navigator.onLine === false ? "network" : "server"}
+                title="Não foi possível abrir o Catecismo"
+                onRetry={()=>setDocKey((k)=>k+1)}
+              />
+            }
           >
             {!pdfLoading && (
               <Page

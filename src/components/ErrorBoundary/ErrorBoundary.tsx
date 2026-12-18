@@ -1,6 +1,6 @@
-import { Component } from "react";
 import type { ErrorInfo, ReactNode } from "react";
-import styles from "./ErrorBoundary.module.css";
+import { ErrorBoundary as ReactErrorBoundary } from "react-error-boundary";
+import BrandScreen from "../BrandScreen/BrandScreen";
 
 interface Props {
   children: ReactNode;
@@ -12,10 +12,6 @@ interface Props {
   recurso pra quando o próprio roteamento quebrou.
   */
   onReset?: () => void;
-}
-
-interface State {
-  hasError: boolean;
 }
 
 const ERROR_LOG_KEY = "oratio_error_log";
@@ -58,53 +54,39 @@ function recordError(error: Error, info: ErrorInfo) {
 
 }
 
-export default class ErrorBoundary extends Component<Props, State> {
+function Fallback({ resetErrorBoundary }: { resetErrorBoundary: () => void }) {
+  return (
+    <BrandScreen
+      eyebrow="Algo saiu do caminho"
+      title="Algo deu errado"
+      actions={
+        <>
+          <button type="button" onClick={resetErrorBoundary}>Voltar ao início</button>
+          <button type="button" onClick={() => window.location.reload()}>Recarregar</button>
+        </>
+      }
+    >
+      Encontramos um problema inesperado. Tente voltar para o início.
+    </BrandScreen>
+  );
+}
 
-  state: State = { hasError: false };
-
-  static getDerivedStateFromError(): State {
-    return { hasError: true };
-  }
-
-  componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error("Erro inesperado capturado pelo ErrorBoundary:", error, info);
-    recordError(error, info);
-  }
-
-  handleReset = () => {
-
-    this.setState({ hasError: false });
-
-    if (this.props.onReset) {
-      this.props.onReset();
-    } else {
-      window.location.href = "/oratio/home";
-    }
-
-  };
-
-  render() {
-
-    if (this.state.hasError) {
-
-      return (
-        <div className={styles.wrapper}>
-          <div className={styles.card}>
-            <h1 className={styles.title}>Algo deu errado</h1>
-            <p className={styles.text}>
-              Encontramos um problema inesperado. Tente voltar para o início.
-            </p>
-            <button className={styles.button} onClick={this.handleReset}>
-              Voltar ao início
-            </button>
-          </div>
-        </div>
-      );
-
-    }
-
-    return this.props.children;
-
-  }
-
+/* Usa react-error-boundary (reset, erro dentro do fallback); o rastro local e a
+   navegação de saída seguem as mesmas regras de antes. */
+export default function ErrorBoundary({ children, onReset }: Props) {
+  return (
+    <ReactErrorBoundary
+      FallbackComponent={Fallback}
+      onError={(error, info) => {
+        console.error("Erro inesperado capturado pelo ErrorBoundary:", error, info);
+        recordError(error as Error, info);
+      }}
+      onReset={() => {
+        if (onReset) onReset();
+        else window.location.href = "/oratio/home";
+      }}
+    >
+      {children}
+    </ReactErrorBoundary>
+  );
 }

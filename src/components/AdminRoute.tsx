@@ -1,22 +1,20 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { getProfile } from "../services/profileService";
+import RouteFallback from "./RouteFallback/RouteFallback";
 
-export default function AdminRoute({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-
-  const [status, setStatus] = useState<"loading" | "allowed" | "denied">("loading");
+export default function AdminRoute({ children }: { children: React.ReactNode }) {
+  const [status, setStatus] = useState<"loading" | "allowed" | "denied">(
+    "loading",
+  );
 
   useEffect(() => {
-
     let active = true;
 
     getProfile()
       .then((profile) => {
-        if (active) setStatus(profile?.isAdmin ? "allowed" : "denied");
+        if (active)
+          setStatus(profile?.isAdmin ? "allowed" : "denied");
       })
       .catch(() => {
         if (active) setStatus("denied");
@@ -25,11 +23,10 @@ export default function AdminRoute({
     return () => {
       active = false;
     };
-
   }, []);
 
   if (status === "loading") {
-    return null;
+    return <RouteFallback />;
   }
 
   if (status === "denied") {
@@ -37,5 +34,4 @@ export default function AdminRoute({
   }
 
   return children;
-
 }

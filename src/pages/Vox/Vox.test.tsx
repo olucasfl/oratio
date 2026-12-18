@@ -101,6 +101,20 @@ describe("Vox", () => {
     expect(navigateMock).toHaveBeenCalledWith("/oratio/vox", { replace: true, state: null })
   })
 
+  it("pergunta vinda da Home: cria conversa nova e envia o texto sozinha", async () => {
+    m.messages.mockResolvedValue([])
+    m.stream.mockResolvedValue({ reply: "ok" })
+    render(
+      <MemoryRouter initialEntries={[{ pathname: "/oratio/vox", state: { ask: "Quem foi Santo Agostinho?" } }]}>
+        <Vox />
+      </MemoryRouter>
+    )
+    await waitFor(() => expect(m.create).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(m.stream).toHaveBeenCalled())
+    expect(m.stream.mock.calls[0][0]).toBe("Quem foi Santo Agostinho?")
+    expect(m.stream.mock.calls[0][1]).toBe("c2")
+  })
+
   it("does not prefill anything when there is no draft", async () => {
     renderVox()
     await screen.findByText("O que é a graça?")
@@ -152,6 +166,35 @@ describe("Vox", () => {
     fireEvent.click(screen.getByRole("button", { name: "Enviar mensagem" }))
 
     await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument())
+  })
+
+  it("'Refazer resposta' reenvia a última pergunta", async () => {
+    m.stream.mockResolvedValue({ success: true })
+    renderVox()
+    await screen.findByText("A graça é um dom de Deus.")
+
+    fireEvent.click(screen.getByRole("button", { name: /Refazer resposta/ }))
+
+    await waitFor(() =>
+      expect(m.stream).toHaveBeenCalledWith("O que é a graça?", "c1", expect.any(Function)),
+    )
+  })
+
+  it("falha de envio mostra 'Copiar pergunta' e copia o texto da pergunta", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true })
+    m.stream.mockResolvedValue({ success: false, error: "TIMEOUT" })
+    renderVox()
+    await screen.findByText("O que é a graça?")
+
+    fireEvent.change(screen.getByLabelText("Digite sua pergunta para o Vox"), {
+      target: { value: "Quem é Deus?" },
+    })
+    fireEvent.click(screen.getByRole("button", { name: "Enviar mensagem" }))
+
+    const copy = await screen.findByRole("button", { name: "Copiar pergunta" })
+    fireEvent.click(copy)
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith("Quem é Deus?"))
   })
 
   it("deletes a conversation after confirmation", async () => {

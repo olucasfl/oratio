@@ -1,0 +1,30 @@
+.panel{ display:none; }
+
+@media (min-width:768px){
+ .panel{
+  position:fixed; top:0; bottom:0; left:0; width:44%;
+  display:block; overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%,#7d1113 0,#4a080a 62%,#2a0405 100%);
+ }
+}
+
+.panel::before{ content:""; position:absolute; inset:0; background:repeating-linear-gradient(135deg,rgba(255,255,255,.075) 0 1px,transparent 1px 5px); pointer-events:none; }
+.ringA,.ringB{ position:absolute; left:50%; top:42%; border-radius:50%; transform:translate(-50%,-50%); }
+.ringA{ width:460px; height:460px; border:1px solid rgba(246,228,176,.22); animation:o-glow 3.4s ease-in-out infinite; }
+.ringB{ width:370px; height:370px; border:1px dashed rgba(246,228,176,.25); animation:o-spin 40s linear infinite; }
+
+.center{
+ position:absolute; left:0; right:0; top:42%; transform:translateY(-50%);
+ display:flex; flex-direction:column; align-items:center; gap:18px;
+}
+.emblem{ filter:drop-shadow(0 10px 30px rgba(0,0,0,.45)); }
+.word{ font-size:54px; letter-spacing:.2em; font-weight:600; padding-left:.2em; }
+
+.tagline{
+ position:absolute; left:60px; right:60px; bottom:64px; margin:0;
+ text-align:center; color:#e8d5a8; font-size:26px; font-style:italic; line-height:1.25;
+ animation:o-rise .8s var(--ease-out) .9s both;
+}
+.tiny{ display:block; margin-top:12px; color:#c39a35; font-size:11px; font-style:normal; }
+
+@media (prefers-reduced-motion:reduce){ .ringA,.ringB{ animation:none; } }

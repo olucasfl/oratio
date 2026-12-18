@@ -17,7 +17,7 @@ QUARESMA DE SÃO MIGUEL — tela do dia (passo a passo)
  padding:
   calc(16px + env(safe-area-inset-top))
   18px
-  calc(40px + env(safe-area-inset-bottom));
+  var(--page-end);
 
  display:flex;
  flex-direction:column;
@@ -566,3 +566,16 @@ MOVIMENTO REDUZIDO
  }
 
 }
+
+
+/* ===== MISSAL ILUMINADO — redesenho ===== */
+.back{ display:inline-flex; align-items:center; gap:6px; height:42px; padding:0 18px 0 12px; border-radius:21px; background:#fffdf9; border:1px solid #eadfce; color:#5c0c0e; font:700 16px/1 var(--oratio-font-text); box-shadow:0 6px 14px -8px rgba(92,12,14,.35); transition:transform .25s,border-color .2s; }
+.back:hover{ border-color:#d9b255; transform:translateX(-2px); }
+.back:active{ transform:scale(.96); }
+.container{ background:radial-gradient(120% 40% at 50% 0%,#fbf4e6 0%,transparent 70%); }
+.dayBadge{ border:0; font:700 12px var(--oratio-font-title); letter-spacing:.16em; text-transform:uppercase; }
+.prayer{ border-radius:28px; background:#fffdf9; border:1px solid #eadfce; box-shadow:0 18px 34px -24px rgba(10,18,36,.4); }
+.prayerTitle{ font:600 28px/1.1 var(--oratio-font-text); }
+.prayerText{ font:400 21px/1.7 var(--oratio-font-text); }
+.nav{ border-radius:999px; padding:8px; background:rgba(255,253,249,.94); border:1px solid #eadfce; box-shadow:0 20px 40px -18px rgba(10,18,36,.4); }
+.primary,.secondary,.finish{ height:52px; border-radius:999px; font:700 13px var(--oratio-font-title); letter-spacing:.14em; text-transform:uppercase; }

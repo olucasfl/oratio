@@ -1,4 +1,7 @@
+import { toast } from "sonner"
 import { useEffect,useState } from "react"
+import { motion } from "motion/react"
+import { enterProps } from "../../components/Motion/enter"
 import {
   useParams,
   useNavigate
@@ -7,8 +10,7 @@ import {
 import {
   ChevronLeft,
   Search,
-  BookOpen,
-  Sparkles
+  BookOpen
 } from "lucide-react"
 
 import styles from "./CategoryPrayers.module.css"
@@ -20,8 +22,6 @@ import {
 import { usePullToRefresh }
 from "../../hooks/usePullToRefresh"
 
-import BottomNavbar
-from "../../components/BottomNavbar/BottomNavbar"
 
 /* =========================
 NORMALIZAR TEXTO
@@ -44,14 +44,21 @@ function normalizeText(
 export default function CategoryPrayers(){
 
   const { slug } = useParams()
+  const categoryTitle =
+    slug && /^[a-z-]+$/.test(slug)
+      ? slug.replace(/-/g, " ").replace(/^./, (c)=>c.toUpperCase())
+      : "Orações"
 
   const navigate = useNavigate()
 
   const [prayers,setPrayers] =
-    useState<any[]>([])
+    useState<{ id?:string; title?:string; [k:string]:unknown }[]>([])
 
   const [loading,setLoading] =
     useState(true)
+
+  const [failed,setFailed] =
+    useState(false)
 
   const [search,setSearch] =
     useState("")
@@ -70,6 +77,8 @@ export default function CategoryPrayers(){
       return
     }
 
+    setFailed(false)
+
     try{
 
       const data =
@@ -82,6 +91,9 @@ export default function CategoryPrayers(){
       console.log(
         "Erro ao carregar orações"
       )
+
+      setFailed(true)
+      toast.error("Não foi possível carregar as orações.")
 
     }finally{
 
@@ -103,7 +115,7 @@ export default function CategoryPrayers(){
   const filteredPrayers =
     !searchText
       ? prayers
-      : prayers.filter((p:any)=>{
+      : prayers.filter((p)=>{
 
           const title =
             normalizeText(
@@ -137,25 +149,13 @@ export default function CategoryPrayers(){
 
         <div className={styles.header}>
 
-          <div className={styles.badge}>
-
-            <Sparkles size={17}/>
-
-            <span>
-              Biblioteca Católica
-            </span>
-
-          </div>
+          <span className={styles.eyebrow}>
+            Categoria
+          </span>
 
           <h1>
-            Orações
+            {categoryTitle}
           </h1>
-
-          <p>
-            Explore orações,
-            devoções e momentos
-            de espiritualidade.
-          </p>
 
         </div>
 
@@ -206,6 +206,31 @@ export default function CategoryPrayers(){
           )}
 
           {!loading &&
+          failed && (
+
+            <div className={styles.errorBox} role="alert">
+
+              <BookOpen size={34}/>
+
+              <p>
+                Não foi possível
+                carregar as orações.
+              </p>
+
+              <button
+                type="button"
+                className={styles.errorRetry}
+                onClick={()=>{ setLoading(true); load() }}
+              >
+                Tentar novamente
+              </button>
+
+            </div>
+
+          )}
+
+          {!loading &&
+          !failed &&
           filteredPrayers.length === 0 && (
 
             <div className={styles.empty}>
@@ -222,10 +247,9 @@ export default function CategoryPrayers(){
           )}
 
           {!loading &&
-          filteredPrayers.map(p=>(
+          filteredPrayers.map((p,i)=>(
 
-            <button
-              key={p.id}
+            <motion.button {...enterProps(i)} key={p.id}
               className={styles.card}
               onClick={()=>
                 navigate(
@@ -264,7 +288,7 @@ export default function CategoryPrayers(){
                 →
               </div>
 
-            </button>
+            </motion.button>
 
           ))}
 
@@ -273,8 +297,6 @@ export default function CategoryPrayers(){
       </section>
 
       <div className={styles.pageSpacer}/>
-
-      <BottomNavbar/>
 
     </main>
 

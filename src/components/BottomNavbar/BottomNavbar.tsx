@@ -1,14 +1,8 @@
 import { useNavigate, useLocation } from "react-router-dom"
-import { useState } from "react"
-import type { ComponentType } from "react"
+import { useLayoutEffect, useState } from "react"
 
-import {
- BookOpen,
- User,
- MessageCircleHeart,
- Home,
- Book
-} from "lucide-react"
+import OIcon from "../OIcon/OIcon"
+import type { OIconName } from "../OIcon/icons"
 
 import styles from "./BottomNavbar.module.css"
 
@@ -21,7 +15,7 @@ import GuestGateModal from "../GuestGateModal/GuestGateModal"
 type NavItem = {
  label:string
  path:string
- icon:ComponentType<{ size?: number }>
+ icon:OIconName
  locked?:boolean
  gateMessage?:string
 }
@@ -41,7 +35,22 @@ export default function BottomNavbar(){
  */
  const keyboardOpen = useKeyboardOpen()
 
- if(!isPWA()){
+ const visible = isPWA()
+
+ /*
+ Enquanto a navbar está na tela, <html data-navbar> faz as variáveis de
+ borda de baixo (variables.css: --navbar-h, --bottom-inset, --page-end)
+ reservarem a altura dela. Sai da tela → o atributo sai junto, e o espaço
+ volta a ser só "área segura + margem".
+ */
+ useLayoutEffect(()=>{
+  if(!visible) return
+  const root = document.documentElement
+  root.setAttribute("data-navbar", "")
+  return ()=>root.removeAttribute("data-navbar")
+ },[visible])
+
+ if(!visible){
   return null
  }
 
@@ -50,11 +59,11 @@ export default function BottomNavbar(){
  }
 
  const leftItems:NavItem[] = [
-  { label:"Bíblia", path:"/oratio/biblia", icon:BookOpen },
+  { label:"Bíblia", path:"/oratio/biblia", icon:"biblia" },
   {
    label:"Catecismo",
    path:"/oratio/catecismo",
-   icon:Book,
+   icon:"catecismo",
    locked:true,
    gateMessage:"Crie uma conta para acessar o Catecismo completo."
   }
@@ -64,14 +73,14 @@ export default function BottomNavbar(){
   {
    label:"VoxAI",
    path:"/oratio/vox",
-   icon:MessageCircleHeart,
+   icon:"vox",
    locked:true,
    gateMessage:"Crie uma conta para conversar com o VoxAI, seu assistente espiritual católico."
   },
   {
    label:"Perfil",
    path:"/oratio/profile",
-   icon:User,
+   icon:"perfil",
    locked:true,
    gateMessage:"Crie uma conta para acessar seu perfil, salvar suas configurações e acompanhar seu progresso espiritual."
   }
@@ -89,7 +98,6 @@ export default function BottomNavbar(){
  }
 
  function renderItem(item:NavItem){
-  const Icon = item.icon
   const active = isActive(item.path)
 
   return (
@@ -99,7 +107,7 @@ export default function BottomNavbar(){
     onClick={()=>handleItemClick(item)}
     aria-label={`Abrir ${item.label}`}
    >
-    <Icon size={21}/>
+    <OIcon name={item.icon} size={24}/>
     <span>{item.label}</span>
    </button>
   )
@@ -122,7 +130,7 @@ export default function BottomNavbar(){
         onClick={()=>navigate("/oratio/home")}
         aria-label="Abrir início"
     >
-        <Home size={26}/>
+        <OIcon name="home" size={28}/>
     </button>
 
     <div className={styles.side}>

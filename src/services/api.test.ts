@@ -212,7 +212,7 @@ describe("response interceptor — 401 refresh flow", () => {
     const err = { response: { status: 401 }, config: { url: "/oratio/home", headers: {} } }
 
     await expect(rejected(err)).rejects.toBe(err)
-    expect(window.location.href).toBe("/login")
+    expect(window.location.href).toBe("/login?expirou=1")
     expect(localStorage.getItem("access_token")).toBeNull()
   })
 
@@ -297,7 +297,7 @@ describe("response interceptor — 401 refresh flow", () => {
     const err = { response: { status: 401 }, config: originalRequest }
 
     await expect(rejected(err)).rejects.toBe(refreshErr)
-    expect(window.location.href).toBe("/login")
+    expect(window.location.href).toBe("/login?expirou=1")
   })
 
 })

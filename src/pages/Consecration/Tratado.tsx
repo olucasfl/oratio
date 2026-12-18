@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react"
+import OpeningState from "../../components/OpeningState/OpeningState"
 import { useNavigate } from "react-router-dom"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
@@ -161,10 +162,7 @@ export default function Tratado() {
             file="/tratado.pdf"
             onLoadSuccess={onLoadSuccess}
             loading={
-              <div className={styles.pdfLoading}>
-                <div className={styles.spinner} />
-                <span>Carregando tratado...</span>
-              </div>
+              <OpeningState label="Abrindo o Tratado…" />
             }
             error={<div className={styles.pdfError}>Erro ao carregar o PDF.</div>}
           >

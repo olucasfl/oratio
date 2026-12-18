@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import Spinner from "../../components/Spinner/Spinner"
 import { useNavigate, useSearchParams } from "react-router-dom"
 
 import styles from "./AccountSettings.module.css"
@@ -15,8 +16,7 @@ import {
  ChevronLeft,
  KeyRound,
  Mail,
- Pencil,
- Loader2
+ Pencil
 } from "lucide-react"
 
 /*
@@ -211,7 +211,7 @@ export default function AccountSettings(){
       {hasPassword === null && (
 
        <button className={styles.actionButton} disabled>
-        <Loader2 size={16} className={styles.spinIcon}/> Carregando…
+        <Spinner size={16} className={styles.spinIcon}/> Carregando…
        </button>
 
       )}

@@ -1,12 +1,24 @@
-import { useEffect, useState } from "react"
-import type { ReactNode } from "react"
+import { useEffect, useRef, useState } from "react"
+import type { ReactNode, CSSProperties } from "react"
 import { useNavigate } from "react-router-dom"
+import { motion, useReducedMotion } from "motion/react"
+import { toast } from "sonner"
 import styles from "./LiturgiaFull.module.css"
 import { ChevronLeft, ChevronRight, Calendar, RotateCcw } from "lucide-react"
-import BottomNavbar from "../../components/BottomNavbar/BottomNavbar"
 import { getLiturgiaFull } from "../../services/liturgiaService"
 import { useOffline } from "../../hooks/useOffline"
 import { usePullToRefresh } from "../../hooks/usePullToRefresh"
+import { getFerialColor } from "../../utils/liturgicalCelebration"
+
+/* cor do dia → degradê do herói (igual ao canvas: o folheto veste a cor litúrgica) */
+const HERO: Record<string,{ hero:string, deep:string, soft:string }> = {
+  roxo:     { hero:"#6a4c93", deep:"#35204f", soft:"#efe8f5" },
+  verde:    { hero:"#2f6b4b", deep:"#12301f", soft:"#e6f1ea" },
+  branco:   { hero:"#a47c22", deep:"#5a3f0c", soft:"#f6ecd2" },
+  dourado:  { hero:"#a47c22", deep:"#5a3f0c", soft:"#f6ecd2" },
+  vermelho: { hero:"#9a2846", deep:"#4a0f20", soft:"#fbe9ee" },
+  rosa:     { hero:"#b25f81", deep:"#6b2a45", soft:"#fbeef3" },
+}
 
 function cacheKey(date:Date){
 
@@ -18,15 +30,57 @@ function cacheKey(date:Date){
 
 }
 
+/* Forma (parcial) do folheto da Missa devolvido pela API. O conteúdo das seções
+   é heterogêneo (texto, falas padre/assembleia/todos, salmo com refrão…), por
+   isso o valor é um `Valor` recursivo e é estreitado em cada render. */
+interface Fala { padre?:string; assembleia?:string; todos?:string }
+type Valor = string | Fala | Valor[] | { [k:string]: Valor | null | undefined } | null | undefined
+interface Secao { titulo:string; conteudo:{ [k:string]: Valor | null | undefined } }
+interface Missa {
+  data?:string; tipo?:string; liturgia?:string; cor?:string
+  secoes: Secao[]
+}
+interface Refrao { refrao:string; referencia?:string; texto?:string }
+interface EvangelhoValor { abertura?:Fala[]; final?:Fala[]; referencia?:string; texto?:string }
+
 export default function LiturgiaFull(){
 
-  const [missa, setMissa] = useState<any>(null)
+  const [missa, setMissa] = useState<Missa | null>(null)
   const [dataSelecionada, setDataSelecionada] = useState(new Date())
   const [showAviso, setShowAviso] = useState(true)
   const [erro, setErro] = useState(false)
+  const [parte, setParte] = useState(0)
 
+  const reduce = useReducedMotion()
   const isOffline = useOffline()
   const navigate = useNavigate()
+
+  const secoesRef = useRef<(HTMLElement | null)[]>([])
+
+  /* clique na barra: rola até a parte escolhida */
+  function irParaParte(i:number){
+    setParte(i)
+    secoesRef.current[i]?.scrollIntoView({ behavior:"smooth", block:"start" })
+  }
+
+  /* ao rolar, a barra acompanha em que parte da Missa a pessoa está */
+  useEffect(()=>{
+    const total = missa?.secoes?.length ?? 0
+    if(!total) return
+    function onScroll(){
+      const marca = Math.min(260, window.innerHeight * 0.4)
+      let atual = 0
+      secoesRef.current.forEach((el, i)=>{
+        if(el && el.getBoundingClientRect().top <= marca) atual = i
+      })
+      // no fim da página a última parte pode não alcançar o topo: conta como atual
+      if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) atual = total - 1
+      setParte(atual)
+    }
+    window.addEventListener("scroll", onScroll, { passive:true })
+    onScroll()
+    return ()=>window.removeEventListener("scroll", onScroll)
+  },[missa])
 
   async function loadMissa(date: Date){
 
@@ -70,6 +124,8 @@ export default function LiturgiaFull(){
 
       if(!cached){
         setErro(true)
+      }else{
+        toast.error("Não foi possível atualizar. Mostrando a última liturgia salva.")
       }
 
     }
@@ -77,14 +133,40 @@ export default function LiturgiaFull(){
   }
 
   useEffect(() => {
+    // carrega ao trocar de dia (busca de dados; o setState acontece após o cache/rede)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadMissa(dataSelecionada)
   }, [dataSelecionada])
 
   usePullToRefresh(() => loadMissa(dataSelecionada), !isOffline)
 
+  const dateInputRef = useRef<HTMLInputElement>(null)
+
+  function toISODate(d:Date){
+    const m = String(d.getMonth() + 1).padStart(2, "0")
+    const day = String(d.getDate()).padStart(2, "0")
+    return `${d.getFullYear()}-${m}-${day}`
+  }
+
+  function openCalendar(){
+    const el = dateInputRef.current
+    if(!el) return
+    try{ el.showPicker() }catch{ el.focus(); el.click() }
+  }
+
+  function pickDate(e:React.ChangeEvent<HTMLInputElement>){
+    const [y, m, d] = e.target.value.split("-").map(Number)
+    if(!y || !m || !d) return
+    setParte(0)
+    window.scrollTo({ top:0 })
+    setDataSelecionada(new Date(y, m - 1, d))
+  }
+
   function changeDay(offset:number){
     const newDate = new Date(dataSelecionada)
     newDate.setDate(newDate.getDate() + offset)
+    setParte(0)
+    window.scrollTo({ top:0 })
     setDataSelecionada(newDate)
   }
 
@@ -124,14 +206,23 @@ export default function LiturgiaFull(){
   }
 
   if(!missa) return (
-    <div className={styles.loading}>
-      📖 Carregando liturgia...
+    <div className={styles.loading} role="status" aria-label="Carregando liturgia">
+      <span className="o-sk" style={{ display:"block", height:18, width:"42%", margin:"0 auto 16px" }} />
+      <span className="o-sk" style={{ display:"block", height:46, width:"88%", margin:"0 auto 12px", borderRadius:16 }} />
+      <span className="o-sk" style={{ display:"block", height:14, width:"70%", margin:"0 auto 22px" }} />
+      <span className="o-sk" style={{ display:"block", height:120, width:"88%", margin:"0 auto", borderRadius:22 }} />
     </div>
   )
 
+  const corNome = (missa.cor || getFerialColor(dataSelecionada) || "verde").toString().trim().toLowerCase()
+  const tema = HERO[corNome] || HERO.verde
+
   return(
     <>
-    <div className={`${styles.container} page-enter`}>
+    <div
+      className={`${styles.container} page-enter`}
+      style={{ "--hero":tema.hero, "--heroDeep":tema.deep, "--heroSoft":tema.soft } as CSSProperties}
+    >
 
       {/* BOTÃO VOLTAR */}
       <button className={styles.backButton} onClick={()=>navigate("/oratio/home")}>
@@ -145,39 +236,63 @@ export default function LiturgiaFull(){
         </div>
       )}
 
-      {/* HEADER */}
-      <div className={styles.header}>
+      {/* CAPA — nome da celebração, data e cor do dia */}
+      <motion.div
+        className={styles.header}
+        key={`capa-${missa.data}`}
+        initial={reduce ? false : { opacity:0, y:22, scale:.985 }}
+        animate={{ opacity:1, y:0, scale:1 }}
+        transition={{ duration:.6, ease:[.16,1,.3,1] }}
+      >
 
-        <button
-          className={styles.navButton}
-          onClick={()=>changeDay(-1)}
-        >
-          <ChevronLeft size={22} />
-        </button>
+        <div className={styles.coverNav}>
+          <button
+            className={styles.navButton}
+            onClick={()=>changeDay(-1)}
+            aria-label="Dia anterior"
+          >
+            <ChevronLeft size={20} />
+          </button>
 
-        <div className={styles.headerCenter}>
+          <button
+            type="button"
+            className={styles.datePill}
+            onClick={openCalendar}
+            aria-label="Escolher outro dia no calendário"
+          >
+            <Calendar size={16} />
+            {missa.data}
+            <input
+              ref={dateInputRef}
+              type="date"
+              className={styles.dateInput}
+              value={toISODate(dataSelecionada)}
+              onChange={pickDate}
+              tabIndex={-1}
+              aria-hidden="true"
+            />
+          </button>
 
-          <h2>{missa.liturgia}</h2>
-
-          <div className={styles.headerInfo}>
-            <Calendar size={14} />
-            <span>{missa.data}</span>
-
-            <span className={`${styles.badge} ${missa.tipo === "domingo" ? styles.badgeDomingo : styles.badgeFerial}`}>
-              {missa.tipo === "domingo" ? "Dominical" : "Ferial"}
-            </span>
-          </div>
-
+          <button
+            className={styles.navButton}
+            onClick={()=>changeDay(1)}
+            aria-label="Próximo dia"
+          >
+            <ChevronRight size={20} />
+          </button>
         </div>
 
-        <button
-          className={styles.navButton}
-          onClick={()=>changeDay(1)}
-        >
-          <ChevronRight size={22} />
-        </button>
+        <div className={styles.eyebrow}>
+          Folheto da Missa · <span>{missa.tipo === "domingo" ? "Dominical" : "Ferial"}</span>
+        </div>
 
-      </div>
+        <h2 className={styles.coverTitle}>{missa.liturgia}</h2>
+
+        <span className={styles.corPill}>
+          <i/>Cor: {corNome}
+        </span>
+
+      </motion.div>
 
       {/* 🔥 AVISO */}
       {showAviso && (
@@ -193,25 +308,60 @@ export default function LiturgiaFull(){
         </div>
       )}
 
-      {/* SEÇÕES */}
-      {missa.secoes.map((secao:any, i:number)=>(
-        <div key={i} className={styles.section}>
+      {/* ACOMPANHAMENTO — em que parte da Missa estamos */}
+      <nav className={styles.stepper} aria-label="Partes da Missa">
+        {missa.secoes.map((secao, i)=>(
+          <button
+            key={i}
+            type="button"
+            className={`${styles.step} ${i <= parte ? styles.stepOn : ""} ${i === parte ? styles.stepNow : ""}`}
+            onClick={()=>irParaParte(i)}
+            aria-current={i === parte ? "step" : undefined}
+          >
+            <i>
+              <motion.b
+                initial={false}
+                animate={{ scaleX: i <= parte ? 1 : 0 }}
+                transition={reduce ? { duration:0 } : { type:"spring", stiffness:220, damping:26 }}
+              />
+            </i>
+            <span className={styles.stepName}>{secao.titulo}</span><span className={styles.stepNum}>{i + 1}</span>
+          </button>
+        ))}
+      </nav>
 
-          <h3 className={styles.sectionTitle}>
-            {secao.titulo}
-          </h3>
+      {/* FOLHETO — todas as partes numa folha só, com rolagem */}
+      <div className={styles.folheto}>
+        {missa.secoes.map((secao, i)=>(
+          <motion.section
+            key={i}
+            ref={(el:HTMLElement | null)=>{ secoesRef.current[i] = el }}
+            className={styles.section}
+            initial={reduce ? false : { opacity:0, y:28 }}
+            whileInView={{ opacity:1, y:0 }}
+            viewport={{ once:true, margin:"0px 0px -12% 0px" }}
+            transition={{ duration:.55, ease:[.16,1,.3,1] }}
+          >
 
-          <div className={styles.sectionContent}>
-            {renderConteudo(secao.conteudo, secao.titulo)}
-          </div>
+            <span className={styles.partEyebrow}>
+              Parte {i + 1} de {missa.secoes.length}
+            </span>
 
-        </div>
-      ))}
+            <h3 className={styles.sectionTitle}>
+              {secao.titulo}
+            </h3>
+
+            <div className={styles.sectionContent}>
+              {renderConteudo(secao.conteudo, secao.titulo)}
+            </div>
+
+          </motion.section>
+        ))}
+      </div>
 
     <div className={styles.pageSpacer}></div>
     </div>
 
-    <BottomNavbar/>
   </>
   )
 }
@@ -290,7 +440,7 @@ export function formatVerses(text:string): ReactNode[]{
 
 }
 
-function renderConteudo(conteudo:any, tituloSecao:string){
+function renderConteudo(conteudo:{ [k:string]: Valor | null | undefined }, tituloSecao:string){
 
   const ordem: string[] = ORDEM_SECOES[tituloSecao] || Object.keys(conteudo)
 
@@ -300,7 +450,7 @@ function renderConteudo(conteudo:any, tituloSecao:string){
 
     // 🔥 EVANGELHO ESPECIAL
     if(key === "evangelho"){
-      return renderEvangelho(value, i)
+      return renderEvangelho(value as EvangelhoValor, i)
     }
 
     const isLeitura =
@@ -335,13 +485,13 @@ function renderConteudo(conteudo:any, tituloSecao:string){
   })
 }
 
-function renderEvangelho(evangelho:any, keyIndex:number){
+function renderEvangelho(evangelho:EvangelhoValor, keyIndex:number){
   return(
     <div key={keyIndex} className={styles.blockEvangelho}>
 
       <h4 className={styles.blockTitle}>Evangelho</h4>
 
-      {evangelho.abertura?.map((item:any,i:number)=>(
+      {evangelho.abertura?.map((item,i)=>(
         <p key={i} className={styles.text}>
           {item.padre && <span className={styles.padre}>Padre: </span>}
           {item.assembleia && <span className={styles.assembleia}>Assembleia: </span>}
@@ -356,10 +506,10 @@ function renderEvangelho(evangelho:any, keyIndex:number){
       </p>
 
       <p className={styles.text}>
-        {formatVerses(evangelho.texto)}
+        {formatVerses(evangelho.texto ?? "")}
       </p>
 
-      {evangelho.final?.map((item:any,i:number)=>(
+      {evangelho.final?.map((item,i)=>(
         <p key={i} className={styles.text}>
           {item.padre && <span className={styles.padre}>Padre: </span>}
           {item.assembleia && <span className={styles.assembleia}>Assembleia: </span>}
@@ -373,7 +523,9 @@ function renderEvangelho(evangelho:any, keyIndex:number){
   )
 }
 
-function renderValor(valor:any, isLeitura:boolean = false):any{
+function renderValor(valor:Valor, isLeitura:boolean = false):ReactNode{
+
+  if(valor === null || valor === undefined) return null
 
   if(typeof valor === "string"){
     return (
@@ -384,10 +536,10 @@ function renderValor(valor:any, isLeitura:boolean = false):any{
   }
 
   if(Array.isArray(valor)){
-    return valor.map((item,i)=>{
+    return valor.map((raw,i)=>{
 
-      if(Array.isArray(item)){
-        return item.map((subItem, j)=>(
+      if(Array.isArray(raw)){
+        return (raw as Fala[]).map((subItem, j)=>(
           <p key={`${i}-${j}`} className={styles.text}>
             {subItem.padre && <span className={styles.padre}>Padre: </span>}
             {subItem.assembleia && <span className={styles.assembleia}>Assembleia: </span>}
@@ -401,6 +553,8 @@ function renderValor(valor:any, isLeitura:boolean = false):any{
           </p>
         ))
       }
+
+      const item = (raw ?? {}) as Fala
 
       return(
         <p key={i} className={styles.text}>
@@ -418,22 +572,23 @@ function renderValor(valor:any, isLeitura:boolean = false):any{
     })
   }
 
-  if(typeof valor === "object" && valor.refrao){
+  if(typeof valor === "object" && valor !== null && "refrao" in valor && valor.refrao){
+    const v = valor as unknown as Refrao
     return (
       <div>
 
-        {valor.referencia && (
+        {v.referencia && (
           <p className={styles.subTitle}>
-            {valor.referencia}
+            {v.referencia}
           </p>
         )}
 
         <p className={styles.refrao}>
-          ℟. {valor.refrao}
+          ℟. {v.refrao}
         </p>
 
         <p className={styles.text}>
-          {isLeitura ? formatVerses(valor.texto) : valor.texto}
+          {isLeitura ? formatVerses(v.texto ?? "") : v.texto}
         </p>
 
       </div>
@@ -441,7 +596,7 @@ function renderValor(valor:any, isLeitura:boolean = false):any{
   }
 
   if(typeof valor === "object"){
-    return Object.entries(valor).map(([k,v]:any,i)=>{
+    return Object.entries(valor as { [k:string]: Valor | null | undefined }).map(([k,v],i)=>{
 
         if(v === null || v === undefined) return null // 🔥 ESSA LINHA
 

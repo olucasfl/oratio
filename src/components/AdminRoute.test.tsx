@@ -22,11 +22,12 @@ function renderAt(path: string) {
 
 describe("AdminRoute", () => {
 
-  it("renders nothing while the profile check is still in flight", () => {
+  it("shows the loading skeleton (never admin content) while the profile check is in flight", () => {
     getProfileMock.mockReturnValue(new Promise(() => {}))
-    const { container } = renderAt("/admin")
+    renderAt("/admin")
 
-    expect(container).toBeEmptyDOMElement()
+    expect(screen.getByTestId("route-fallback")).toBeInTheDocument()
+    expect(screen.queryByText("Painel Admin")).toBeNull()
   })
 
   it("renders the admin content once the profile confirms isAdmin", async () => {

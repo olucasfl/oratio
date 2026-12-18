@@ -150,6 +150,16 @@ describe("RosaryPage", () => {
     expect(await screen.findByText(/Não foi possível/)).toBeInTheDocument()
   })
 
+  it("lets the person retry after a failed load", async () => {
+    m.loggedIn.mockReturnValue(false)
+    m.get.mockRejectedValueOnce(new Error("rede"))
+    renderPage()
+    expect(await screen.findByRole("alert")).toHaveTextContent(/Não foi possível/)
+    m.get.mockResolvedValue([{ type: "prayer", title: "Sinal da Cruz", text: "Em nome do Pai" }])
+    fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" }))
+    expect(await screen.findByText("Em nome do Pai")).toBeInTheDocument()
+  })
+
   describe("contas de uma oração repetida (Ave Maria 1/10…)", () => {
 
     const AVES = [

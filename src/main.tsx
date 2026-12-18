@@ -4,6 +4,8 @@ import { BrowserRouter } from "react-router-dom";
 
 import "./styles/global.css";
 import "./styles/variables.css";
+import "./styles/motion.css";
+import "./styles/ui.css";
 
 import App from "./App";
 import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";

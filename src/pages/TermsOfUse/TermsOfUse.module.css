@@ -1,36 +1,18 @@
-.wrapper {
-  min-height: 100vh;
-  background: var(--oratio-background);
-  display: flex;
-  flex-direction: column;
-}
+.wrapper{ min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; background:radial-gradient(120% 50% at 50% 0%,#fbf4e6 0%,#f4ead8 70%); }
 
-.header {
-  padding: 16px;
-  position: sticky;
-  top: 0;
-  background: inherit;
-  z-index: 1;
+/* faixa vinho da marca, fixa no topo */
+.header{
+ position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px;
+ padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+ background:repeating-linear-gradient(135deg,rgba(246,228,176,.05) 0 1px,transparent 1px 9px),linear-gradient(90deg,#5c0c0e,#3a0709);
+ border-bottom:1px solid rgba(217,178,85,.4); color:#f4ead8;
 }
+.backButton{
+ flex:none; display:flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:50%;
+ border:1px solid rgba(217,178,85,.5); background:rgba(246,228,176,.08); color:#f6e4b0; cursor:pointer;
+}
+.backButton:hover{ background:rgba(246,228,176,.16); }
+.brand{ flex:1; display:flex; justify-content:center; margin-right:42px; pointer-events:none; }
 
-.backButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(127, 127, 127, 0.12);
-  cursor: pointer;
-  color: inherit;
-}
+.scroll{ flex:1; padding:26px 22px 56px; max-width:720px; width:100%; margin:0 auto; box-sizing:border-box; }
 
-.scroll {
-  flex: 1;
-  padding: 0 20px 40px;
-  max-width: 680px;
-  width: 100%;
-  margin: 0 auto;
-  box-sizing: border-box;
-}

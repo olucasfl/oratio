@@ -9,6 +9,7 @@ vi.mock("react-router-dom", async (importOriginal) => ({
   useNavigate: () => navigateMock,
 }))
 
+vi.mock("../../hooks/useBreakpoint", () => ({ useBreakpoint: () => "desktop" }))
 vi.mock("../../utils/isPwa", () => ({ isPWA: vi.fn(() => true) }))
 vi.mock("../../utils/auth", () => ({ isLoggedIn: vi.fn() }))
 vi.mock("../../services/authService", () => ({ logout: vi.fn() }))
@@ -35,6 +36,7 @@ vi.mock("../../components/QuaresmaCard/QuaresmaCard", () => ({ default: () => <d
 vi.mock("../../components/LiturgyCard/LiturgyCard", () => ({ default: () => <div>liturgy-card</div> }))
 vi.mock("../../components/BottomNavbar/BottomNavbar", () => ({ default: () => <div>navbar</div> }))
 vi.mock("../../components/FraseDiaria/FraseDiaria", () => ({ FraseDiaria: () => <div>frase</div> }))
+vi.mock("../../components/FraseCard/FraseCard", () => ({ default: () => <div>frase-card</div> }))
 vi.mock("../../components/GuestWelcomeModal/GuestWelcomeModal", () => ({
   default: ({ open }: { open: boolean }) => (open ? <div>welcome-modal</div> : null),
 }))
@@ -42,18 +44,14 @@ vi.mock("../../components/GuestGateModal/GuestGateModal", () => ({
   default: ({ open, message }: { open: boolean; message: string }) => (open ? <div>gate:{message}</div> : null),
 }))
 
-import { isPWA } from "../../utils/isPwa"
 import { isLoggedIn } from "../../utils/auth"
 
-const isPWAMock = isPWA as unknown as ReturnType<typeof vi.fn>
-import { logout } from "../../services/authService"
 import { getProgress } from "../../services/consecrationService"
 import { getProfile } from "../../services/profileService"
 import { getHomeFeed } from "../../services/homeService"
 import Home from "./Home"
 
 const isLoggedInMock = isLoggedIn as unknown as ReturnType<typeof vi.fn>
-const logoutMock = logout as unknown as ReturnType<typeof vi.fn>
 const getProgressMock = getProgress as unknown as ReturnType<typeof vi.fn>
 const getProfileMock = getProfile as unknown as ReturnType<typeof vi.fn>
 const getHomeFeedMock = getHomeFeed as unknown as ReturnType<typeof vi.fn>
@@ -90,15 +88,15 @@ describe("Home", () => {
     renderHome()
     expect(screen.getByText("welcome-modal")).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole("button", { name: "Consagração" }))
+    fireEvent.click(screen.getByRole("button", { name: "Consagração a Nossa Senhora" }))
     expect(screen.getByText(/^gate:Crie uma conta para iniciar a Consagração/)).toBeInTheDocument()
     expect(navigateMock).not.toHaveBeenCalled()
   })
 
   it("navigates straight to an unlocked shortcut", () => {
     renderHome()
-    fireEvent.click(screen.getByRole("button", { name: "Liturgia" }))
-    expect(navigateMock).toHaveBeenCalledWith("/oratio/liturgia-completa")
+    fireEvent.click(screen.getByRole("button", { name: "Orações" }))
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/prayers")
   })
 
   it("loads the member's data and shows 'continue where you left off'", async () => {
@@ -118,12 +116,34 @@ describe("Home", () => {
     expect(await screen.findByText("Reze o terço")).toBeInTheDocument()
   })
 
-  it("logs out from the top button", async () => {
-    isPWAMock.mockReturnValue(false) // os botões do topo só aparecem fora do PWA
-    logoutMock.mockReturnValue(new Promise(() => {}))
+  it("o perfil abre pelo avatar do cabeçalho (o logout fica no Perfil)", () => {
     renderHome()
-    fireEvent.click(screen.getByRole("button", { name: "Sair da conta" }))
-    await waitFor(() => expect(logoutMock).toHaveBeenCalledWith("/oratio/home"))
+    fireEvent.click(screen.getByRole("button", { name: "Abrir perfil" }))
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/profile")
   })
 
+  it("o botão Ver tudo abre o menu completo", () => {
+    renderHome()
+    const opened = vi.fn()
+    window.addEventListener("oratio:open-menu", opened)
+    fireEvent.click(screen.getAllByRole("button", { name: /Ver tudo/ })[0])
+    window.removeEventListener("oratio:open-menu", opened)
+    expect(opened).toHaveBeenCalled()
+  })
+
+
+
+  it("PC: a pergunta ao VoxAI abre uma conversa nova com o texto digitado", async () => {
+    isLoggedInMock.mockReturnValue(true)
+    getProfileMock.mockResolvedValue({ name: "Fulano de Tal" })
+    getHomeFeedMock.mockResolvedValue({ suggestions: [] })
+    getProgressMock.mockResolvedValue(null)
+    renderHome()
+    const box = screen.getByLabelText("Escreva sua dúvida ao VoxAI")
+    const send = screen.getByRole("button", { name: "Enviar para o VoxAI" })
+    expect(send).toBeDisabled()
+    fireEvent.change(box, { target: { value: "O que é a graça?" } })
+    fireEvent.click(send)
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/vox", { state: { ask: "O que é a graça?" } })
+  })
 })

@@ -13,7 +13,7 @@
 .sheet {
   width: 100%;
   max-width: 520px;
-  max-height: 80vh;
+  max-height: 80vh; max-height:80dvh;
   display: flex;
   flex-direction: column;
   background: #fff;

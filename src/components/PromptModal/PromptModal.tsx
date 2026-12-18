@@ -36,13 +36,19 @@ export default function PromptModal({
 
   useLockBodyScroll(open)
 
+  // ao abrir (ou trocar o valor inicial) o campo recomeça do valor inicial
+  const [prevKey, setPrevKey] = useState({ open, initialValue })
+  if (prevKey.open !== open || prevKey.initialValue !== initialValue) {
+    setPrevKey({ open, initialValue })
+    if (open) setValue(initialValue)
+  }
+
   useEffect(() => {
     if (open) {
-      setValue(initialValue)
       const t = setTimeout(() => inputRef.current?.focus(), 40)
       return () => clearTimeout(t)
     }
-  }, [open, initialValue])
+  }, [open])
 
   if (!open) return null
 

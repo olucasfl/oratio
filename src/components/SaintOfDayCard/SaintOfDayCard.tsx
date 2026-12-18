@@ -7,6 +7,7 @@ import styles from "./SaintOfDayCard.module.css"
 import type { LiturgyData } from "../../hooks/useLiturgy"
 import { resolveSaintOfDay } from "../../utils/saintOfDay"
 import { isLoggedIn } from "../../utils/auth"
+import { useSaintPhoto } from "../../hooks/useSaintPhoto"
 import GuestGateModal from "../GuestGateModal/GuestGateModal"
 
 interface Props {
@@ -21,6 +22,7 @@ export default function SaintOfDayCard({ liturgy, dateOffset }: Props){
   const [showGate,setShowGate] = useState(false)
 
   const info = resolveSaintOfDay(liturgy)
+  const photo = useSaintPhoto(info?.nome)
 
   if(!info) return null
 
@@ -49,20 +51,23 @@ export default function SaintOfDayCard({ liturgy, dateOffset }: Props){
     <>
 
     <button
-      className={styles.card}
-      style={{ ["--accent" as string]:info.corHex }}
+      className={`${styles.row} o-press`}
       onClick={handleClick}
     >
 
-      <span className={styles.dot} aria-hidden="true"/>
+      <span className={`o-cz ${styles.badge}`} aria-hidden="true">
+        {photo
+          ? <img className={styles.photo} src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e)=>{ e.currentTarget.style.display = "none" }} />
+          : info.nome.trim().charAt(0).toUpperCase()}
+      </span>
 
-      <div className={styles.body}>
+      <span className={styles.body}>
 
-        <span className={styles.eyebrow}>
+        <span className={`o-eb ${styles.eb}`}>
           {intro}
         </span>
 
-        <strong className={styles.nome}>
+        <strong className={`o-dp ${styles.nome}`}>
           {info.nome}
         </strong>
 
@@ -70,11 +75,11 @@ export default function SaintOfDayCard({ liturgy, dateOffset }: Props){
           {info.grau}{corLabel ? ` · ${corLabel}` : ""}
         </span>
 
-      </div>
+      </span>
 
-      <span className={styles.hint}>
-        <span className={styles.hintText}>Ver detalhes</span>
-        <ChevronRight size={14} className={styles.chevron}/>
+      <span className={styles.go}>
+        <span className={styles.goText}>Ver detalhes</span>
+        <ChevronRight size={18}/>
       </span>
 
     </button>

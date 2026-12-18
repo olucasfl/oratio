@@ -1,0 +1,10 @@
+.logo{
+ display:block;
+ flex:none;
+ user-select:none;
+ -webkit-user-drag:none;
+}
+
+.animated{
+ animation:oratio-rise-in var(--dur-slow, 420ms) var(--ease-out, ease-out) both;
+}
