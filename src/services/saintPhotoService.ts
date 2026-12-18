@@ -15,7 +15,7 @@
 */
 
 const API = "https://pt.wikipedia.org/w/api.php"
-const KEY = "saint_photo_v4:"
+const KEY = "saint_photo_v5:"
 
 const HONORIFICS = new Set([
   "santo","santa","sao","beato","beata","venerável","veneravel","nossa","senhora","de","da","do","das","dos","e","a","o",
@@ -43,6 +43,13 @@ const FILE_ALIASES: Record<string, string> = {
   "sao rosendo": "Estatua_no_frontal_do_Mosteiro_de_San_Salvador_de_Celanova_-_Galiza.jpg",
   "sao bras de sebaste": "Św._Błażej_w_chwale_między_świętymi_Marią_Magdaleną_i_Janem_Nepomucenem.jpg",
   "santa jacinta mariscotti": "Santa_Giacinta_Marescotti.jpg",
+  "sao tomas more e sao joao fisher": "Portrait_of_Thomas_More_by_Hans_Holbein_d._J._in_the_Frick_Collection.jpg",
+  "imaculado coracao da bem-aventurada virgem maria": "Immaculate_Heart_of_Mary.jpg",
+  "sao ranerio de pisa": "'Saint Rainerius' by Cecco di Pietro.jpg",
+  "sao patricio": "Harry Clarke, Saint Patrick (detail) (1925).jpg",
+  "santa maria josefina do coracao de jesus sancho de guerra": "MSanchodeGuerra.jpg",
+  "apresentacao do senhor": "Ambrogio Lorenzetti - Presentazione di Gesù al tempio - Google Art Project.jpg",
+  "sete santos fundadores da ordem dos servos de maria": "SetServitesFondatori.jpg",
   "santos timoteo e tito": "Saint_Titus_(Kosovo,_14th_c._Pech_Patriarch.,_S._Nicholas_church).jpg",
 }
 
@@ -155,8 +162,9 @@ interface WikiPage {
 }
 
 /* arquivos que não são retrato: logos, bandeiras, mapas, ícones, assinaturas */
-const NOT_PORTRAIT = /(logo|flag|bandeira|icon|ícone|ambox|symbol|s[ií]mbolo|commons|wiki|stub|map|mapa|coat|bras[aã]o|signature|assinatura|firma|crest|escudo|cross|cruz|disambig|question|edit|padlock)/i
-const IMAGE_EXT = /\.(jpe?g|png|webp)$/i
+const NOT_PORTRAIT = /(logo|flag|bandeira|icon|ícone|ambox|symbol|s[ií]mbolo|commons|wiki|stub|map|mapa|coat|bras[aã]o|signature|assinatura|firma|crest|escudo|cross|cruz|disambig|question|edit|padlock|crystal|farm-fresh|gloriole|emblem|app[ _]demo|nuvola|oxygen|tango|scale|vote|portal|ficheiro|file:)/i
+/* só fotos/pinturas: PNG de lista de arquivos costuma ser ícone de programa */
+const IMAGE_EXT = /\.jpe?g$/i
 
 /* foto de construção/paisagem: não serve de retrato (santa, santo ou imagem de Nossa Senhora) */
 const BUILDING_FILE = /(basilica|bas[ií]lica|cathedral|catedral|church|chiesa|igreja|santu[aá]rio|santuario|sanctuary|shrine|duomo|dom_|tower|torre|campanile|building|facade|fachada|exterior|interior|panoram|skyline|vista|view|mosteiro|monastery|convent|abbey|abadia|templo|temple|cidade|city|town|aerial|alto_|memoria|casa_de|santa_casa|esterno|interno|palace|pal[aá]cio|plaza|praca|pra[cç]a|cemetery|cemit)/i
