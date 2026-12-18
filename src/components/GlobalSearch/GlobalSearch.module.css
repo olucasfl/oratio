@@ -9,6 +9,7 @@
  flex:1; min-width:0; border:0; outline:0; background:transparent; color:#3a0709;
  font:500 16px var(--oratio-font-text); -webkit-appearance:none; appearance:none;
 }
+.field .input:focus,.field .input:focus-visible{ outline:none; box-shadow:none; border:0; } /* o anel de foco é o do .field */
 .input::placeholder{ color:#a89878; }
 .input::-webkit-search-cancel-button{ display:none; }
 .kbd{
