@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { X } from "lucide-react"
 import styles from "./RosaryMap.module.css"
 
@@ -41,9 +41,31 @@ function smallFlags(steps:Step[]){
   return flags
 }
 
+const CONNECTORS = new Set(["de","da","do","das","dos","ao","a","e","o"])
+
+/*
+ Rótulo-guia: só o "nomezinho" inicial. "1º Mistério - A Anunciação" vira "1º Mistério",
+ "Glória ao Pai" vira "Glória", "Pai Nosso" continua "Pai Nosso".
+*/
 function shortTitle(t:string){
   const clean = t.replace(/\s\d+\/\d+$/, "").trim()
-  return clean.length > 16 ? clean.slice(0,15) + "…" : clean
+  const ord = clean.match(/^(\d+\s*[ºª°])\s+([^\s–—-]+)/)
+  if(ord) return `${ord[1].replace(/\s/g, "")} ${ord[2]}`
+  const w = clean.split(/\s+/).filter(Boolean)
+  if(w.length === 0) return ""
+  const out = [w[0]]
+  if(w[0].length <= 4 && w[1]){
+    out.push(w[1])
+    if(CONNECTORS.has(w[1].toLowerCase()) && w[2]) out.push(w[2])
+  }
+  const r = out.join(" ")
+  return r.length > 18 ? r.slice(0,17) + "…" : r
+}
+
+/* mistério: "1º Mistério" (ou o ordinal do próprio título, ex.: "1ª Dor") */
+function mysteryLabel(t:string, n:number){
+  const short = shortTitle(t)
+  return /^\d+[ºª°]/.test(short) ? short : `${n}º Mistério`
 }
 
 export function describeFormation(steps:Step[]){
@@ -68,7 +90,7 @@ function layoutRosary(steps:Step[]){
 
   /* sem mistérios (ex.: Via Sacra, São Bento): caminho em ziguezague */
   if(firstMystery < 0){
-    const W = 620, CX = 310, GAP = 38
+    const W = 540, CX = 270, GAP = 38
     const top = 40
     steps.forEach((s, k)=>{
       const x = CX + 90*Math.sin(k*0.75)
@@ -89,20 +111,23 @@ function layoutRosary(steps:Step[]){
 
   /* o círculo cresce com o número de contas (terço de 7 mistérios etc.) */
   const R = Math.max(150, Math.ceil(loopCount*15/(2*Math.PI)))
-  const W = Math.max(620, 2*(R + 170))
+  const W = Math.max(520, 2*(R + 118))
   const CX = W/2
   const CY = R + 50
 
-  // círculo: começa embaixo (junto da medalha) e segue no sentido horário
+  // círculo: começa embaixo (junto da medalha), sobe pela DIREITA e termina na esquerda
+  // (sentido anti-horário na tela)
   let openDecade = -1
+  let mysteryN = 0
   for(let k = 0; k < loopCount; k++){
-    const a = Math.PI/2 + (2*Math.PI*(k + 0.5))/Math.max(loopCount,1)
+    const a = Math.PI/2 - (2*Math.PI*(k + 0.5))/Math.max(loopCount,1)
     const s = steps[tailCount + k]
     const x = CX + R*Math.cos(a)
     const y = CY + R*Math.sin(a)
     beads.push({ i:tailCount + k, x, y, r:isBig(tailCount + k) ? 8 : 4.5 })
 
     if(s.type === "mystery"){
+      mysteryN++
       if(openDecade >= 0) decades[openDecade].to = k - 1
       decades.push({ from:k, to:loopCount - 1 })
       openDecade = decades.length - 1
@@ -116,7 +141,7 @@ function layoutRosary(steps:Step[]){
         y:y + 12*Math.sin(a),
         lx,
         ly,
-        text:shortTitle(s.title || "Mistério"),
+        text:mysteryLabel(s.title || "", mysteryN),
         stack:!bottom && Math.abs(c) > 0.25,
         anchor:bottom ? "end" : c > 0.25 ? "start" : c < -0.25 ? "end" : "middle"
       })
@@ -204,6 +229,30 @@ export default function RosaryMap({ steps, current, onPick, onClose }:MapProps){
   const { beads, guides, cross, height, W, CX, CY, R, kind, decades, loopCount, pathD } = layoutRosary(steps)
   const here = steps[current]
   const scrollRef = useRef<HTMLDivElement>(null)
+  const svgRef = useRef<SVGSVGElement>(null)
+
+  // escala atual do desenho (px por unidade do viewBox). O mapa se ajusta à largura da tela;
+  // as legendas crescem na mesma proporção em que o desenho encolhe, para não ficarem minúsculas.
+  const [k, setK] = useState(1)
+  useEffect(()=>{
+    const el = svgRef.current
+    if(!el) return
+    const measure = () => {
+      const w = el.getBoundingClientRect().width
+      if(w > 0) setK(w / W)
+    }
+    measure()
+    if(typeof ResizeObserver === "undefined"){
+      window.addEventListener("resize", measure)
+      return ()=>window.removeEventListener("resize", measure)
+    }
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return ()=>ro.disconnect()
+  },[W])
+  const px = (base:number, minPx:number, max:number) => Math.min(max, Math.max(base, minPx / k))
+  const guideFs = px(13, 12.5, 18)
+  const eyebrowFs = px(11, 10.5, 15)
 
   // abre já centralizado na conta em que a pessoa está
   useEffect(()=>{
@@ -242,7 +291,7 @@ export default function RosaryMap({ steps, current, onPick, onClose }:MapProps){
         </header>
 
         <div className={styles.scroll} ref={scrollRef}>
-        <svg viewBox={`0 0 ${W} ${height}`} className={styles.map}>
+        <svg ref={svgRef} viewBox={`0 0 ${W} ${height}`} className={styles.map}>
           <defs>
             <marker id="rmArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M1 1 L9 5 L1 9 z" fill="#a04a68"/>
@@ -254,13 +303,13 @@ export default function RosaryMap({ steps, current, onPick, onClose }:MapProps){
               <circle cx={CX} cy={CY} r={R} fill="none" stroke="rgba(122,53,80,.25)" strokeWidth={2}/>
               {/* cada mistério (dezena) ganha uma faixa, alternando o tom */}
               {decades.map((d, n)=>{
-                const a0 = Math.PI/2 + (2*Math.PI*d.from)/loopCount
-                const a1 = Math.PI/2 + (2*Math.PI*(d.to + 1))/loopCount
-                const large = a1 - a0 > Math.PI ? 1 : 0
+                const a0 = Math.PI/2 - (2*Math.PI*d.from)/loopCount
+                const a1 = Math.PI/2 - (2*Math.PI*(d.to + 1))/loopCount
+                const large = a0 - a1 > Math.PI ? 1 : 0
                 return (
                   <path
                     key={n}
-                    d={`M ${CX + R*Math.cos(a0)} ${CY + R*Math.sin(a0)} A ${R} ${R} 0 ${large} 1 ${CX + R*Math.cos(a1)} ${CY + R*Math.sin(a1)}`}
+                    d={`M ${CX + R*Math.cos(a0)} ${CY + R*Math.sin(a0)} A ${R} ${R} 0 ${large} 0 ${CX + R*Math.cos(a1)} ${CY + R*Math.sin(a1)}`}
                     fill="none"
                     stroke={n % 2 ? "rgba(217,178,85,.22)" : "rgba(160,74,104,.16)"}
                     strokeWidth={26}
@@ -276,13 +325,13 @@ export default function RosaryMap({ steps, current, onPick, onClose }:MapProps){
 
           {/* sentido da oração: setas por dentro do círculo */}
           {kind === "ring" && [0.12, 0.37, 0.62, 0.87].map((t, n)=>{
-            const a0 = Math.PI/2 + 2*Math.PI*t
-            const a1 = a0 + 0.22
+            const a0 = Math.PI/2 - 2*Math.PI*t
+            const a1 = a0 - 0.22
             const r = R - 30
             return (
               <path
                 key={n}
-                d={`M ${CX + r*Math.cos(a0)} ${CY + r*Math.sin(a0)} A ${r} ${r} 0 0 1 ${CX + r*Math.cos(a1)} ${CY + r*Math.sin(a1)}`}
+                d={`M ${CX + r*Math.cos(a0)} ${CY + r*Math.sin(a0)} A ${r} ${r} 0 0 0 ${CX + r*Math.cos(a1)} ${CY + r*Math.sin(a1)}`}
                 fill="none"
                 stroke="#a04a68"
                 strokeOpacity={0.5}
@@ -295,7 +344,7 @@ export default function RosaryMap({ steps, current, onPick, onClose }:MapProps){
           {/* centro: onde você está */}
           {kind === "ring" ? (
             <>
-              <text x={CX} y={CY - 26} textAnchor="middle" className={styles.cEyebrow}>VOCÊ ESTÁ EM</text>
+              <text x={CX} y={CY - 26} textAnchor="middle" className={styles.cEyebrow} style={{ fontSize:eyebrowFs }}>VOCÊ ESTÁ EM</text>
               <text x={CX} y={CY + 6} textAnchor="middle" className={styles.cTitle}>
                 {shortTitle(here?.title || "")}
               </text>
@@ -319,18 +368,19 @@ export default function RosaryMap({ steps, current, onPick, onClose }:MapProps){
                 x={g.lx ?? g.x}
                 y={(g.ly ?? g.y) + (g.anchor === "middle" ? (g.ly ?? 0) > CY ? 14 : -6 : 4)}
                 textAnchor={g.anchor}
+                style={{ fontSize:guideFs }}
               >
                 {g.stack && g.text.includes(" ")
                   ? (<>
-                      <tspan x={g.lx ?? g.x} dy={-5}>{g.text.split(" ")[0]}</tspan>
-                      <tspan x={g.lx ?? g.x} dy={12}>{g.text.split(" ").slice(1).join(" ")}</tspan>
+                      <tspan x={g.lx ?? g.x} dy={-guideFs*0.4}>{g.text.split(" ")[0]}</tspan>
+                      <tspan x={g.lx ?? g.x} dy={guideFs*0.95}>{g.text.split(" ").slice(1).join(" ")}</tspan>
                     </>)
                   : g.text}
               </text>
             </g>
           ))}
 
-          <text x={cross.x + 24} y={cross.y + 5} className={styles.start}>{kind === "ring" ? "↑ comece aqui" : "↑ fim"}</text>
+          <text x={cross.x + 24} y={cross.y + 5} className={styles.start} style={{ fontSize:guideFs }}>{kind === "ring" ? "↑ comece aqui" : "↑ fim"}</text>
 
           {beads.map(b=>{
             const done = b.i < current
