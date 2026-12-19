@@ -4,9 +4,8 @@ import { useLocation, useNavigate } from "react-router-dom"
 
 import styles from "./SearchSheet.module.css"
 import OIcon from "../OIcon/OIcon"
-import type { OIconName } from "../OIcon/icons"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
-import { KIND_ORDER, cachedPrayers, normalize, searchEntries, warmPrayers } from "../GlobalSearch/searchIndex"
+import { KIND_ORDER, STATIC, cachedPrayers, normalize, searchEntries, warmPrayers } from "../GlobalSearch/searchIndex"
 import type { Entry } from "../GlobalSearch/searchIndex"
 
 /*
@@ -16,14 +15,8 @@ import type { Entry } from "../GlobalSearch/searchIndex"
  nada (sem histórico de buscas: não cria chave nova no localStorage).
 */
 
-const QUICK: { label: string; path: string; icon: OIconName }[] = [
-  { label: "Liturgia do dia", path: "/oratio/liturgia-completa", icon: "lit" },
-  { label: "Santo do dia", path: "/oratio/santo-do-dia", icon: "santo" },
-  { label: "Terço e Rosário", path: "/oratio/rosary", icon: "terco" },
-  { label: "Orações", path: "/oratio/prayers", icon: "oracoes" },
-  { label: "Bíblia de Estudo", path: "/oratio/biblia", icon: "biblia" },
-  { label: "Confissão", path: "/oratio/confissao", icon: "confissao" },
-]
+/** livros da Bíblia que a maioria abre — vão direto para o livro */
+const BOOKS_TOP = ["Salmos", "São João", "São Mateus", "São Lucas", "São Marcos", "Gênesis", "Provérbios", "Romanos", "Atos dos Apóstolos", "Apocalipse"]
 
 /** orações que a maioria procura — só aparecem se existirem na biblioteca */
 const FREQUENT = ["Pai Nosso", "Ave Maria", "Salve Rainha", "Credo", "Anima Christi", "Santo Anjo do Senhor"]
@@ -145,6 +138,16 @@ export function SearchSheet({
     return FREQUENT.map((t) => byTitle.get(normalize(t))).filter((e): e is Entry => !!e)
   }, [prayers])
 
+  const todosTercos = useMemo(() => STATIC.filter((e) => e.kind === "Terço"), [])
+  // os 4 mistérios do dia a dia em destaque; as devoções (São Bento, Divina Misericórdia…) viram chips
+  const tercos = useMemo(() => todosTercos.filter((e) => e.label.startsWith("Mistérios")), [todosTercos])
+  const outrosTercos = useMemo(() => todosTercos.filter((e) => !e.label.startsWith("Mistérios")), [todosTercos])
+  const livros = useMemo(() => {
+    const byLabel = new Map(STATIC.filter((e) => e.kind === "Bíblia" && e.hint === "Livro").map((e) => [e.label, e]))
+    return BOOKS_TOP.map((l) => byLabel.get(l)).filter((e): e is Entry => !!e)
+  }, [])
+  const categorias = useMemo(() => prayers.filter((e) => e.kind === "Categoria"), [prayers])
+
   const go = useCallback((path: string) => {
     inputRef.current?.blur()
     onClose()
@@ -208,12 +211,12 @@ export function SearchSheet({
         <div className={styles.body}>
           {!typing && (
             <>
-              <h2 className={`o-eb ${styles.sec}`}>Ir para</h2>
+              <h2 className={`o-eb ${styles.sec}`}>Terços</h2>
               <div className={styles.grid}>
-                {QUICK.map((a, i) => (
-                  <button key={a.path} type="button" className={styles.tile} style={{ ["--i" as string]: i }} onClick={() => go(a.path)}>
-                    <span className={styles.ico}><OIcon name={a.icon} size={18} /></span>
-                    <span className={styles.tileLbl}>{a.label}</span>
+                {tercos.map((e, i) => (
+                  <button key={e.path} type="button" className={styles.tile} style={{ ["--i" as string]: i }} onClick={() => go(e.path)}>
+                    <span className={styles.ico}><OIcon name={e.icon} size={18} /></span>
+                    <span className={styles.tileLbl}>{e.label}</span>
                   </button>
                 ))}
               </div>
@@ -225,7 +228,7 @@ export function SearchSheet({
               <ul className={styles.list}>
                 {frequentes.map((e, i) => (
                   <li key={e.path}>
-                    <button type="button" className={styles.item} style={{ ["--i" as string]: i + 6 }} onClick={() => go(e.path)}>
+                    <button type="button" className={styles.item} style={{ ["--i" as string]: i + 4 }} onClick={() => go(e.path)}>
                       <span className={styles.ico}><OIcon name={e.icon} size={18} /></span>
                       <span className={styles.txt}><span className={styles.lbl}>{e.label}</span>{e.hint && <span className={styles.hint}>{e.hint}</span>}</span>
                       <OIcon name="arrow" size={16} />
@@ -233,6 +236,35 @@ export function SearchSheet({
                   </li>
                 ))}
               </ul>
+
+              <h2 className={`o-eb ${styles.sec}`}>Livros da Bíblia</h2>
+              <div className={styles.chips}>
+                {livros.map((e) => (
+                  <button key={e.path} type="button" className={styles.chip} onClick={() => go(e.path)}>{e.label}</button>
+                ))}
+              </div>
+
+              {outrosTercos.length > 0 && (
+                <>
+                  <h2 className={`o-eb ${styles.sec}`}>Outros terços</h2>
+                  <div className={styles.chips}>
+                    {outrosTercos.map((e) => (
+                      <button key={e.path} type="button" className={styles.chip} onClick={() => go(e.path)}>{e.label}</button>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {categorias.length > 0 && (
+                <>
+                  <h2 className={`o-eb ${styles.sec}`}>Categorias de orações</h2>
+                  <div className={styles.chips}>
+                    {categorias.map((e) => (
+                      <button key={e.path} type="button" className={styles.chip} onClick={() => go(e.path)}>{e.label}</button>
+                    ))}
+                  </div>
+                </>
+              )}
             </>
           )}
 

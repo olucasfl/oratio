@@ -27,10 +27,14 @@ describe("SearchSheet (lupa do celular)", () => {
     expect(document.activeElement).not.toBe(screen.getByRole("searchbox"))
   })
 
-  it("antes de digitar mostra sugestões: atalhos e orações frequentes", async () => {
+  it("antes de digitar mostra sugestões específicas: terços, orações e livros (sem atalhos de páginas)", async () => {
     setup()
-    expect(screen.getByText("Ir para")).toBeInTheDocument()
-    expect(screen.getByRole("button", { name: /Liturgia do dia/ })).toBeInTheDocument()
+    expect(screen.getByText("Terços")).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: /Mistérios Gozosos/ })).toBeInTheDocument()
+    expect(screen.getByText("Livros da Bíblia")).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Salmos" })).toBeInTheDocument()
+    expect(screen.queryByText("Ir para")).toBeNull()
+    expect(screen.queryByRole("button", { name: /Liturgia do dia/ })).toBeNull()
     expect(await screen.findByRole("button", { name: /Ave Maria/ })).toBeInTheDocument()
     expect(screen.getByRole("button", { name: /Pai Nosso/ })).toBeInTheDocument()
   })
