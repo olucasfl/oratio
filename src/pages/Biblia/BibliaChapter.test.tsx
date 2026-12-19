@@ -113,11 +113,18 @@ describe("BibliaChapter", () => {
     )
   })
 
-  it("asks to pick a verse first when none is selected", async () => {
+  it("leitura limpa: sem versículo selecionado não há barra de ações", () => {
     renderPage()
-    fireEvent.click(screen.getByRole("button", { name: "Grifar de verde" }))
-    expect(await screen.findByText(/Toque num versículo/)).toBeInTheDocument()
-    expect(upsertMarkMock).not.toHaveBeenCalled()
+    expect(screen.queryByRole("toolbar", { name: "Ações do versículo" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Grifar de verde" })).not.toBeInTheDocument()
+  })
+
+  it("a barra aparece ao tocar num versículo e some ao desmarcar", async () => {
+    renderPage()
+    fireEvent.click(screen.getByText(/A terra era sem forma/))
+    expect(await screen.findByRole("toolbar", { name: "Ações do versículo" })).toBeInTheDocument()
+    fireEvent.click(screen.getByText(/A terra era sem forma/))
+    await waitFor(() => expect(screen.queryByRole("toolbar", { name: "Ações do versículo" })).not.toBeInTheDocument())
   })
 
 
@@ -175,12 +182,6 @@ describe("BibliaChapter", () => {
       expect(await screen.findByRole("alert")).toHaveTextContent(/Não consegui abrir o latim/)
       expect(screen.getByRole("button", { name: "Tentar de novo" })).toBeInTheDocument()
     })
-  })
-
-  it("o aviso sem versículo selecionado diz o que a ação precisa (não é tudo 'marcar')", async () => {
-    renderPage()
-    fireEvent.click(screen.getByRole("button", { name: "Favoritar versículo" }))
-    expect(await screen.findByText("Toque num versículo para favoritá-lo.")).toBeInTheDocument()
   })
 
   describe("seleção de vários versículos", () => {

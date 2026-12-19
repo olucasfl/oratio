@@ -552,6 +552,20 @@ export default function BibliaChapter(){
       <SlidersHorizontal size={15}/>
     </button>
 
+    <span className={`${styles.toolPill} ${styles.toolShare}`}>
+      <ShareReadingButton
+        compact
+        label={`${book} ${chapter}`}
+        buildText={()=>
+         buildBibleChapterShareText(
+          book!,
+          chapter!,
+          `${window.location.origin}/oratio/biblia/${encodeURIComponent(book!)}/${encodeURIComponent(chapter!)}`
+         )
+        }
+      />
+    </span>
+
     <form
       className={styles.toolPill}
       onSubmit={(e)=>{ e.preventDefault(); goToVerse() }}
@@ -754,15 +768,19 @@ export default function BibliaChapter(){
      )}
    </AnimatePresence>
 
-   {/* BARRA FLUTUANTE: age em todos os versículos selecionados */}
+   {/* BARRA FLUTUANTE: só aparece com versículo(s) selecionado(s); leitura limpa no resto */}
 
+   <AnimatePresence>
+     {sel.length > 0 && (
    <motion.div
      className={styles.dock}
      role="toolbar"
      aria-label="Ações do versículo"
-     initial={reduce ? false : { opacity:0, y:30 }}
+     key="dock"
+     initial={reduce ? { opacity:0 } : { opacity:0, y:30 }}
      animate={{ opacity:1, y:0 }}
-     transition={{ duration:.5, delay:.25, ease:[.16,1,.3,1] }}
+     exit={reduce ? { opacity:0 } : { opacity:0, y:30 }}
+     transition={{ duration:.3, ease:[.16,1,.3,1] }}
    >
      <button
        className={styles.dockBtn}
@@ -775,18 +793,6 @@ export default function BibliaChapter(){
        aria-label={todosFav ? "Desfavoritar versículo" : "Favoritar versículo"}
        onClick={()=>withSelected((vs)=>toggleFavoriteQuick(vs), "favoritá-lo")}
      ><Bookmark size={17} fill={todosFav ? "currentColor" : "none"}/></button>
-
-     <ShareReadingButton
-       compact
-       label={`${book} ${chapter}`}
-       buildText={()=>
-        buildBibleChapterShareText(
-         book!,
-         chapter!,
-         `${window.location.origin}/oratio/biblia/${encodeURIComponent(book!)}/${encodeURIComponent(chapter!)}`
-        )
-       }
-     />
 
      {sel.length <= 1 && (
        <button
@@ -808,6 +814,8 @@ export default function BibliaChapter(){
        />
      ))}
    </motion.div>
+     )}
+   </AnimatePresence>
 
    <div className={styles.pageSpacer}></div>
 

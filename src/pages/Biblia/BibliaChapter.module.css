@@ -1039,3 +1039,5 @@ button.toolPill:hover:not(:disabled){ transform:translateY(-1px); }
 .fonteDot{ flex:none; width:6px; height:6px; border-radius:50%; background:#c9962c; }
 .textCard[data-reading-theme="escuro"] .fonteBadge{ color:#e6c46f; background:rgba(217,178,85,.12); border-color:rgba(217,178,85,.3); }
 .textCard[data-reading-theme="sepia"] .fonteBadge{ color:#7b5a1c; }
+.toolShare{ padding:0; width:38px; justify-content:center; }
+.toolShare button{ width:100%; height:100%; display:inline-flex; align-items:center; justify-content:center; border:0; background:none; padding:0; color:#1f4a39; cursor:pointer; }
