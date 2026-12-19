@@ -397,3 +397,17 @@
  .progressCard,.container > .card{ align-self:stretch; }
  .hero{ padding:36px 40px 32px; }
 }
+
+/* ===== ROTEIRO DO GRANDE DIA ===== */
+.roteiroList{ list-style:none; margin:4px 0 6px; padding:0; display:flex; flex-direction:column; gap:14px; }
+.roteiroItem{ display:flex; gap:12px; align-items:flex-start; }
+.roteiroItem > div{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.roteiroItem strong{ font:600 17px/1.25 var(--oratio-font-text); color:#0c2733; }
+.roteiroNum{ flex-shrink:0; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#dff0f4; color:#1d4a5c; font:700 13px var(--oratio-font-title); }
+.roteiroText{ font:400 15px/1.5 var(--oratio-font-text); color:var(--oratio-text-soft); }
+.roteiroFonte{ font:700 10px var(--oratio-font-title); letter-spacing:.14em; text-transform:uppercase; color:#6b8791; }
+@media (min-width:900px){
+ .container > .roteiro{ grid-column:1 / -1; justify-self:center; width:100% !important; max-width:520px !important; }
+}
+.roteiro .secondary{ width:100%; padding:12px; border-radius:10px; border:1.5px solid #2d6b82; background:transparent; color:#1d4a5c; font:700 15px var(--oratio-font-text); cursor:pointer; transition:var(--oratio-transition); }
+.roteiro .secondary:hover{ transform:translateY(-1px); }
