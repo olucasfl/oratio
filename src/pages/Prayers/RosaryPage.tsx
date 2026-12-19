@@ -7,7 +7,6 @@ import type { TouchEvent } from "react"
 
 import {
   useParams,
-  useNavigate,
   useSearchParams
 } from "react-router-dom"
 
@@ -71,8 +70,6 @@ export default function RosaryPage(){
 
   const { type } =
     useParams<{ type:string }>()
-
-  const navigate = useNavigate()
 
   const goBack = useBackOrHome("/oratio/rosary")
 
@@ -818,9 +815,9 @@ export default function RosaryPage(){
 
       setTimeout(()=>{
 
-        navigate(
-          "/oratio/rosary"
-        )
+        /* volta UMA página (a lista de terços), sem empilhar a lista de novo:
+           empilhar fazia o Voltar da lista cair de volta dentro do terço */
+        goBack()
 
       },2000)
 
@@ -933,7 +930,7 @@ export default function RosaryPage(){
             className={styles.back}
             onClick={()=>{
               syncProgress()
-              navigate("/oratio/rosary")
+              goBack()
             }}
           >
 

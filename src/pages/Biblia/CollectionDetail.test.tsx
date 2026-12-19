@@ -199,7 +199,7 @@ describe("CollectionDetail", () => {
 
     renderPage()
 
-    await waitFor(() => expect(navigateMock).toHaveBeenCalledWith("/oratio/biblia"))
+    await waitFor(() => expect(navigateMock).toHaveBeenCalledWith("/oratio/biblia", { replace: true }))
     expect(getMock).not.toHaveBeenCalled()
     expect(screen.queryByText("Promessas de Deus")).not.toBeInTheDocument()
   })

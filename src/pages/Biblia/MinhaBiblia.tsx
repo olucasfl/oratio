@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react"
 import Spinner from "../../components/Spinner/Spinner"
 import { toast } from "sonner"
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom"
+import useBackOrHome from "../../hooks/useBackOrHome"
 import {
   ChevronLeft,
   ChevronRight,
@@ -63,6 +64,7 @@ function groupBooks(marksOfTab: BibleMark[]) {
 export default function MinhaBiblia() {
 
   const navigate = useNavigate()
+  const goBack = useBackOrHome("/oratio/biblia")
   const [searchParams] = useSearchParams()
   const location = useLocation()
 
@@ -201,7 +203,7 @@ export default function MinhaBiblia() {
     // só aí sai da tela.
     if (selectedChapter !== null) { setSelectedChapter(null); return }
     if (selectedBook) { setSelectedBook(null); return }
-    navigate("/oratio/biblia")
+    goBack()
   }
 
   function openBook(book: string) {
@@ -439,7 +441,7 @@ export default function MinhaBiblia() {
       <GuestGateModal
         open={gate}
         message="Crie uma conta para ter sua área de grifos, favoritos e anotações."
-        onClose={() => { setGate(false); navigate("/oratio/biblia") }}
+        onClose={() => { setGate(false); navigate("/oratio/biblia", { replace: true }) }}
       />
 
       <PromptModal
