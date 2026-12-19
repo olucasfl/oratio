@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { createPortal, flushSync } from "react-dom"
+import { createPortal } from "react-dom"
 import { useLocation, useNavigate } from "react-router-dom"
 
 import styles from "./SearchSheet.module.css"
@@ -37,9 +37,8 @@ export default function SearchFab() {
   const setOpen = (v: boolean) => setOpenAt(v ? pathname : null)
 
   function abrir() {
-    // monta como aberto e foca no MESMO toque: é o que faz o teclado subir no iOS
-    flushSync(() => setOpen(true))
-    inputRef.current?.focus({ preventScroll: true })
+    // só abre a folha: o teclado sobe quando a pessoa toca na barra de escrever
+    setOpen(true)
   }
 
   return (

@@ -21,9 +21,10 @@ function setup() {
 describe("SearchSheet (lupa do celular)", () => {
   beforeEach(() => { navigate.mockClear(); __resetPrayersCache() })
 
-  it("a lupa abre a folha e o campo recebe o foco no mesmo toque", () => {
+  it("a lupa abre a folha sem focar o campo (o teclado só sobe ao tocar nele)", () => {
     setup()
-    expect(document.activeElement).toBe(screen.getByRole("searchbox"))
+    expect(screen.getByRole("searchbox")).toBeInTheDocument()
+    expect(document.activeElement).not.toBe(screen.getByRole("searchbox"))
   })
 
   it("antes de digitar mostra sugestões: atalhos e orações frequentes", async () => {
