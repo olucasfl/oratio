@@ -262,6 +262,17 @@ describe("BibliaChapter", () => {
       await waitFor(() => expect(upsertMarkMock).toHaveBeenCalledTimes(2))
       expect(upsertMarkMock).toHaveBeenCalledWith(expect.objectContaining({ verse: 1, highlighted: true, highlightColor: "green" }))
       expect(upsertMarkMock).toHaveBeenCalledWith(expect.objectContaining({ verse: 2, highlighted: true, highlightColor: "green" }))
+      // ação concluída: a seleção é solta
+      await waitFor(() => expect(screen.queryByRole("status")).toBeNull())
+    })
+
+    it("favoritar também solta a seleção", async () => {
+      upsertMarkMock.mockResolvedValue({ id: "m1", verse: 2, highlighted: false, favorite: true, note: null })
+      renderPage()
+      fireEvent.click(screen.getByText(/A terra era sem forma/))
+      fireEvent.click(screen.getByRole("button", { name: "Favoritar versículo" }))
+      await waitFor(() => expect(upsertMarkMock).toHaveBeenCalled())
+      await waitFor(() => expect(screen.queryByRole("status")).toBeNull())
     })
 
     it("anotação de vários versículos grava uma nota no primeiro, com a referência do trecho", async () => {
