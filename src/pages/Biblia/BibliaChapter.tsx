@@ -345,9 +345,9 @@ export default function BibliaChapter(){
  }
 
  /* as ações da barra flutuante valem para o versículo selecionado */
- function withSelected(fn:(verse:number)=>void){
+ function withSelected(fn:(verse:number)=>void, paraQue = "marcá-lo"){
   if(selected === null){
-   setToast({ text:"Toque num versículo para marcá-lo." })
+   setToast({ text:`Toque num versículo para ${paraQue}.` })
    return
   }
   fn(selected)
@@ -664,13 +664,13 @@ export default function BibliaChapter(){
      <button
        className={styles.dockBtn}
        aria-label="Anotar versículo"
-       onClick={()=>withSelected((v)=>{ if(isLoggedIn()) setNoteVerse(v); else setGateMsg(GATE_MSG) })}
+       onClick={()=>withSelected((v)=>{ if(isLoggedIn()) setNoteVerse(v); else setGateMsg(GATE_MSG) }, "anotá-lo")}
      ><Pencil size={17}/></button>
 
      <button
        className={`${styles.dockBtn} ${selectedMark?.favorite ? styles.dockBtnOn : ""}`}
        aria-label={selectedMark?.favorite ? "Desfavoritar versículo" : "Favoritar versículo"}
-       onClick={()=>withSelected((v)=>toggleFavoriteQuick(v))}
+       onClick={()=>withSelected((v)=>toggleFavoriteQuick(v), "favoritá-lo")}
      ><Bookmark size={17} fill={selectedMark?.favorite ? "currentColor" : "none"}/></button>
 
      <ShareReadingButton
@@ -688,13 +688,13 @@ export default function BibliaChapter(){
      <button
        className={styles.dockBtn}
        aria-label="Ver em latim"
-       onClick={()=>withSelected((v)=>setLatimVerse(v))}
+       onClick={()=>withSelected((v)=>setLatimVerse(v), "ver em latim")}
      ><Languages size={17}/></button>
 
      <button
        className={styles.dockBtn}
        aria-label="Mais ações do versículo"
-       onClick={()=>withSelected((v)=>openSheet(v))}
+       onClick={()=>withSelected((v)=>openSheet(v), "ver mais opções")}
      ><MoreHorizontal size={17}/></button>
 
      <span className={styles.dockSep} />
