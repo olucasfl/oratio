@@ -15,9 +15,10 @@ import {
  MoreHorizontal,
  NotebookPen,
  BookMarked,
- Languages
+ X,
+ CheckCheck
 } from "lucide-react"
-import { motion, useReducedMotion } from "motion/react"
+import { motion, useReducedMotion, AnimatePresence } from "motion/react"
 
 import { getChapter }
 from "../../services/bibliaService"
@@ -44,8 +45,7 @@ from "../../components/ReadingPanel/ReadingPanel"
 
 import VerseActionSheet
 from "../../components/VerseActionSheet/VerseActionSheet"
-import LatimSheet from "../../components/LatimSheet/LatimSheet"
-import { loadLatim, getCapitulo, infoCapitulo, type LatimData } from "../../services/bibliaLatimService"
+import { loadLatim, getCapitulo, infoCapitulo, CREDITO_CURTO, type LatimData } from "../../services/bibliaLatimService"
 
 import VerseNoteEditor
 from "../../components/VerseNoteEditor/VerseNoteEditor"
@@ -87,16 +87,22 @@ const DOCK_COLORS: { value:HighlightColor; label:string }[] = [
  { value:"blue",  label:"azul" }
 ]
 
-type ModoLeitura = "pt" | "la"
+type ModoLeitura = "pt" | "la" | "fiel"
 const MODO_KEY = "bibliaLatimModo" // preferência de aparelho; em KEEP_ON_LOGOUT (api.ts)
 const MODOS: { value: ModoLeitura; label: string }[] = [
  { value:"pt",  label:"Português" },
  { value:"la",  label:"Latim" },
+ { value:"fiel", label:"Fiel ao latim" },
 ]
+const FONTE_BADGE: Record<ModoLeitura,string> = {
+ pt:   "Tradução Ave-Maria",
+ la:   "Vulgata Clementina · texto em latim",
+ fiel: "Tradução do Pe. António Pereira de Figueiredo, feita a partir da Vulgata",
+}
 function lerModo(): ModoLeitura {
  try {
   const v = localStorage.getItem(MODO_KEY)
-  return v === "la" ? "la" : "pt"
+  return v === "la" || v === "fiel" ? v : "pt"
  } catch { return "pt" }
 }
 
@@ -124,12 +130,12 @@ export default function BibliaChapter(){
  const [marks,setMarks] = useState<Record<number,BibleMark>>({})
 
  const reduce = useReducedMotion()
- const [selected,setSelected] = useState<number | null>(null)
+ const [sel,setSel] = useState<number[]>([])   // versículos selecionados (ordenados)
+ const toggleSel = (n:number)=>setSel(cur=> cur.includes(n) ? cur.filter(x=>x!==n) : [...cur, n].sort((a,b)=>a-b))
  const hasPrev = chapterNum > 1
  const hasNext = !!getChapter(book!, chapterNum + 1)
 
  const [sheetVerse,setSheetVerse] = useState<number | null>(null)
- const [latimVerse,setLatimVerse] = useState<number | null>(null)
  const [modo,setModoState] = useState<ModoLeitura>(lerModo)
  const [latimData,setLatimData] = useState<LatimData | null>(null)
  const [latimErro,setLatimErro] = useState(false)
@@ -148,6 +154,7 @@ export default function BibliaChapter(){
   return ()=>{ vivo = false }
  },[modo,latimData,latimTentativa])
  const [noteVerse,setNoteVerse]   = useState<number | null>(null)
+ const [noteRange,setNoteRange]   = useState<number[]>([])   // versículos cobertos pela anotação aberta
  const [collVerse,setCollVerse]   = useState<number | null>(null)
  const [noteSaving,setNoteSaving] = useState(false)
  const [toast,setToast]           = useState<Toast | null>(null)
@@ -158,7 +165,7 @@ export default function BibliaChapter(){
 
  /* scroll to top apenas quando não tem versículo alvo */
  useEffect(()=>{
-  setSelected(null)
+  setSel([])
   if(!targetVerse){
    window.scrollTo({ top:0, behavior:"instant" })
   }
@@ -259,7 +266,9 @@ export default function BibliaChapter(){
  */
  const applyMark = useCallback(async (
   verseNum:number,
-  patch:{ highlighted?:boolean; highlightColor?:HighlightColor; favorite?:boolean; note?:string }
+  patch:{ highlighted?:boolean; highlightColor?:HighlightColor; favorite?:boolean; note?:string },
+  /* anotação de vários versículos: a marca fica no 1º, com a referência e o texto do trecho todo */
+  snap?:{ reference:string; text:string }
  ):Promise<boolean>=>{
 
   if(!isLoggedIn()){
@@ -270,7 +279,8 @@ export default function BibliaChapter(){
   const verse = capitulo?.versiculos.find((v:Verse)=>v.versiculo === verseNum)
   if(!verse) return false
 
-  const reference = buildReference(verseNum)
+  const reference = snap?.reference ?? buildReference(verseNum)
+  const snapText  = snap?.text ?? verse.texto
   const prev = marks[verseNum]
 
   const nextNote =
@@ -287,7 +297,7 @@ export default function BibliaChapter(){
    chapter: chapterNum,
    verse: verseNum,
    reference,
-   text: verse.texto,
+   text: snapText,
    highlighted: nextHighlighted,
    highlightColor: nextHighlighted
     ? (patch.highlightColor ?? prev?.highlightColor ?? "amber")
@@ -314,7 +324,7 @@ export default function BibliaChapter(){
     chapter: chapterNum,
     verse: verseNum,
     reference,
-    text: verse.texto,
+    text: snapText,
     ...patch
    })
 
@@ -344,13 +354,49 @@ export default function BibliaChapter(){
   navigate(`/oratio/biblia/${encodeURIComponent(book!)}/${n}`, { replace: true })
  }
 
- /* as ações da barra flutuante valem para o versículo selecionado */
- function withSelected(fn:(verse:number)=>void, paraQue = "marcá-lo"){
-  if(selected === null){
+ /* as ações da barra flutuante valem para TODOS os versículos selecionados */
+ function withSelected(fn:(verses:number[])=>void, paraQue = "marcá-lo"){
+  if(sel.length === 0){
    setToast({ text:`Toque num versículo para ${paraQue}.` })
    return
   }
-  fn(selected)
+  fn(sel)
+ }
+
+ /* "1-3.5" (trechos seguidos viram intervalo) */
+ function rotuloVersiculos(vs:number[]){
+  const out:string[] = []
+  let i = 0
+  while(i < vs.length){
+   let j = i
+   while(j + 1 < vs.length && vs[j + 1] === vs[j] + 1) j++
+   out.push(j > i ? `${vs[i]}-${vs[j]}` : `${vs[i]}`)
+   i = j + 1
+  }
+  return out.join(".")
+ }
+ const rotuloSel = (vs:number[])=>{
+  const ref = `${book} ${chapter},${rotuloVersiculos(vs)}`
+  return ref.length > 60 ? `${ref.slice(0,59)}…` : ref
+ }
+ const textoSel = (vs:number[])=>
+  vs.map(n=>`${n} ${capitulo?.versiculos.find((v:Verse)=>v.versiculo === n)?.texto ?? ""}`).join(" ").slice(0,4000)
+
+ function openNote(vs:number[]){
+  if(!isLoggedIn()){ setGateMsg(GATE_MSG); return }
+  setNoteRange(vs)
+  setNoteVerse(vs[0])
+ }
+
+ async function grifarSel(vs:number[], cor:HighlightColor){
+  const todosIguais = vs.every(n=>marks[n]?.highlighted && marks[n]?.highlightColor === cor)
+  const oks = await Promise.all(vs.map(n=>applyMark(n, todosIguais ? { highlighted:false } : { highlighted:true, highlightColor:cor })))
+  if(oks.every(Boolean) && !todosIguais){
+   setToast({
+    text: vs.length > 1 ? `Grifo salvo em ${vs.length} versículos` : "Grifo salvo",
+    action:{ label:"Ver", onClick:()=>navigate(minhaBibliaLink("grifados"), { state: readingState }) }
+   })
+  }
  }
 
  function openSheet(verseNum:number){
@@ -361,15 +407,17 @@ export default function BibliaChapter(){
   setSheetVerse(verseNum)
  }
 
- async function toggleFavoriteQuick(verseNum:number){
-  const current = !!marks[verseNum]?.favorite
-  await applyMark(verseNum, { favorite: !current })
+ async function toggleFavoriteQuick(vs:number[]){
+  const todosFav = vs.every(n=>!!marks[n]?.favorite)
+  await Promise.all(vs.map(n=>applyMark(n, { favorite: !todosFav })))
  }
 
  async function saveNote(note:string){
   if(noteVerse === null) return
   setNoteSaving(true)
-  const ok = await applyMark(noteVerse, { note })
+  const ok = noteRange.length > 1
+   ? await applyMark(noteRange[0], { note }, { reference: rotuloSel(noteRange), text: textoSel(noteRange) })
+   : await applyMark(noteVerse, { note })
   setNoteSaving(false)
   if(ok){
    setNoteVerse(null)
@@ -407,7 +455,8 @@ export default function BibliaChapter(){
 
  }
 
- const selectedMark = selected !== null ? marks[selected] : undefined
+ const todosFav = sel.length > 0 && sel.every(n=>!!marks[n]?.favorite)
+ const corUnica = sel.length > 0 && sel.every(n=>marks[n]?.highlighted && marks[n]?.highlightColor === marks[sel[0]]?.highlightColor) ? marks[sel[0]]?.highlightColor : undefined
  const sheetMark = sheetVerse !== null ? marks[sheetVerse] : undefined
  const noteMark  = noteVerse  !== null ? marks[noteVerse]  : undefined
 
@@ -572,6 +621,22 @@ export default function BibliaChapter(){
       ))}
     </div>
 
+    <div className={styles.fonteWrap} aria-live="polite">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={modo}
+          className={styles.fonteBadge}
+          initial={reduce ? false : { opacity:0, y:6 }}
+          animate={{ opacity:1, y:0 }}
+          exit={reduce ? { opacity:0 } : { opacity:0, y:-6 }}
+          transition={{ duration:.22 }}
+        >
+          <span className={styles.fonteDot} aria-hidden="true" />
+          {FONTE_BADGE[modo]}
+        </motion.span>
+      </AnimatePresence>
+    </div>
+
     {carregandoLatim && (
       <div className={styles.latimLoad} role="status" aria-live="polite">
         <span className={styles.latimCruz} aria-hidden="true">✠</span>
@@ -590,7 +655,7 @@ export default function BibliaChapter(){
       <div className={styles.latimAviso} role="note">
         {infoLatim?.semCapitulo
           ? `Este capítulo não existe com este número na Vulgata: nela, ${book} tem ${infoLatim.capitulosVulgata} capítulos. A numeração dos livros difere entre a Bíblia em português e a latina.`
-          : `A numeração deste capítulo é diferente da Bíblia em português. Abaixo está o capítulo ${chapterNum} da Vulgata, inteiro.`}
+          : `A numeração deste capítulo é diferente da Bíblia em português. Abaixo está o capítulo ${chapterNum} da Vulgata, inteiro${modo === "fiel" && latCap && !latCap.some(v=>v.fiel) ? " (a tradução fiel ao latim deste capítulo não tem a mesma numeração, então aparece o latim)" : ""}.`}
       </div>
     )}
 
@@ -599,7 +664,8 @@ export default function BibliaChapter(){
         {latCap.map(v=>(
           <p key={v.numero} className={styles.verse} style={{ cursor:"default" }}>
             <span className={styles.number}>{v.numero}</span>
-            <span lang="la">{v.latim}</span>
+            {modo === "fiel" && v.fiel ? v.fiel : <span lang="la">{v.latim}</span>}
+            {modo === "fiel" && v.pendente && <span className={styles.confDot} title="Texto em conferência" aria-label="Texto em conferência" />}
           </p>
         ))}
       </div>
@@ -609,7 +675,7 @@ export default function BibliaChapter(){
 
       const mark = marks[v.versiculo]
       const lv = alinhado ? latCap?.[v.versiculo - 1] : undefined
-      const isSel = selected === v.versiculo
+      const isSel = sel.includes(v.versiculo)
 
       return(
 
@@ -620,7 +686,7 @@ export default function BibliaChapter(){
           }}
           className={`${styles.verse} ${isSel ? styles.verseSel : ""}`}
           aria-selected={isSel}
-          onClick={()=>setSelected(isSel ? null : v.versiculo)}
+          onClick={()=>toggleSel(v.versiculo)}
         >
 
           <span className={styles.number}>{v.versiculo}</span>
@@ -628,7 +694,8 @@ export default function BibliaChapter(){
             className={mark?.highlighted ? styles.hl : undefined}
             data-hl-color={mark?.highlighted ? (mark.highlightColor ?? "amber") : undefined}
           >
-            {modo === "la" && lv ? <span lang="la">{lv.latim}</span> : v.texto}
+            {modo === "la" && lv ? <span lang="la">{lv.latim}</span> : modo === "fiel" && lv ? (lv.fiel ?? v.texto) : v.texto}
+            {modo === "fiel" && lv?.pendente && <span className={styles.confDot} title="Texto em conferência" aria-label="Texto em conferência" />}
           </span>
 
           {mark?.favorite && (
@@ -639,7 +706,7 @@ export default function BibliaChapter(){
             <NotebookPen
               size={14}
               className={styles.noteFlag}
-              onClick={(e)=>{ e.stopPropagation(); setNoteVerse(v.versiculo) }}
+              onClick={(e)=>{ e.stopPropagation(); setNoteRange([v.versiculo]); setNoteVerse(v.versiculo) }}
             />
           )}
 
@@ -649,9 +716,45 @@ export default function BibliaChapter(){
 
     })}
 
+    {modo !== "pt" && latimOk && (
+      <p className={styles.credito}>{CREDITO_CURTO}</p>
+    )}
+
    </motion.div>
 
-   {/* BARRA FLUTUANTE: age no versículo selecionado */}
+   {/* BARRA DE SELEÇÃO: aparece quando há versículos escolhidos */}
+
+   <AnimatePresence>
+     {sel.length > 0 && (
+       <motion.div
+         key="selbar"
+         className={styles.selBar}
+         role="status"
+         aria-live="polite"
+         initial={reduce ? false : { opacity:0, y:14, scale:.96 }}
+         animate={{ opacity:1, y:0, scale:1 }}
+         exit={reduce ? { opacity:0 } : { opacity:0, y:10, scale:.96 }}
+         transition={{ duration:.28, ease:[.16,1,.3,1] }}
+       >
+         <span className={styles.selCount}>
+           {sel.length === 1 ? "1 versículo" : `${sel.length} versículos`}
+         </span>
+         <button
+           type="button"
+           className={styles.selBtn}
+           onClick={()=>setSel(capitulo.versiculos.map((v:Verse)=>v.versiculo))}
+           disabled={sel.length === capitulo.versiculos.length}
+         >
+           <CheckCheck size={14}/> Capítulo todo
+         </button>
+         <button type="button" className={styles.selBtn} onClick={()=>setSel([])} aria-label="Limpar seleção">
+           <X size={14}/> Limpar
+         </button>
+       </motion.div>
+     )}
+   </AnimatePresence>
+
+   {/* BARRA FLUTUANTE: age em todos os versículos selecionados */}
 
    <motion.div
      className={styles.dock}
@@ -663,15 +766,15 @@ export default function BibliaChapter(){
    >
      <button
        className={styles.dockBtn}
-       aria-label="Anotar versículo"
-       onClick={()=>withSelected((v)=>{ if(isLoggedIn()) setNoteVerse(v); else setGateMsg(GATE_MSG) }, "anotá-lo")}
+       aria-label={sel.length > 1 ? "Anotar versículos" : "Anotar versículo"}
+       onClick={()=>withSelected((vs)=>openNote(vs), "anotá-lo")}
      ><Pencil size={17}/></button>
 
      <button
-       className={`${styles.dockBtn} ${selectedMark?.favorite ? styles.dockBtnOn : ""}`}
-       aria-label={selectedMark?.favorite ? "Desfavoritar versículo" : "Favoritar versículo"}
-       onClick={()=>withSelected((v)=>toggleFavoriteQuick(v), "favoritá-lo")}
-     ><Bookmark size={17} fill={selectedMark?.favorite ? "currentColor" : "none"}/></button>
+       className={`${styles.dockBtn} ${todosFav ? styles.dockBtnOn : ""}`}
+       aria-label={todosFav ? "Desfavoritar versículo" : "Favoritar versículo"}
+       onClick={()=>withSelected((vs)=>toggleFavoriteQuick(vs), "favoritá-lo")}
+     ><Bookmark size={17} fill={todosFav ? "currentColor" : "none"}/></button>
 
      <ShareReadingButton
        compact
@@ -685,37 +788,23 @@ export default function BibliaChapter(){
        }
      />
 
-     <button
-       className={styles.dockBtn}
-       aria-label="Ver em latim"
-       onClick={()=>withSelected((v)=>setLatimVerse(v), "ver em latim")}
-     ><Languages size={17}/></button>
-
-     <button
-       className={styles.dockBtn}
-       aria-label="Mais ações do versículo"
-       onClick={()=>withSelected((v)=>openSheet(v), "ver mais opções")}
-     ><MoreHorizontal size={17}/></button>
+     {sel.length <= 1 && (
+       <button
+         className={styles.dockBtn}
+         aria-label="Mais ações do versículo"
+         onClick={()=>withSelected((vs)=>openSheet(vs[0]), "ver mais opções")}
+       ><MoreHorizontal size={17}/></button>
+     )}
 
      <span className={styles.dockSep} />
 
      {DOCK_COLORS.map((c)=>(
        <button
          key={c.value}
-         className={`${styles.dockColor} ${selectedMark?.highlighted && selectedMark.highlightColor === c.value ? styles.dockColorOn : ""}`}
+         className={`${styles.dockColor} ${corUnica === c.value ? styles.dockColorOn : ""}`}
          data-c={c.value}
          aria-label={`Grifar de ${c.label}`}
-         onClick={()=>withSelected((v)=>{
-           const same = selectedMark?.highlighted && selectedMark.highlightColor === c.value
-           applyMark(v, same ? { highlighted:false } : { highlighted:true, highlightColor:c.value }).then((ok)=>{
-             if(ok && !same){
-               setToast({
-                 text:"Grifo salvo",
-                 action:{ label:"Ver", onClick:()=>navigate(minhaBibliaLink("grifados"), { state: readingState }) }
-               })
-             }
-           })
-         })}
+         onClick={()=>withSelected((vs)=>{ void grifarSel(vs, c.value) })}
        />
      ))}
    </motion.div>
@@ -727,16 +816,6 @@ export default function BibliaChapter(){
      onClose={()=>setPanelOpen(false)}
      prefs={prefs}
      update={update}
-   />
-
-   <LatimSheet
-     open={latimVerse !== null}
-     onClose={()=>setLatimVerse(null)}
-     livro={book!}
-     capitulo={chapterNum}
-     versiculo={latimVerse ?? 1}
-     textoAve={latimVerse !== null ? (capitulo.versiculos.find((v:Verse)=>v.versiculo === latimVerse)?.texto ?? "") : ""}
-     theme={prefs.theme}
    />
 
    <VerseActionSheet
@@ -768,7 +847,7 @@ export default function BibliaChapter(){
      onEditNote={()=>{
        const v = sheetVerse
        setSheetVerse(null)
-       setNoteVerse(v)
+       if(v !== null){ setNoteRange([v]); setNoteVerse(v) }
      }}
      onAddToCollection={()=>{
        const v = sheetVerse
@@ -811,7 +890,7 @@ export default function BibliaChapter(){
 
    <VerseNoteEditor
      open={noteVerse !== null}
-     reference={noteVerse !== null ? buildReference(noteVerse) : ""}
+     reference={noteVerse !== null ? (noteRange.length > 1 ? rotuloSel(noteRange) : buildReference(noteVerse)) : ""}
      initialNote={noteMark?.note ?? ""}
      saving={noteSaving}
      onClose={()=>setNoteVerse(null)}

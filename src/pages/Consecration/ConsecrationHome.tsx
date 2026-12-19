@@ -8,7 +8,6 @@ import {
   BookOpen,
   Check,
   ChevronLeft,
-  Clock,
   Crown,
   Feather,
   FileText,
@@ -26,6 +25,7 @@ import { motion, useReducedMotion } from "motion/react"
 import { toast } from "sonner"
 
 import styles from "./ConsecrationHome.module.css"
+import StageSection, { type DayState } from "../../components/ConsecrationStage/ConsecrationStage"
 
 import {
   getProgress,
@@ -195,6 +195,9 @@ export default function ConsecrationHome() {
   const actionableDay =
     started && !finished && completedCount + 1 <= currentDay ? completedCount + 1 : null
 
+  /* a etapa que abre sozinha: a do dia a fazer; sem jornada em curso, a primeira */
+  const focusDay = actionableDay ?? (currentDay > 0 ? Math.min(currentDay, TOTAL_DAYS) : 1)
+
   const late = currentDay > 0 ? Math.max(0, currentDay - completedCount) : 0
 
   const startDateObj = consecrationDate
@@ -231,8 +234,6 @@ export default function ConsecrationHome() {
     })
     return byStage
   }, [allDays])
-
-  type DayState = "done" | "current" | "late" | "locked"
 
   function stateOf(dayNumber: number): DayState {
     if (completedDays.includes(dayNumber)) return "done"
@@ -661,59 +662,22 @@ export default function ConsecrationHome() {
             {started && !showStartForm && <div className={styles.stages}>{stagesWithRange.map((stage) => {
 
               const days = stageDays[stage.id] ?? []
-              const stageLoading = loading && days.length === 0
 
               return (
-
-                <section key={stage.id} className={styles.gridWrap}>
-
-                  <div className={styles.gridHead}>
-                    <h3>{stage.title}</h3>
-                    <span>dias {stage.start}–{stage.end}</span>
-                  </div>
-
-                  {stage.description && (
-                    <p className={styles.stageDescription}>{stage.description}</p>
-                  )}
-
-                  {stageLoading ? (
-
-                    <div className={styles.gridLoading}>
-                      <Spinner size={16} className={styles.spin} />
-                      Carregando os dias…
-                    </div>
-
-                  ) : (
-
-                    <div className={styles.grid}>
-                      {days.map((day: ConsecrationDay, index: number) => {
-                        const state = stateOf(day.dayNumber)
-                        return (
-                          <button
-                            key={day.id}
-                            className={`${styles.dayCell} ${styles[state]}`}
-                            style={{ animationDelay: `${Math.min(index, 12) * 16}ms` }}
-                            onClick={() => openDay(day.dayNumber)}
-                            title={day.title ? `Dia ${day.dayNumber} — ${day.title}` : `Dia ${day.dayNumber}`}
-                          >
-                            {state === "done" ? (
-                              <Check size={15} className={styles.cellCheck} />
-                            ) : state === "late" ? (
-                              <Clock size={12} className={styles.cellLate} />
-                            ) : state === "locked" ? (
-                              <Lock size={12} className={styles.cellLock} />
-                            ) : null}
-                            <span className={styles.cellNum}>{day.dayNumber}</span>
-                            {state === "current" && <span className={styles.ring} aria-hidden="true" />}
-                          </button>
-                        )
-                      })}
-                    </div>
-
-                  )}
-
-                </section>
-
+                <StageSection
+                  key={stage.id}
+                  title={stage.title}
+                  description={stage.description || undefined}
+                  start={stage.start}
+                  end={stage.end}
+                  days={days}
+                  loading={loading}
+                  stateOf={stateOf}
+                  waiting={currentDay === 0}
+                  nextDay={finished ? null : currentDay === 0 ? 1 : currentDay + 1 <= TOTAL_DAYS ? currentDay + 1 : null}
+                  defaultOpen={focusDay >= stage.start && focusDay <= stage.end}
+                  onOpenDay={openDay}
+                />
               )
 
             })}</div>}
