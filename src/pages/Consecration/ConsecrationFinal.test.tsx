@@ -81,4 +81,22 @@ describe("ConsecrationFinal", () => {
     expect(navigateMock).toHaveBeenCalledWith("/oratio/consecration/carta")
   })
 
+
+  it("shows the roteiro do grande dia with the Tratado references", async () => {
+    m.progress.mockResolvedValue({ completedDays: [1], finished: false })
+    renderFinal()
+    expect(await screen.findByText("Roteiro do grande dia")).toBeInTheDocument()
+    expect(screen.getByText("Confesse-se")).toBeInTheDocument()
+    expect(screen.getByText("Comungue com esta intenção")).toBeInTheDocument()
+    expect(screen.getByText("Escreva e assine a sua carta")).toBeInTheDocument()
+    expect(screen.getByText("Renove a consagração")).toBeInTheDocument()
+    expect(screen.getAllByText("Tratado, n. 231").length).toBe(4)
+  })
+
+  it("opens the Tratado from the roteiro", async () => {
+    m.progress.mockResolvedValue({ completedDays: [1], finished: false })
+    renderFinal()
+    fireEvent.click(await screen.findByRole("button", { name: /Abrir o Tratado/ }))
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/tratado")
+  })
 })
