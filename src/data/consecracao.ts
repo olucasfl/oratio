@@ -72,3 +72,52 @@ export const CONSECRACAO_SEQUENCE: { id: string; title: string }[] = [
 
 /* Ícone por etapa (fallback, quando a etapa não tem um específico). */
 export const STAGE_ICONS: ConsecracaoIcon[] = ["route", "scroll", "heart", "crown"]
+
+/*
+Roteiro do grande dia (tela final da Consagração). Conteúdo devocional:
+tudo vem do Tratado da Verdadeira Devoção, nn. 231–233 (4ª ed. em português,
+a mesma de public/tratado.pdf). Não acrescentar passos "de memória".
+*/
+export const CONSECRACAO_ROTEIRO_FINAL: {
+  id: string
+  title: string
+  text: string
+  fonte: string
+}[] = [
+  {
+    id: "confissao",
+    title: "Confesse-se",
+    text: "Ao cabo das três semanas, vá se confessar. Combine com antecedência o dia com um sacerdote.",
+    fonte: "Tratado, n. 231"
+  },
+  {
+    id: "comunhao",
+    title: "Comungue com esta intenção",
+    text: "Receba a Sagrada Comunhão na intenção de se dar a Jesus Cristo, como escravo de amor, pelas mãos de Maria.",
+    fonte: "Tratado, n. 231"
+  },
+  {
+    id: "ato",
+    title: "Recite o ato de consagração",
+    text: "Depois da Comunhão, recite a fórmula da sua consagração: “Consagração de si mesmo a Jesus Cristo, a Sabedoria Encarnada, pelas mãos de Maria”, que está no fim do Tratado.",
+    fonte: "Tratado, n. 231"
+  },
+  {
+    id: "carta",
+    title: "Escreva e assine a sua carta",
+    text: "Escreva a fórmula de próprio punho, ou use o modelo e imprima-o, e assine no mesmo dia em que fizer a consagração.",
+    fonte: "Tratado, n. 231"
+  },
+  {
+    id: "tributo",
+    title: "Ofereça um pequeno tributo",
+    text: "É bom oferecer nesse dia algum tributo a Jesus e à sua Santa Mãe: um jejum, uma mortificação, uma esmola, uma vela. Mesmo um alfinete, dado de bom coração, basta a Jesus, que só olha a boa vontade.",
+    fonte: "Tratado, n. 232"
+  },
+  {
+    id: "renovar",
+    title: "Renove a consagração",
+    text: "Todos os anos, no mesmo dia, renove a consagração, repetindo as três semanas. Todo mês ou todo dia, renove com estas palavras: “Sou todo vosso, e tudo o que tenho vos pertence, ó meu amável Jesus, por Maria, vossa Santa Mãe.”",
+    fonte: "Tratado, n. 233"
+  }
+]

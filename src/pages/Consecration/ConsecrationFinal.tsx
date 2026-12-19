@@ -1,7 +1,7 @@
 import { toast } from "sonner"
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { Check, ChevronLeft, Crown, FileText } from "lucide-react"
+import { Check, ChevronLeft, Crown, FileText, ScrollText } from "lucide-react"
 
 import styles from "./ConsecrationFinal.module.css"
 
@@ -17,6 +17,7 @@ import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 
 import useBackOrHome from "../../hooks/useBackOrHome"
 import LoadingScreen from "../../components/LoadingScreen/LoadingScreen"
+import { CONSECRACAO_ROTEIRO_FINAL } from "../../data/consecracao"
 const TOTAL_DAYS = 33
 
 type ConfirmState = { message: string; onConfirm: () => void } | null
@@ -151,6 +152,32 @@ export default function ConsecrationFinal() {
 
       {isOffline && <div className={styles.offline}>Você está offline</div>}
       {error    && <div className={styles.errorBox}>{error}</div>}
+
+      {/* ROTEIRO DO GRANDE DIA */}
+      <div className={`${styles.card} ${styles.roteiro}`}>
+        <div className={styles.cardTop}>
+          <div className={styles.cardIconWrap}><ScrollText size={20} /></div>
+          <h3>Roteiro do grande dia</h3>
+        </div>
+        <p>
+          Como Montfort orienta terminar a preparação, para consagrar-se bem:
+        </p>
+        <ol className={styles.roteiroList}>
+          {CONSECRACAO_ROTEIRO_FINAL.map((step, i) => (
+            <li key={step.id} className={styles.roteiroItem}>
+              <span className={styles.roteiroNum}>{i + 1}</span>
+              <div>
+                <strong>{step.title}</strong>
+                <span className={styles.roteiroText}>{step.text}</span>
+                <span className={styles.roteiroFonte}>{step.fonte}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <button className={styles.secondary} onClick={() => navigate("/oratio/tratado")}>
+          Abrir o Tratado (ato de consagração no fim)
+        </button>
+      </div>
 
       {/* CARTA */}
       <div className={styles.card}>
