@@ -31,7 +31,7 @@
 
 .head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex:none; }
 .eyebrow{ display:block; font:600 11px/1 var(--oratio-font-text); letter-spacing:.22em; text-transform:uppercase; color:var(--gold2); }
-.ref{ margin:7px 0 0; font:600 26px/1.1 var(--oratio-font-title); color:var(--wine); letter-spacing:.01em; }
+.ref{ margin:7px 0 0; font:600 22px/1.15 var(--oratio-font-title); color:var(--wine); letter-spacing:.01em; }
 .close{
  flex:none; width:36px; height:36px; display:grid; place-items:center; border:1px solid var(--line); border-radius:12px;
  background:var(--chip); color:var(--soft); cursor:pointer; transition:transform .18s, background .2s;
@@ -61,10 +61,10 @@
 .body{ position:relative; flex:1; min-height:170px; overflow-y:auto; overscroll-behavior:contain; padding:16px 2px 6px; -webkit-overflow-scrolling:touch; touch-action:pan-y; }
 .painel{ will-change:transform,opacity; }
 
-.texto{ margin:0; font:400 21px/1.65 var(--oratio-font-text); color:var(--ink); text-wrap:pretty; }
-.latim{ font-family:var(--oratio-font-title); font-weight:500; font-size:22px; line-height:1.6; letter-spacing:.005em; }
+.texto{ margin:0; font:400 18px/1.6 var(--oratio-font-text); color:var(--ink); text-wrap:pretty; }
+.latim{ font-family:var(--oratio-font-text); font-weight:500; font-size:19px; line-height:1.6; letter-spacing:0; text-transform:none; font-variant:normal; }
 .capitular{
- float:left; margin:2px 10px 0 0; font:600 58px/.82 var(--oratio-font-title); color:var(--gold);
+ float:left; margin:3px 8px 0 0; font:600 44px/.8 var(--oratio-font-title); color:var(--gold);
  text-shadow:0 1px 0 rgba(255,255,255,.4);
 }
 .nota{ margin:18px 0 0; padding-top:12px; border-top:1px solid var(--line); font:italic 400 14px/1.5 var(--oratio-font-text); color:var(--soft); }
@@ -77,8 +77,8 @@
  background:rgba(185,140,46,.1); color:var(--soft); font:500 13.5px/1.45 var(--oratio-font-text);
 }
 .lista{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
-.lista li{ display:grid; grid-template-columns:28px 1fr; gap:8px; font:400 18px/1.55 var(--oratio-font-text); }
-.lista li[lang="la"]{ font-family:var(--oratio-font-title); font-weight:500; }
+.lista li{ display:grid; grid-template-columns:26px 1fr; gap:8px; font:400 17px/1.55 var(--oratio-font-text); }
+.lista li[lang="la"]{ font-weight:500; font-size:18px; }
 .num{ font:700 12px/2.1 var(--oratio-font-text); color:var(--gold2); text-align:right; }
 
 /* ===== rodapé: ação + crédito (único lugar do crédito) ===== */
