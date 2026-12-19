@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, Fragment } from "react"
-import { useNavigate } from "react-router-dom"
+import useBackOrHome from "../../hooks/useBackOrHome"
 import {
   ChevronDown, ChevronUp, ChevronLeft, ChevronRight, ArrowRight,
   Cross, BookOpen, Heart, ListChecks, TriangleAlert, HandHeart, Scale, Church, Flame,
@@ -62,7 +62,7 @@ const ATALHOS:{ grupo:Grupo; rotulo:string; Icon:typeof Scale }[] = [
 
 export default function Confissao() {
 
-  const navigate = useNavigate()
+  const goBack = useBackOrHome("/oratio/home")
   const [tab, setTab] = useState<Tab>("como")
   const [openSection, setOpenSection] = useState<number | null>(null)
   const [oracaoOpen, setOracaoOpen] = useState(false)
@@ -133,7 +133,7 @@ export default function Confissao() {
 
       {/* VOLTAR */}
 
-      <button className={styles.backBtn} onClick={() => navigate("/oratio/home")}>
+      <button className={styles.backBtn} onClick={goBack}>
         <ChevronLeft size={18}/>
         Voltar
       </button>

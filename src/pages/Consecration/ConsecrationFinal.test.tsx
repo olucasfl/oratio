@@ -71,7 +71,7 @@ describe("ConsecrationFinal", () => {
     renderFinal()
     expect(await screen.findByText("Você se consagrou a Nossa Senhora")).toBeInTheDocument()
     fireEvent.click(screen.getByRole("button", { name: "Ver minha jornada" }))
-    expect(navigateMock).toHaveBeenCalledWith("/oratio/consecration")
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/consecration", { replace: true })
   })
 
   it("navigates to the letter template", async () => {

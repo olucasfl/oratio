@@ -196,7 +196,7 @@ export default function ConsecrationFinal() {
       )}
 
       {finished && (
-        <button className={styles.secondaryLink} onClick={() => navigate("/oratio/consecration")}>
+        <button className={styles.secondaryLink} onClick={() => goBack()}>
           Ver minha jornada
         </button>
       )}
