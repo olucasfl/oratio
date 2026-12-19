@@ -1,0 +1,114 @@
+/* Etapa da consagração em sanfona + dias animados por estado */
+.stage{
+  --teal:#1d4a5c; --teal2:#2d6b82; --gold:#d9b255; --rose:#b0181a; --mute:#9db4bb;
+  border-radius:20px; background:rgba(255,255,255,.7);
+  border:1px solid #d9e6e6; box-shadow:0 10px 24px -18px rgba(12,39,51,.45);
+  overflow:hidden; transition:box-shadow .3s, border-color .3s;
+}
+.open{ border-color:rgba(45,107,130,.4); box-shadow:0 16px 34px -20px rgba(12,39,51,.55); }
+.complete{ border-color:rgba(217,178,85,.55); }
+
+.head{
+  position:relative; width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:16px 16px 18px; border:0; background:none; text-align:left; cursor:pointer; color:inherit;
+}
+.head:focus-visible{ outline:2px solid var(--teal2); outline-offset:-2px; border-radius:20px; }
+.headText{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.range{ font:700 10px/1 var(--oratio-font-title); letter-spacing:.16em; text-transform:uppercase; color:#6b8791; }
+.title{ font:600 20px/1.15 var(--oratio-font-text); color:#0c2733; }
+.headMeta{ display:flex; align-items:center; gap:10px; flex:none; }
+.count{ font:700 17px/1 var(--oratio-font-text); color:var(--teal); }
+.count small{ font-size:12px; font-weight:600; color:#6b8791; margin-left:1px; }
+.waitChip,.doneChip{
+  display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px;
+  font:700 11px/1 var(--oratio-font-text); letter-spacing:.04em;
+}
+.waitChip{ background:rgba(45,107,130,.1); color:var(--teal2); }
+.waitChip svg{ animation:giraAmpulheta 5s ease-in-out infinite; }
+.doneChip{ background:linear-gradient(135deg,#f6e4b0,#d9b255); color:#5a4310; }
+.chevron{ color:var(--teal2); transition:transform .35s cubic-bezier(.16,1,.3,1); }
+.open .chevron{ transform:rotate(180deg); }
+
+.bar{ position:absolute; left:16px; right:16px; bottom:8px; height:3px; border-radius:99px; background:rgba(45,107,130,.12); overflow:hidden; }
+.barFill{ display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--teal2),var(--gold)); transition:width .6s cubic-bezier(.16,1,.3,1); }
+
+.body{ overflow:hidden; }
+.bodyInner{ padding:2px 16px 18px; }
+.desc{ margin:0 0 14px; font:400 15px/1.45 var(--oratio-font-text); color:#5b7580; }
+.loading{ display:flex; align-items:center; gap:8px; padding:14px 0; font-size:14px; color:#5b7580; }
+
+.grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(54px,1fr)); gap:9px; }
+
+/* ===== célula do dia ===== */
+.cell{
+  position:relative; isolation:isolate; overflow:hidden;
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  min-height:56px; padding:0; border-radius:16px; cursor:pointer;
+  border:1.5px solid transparent; font:inherit;
+  animation:celulaEntra .45s cubic-bezier(.16,1,.3,1) both;
+  animation-delay:calc(var(--i) * 28ms);
+  transition:transform .2s cubic-bezier(.16,1,.3,1), box-shadow .25s, background .25s;
+}
+.cell:hover{ transform:translateY(-2px); }
+.cell:active{ transform:scale(.94); }
+.cell:focus-visible{ outline:2px solid var(--teal2); outline-offset:2px; }
+.num{ position:relative; z-index:2; font:600 21px/1 var(--oratio-font-text); }
+
+/* concluído: selo dourado que pousa */
+.done{ background:linear-gradient(150deg,var(--teal2),var(--teal)); border-color:var(--teal); box-shadow:0 8px 16px -10px rgba(12,39,51,.8); }
+.done .num{ color:#fff; }
+.seal{
+  position:absolute; z-index:2; top:5px; right:5px; width:16px; height:16px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,#f6e4b0,var(--gold)); color:#5a4310;
+  box-shadow:0 0 0 2px rgba(29,74,92,.9);
+  animation:selaPousa .55s cubic-bezier(.34,1.56,.64,1) both; animation-delay:calc(var(--i) * 28ms + 180ms);
+}
+.done::after{
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(115deg,transparent 40%,rgba(246,228,176,.35) 50%,transparent 60%);
+  transform:translateX(-120%); animation:brilhoUnico 1.1s ease .4s 1 both;
+}
+
+/* hoje: halo pulsando */
+.current{ background:#fffdf9; border-color:var(--teal2); box-shadow:0 0 0 3px rgba(45,107,130,.18); }
+.current .num{ color:var(--teal); margin-top:-6px; }
+.hoje{ position:absolute; z-index:2; bottom:6px; font:800 8.5px/1 var(--oratio-font-title); letter-spacing:.18em; text-transform:uppercase; color:var(--teal2); }
+.halo{ position:absolute; inset:-2px; z-index:0; border-radius:inherit; border:2px solid var(--teal2); animation:halo 2.2s ease-out infinite; }
+.halo::after{ content:""; position:absolute; inset:-2px; border-radius:inherit; border:2px solid var(--gold); opacity:0; animation:halo 2.2s ease-out .7s infinite; }
+
+/* já passou e não fez */
+.late{ background:#fbefe9; border:1.5px dashed #e0a79e; }
+.late .num{ color:var(--rose); }
+.clock{ position:absolute; z-index:2; top:5px; right:5px; color:var(--rose); transform-origin:50% 10%; animation:relogioBalanca 3.2s ease-in-out infinite; }
+
+/* ainda não chegou */
+.locked{ background:rgba(45,107,130,.06); border-color:rgba(45,107,130,.14); }
+.locked .num{ color:var(--mute); }
+.lock{ position:absolute; z-index:2; top:6px; right:6px; color:var(--mute); }
+.locked::after{
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);
+  transform:translateX(-130%); animation:varre 5.5s ease-in-out infinite; animation-delay:calc(var(--i) * 220ms);
+}
+.waiting{ animation:celulaEntra .45s cubic-bezier(.16,1,.3,1) both, respira 4.5s ease-in-out infinite; animation-delay:calc(var(--i) * 28ms), calc(var(--i) * 180ms); }
+.next{ border-color:rgba(217,178,85,.7); background:rgba(217,178,85,.1); animation:celulaEntra .45s cubic-bezier(.16,1,.3,1) both, proximo 2.6s ease-in-out infinite; animation-delay:calc(var(--i) * 28ms), 0s; }
+.next .num{ color:#a07a1a; margin-top:-6px; }
+.breve{ position:absolute; z-index:2; bottom:5px; font:800 7.5px/1 var(--oratio-font-title); letter-spacing:.14em; text-transform:uppercase; color:#a07a1a; }
+
+@keyframes celulaEntra{ from{ opacity:0; transform:translateY(10px) scale(.9) } to{ opacity:1; transform:none } }
+@keyframes selaPousa{ 0%{ transform:scale(0) rotate(-40deg); opacity:0 } 100%{ transform:scale(1) rotate(0); opacity:1 } }
+@keyframes brilhoUnico{ to{ transform:translateX(120%) } }
+@keyframes halo{ 0%{ opacity:.9; transform:scale(1) } 100%{ opacity:0; transform:scale(1.32) } }
+@keyframes relogioBalanca{ 0%,100%{ transform:rotate(0) } 25%{ transform:rotate(-14deg) } 75%{ transform:rotate(14deg) } }
+@keyframes varre{ 0%,60%{ transform:translateX(-130%) } 100%{ transform:translateX(130%) } }
+@keyframes respira{ 0%,100%{ opacity:.78 } 50%{ opacity:1 } }
+@keyframes proximo{ 0%,100%{ box-shadow:0 0 0 0 rgba(217,178,85,.45) } 50%{ box-shadow:0 0 0 6px rgba(217,178,85,0) } }
+@keyframes giraAmpulheta{ 0%,40%{ transform:rotate(0) } 60%,100%{ transform:rotate(180deg) } }
+
+@media (prefers-reduced-motion:reduce){
+  .cell,.seal,.done::after,.halo,.halo::after,.clock,.locked::after,.waiting,.next,.waitChip svg{ animation:none !important; }
+  .locked::after{ display:none; }
+  .halo{ opacity:.6; }
+  .chevron,.barFill{ transition:none; }
+}

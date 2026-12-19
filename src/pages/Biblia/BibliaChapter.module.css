@@ -1006,3 +1006,38 @@ button.toolPill:hover:not(:disabled){ transform:translateY(-1px); }
 .textCard[data-reading-theme="escuro"] .modoBtnOn{ color:#1e1c1a; }
 /* abas inativas legíveis no tema escuro */
 .textCard[data-reading-theme="escuro"] .modoBtn:not(.modoBtnOn){ color:#f1ebe0; opacity:.9; }
+
+/* ===== Seleção de vários versículos ===== */
+.selBar{
+  position:fixed; left:50%; translate:-50% 0;
+  bottom:calc(var(--bottom-inset) + 78px); z-index:41;
+  display:flex; align-items:center; gap:6px;
+  padding:6px 8px 6px 14px; border-radius:999px;
+  background:linear-gradient(145deg,#2d6a52,#1f4a39); color:#f6e4b0;
+  box-shadow:0 14px 30px -12px rgba(13,34,25,.7);
+  max-width:calc(100vw - 20px); white-space:nowrap;
+}
+.selCount{ font:700 13px/1 var(--oratio-font-text, inherit); letter-spacing:.2px; padding-right:4px; }
+.selBtn{
+  display:inline-flex; align-items:center; gap:5px; border:0; cursor:pointer;
+  padding:8px 11px; border-radius:999px; font:600 12px/1 var(--oratio-font-text, inherit);
+  background:rgba(246,228,176,.16); color:#f6e4b0; transition:background .18s;
+}
+.selBtn:hover:not(:disabled){ background:rgba(246,228,176,.28); }
+.selBtn:disabled{ opacity:.45; cursor:default; }
+.confDot{ display:inline-block; width:7px; height:7px; margin-left:8px; border-radius:50%; background:#c9962c; vertical-align:middle; }
+.credito{ margin:26px auto 0; max-width:34ch; text-align:center; font:400 11px/1.4 var(--oratio-font-text, inherit); opacity:.6; }
+
+/* selo da fonte do texto (Ave-Maria / Vulgata / Figueiredo) */
+.fonteWrap{ display:flex; justify-content:center; min-height:30px; margin:-8px 0 16px; }
+.fonteBadge{
+  display:inline-flex; align-items:center; gap:7px; max-width:100%;
+  padding:6px 12px; border-radius:999px; text-align:center;
+  font:600 11.5px/1.3 var(--oratio-font-text, inherit); letter-spacing:.3px;
+  background:rgba(201,150,44,.14); border:1px solid rgba(201,150,44,.35); color:#8a6416;
+}
+.fonteDot{ flex:none; width:6px; height:6px; border-radius:50%; background:#c9962c; }
+.textCard[data-reading-theme="escuro"] .fonteBadge{ color:#e6c46f; background:rgba(217,178,85,.12); border-color:rgba(217,178,85,.3); }
+.textCard[data-reading-theme="sepia"] .fonteBadge{ color:#7b5a1c; }
+.toolShare{ padding:0; width:38px; justify-content:center; }
+.toolShare button{ width:100%; height:100%; display:inline-flex; align-items:center; justify-content:center; border:0; background:none; padding:0; color:#1f4a39; cursor:pointer; }

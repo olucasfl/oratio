@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"
-import { render, screen, fireEvent, waitFor } from "@testing-library/react"
+import { render, screen, fireEvent, waitFor, act } from "@testing-library/react"
 import { MemoryRouter, Routes, Route } from "react-router-dom"
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 
@@ -113,24 +113,22 @@ describe("BibliaChapter", () => {
     )
   })
 
-  it("asks to pick a verse first when none is selected", async () => {
+  it("leitura limpa: sem versículo selecionado não há barra de ações", () => {
     renderPage()
-    fireEvent.click(screen.getByRole("button", { name: "Grifar de verde" }))
-    expect(await screen.findByText(/Toque num versículo/)).toBeInTheDocument()
-    expect(upsertMarkMock).not.toHaveBeenCalled()
+    expect(screen.queryByRole("toolbar", { name: "Ações do versículo" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Grifar de verde" })).not.toBeInTheDocument()
   })
 
-  it("'Ver em latim' abre a folha do latim para o versículo selecionado", async () => {
-    vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})))
+  it("a barra aparece ao tocar num versículo", async () => {
     renderPage()
     fireEvent.click(screen.getByText(/A terra era sem forma/))
-    fireEvent.click(screen.getByRole("button", { name: "Ver em latim" }))
-    expect(await screen.findByRole("dialog", { name: /em latim/ })).toBeInTheDocument()
-    expect(screen.getByRole("status")).toHaveTextContent("Abrindo o latim")
-    vi.unstubAllGlobals()
+    expect(await screen.findByRole("toolbar", { name: "Ações do versículo" })).toBeInTheDocument()
+    fireEvent.click(screen.getByText(/A terra era sem forma/))
+    expect(screen.getByRole("toolbar", { name: "Ações do versículo" })).toBeInTheDocument()
   })
 
-  describe("modo de leitura (Português · Latim)", () => {
+
+  describe("modo de leitura (Português · Latim · Fiel ao latim)", () => {
     const arquivos: Record<string, string> = {
       "/latim/vulgata-clementina.v1.json": "public/latim/vulgata-clementina.v1.json",
       "/latim/figueiredo.v1.json": "public/latim/figueiredo.v1.json",
@@ -156,13 +154,17 @@ describe("BibliaChapter", () => {
       expect(localStorage.getItem("bibliaLatimModo")).toBe("la")
     })
 
-    it("Comparar fica no 'Ver em latim' do versículo selecionado (3 versões)", async () => {
+    it("a aba 'Fiel ao latim' mostra a tradução da Vulgata", async () => {
       renderPage()
-      expect(screen.queryByRole("tab", { name: "Comparar" })).not.toBeInTheDocument()
-      fireEvent.click(screen.getByText(/A terra era sem forma/))
-      fireEvent.click(screen.getByRole("button", { name: "Ver em latim" }))
-      const dlg = await screen.findByRole("dialog", { name: /em latim/ })
-      expect(dlg).toBeInTheDocument()
+      fireEvent.click(screen.getByRole("tab", { name: "Fiel ao latim" }))
+      expect(await screen.findByText(/No princípio criou Deus o céu e a terra/)).toBeInTheDocument()
+      expect(localStorage.getItem("bibliaLatimModo")).toBe("fiel")
+      expect(screen.getByText(/Vulgata Clementina · Figueiredo/)).toBeInTheDocument()
+    })
+
+    it("não existe mais botão 'Ver em latim' na barra", () => {
+      renderPage()
+      expect(screen.queryByRole("button", { name: "Ver em latim" })).not.toBeInTheDocument()
     })
 
     it("volta para português", async () => {
@@ -182,12 +184,87 @@ describe("BibliaChapter", () => {
     })
   })
 
-  it("o aviso sem versículo selecionado diz o que a ação precisa (não é tudo 'marcar')", async () => {
-    renderPage()
-    fireEvent.click(screen.getByRole("button", { name: "Ver em latim" }))
-    expect(await screen.findByText("Toque num versículo para ver em latim.")).toBeInTheDocument()
-    fireEvent.click(screen.getByRole("button", { name: "Favoritar versículo" }))
-    expect(await screen.findByText("Toque num versículo para favoritá-lo.")).toBeInTheDocument()
+  describe("barra de ações: fixa com seleção, esmaece parada sem seleção", () => {
+    it("sem seleção aparece ao mexer e some depois de 2s parada", async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true })
+      try {
+        renderPage()
+        expect(screen.queryByRole("toolbar", { name: "Ações do versículo" })).not.toBeInTheDocument()
+        await act(async () => { window.dispatchEvent(new Event("scroll")) })
+        expect(screen.getByRole("toolbar", { name: "Ações do versículo" })).toBeInTheDocument()
+        await act(async () => { await vi.advanceTimersByTimeAsync(2300) })
+        await waitFor(() => expect(screen.queryByRole("toolbar", { name: "Ações do versículo" })).not.toBeInTheDocument(), { timeout: 3000 })
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it("com versículo selecionado a barra permanece, mesmo parada", async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true })
+      try {
+        renderPage()
+        fireEvent.click(screen.getByText(/A terra era sem forma/))
+        await act(async () => { await vi.advanceTimersByTimeAsync(6000) })
+        expect(screen.getByRole("toolbar", { name: "Ações do versículo" })).toBeInTheDocument()
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it("sem versículo, tocar numa ação avisa o que fazer", async () => {
+      renderPage()
+      window.dispatchEvent(new Event("scroll"))
+      fireEvent.click(await screen.findByRole("button", { name: "Favoritar versículo" }))
+      expect(await screen.findByText("Toque num versículo para favoritá-lo.")).toBeInTheDocument()
+    })
+  })
+
+  describe("seleção de vários versículos", () => {
+    it("toque seleciona e desseleciona; a barra mostra a contagem", () => {
+      renderPage()
+      fireEvent.click(screen.getByText(/No princípio criou Deus os céus/))
+      expect(screen.getByRole("status")).toHaveTextContent("1 versículo")
+      fireEvent.click(screen.getByText(/A terra era sem forma/))
+      expect(screen.getByRole("status")).toHaveTextContent("2 versículos")
+      fireEvent.click(screen.getByText(/A terra era sem forma/))
+      expect(screen.getByRole("status")).toHaveTextContent("1 versículo")
+    })
+
+    it("'Capítulo todo' seleciona tudo e 'Limpar' tira a seleção", async () => {
+      renderPage()
+      fireEvent.click(screen.getByText(/A terra era sem forma/))
+      fireEvent.click(screen.getByRole("button", { name: /Capítulo todo/ }))
+      expect(screen.getByRole("status")).toHaveTextContent("2 versículos")
+      fireEvent.click(screen.getByRole("button", { name: "Limpar seleção" }))
+      await waitFor(() => expect(screen.queryByRole("status")).toBeNull())
+    })
+
+    it("grifa todos os selecionados de uma vez", async () => {
+      renderPage()
+      fireEvent.click(screen.getByText(/No princípio criou Deus os céus/))
+      fireEvent.click(screen.getByText(/A terra era sem forma/))
+      fireEvent.click(screen.getByRole("button", { name: "Grifar de verde" }))
+      await waitFor(() => expect(upsertMarkMock).toHaveBeenCalledTimes(2))
+      expect(upsertMarkMock).toHaveBeenCalledWith(expect.objectContaining({ verse: 1, highlighted: true, highlightColor: "green" }))
+      expect(upsertMarkMock).toHaveBeenCalledWith(expect.objectContaining({ verse: 2, highlighted: true, highlightColor: "green" }))
+    })
+
+    it("anotação de vários versículos grava uma nota no primeiro, com a referência do trecho", async () => {
+      renderPage()
+      fireEvent.click(screen.getByText(/No princípio criou Deus os céus/))
+      fireEvent.click(screen.getByText(/A terra era sem forma/))
+      fireEvent.click(screen.getByRole("button", { name: "Anotar versículos" }))
+      const campo = await screen.findByPlaceholderText(/Escreva o que este versículo/)
+      fireEvent.change(campo, { target: { value: "Reflexão sobre a criação" } })
+      fireEvent.click(screen.getByRole("button", { name: /Salvar/ }))
+      await waitFor(() => expect(upsertMarkMock).toHaveBeenCalledTimes(1))
+      expect(upsertMarkMock).toHaveBeenCalledWith(expect.objectContaining({
+        verse: 1,
+        reference: "Gênesis 1,1-2",
+        note: "Reflexão sobre a criação",
+        text: expect.stringContaining("A terra era sem forma"),
+      }))
+    })
   })
 
   it("favorites the selected verse from the floating bar", async () => {
