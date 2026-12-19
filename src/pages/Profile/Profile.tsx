@@ -481,10 +481,13 @@ export default function Profile(){
   .split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()
 
  /*
- Os 7 dias da semana de oração, derivados de dados que já existem
- (sequência + data da última oração) — sem endpoint novo. A sequência termina
- na data da última oração; se ela é mais antiga que ontem, a sequência já
- quebrou e nenhum dia fica marcado.
+ Os 7 dias da semana de oração. `prayerStreak` é uma sequência de DIAS EM QUE
+ A PESSOA ENTROU NO APP (o backend a atualiza no LOGIN — `updateLoginStreak`),
+ apesar do nome e de `lastPrayerDate` só mudar ao concluir uma oração/terço.
+ Ancorar as bolinhas em `lastPrayerDate` as apagava quando a pessoa tinha
+ sequência de 4 dias mas a última oração concluída era de 2 dias atrás. Como
+ a sequência é atualizada ao abrir o app, ela termina HOJE: marcamos os
+ últimos `streak` dias, terminando hoje (fuso America/Sao_Paulo).
  */
  const streakDots = (()=>{
   const day = 86400000
@@ -496,12 +499,10 @@ export default function Profile(){
    return Math.round(Date.UTC(y,m-1,dd) / day)
   }
   const todayN = dayNum(new Date())
-  const lastN = lastPrayer ? dayNum(new Date(lastPrayer)) : null
-  const alive = lastN !== null && streak > 0 && (todayN - lastN) <= 1
   return Array.from({ length:7 },(_,i)=>{
    const t = todayN - (6 - i)
    const label = "DSTQQSS"[new Date(t * day).getUTCDay()]
-   const on = alive && lastN !== null && t <= lastN && t > lastN - streak
+   const on = streak > 0 && t > todayN - streak
    return { label, on }
   })
  })()

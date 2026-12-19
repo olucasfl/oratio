@@ -132,7 +132,7 @@ describe("Profile", () => {
     expect(await screen.findByText(/Fiel Perseverante/)).toBeInTheDocument()
   })
 
-  it("marca na semana só os dias da sequência que terminam na última oração", async () => {
+  it("marca na semana os dias da sequência, terminando hoje", async () => {
     getProfileMock.mockResolvedValue({
       ...BASE_PROFILE,
       spiritualProgress: { ...BASE_PROFILE.spiritualProgress, prayerStreak: 3, lastPrayerDate: new Date().toISOString() },
@@ -141,13 +141,22 @@ describe("Profile", () => {
     expect(await screen.findByLabelText("Últimos 7 dias: 3 com oração")).toBeInTheDocument()
   })
 
-  it("não marca dias quando a última oração é mais antiga que ontem", async () => {
+  it("sem sequência não marca nenhum dia", async () => {
     getProfileMock.mockResolvedValue({
       ...BASE_PROFILE,
-      spiritualProgress: { ...BASE_PROFILE.spiritualProgress, prayerStreak: 5, lastPrayerDate: "2020-01-01T10:00:00.000Z" },
+      spiritualProgress: { ...BASE_PROFILE.spiritualProgress, prayerStreak: 0 },
     })
     renderProfile()
     expect(await screen.findByLabelText("Últimos 7 dias: 0 com oração")).toBeInTheDocument()
+  })
+
+  it("a sequência é de login: marca os dias mesmo que a última oração concluída seja antiga", async () => {
+    getProfileMock.mockResolvedValue({
+      ...BASE_PROFILE,
+      spiritualProgress: { ...BASE_PROFILE.spiritualProgress, prayerStreak: 4, lastPrayerDate: "2020-01-01T10:00:00.000Z" },
+    })
+    renderProfile()
+    expect(await screen.findByLabelText("Últimos 7 dias: 4 com oração")).toBeInTheDocument()
   })
 
   it("mostra a Consagração só depois de iniciada (ou agendada)", async () => {
