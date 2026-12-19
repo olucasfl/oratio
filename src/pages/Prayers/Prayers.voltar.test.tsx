@@ -26,6 +26,7 @@ describe("Voltar na oração", () => {
         </Routes>
       </MemoryRouter>,
     )
+    await screen.findByText("Oração de Exemplo")
     fireEvent.click(await screen.findByRole("button", { name: /Voltar/ }))
     expect(await screen.findByText("tela-lista-da-categoria")).toBeInTheDocument()
     expect(screen.queryByText(/tela-categorias/)).toBeNull()

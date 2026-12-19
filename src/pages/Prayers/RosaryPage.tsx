@@ -42,11 +42,11 @@ import LanguageToggle from "../../components/LanguageToggle/LanguageToggle"
 import { isLoggedIn } from "../../utils/auth"
 
 import RosaryMap, { RosaryMini } from "./RosaryMap"
-import Skeleton from "../../components/Skeleton/Skeleton"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 import GuestGateModal from "../../components/GuestGateModal/GuestGateModal"
 
 import useBackOrHome from "../../hooks/useBackOrHome"
+import LoadingScreen from "../../components/LoadingScreen/LoadingScreen"
 /* =========================
 FORMATAR TEMPO
 ========================= */
@@ -715,31 +715,7 @@ export default function RosaryPage(){
 
   if(loading){
 
-    return(
-
-      <main className={`${styles.page} page-enter`}>
-
-        <div style={{padding:"20px 20px 0"}}>
-          <button
-            style={{background:"none",border:"none",display:"flex",alignItems:"center",gap:6,color:"var(--oratio-primary)",fontSize:15,cursor:"pointer",fontFamily:"var(--oratio-font-text)"}}
-            onClick={()=>goBack()}
-          >
-            <ChevronLeft size={18}/>
-            Voltar
-          </button>
-        </div>
-
-        <div style={{display:"flex",flexDirection:"column",gap:16,padding:"24px 20px"}}>
-          <Skeleton height={26} width="65%" radius={8}/>
-          <Skeleton height={18} width="45%" radius={6}/>
-          <Skeleton height={200} width="100%" radius={20}/>
-          <Skeleton height={56} width="100%" radius={12}/>
-          <Skeleton height={56} width="100%" radius={12}/>
-        </div>
-
-      </main>
-
-    )
+    return <LoadingScreen variant="terco" backTo="/oratio/rosary"/>
 
   }
 

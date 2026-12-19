@@ -21,6 +21,7 @@ import { useOffline } from "../../hooks/useOffline"
 import { usePullToRefresh } from "../../hooks/usePullToRefresh"
 
 import useBackOrHome from "../../hooks/useBackOrHome"
+import LoadingScreen from "../../components/LoadingScreen/LoadingScreen"
 const TOTAL_DAYS = 33
 
 export default function ConsecrationDay(){
@@ -180,23 +181,7 @@ export default function ConsecrationDay(){
  /* ============================= */
 
  if (loading && !data) {
-   return(
-    <div className={`${styles.container} page-enter`}>
-
-     <button className={styles.back} onClick={()=>goBack()}>
-      <ChevronLeft size={18}/>
-      Jornada
-     </button>
-
-     <div className={styles.skeletonWrap}>
-      <div className={styles.skeletonHeader}>
-       <div className={`skeleton ${styles.skH1}`}/>
-      </div>
-      <div className={`skeleton ${styles.skPrayer}`}/>
-     </div>
-
-    </div>
-   )
+   return <LoadingScreen label="Abrindo o dia…" backTo="/oratio/consecration"/>
  }
 
  if (!data) {

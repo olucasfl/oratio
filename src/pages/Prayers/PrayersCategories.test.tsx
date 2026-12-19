@@ -33,8 +33,8 @@ describe("PrayersCategories", () => {
 
   it("shows skeletons while loading", () => {
     getPrayerCategoriesMock.mockReturnValue(new Promise(() => {}))
-    const { container } = renderPage()
-    expect(container.querySelector(".skeleton")).toBeInTheDocument()
+    renderPage()
+    expect(screen.getByTestId("loading-screen")).toBeInTheDocument()
   })
 
   it("shows an error with retry when the categories fail to load", async () => {
