@@ -1006,3 +1006,24 @@ button.toolPill:hover:not(:disabled){ transform:translateY(-1px); }
 .textCard[data-reading-theme="escuro"] .modoBtnOn{ color:#1e1c1a; }
 /* abas inativas legíveis no tema escuro */
 .textCard[data-reading-theme="escuro"] .modoBtn:not(.modoBtnOn){ color:#f1ebe0; opacity:.9; }
+
+/* ===== Seleção de vários versículos ===== */
+.selBar{
+  position:fixed; left:50%; translate:-50% 0;
+  bottom:calc(var(--bottom-inset) + 78px); z-index:41;
+  display:flex; align-items:center; gap:6px;
+  padding:6px 8px 6px 14px; border-radius:999px;
+  background:linear-gradient(145deg,#2d6a52,#1f4a39); color:#f6e4b0;
+  box-shadow:0 14px 30px -12px rgba(13,34,25,.7);
+  max-width:calc(100vw - 20px); white-space:nowrap;
+}
+.selCount{ font:700 13px/1 var(--oratio-font-text, inherit); letter-spacing:.2px; padding-right:4px; }
+.selBtn{
+  display:inline-flex; align-items:center; gap:5px; border:0; cursor:pointer;
+  padding:8px 11px; border-radius:999px; font:600 12px/1 var(--oratio-font-text, inherit);
+  background:rgba(246,228,176,.16); color:#f6e4b0; transition:background .18s;
+}
+.selBtn:hover:not(:disabled){ background:rgba(246,228,176,.28); }
+.selBtn:disabled{ opacity:.45; cursor:default; }
+.confDot{ display:inline-block; width:7px; height:7px; margin-left:8px; border-radius:50%; background:#c9962c; vertical-align:middle; }
+.credito{ margin:26px auto 0; max-width:34ch; text-align:center; font:400 11px/1.4 var(--oratio-font-text, inherit); opacity:.6; }
