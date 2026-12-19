@@ -1004,3 +1004,5 @@ button.toolPill:hover:not(:disabled){ transform:translateY(-1px); }
 .textCard[data-reading-theme="escuro"] .cmpFiel{ border-left-color:rgba(240,201,201,.45); }
 .textCard[data-reading-theme="escuro"] .modoBtn{ color:#e8e2d9; }
 .textCard[data-reading-theme="escuro"] .modoBtnOn{ color:#1e1c1a; }
+/* abas inativas legíveis no tema escuro */
+.textCard[data-reading-theme="escuro"] .modoBtn:not(.modoBtnOn){ color:#f1ebe0; opacity:.9; }
