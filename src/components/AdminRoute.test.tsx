@@ -26,7 +26,7 @@ describe("AdminRoute", () => {
     getProfileMock.mockReturnValue(new Promise(() => {}))
     renderAt("/admin")
 
-    expect(screen.getByTestId("route-fallback")).toBeInTheDocument()
+    expect(screen.getByTestId("loading-screen")).toBeInTheDocument()
     expect(screen.queryByText("Painel Admin")).toBeNull()
   })
 

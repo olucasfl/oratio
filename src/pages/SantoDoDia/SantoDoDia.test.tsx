@@ -38,8 +38,8 @@ describe("SantoDoDia", () => {
 
   it("shows the skeleton while the liturgy is still loading", () => {
     useLiturgyMock.mockReturnValue({ liturgy: null, loadingLiturgy: true })
-    const { container } = renderPage()
-    expect(container.querySelector('[class*="skeleton"]')).toBeInTheDocument()
+    renderPage()
+    expect(screen.getByTestId("loading-screen")).toBeInTheDocument()
   })
 
   it("shows the empty message when there is no named celebration", () => {

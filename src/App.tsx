@@ -10,6 +10,7 @@ import PageTransition from "./components/PageTransition/PageTransition"
 import NotFound from "./pages/NotFound/NotFound"
 import RouteFallback from "./components/RouteFallback/RouteFallback"
 import Splash from "./components/Splash/Splash"
+import useBootProgress from "./components/Splash/useBootProgress"
 import ProtectedRoute from "./components/ProtectedRoute"
 import AdminRoute from "./components/AdminRoute"
 import OfflineBanner from "./components/OfflineBanner/OfflineBanner"
@@ -81,12 +82,34 @@ function LoginGate(){
   return <Login />
 }
 
+/* pré-carga de conta no boot: nunca segura o app por mais de 4 s (rede ruim) */
+function withTimeout(p: Promise<unknown>, ms = 4000): Promise<void>{
+  return Promise.race([p.then(()=>undefined,()=>undefined), new Promise<void>((r)=>setTimeout(r,ms))])
+}
+
+/*
+Marca "a primeira tela está pronta". Fica DENTRO do <Suspense> e do
+LegalTermsGate: o efeito só roda quando nenhum chunk lazy da rota está
+pendente e o gate já liberou (GET /users/me respondido). Dois rAF depois, o
+navegador já pintou a tela.
+*/
+function BootReady({ onReady }: { onReady: () => void }){
+  useEffect(()=>{
+    let r2 = 0
+    const r1 = requestAnimationFrame(()=>{ r2 = requestAnimationFrame(onReady) })
+    return ()=>{ cancelAnimationFrame(r1); cancelAnimationFrame(r2) }
+  },[onReady])
+  return null
+}
+
 function App(){
 
 const [loading,setLoading] = useState(true)
 /* a cortina do splash continua sobre o app já montado até terminar de subir */
 const [splashGone,setSplashGone] = useState(false)
 const endSplash = useCallback(()=>setSplashGone(true),[])
+const { progress, ready: bootReady, mark } = useBootProgress()
+const markViewReady = useCallback(()=>mark("view"),[mark])
 const location = useLocation()
 const navigate = useNavigate()
 
@@ -141,9 +164,9 @@ useEffect(()=>{
       if(token){
 
         /* PRELOAD CONSAGRAÇÃO (recurso de conta) */
-        await preloadConsecration().catch(()=>{})
+        await withTimeout(preloadConsecration())
 
-        await getProgress().catch(()=>{})
+        await withTimeout(getProgress())
 
         const lastPing = localStorage.getItem("last_ping")
         const now = Date.now()
@@ -194,6 +217,7 @@ useEffect(()=>{
     isso, de forma síncrona, pra qualquer rota que exige conta).
     */
 
+    mark("boot")
     setLoading(false)
   }
 
@@ -204,7 +228,7 @@ useEffect(()=>{
 
   startApp()
 
-},[])
+},[mark])
 
 
 /* =================================
@@ -237,20 +261,23 @@ useEffect(()=>{
 SPLASH
 ================================= */
 
-if(loading){
- return <Splash/>
-}
-
-
 /* =================================
 ROTAS
 ================================= */
 
+/* O splash é UMA instância só, sempre na MESMA posição da árvore (antes eram
+   duas — `if(loading) return <Splash/>` e outra dentro das rotas — e a troca
+   remontava e reiniciava a animação). Enquanto o boot roda só ele aparece; o
+   app monta POR BAIXO e o splash só sobe quando a primeira tela já está pronta
+   (<BootReady/> → barra em 100%). */
 return(
 
-<MotionConfig reducedMotion="user">
+<>
 
-{!splashGone && <Splash leaving onDone={endSplash} />}
+{!splashGone && <Splash progress={progress} ready={bootReady} onDone={endSplash} />}
+
+{!loading && (
+<MotionConfig reducedMotion="user">
 
 <Suspense fallback={<RouteFallback />}>
 
@@ -270,6 +297,8 @@ return(
 <LegalTermsGate>
 {(cleared)=>(
 <>
+
+<BootReady onReady={markViewReady} />
 
 {cleared && <NewDesignNotice />}
 
@@ -540,6 +569,9 @@ element={
 </Suspense>
 
 </MotionConfig>
+)}
+
+</>
 
 )
 

@@ -90,7 +90,7 @@ describe("LiturgiaFull", () => {
   it("shows a loading state before the liturgy resolves", () => {
     getLiturgiaFullMock.mockReturnValue(new Promise(() => {}))
     renderPage()
-    expect(screen.getByRole("status", { name: "Carregando liturgia" })).toBeInTheDocument()
+    expect(screen.getByTestId("loading-screen")).toBeInTheDocument()
   })
 
   it("renders the liturgy once loaded and caches it", async () => {

@@ -16,6 +16,7 @@ import { useOffline } from "../../hooks/useOffline"
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 
 import useBackOrHome from "../../hooks/useBackOrHome"
+import LoadingScreen from "../../components/LoadingScreen/LoadingScreen"
 const TOTAL_DAYS = 33
 
 type ConfirmState = { message: string; onConfirm: () => void } | null
@@ -82,18 +83,7 @@ export default function ConsecrationFinal() {
 
   /* ─── skeleton ─── */
   if (loading && !progress) {
-    return (
-      <div className={`${styles.container} page-enter`}>
-        <button className={styles.back} onClick={() => goBack()}><ChevronLeft size={18}/>Voltar</button>
-        <div className={styles.skHero}>
-          <div className={`skeleton ${styles.skIcon}`} />
-          <div className={`skeleton ${styles.skTitle}`} />
-          <div className={`skeleton ${styles.skSub}`} />
-        </div>
-        <div className={`skeleton ${styles.skCard}`} />
-        <div className={`skeleton ${styles.skCard}`} />
-      </div>
-    )
+    return <LoadingScreen label="Abrindo a consagração…" backTo="/oratio/consecration"/>
   }
 
   const completedDays = progress?.completedDays ?? []

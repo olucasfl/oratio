@@ -22,6 +22,7 @@ from "../../hooks/usePullToRefresh"
 
 
 import useBackOrHome from "../../hooks/useBackOrHome"
+import LoadingScreen from "../../components/LoadingScreen/LoadingScreen"
 type Category = {
 
   id:string
@@ -163,20 +164,7 @@ export default function PrayersCategories(){
 
         <div className={styles.categories}>
 
-          {loading && (
-
-            <>
-              {[1,2,3,4].map(item=>(
-
-                <div
-                  key={item}
-                  className={`skeleton ${styles.skeletonItem}`}
-                />
-
-              ))}
-            </>
-
-          )}
+          {loading && <LoadingScreen embedded variant="oracao" label="Carregando as orações…"/>}
 
           {!loading &&
           failed && (

@@ -65,7 +65,7 @@ describe("ConsecrationDay", () => {
   it("shows a skeleton until the day content resolves", () => {
     m.day.mockReturnValue(new Promise(() => {}))
     renderDay()
-    expect(screen.getByText("Jornada")).toBeInTheDocument()
+    expect(screen.getByTestId("loading-screen")).toBeInTheDocument()
     expect(screen.queryByText("A humildade")).not.toBeInTheDocument()
   })
 

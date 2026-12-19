@@ -13,6 +13,7 @@ import { resolveSaintOfDay } from "../../utils/saintOfDay"
 import { useSaintPhoto } from "../../hooks/useSaintPhoto"
 
 import useBackOrHome from "../../hooks/useBackOrHome"
+import LoadingScreen from "../../components/LoadingScreen/LoadingScreen"
 export default function SantoDoDia(){
 
   const navigate = useNavigate()
@@ -113,14 +114,7 @@ export default function SantoDoDia(){
 
       <section className={styles.container}>
 
-        {loading && (
-          <div className={styles.skeletonWrap} role="status" aria-label="Carregando santo do dia">
-            <div className="o-sk" style={{ height:18, width:"60%" }}/>
-            <div className="o-sk" style={{ height:14 }}/>
-            <div className="o-sk" style={{ height:14 }}/>
-            <div className="o-sk" style={{ height:14, width:"80%" }}/>
-          </div>
-        )}
+        {loading && <LoadingScreen embedded variant="santo"/>}
 
         {!loading && !info && (
 

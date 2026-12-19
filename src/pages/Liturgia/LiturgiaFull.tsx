@@ -11,6 +11,7 @@ import { usePullToRefresh } from "../../hooks/usePullToRefresh"
 import { getFerialColor } from "../../utils/liturgicalCelebration"
 
 import useBackOrHome from "../../hooks/useBackOrHome"
+import LoadingScreen from "../../components/LoadingScreen/LoadingScreen"
 /* cor do dia → degradê do herói (igual ao canvas: o folheto veste a cor litúrgica) */
 const HERO: Record<string,{ hero:string, deep:string, soft:string }> = {
   roxo:     { hero:"#6a4c93", deep:"#35204f", soft:"#efe8f5" },
@@ -206,14 +207,7 @@ export default function LiturgiaFull(){
     )
   }
 
-  if(!missa) return (
-    <div className={styles.loading} role="status" aria-label="Carregando liturgia">
-      <span className="o-sk" style={{ display:"block", height:18, width:"42%", margin:"0 auto 16px" }} />
-      <span className="o-sk" style={{ display:"block", height:46, width:"88%", margin:"0 auto 12px", borderRadius:16 }} />
-      <span className="o-sk" style={{ display:"block", height:14, width:"70%", margin:"0 auto 22px" }} />
-      <span className="o-sk" style={{ display:"block", height:120, width:"88%", margin:"0 auto", borderRadius:22 }} />
-    </div>
-  )
+  if(!missa) return <LoadingScreen variant="liturgia" backTo="/oratio/home"/>
 
   const corNome = (missa.cor || getFerialColor(dataSelecionada) || "verde").toString().trim().toLowerCase()
   const tema = HERO[corNome] || HERO.verde

@@ -40,6 +40,7 @@ import {
 } from "lucide-react"
 
 import useBackOrHome from "../../hooks/useBackOrHome"
+import LoadingScreen from "../../components/LoadingScreen/LoadingScreen"
 export default function Profile(){
 
  const navigate = useNavigate()
@@ -314,32 +315,7 @@ export default function Profile(){
 
  if(loading){
 
-  return(
-
-   <div className={p.page} aria-busy="true" aria-label="Carregando perfil" role="status">
-    <div className={p.topbar}>
-     <span className={`${p.round} o-sk`}/>
-     <span className={`o-sk ${p.skTitle}`}/>
-     <span className={`${p.round} o-sk`}/>
-    </div>
-    <div className={p.col}>
-     <div className={p.idRow}>
-      <span className={`${p.avatar} o-sk`}/>
-      <div className={p.skStack}>
-       <span className={`o-sk ${p.skLine}`} style={{ width:"70%" }}/>
-       <span className={`o-sk ${p.skLine}`} style={{ width:"50%", height:14 }}/>
-      </div>
-     </div>
-     <span className={`o-sk ${p.skCard}`}/>
-     <div className={p.tiles}>
-      <span className={`o-sk ${p.skTile}`}/>
-      <span className={`o-sk ${p.skTile}`}/>
-     </div>
-     <span className={`o-sk ${p.skList}`}/>
-    </div>
-   </div>
-
-  )
+  return <LoadingScreen label="Abrindo seu perfil…" backTo="/oratio/home"/>
 
  }
 

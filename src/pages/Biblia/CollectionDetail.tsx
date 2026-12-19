@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
-import Spinner from "../../components/Spinner/Spinner"
 import { useNavigate, useParams } from "react-router-dom"
 import {
   ChevronLeft,
@@ -30,6 +29,7 @@ import { compareByBookOrder, testamentOf, type Testament } from "../../data/bibl
 import styles from "./CollectionDetail.module.css"
 
 import useBackOrHome from "../../hooks/useBackOrHome"
+import LoadingScreen from "../../components/LoadingScreen/LoadingScreen"
 const verseKey = (book: string, chapter: number, verse: number) =>
   `${book}|${chapter}|${verse}`
 
@@ -161,11 +161,7 @@ export default function CollectionDetail() {
   }
 
   if (loading) {
-    return (
-      <div className={styles.stateBox}>
-        <Spinner size={26} className={styles.spinner} />
-      </div>
-    )
+    return <LoadingScreen variant="biblia" label="Abrindo a coleção…" backTo="/oratio/biblia/minha"/>
   }
 
   if (!collection) {
