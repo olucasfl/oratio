@@ -1,5 +1,6 @@
 import axios, { AxiosError } from "axios";
 import type { InternalAxiosRequestConfig } from "axios";
+import { RELEASE_SEEN_KEY } from "../utils/releaseNotice";
 
 /*
 ================================
@@ -91,6 +92,8 @@ const KEEP_ON_LOGOUT = new Set([
   "bibliaLatimAba",
   // Modo de leitura da Bíblia (português / latim / comparar): preferência de aparelho.
   "bibliaLatimModo",
+  // "Já vi" do aviso de novidade (novo design): por aparelho; se o logout apagasse, o aviso voltaria.
+  RELEASE_SEEN_KEY,
 ]);
 
 export function clearSession(redirectTo: string = "/login") {

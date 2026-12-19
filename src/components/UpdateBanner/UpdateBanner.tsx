@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { RefreshCw } from "lucide-react"
 
 import { applyUpdate, onUpdateReady } from "../../utils/swUpdate"
-import { markReleaseNotice } from "../../utils/releaseNotice"
 
 import styles from "./UpdateBanner.module.css"
 
@@ -69,7 +68,6 @@ export default function UpdateBanner(){
     disabled={applying}
     onClick={()=>{
      setApplying(true)
-     markReleaseNotice()
      applyUpdate()
     }}
    >
