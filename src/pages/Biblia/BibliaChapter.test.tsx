@@ -1,6 +1,7 @@
+import { readFileSync } from "node:fs"
 import { render, screen, fireEvent, waitFor } from "@testing-library/react"
 import { MemoryRouter, Routes, Route } from "react-router-dom"
-import { describe, it, expect, vi, beforeEach } from "vitest"
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 
 const navigateMock = vi.fn()
 
@@ -35,6 +36,7 @@ vi.mock("../../services/bibleMarksService", () => ({
 import { getChapter } from "../../services/bibliaService"
 import { saveReadingProgress } from "../../services/readingProgressService"
 import BibliaChapter from "./BibliaChapter"
+import { __resetLatimCache } from "../../services/bibliaLatimService"
 
 const getChapterMock = getChapter as unknown as ReturnType<typeof vi.fn>
 const saveReadingProgressMock = saveReadingProgress as unknown as ReturnType<typeof vi.fn>
@@ -55,6 +57,7 @@ function renderPage(path = "/oratio/biblia/Gênesis/1") {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  localStorage.clear()
   isLoggedInReturn = true
   getChapterMarksMock.mockResolvedValue([])
   upsertMarkMock.mockResolvedValue({ id: "m1", verse: 2, highlighted: true, highlightColor: "green", favorite: false, note: null })
@@ -115,6 +118,68 @@ describe("BibliaChapter", () => {
     fireEvent.click(screen.getByRole("button", { name: "Grifar de verde" }))
     expect(await screen.findByText(/Toque num versículo/)).toBeInTheDocument()
     expect(upsertMarkMock).not.toHaveBeenCalled()
+  })
+
+  it("'Ver em latim' abre a folha do latim para o versículo selecionado", async () => {
+    vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})))
+    renderPage()
+    fireEvent.click(screen.getByText(/A terra era sem forma/))
+    fireEvent.click(screen.getByRole("button", { name: "Ver em latim" }))
+    expect(await screen.findByRole("dialog", { name: /em latim/ })).toBeInTheDocument()
+    expect(screen.getByRole("status")).toHaveTextContent("Abrindo o latim")
+    vi.unstubAllGlobals()
+  })
+
+  describe("modo de leitura (Português · Latim)", () => {
+    const arquivos: Record<string, string> = {
+      "/latim/vulgata-clementina.v1.json": "public/latim/vulgata-clementina.v1.json",
+      "/latim/figueiredo.v1.json": "public/latim/figueiredo.v1.json",
+    }
+    beforeEach(() => {
+      localStorage.clear()
+      __resetLatimCache()
+      vi.stubGlobal("fetch", vi.fn((url: string) => Promise.resolve(new Response(readFileSync(arquivos[url], "utf8")))))
+    })
+    afterEach(() => vi.unstubAllGlobals())
+
+    it("começa em português e não baixa o latim", () => {
+      renderPage()
+      expect(screen.getByRole("tab", { name: "Português" })).toHaveAttribute("aria-selected", "true")
+      expect(fetch).not.toHaveBeenCalled()
+    })
+
+    it("Latim troca o texto do capítulo e lembra a escolha", async () => {
+      renderPage()
+      fireEvent.click(screen.getByRole("tab", { name: "Latim" }))
+      expect(await screen.findByText(/In principio creavit Deus/)).toBeInTheDocument()
+      expect(screen.queryByText(/A terra era sem forma/)).not.toBeInTheDocument()
+      expect(localStorage.getItem("bibliaLatimModo")).toBe("la")
+    })
+
+    it("Comparar fica no 'Ver em latim' do versículo selecionado (3 versões)", async () => {
+      renderPage()
+      expect(screen.queryByRole("tab", { name: "Comparar" })).not.toBeInTheDocument()
+      fireEvent.click(screen.getByText(/A terra era sem forma/))
+      fireEvent.click(screen.getByRole("button", { name: "Ver em latim" }))
+      const dlg = await screen.findByRole("dialog", { name: /em latim/ })
+      expect(dlg).toBeInTheDocument()
+    })
+
+    it("volta para português", async () => {
+      localStorage.setItem("bibliaLatimModo", "la")
+      renderPage()
+      expect(await screen.findByText(/In principio creavit Deus/)).toBeInTheDocument()
+      fireEvent.click(screen.getByRole("tab", { name: "Português" }))
+      expect(await screen.findByText(/A terra era sem forma/)).toBeInTheDocument()
+    })
+
+    it("falha de rede mostra erro com 'Tentar de novo'", async () => {
+      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("rede")))
+      renderPage()
+      fireEvent.click(screen.getByRole("tab", { name: "Latim" }))
+      expect(await screen.findByRole("alert")).toHaveTextContent(/Não consegui abrir o latim/)
+      expect(screen.getByRole("button", { name: "Tentar de novo" })).toBeInTheDocument()
+    })
   })
 
   it("favorites the selected verse from the floating bar", async () => {

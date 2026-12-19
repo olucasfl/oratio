@@ -19,7 +19,7 @@ no mesmo commit — e `/docs-sync` confere se ela bate com a realidade.
 | Calendário da liturgia + contas do Terço | `specs/liturgia-calendario-contas-terco.md` | — *(mudança pequena)* | — | n/a | 🚧 **implementada na branch `feat/liturgia-calendario-terco-contas`** (2026-12-16, a partir da `main`) — falta QA na tela + review + PR. Calendário em folha com mês em grade na Home (qualquer data, 2000–2100), erros "sem liturgia" × "falha de rede" tratados, e contas do Terço clicáveis. |
 | Novo design ("Missal iluminado") | `specs/novo-design.md` | `tasks/novo-design-plan.md` | `tasks/novo-design-todo.md` | n/a (só frontend) | 🚧 **em implementação** — branch `feat/novo-design-abas`; Fases 0–7 feitas, falta QA (Fase 8); Pote removido |
 | Latim nas orações (PT ⇄ LA) | `specs/latim.md` | `tasks/latim-plan.md` | (no próprio plano) | possivelmente (Decisão 1) | 📝 **rascunho** (2026-12-18) — inventário feito; Fase 0 (auditoria do português) aberta; **nenhum latim escrito** (só de fonte oficial, 2 fontes, "aceito"). |
-| Bíblia em latim (Vulgata Clementina ⇄ Figueiredo/Ave-Maria) | `specs/biblia-latim.md` | — *(a escrever após aprovação)* | — | n/a | 📝 **rascunho** (2026-12-19) — fontes escolhidas e medidas (Clementina × Figueiredo: 1.326/1.334 capítulos com mesma numeração); **nenhum dado nem código** ainda; 5 decisões do Lucas na spec. |
+| Bíblia em latim (Vulgata Clementina ⇄ Figueiredo/Ave-Maria) | `specs/biblia-latim.md` | — | — | n/a | ✅ **implementada** na branch `feat/biblia-latim` (2026-12-19, "aceito" do Lucas): seletor PT/LA no capítulo + folha "Ver em latim" (comparar 3 versões). |
 
 ## Dívidas conhecidas (medidas em 2026-09-04)
 

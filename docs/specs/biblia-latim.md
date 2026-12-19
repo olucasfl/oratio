@@ -1,9 +1,10 @@
 # Spec: Bíblia em latim (Vulgata Clementina) — ver o versículo em latim e voltar
 
-> Status: **rascunho** (2026-12-19) — aguardando aprovação do Lucas. **Nenhum código nem dado
-> escrito ainda.**
-> Plano: `docs/tasks/biblia-latim-plan.md` (a escrever após a aprovação) · Checklist: a criar com o plano
-> Backend pareado: n/a (só frontend; os dados ficam no app, como a Ave-Maria)
+> Status: **implementada** (2026-12-19) — textos conferidos e **aceitos por Lucas** (amostras Gn 1,1 ·
+> Jo 1,1 · Sl 22,1 · Mt 6,9 · Lc 1,28). Fontes: scrollmapper/bible_databases `VulgClementine.json`
+> (domínio público; 2ª fonte `VulgHetzenauer.json`, estrutura idêntica) e `revinsoftware/biblia-figueiredo`
+> (CC BY 4.0). Gerador: `scripts/gerar-biblia-latim.mjs`.
+> Plano: dispensado (entrega única) · Backend pareado: n/a (só frontend)
 
 ## Objetivo
 
@@ -162,22 +163,21 @@ Loop de verificação: `npx vitest run <arquivo>` → `npx vitest run` → `npx 
 - Sem dependência nova; `package.json` intocado.
 - **Doutrina:** `doutrina-guardrail` é preflight obrigatório antes de tocar em `src/data/**`.
 
-## Decisões a tomar (Lucas)
+## Decisões (Lucas, 2026-12-19) e como ficou
 
-1. **Seletor de capítulo inteiro (PT|LA) é necessário agora ou basta "Ver em latim" por
-   versículo na 1ª entrega?** Recomendação: entregar primeiro o versículo (menor risco) e depois
-   o capítulo inteiro.
-2. **Os 8 capítulos de numeração divergente entre Figueiredo e Clementina:** mostrar o
-   português fiel do **capítulo inteiro** nesses casos (recomendado), ou descartar o trecho.
-3. **Lembrar a escolha PT|LA?** (chave nova — Perguntar antes; ver Notas.)
-4. **2ª fonte de conferência:** basta a Hetzenauer + vulsearch por amostra, ou o Lucas
-   quer conferir com um texto impresso/PDF de edição oficial?
-5. **Crédito do Figueiredo:** onde exibir (tela "Sobre" do Perfil? rodapé do latim?).
+1. Versículo primeiro, capítulo depois → **feito os dois**: botão "Ver em latim" (folha com Latim /
+   Fiel ao latim / Ave-Maria = *comparar*) e, no capítulo, o seletor **Português | Latim**.
+2. Numeração divergente → mostra o capítulo inteiro da Vulgata com aviso (só Gn 5 e Is 45 divergem
+   entre Clementina e Figueiredo, após aparar 8 versículos-fantasma vazios da fonte). Capítulo que
+   nem existe na Vulgata (ex.: Joel 4) → mensagem explicativa.
+3. Escolha lembrada → chaves `bibliaLatimAba` (aba da folha) e `bibliaLatimModo` (PT/LA), ambas em
+   `KEEP_ON_LOGOUT`.
+4. 2ª fonte → Hetzenauer (estrutura) + amostras aceitas.
+5. Crédito → uma única linha no rodapé da folha do latim.
 
-## Questões em aberto
+## Achados
 
-- [ ] Confirmar a licença efetiva do `VulgClementine.json` (o `README` do scrollmapper diz
-  "Public Domain"; conferir no projeto de origem, vulsearch, antes de embarcar).
-- [ ] Verificar se a edição Figueiredo "Toma e Lê" (v0.9.0, "conferido" por versículo) tem
-  algum versículo marcado como não conferido (`conferido: false`) e como tratá-lo.
-- [ ] Medir o tamanho real do chunk e o impacto no cache do PWA.
+- 1.330 versículos (3,7%) do Figueiredo vêm `conferido:false`: a folha mostra "Texto em conferência".
+- A ligação Ave-Maria ↔ Vulgata é por contagem igual de versículos do capítulo (não por texto).
+- Os JSON (~9 MB) ficam em `public/latim/` e **não entram no bundle**: baixam sob demanda e o SW os
+  guarda em runtime (`/latim/`); `CACHE_NAME` não mudou.
