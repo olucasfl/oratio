@@ -182,6 +182,14 @@ describe("BibliaChapter", () => {
     })
   })
 
+  it("o aviso sem versículo selecionado diz o que a ação precisa (não é tudo 'marcar')", async () => {
+    renderPage()
+    fireEvent.click(screen.getByRole("button", { name: "Ver em latim" }))
+    expect(await screen.findByText("Toque num versículo para ver em latim.")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Favoritar versículo" }))
+    expect(await screen.findByText("Toque num versículo para favoritá-lo.")).toBeInTheDocument()
+  })
+
   it("favorites the selected verse from the floating bar", async () => {
     renderPage()
     fireEvent.click(screen.getByText(/A terra era sem forma/))
