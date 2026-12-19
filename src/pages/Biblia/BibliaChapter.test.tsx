@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"
-import { render, screen, fireEvent, waitFor } from "@testing-library/react"
+import { render, screen, fireEvent, waitFor, act } from "@testing-library/react"
 import { MemoryRouter, Routes, Route } from "react-router-dom"
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 
@@ -119,12 +119,12 @@ describe("BibliaChapter", () => {
     expect(screen.queryByRole("button", { name: "Grifar de verde" })).not.toBeInTheDocument()
   })
 
-  it("a barra aparece ao tocar num versículo e some ao desmarcar", async () => {
+  it("a barra aparece ao tocar num versículo", async () => {
     renderPage()
     fireEvent.click(screen.getByText(/A terra era sem forma/))
     expect(await screen.findByRole("toolbar", { name: "Ações do versículo" })).toBeInTheDocument()
     fireEvent.click(screen.getByText(/A terra era sem forma/))
-    await waitFor(() => expect(screen.queryByRole("toolbar", { name: "Ações do versículo" })).not.toBeInTheDocument())
+    expect(screen.getByRole("toolbar", { name: "Ações do versículo" })).toBeInTheDocument()
   })
 
 
@@ -181,6 +181,41 @@ describe("BibliaChapter", () => {
       fireEvent.click(screen.getByRole("tab", { name: "Latim" }))
       expect(await screen.findByRole("alert")).toHaveTextContent(/Não consegui abrir o latim/)
       expect(screen.getByRole("button", { name: "Tentar de novo" })).toBeInTheDocument()
+    })
+  })
+
+  describe("barra de ações: fixa com seleção, esmaece parada sem seleção", () => {
+    it("sem seleção aparece ao mexer e some depois de 2s parada", async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true })
+      try {
+        renderPage()
+        expect(screen.queryByRole("toolbar", { name: "Ações do versículo" })).not.toBeInTheDocument()
+        await act(async () => { window.dispatchEvent(new Event("scroll")) })
+        expect(screen.getByRole("toolbar", { name: "Ações do versículo" })).toBeInTheDocument()
+        await act(async () => { await vi.advanceTimersByTimeAsync(2300) })
+        await waitFor(() => expect(screen.queryByRole("toolbar", { name: "Ações do versículo" })).not.toBeInTheDocument(), { timeout: 3000 })
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it("com versículo selecionado a barra permanece, mesmo parada", async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true })
+      try {
+        renderPage()
+        fireEvent.click(screen.getByText(/A terra era sem forma/))
+        await act(async () => { await vi.advanceTimersByTimeAsync(6000) })
+        expect(screen.getByRole("toolbar", { name: "Ações do versículo" })).toBeInTheDocument()
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it("sem versículo, tocar numa ação avisa o que fazer", async () => {
+      renderPage()
+      window.dispatchEvent(new Event("scroll"))
+      fireEvent.click(await screen.findByRole("button", { name: "Favoritar versículo" }))
+      expect(await screen.findByText("Toque num versículo para favoritá-lo.")).toBeInTheDocument()
     })
   })
 

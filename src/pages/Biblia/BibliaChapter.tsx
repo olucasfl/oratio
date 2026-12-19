@@ -88,6 +88,8 @@ const DOCK_COLORS: { value:HighlightColor; label:string }[] = [
 ]
 
 type ModoLeitura = "pt" | "la" | "fiel"
+/** sem versículo selecionado, a barra esmaece depois de tanto tempo parado */
+const IDLE_MS = 2000
 const MODO_KEY = "bibliaLatimModo" // preferência de aparelho; em KEEP_ON_LOGOUT (api.ts)
 const MODOS: { value: ModoLeitura; label: string }[] = [
  { value:"pt",  label:"Português" },
@@ -131,6 +133,24 @@ export default function BibliaChapter(){
 
  const reduce = useReducedMotion()
  const [sel,setSel] = useState<number[]>([])   // versículos selecionados (ordenados)
+ /* Barra de ações: com versículo selecionado ela fica FIXA. Sem seleção ela só aparece
+    enquanto a pessoa mexe (rolar/tocar) e esmaece devagar depois de IDLE_MS parada. */
+ const [mexendo,setMexendo] = useState(false)
+ useEffect(()=>{
+  let t:ReturnType<typeof setTimeout> | undefined
+  const acordar = ()=>{
+   setMexendo(true)
+   clearTimeout(t)
+   t = setTimeout(()=>setMexendo(false), IDLE_MS)
+  }
+  const ev = ["scroll","touchstart","pointerdown","wheel","keydown"] as const
+  ev.forEach(e=>window.addEventListener(e, acordar, { passive:true }))
+  return ()=>{
+   clearTimeout(t)
+   ev.forEach(e=>window.removeEventListener(e, acordar))
+  }
+ },[])
+ const mostrarDock = sel.length > 0 || mexendo
  const toggleSel = (n:number)=>setSel(cur=> cur.includes(n) ? cur.filter(x=>x!==n) : [...cur, n].sort((a,b)=>a-b))
  const hasPrev = chapterNum > 1
  const hasNext = !!getChapter(book!, chapterNum + 1)
@@ -771,7 +791,7 @@ export default function BibliaChapter(){
    {/* BARRA FLUTUANTE: só aparece com versículo(s) selecionado(s); leitura limpa no resto */}
 
    <AnimatePresence>
-     {sel.length > 0 && (
+     {mostrarDock && (
    <motion.div
      className={styles.dock}
      role="toolbar"
@@ -779,8 +799,8 @@ export default function BibliaChapter(){
      key="dock"
      initial={reduce ? { opacity:0 } : { opacity:0, y:30 }}
      animate={{ opacity:1, y:0 }}
-     exit={reduce ? { opacity:0 } : { opacity:0, y:30 }}
-     transition={{ duration:.3, ease:[.16,1,.3,1] }}
+     exit={reduce ? { opacity:0 } : { opacity:0, y:12, transition:{ duration:1, ease:"easeOut" } }}
+     transition={{ duration:.25, ease:[.16,1,.3,1] }}
    >
      <button
        className={styles.dockBtn}
