@@ -94,6 +94,11 @@ const MODOS: { value: ModoLeitura; label: string }[] = [
  { value:"la",  label:"Latim" },
  { value:"fiel", label:"Fiel ao latim" },
 ]
+const FONTE_BADGE: Record<ModoLeitura,string> = {
+ pt:   "Tradução Ave-Maria",
+ la:   "Vulgata Clementina · texto em latim",
+ fiel: "Tradução do Pe. António Pereira de Figueiredo, feita a partir da Vulgata",
+}
 function lerModo(): ModoLeitura {
  try {
   const v = localStorage.getItem(MODO_KEY)
@@ -614,6 +619,22 @@ export default function BibliaChapter(){
           <span className={styles.modoLabel}>{m.label}</span>
         </button>
       ))}
+    </div>
+
+    <div className={styles.fonteWrap} aria-live="polite">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={modo}
+          className={styles.fonteBadge}
+          initial={reduce ? false : { opacity:0, y:6 }}
+          animate={{ opacity:1, y:0 }}
+          exit={reduce ? { opacity:0 } : { opacity:0, y:-6 }}
+          transition={{ duration:.22 }}
+        >
+          <span className={styles.fonteDot} aria-hidden="true" />
+          {FONTE_BADGE[modo]}
+        </motion.span>
+      </AnimatePresence>
     </div>
 
     {carregandoLatim && (
