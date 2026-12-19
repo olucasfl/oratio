@@ -32,6 +32,7 @@ import ShareReadingButton
 from "../../components/ShareReadingButton/ShareReadingButton"
 
 import useBackOrHome from "../../hooks/useBackOrHome"
+import LoadingScreen from "../../components/LoadingScreen/LoadingScreen"
 export default function Prayers(){
 
   const { id } =
@@ -132,30 +133,7 @@ export default function Prayers(){
 
   if(loading){
 
-    return(
-
-      <main className={`${styles.page} page-enter`}>
-
-        <section className={styles.container}>
-
-          <button className={styles.backButton} onClick={()=>goBack()}>
-            <ChevronLeft size={18}/>
-            <span>Voltar</span>
-          </button>
-
-          <div style={{display:"flex",flexDirection:"column",gap:14,paddingTop:16}}>
-            <div className="skeleton" style={{height:28,width:"55%",borderRadius:8}}/>
-            <div className="skeleton" style={{height:18,width:"35%",borderRadius:6}}/>
-            <div className="skeleton" style={{height:160,width:"100%",borderRadius:16}}/>
-            <div className="skeleton" style={{height:120,width:"100%",borderRadius:16}}/>
-            <div className="skeleton" style={{height:120,width:"100%",borderRadius:16}}/>
-          </div>
-
-        </section>
-
-      </main>
-
-    )
+    return <LoadingScreen variant="oracao" backTo="/oratio/prayers"/>
 
   }
 

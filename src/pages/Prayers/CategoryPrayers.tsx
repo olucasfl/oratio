@@ -24,6 +24,7 @@ from "../../hooks/usePullToRefresh"
 
 
 import useBackOrHome from "../../hooks/useBackOrHome"
+import LoadingScreen from "../../components/LoadingScreen/LoadingScreen"
 /* =========================
 NORMALIZAR TEXTO
 ========================= */
@@ -193,20 +194,7 @@ export default function CategoryPrayers(){
 
         <div className={styles.list}>
 
-          {loading && (
-
-            <>
-              {[1,2,3,4].map(item=>(
-
-                <div
-                  key={item}
-                  className={`skeleton ${styles.skeletonItem}`}
-                />
-
-              ))}
-            </>
-
-          )}
+          {loading && <LoadingScreen embedded variant="oracao" label="Carregando as orações…"/>}
 
           {!loading &&
           failed && (

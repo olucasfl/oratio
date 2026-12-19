@@ -1,44 +1,58 @@
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { motion, useReducedMotion } from "motion/react"
 
 import styles from "./Splash.module.css"
 
 /*
- Abertura do app. Coreografia (≈1s): anéis dourados → emblema entra com mola
- e leve brilho → ORATIO letra a letra → frase → barra de progresso. Quando o
- boot termina (`leaving`), o splash sobe como uma cortina (clip-path) e
- revela o app já montado por baixo. Só anima transform/opacity/clip-path.
- Respeita movimento reduzido e bloqueia o scroll enquanto está visível.
+ Abertura do app. UMA instância só, montada na raiz do App (antes havia duas,
+ em posições diferentes da árvore: a troca desmontava e remontava o splash —
+ a "duplicação" e o recomeço da animação).
+
+ Coreografia: raios dourados girando devagar → anéis → emblema entra com mola
+ → brilho → ORATIO letra a letra → frase → barra de progresso REAL
+ (`progress`, vindo do boot de verdade).
+ Saída: só quando `ready` (o app por baixo já montou a primeira tela) E a
+ barra chegou ao fim E a entrada terminou. Aí o emblema "abre" e a cortina
+ sobe por transform (compositor — sem repintar filtros/clip-path, que era o
+ que travava), revelando a tela já carregada.
+ Só anima transform/opacity. Respeita movimento reduzido e trava o scroll
+ enquanto está visível.
 */
 const EASE = [0.22, 1, 0.36, 1] as const
 const WORD = "ORATIO".split("")
+const SEEN_KEY = "splash_visto"
 
 interface Props {
-  /** O boot terminou: executa a saída em cortina. */
-  leaving?: boolean
-  /** Chamado quando a cortina termina de subir. */
+  /** 0–1: progresso real do boot. */
+  progress: number
+  /** O app por baixo está pronto: pode sair. */
+  ready: boolean
+  /** Chamado quando a cortina terminou de subir. */
   onDone?: () => void
 }
-
-const SEEN_KEY = "splash_visto"
 
 function seenThisSession() {
   try { return sessionStorage.getItem(SEEN_KEY) === "1" } catch { return false }
 }
 
-export default function Splash({ leaving: bootDone = false, onDone }: Props) {
+export default function Splash({ progress, ready, onDone }: Props) {
   const reduce = useReducedMotion()
-  /* Duração mínima: a coreografia termina sem engasgo mesmo com boot rápido.
-     Na mesma sessão (recarregar, voltar ao app) fica só o mínimo curto. */
+  const [returning] = useState(seenThisSession)
+
+  /* Duração mínima: a coreografia de entrada termina sem engasgo mesmo com
+     boot rápido. Na mesma sessão (recarregar) fica só o mínimo curto. */
   const [minPassed, setMinPassed] = useState(false)
   useEffect(() => {
     const t = setTimeout(() => {
       setMinPassed(true)
       try { sessionStorage.setItem(SEEN_KEY, "1") } catch { /* modo privado */ }
-    }, seenThisSession() ? 350 : 1100)
+    }, returning ? 450 : 1500)
     return () => clearTimeout(t)
-  }, [])
-  const leaving = bootDone && minPassed
+  }, [returning])
+
+  // a barra visível chegou de fato ao fim (a saída espera o 100% aparecer)
+  const [barFull, setBarFull] = useState(false)
+  const leaving = ready && minPassed && barFull
 
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -51,26 +65,40 @@ export default function Splash({ leaving: bootDone = false, onDone }: Props) {
     if (leaving && reduce) onDone?.()
   }, [leaving, reduce, onDone])
 
+  const motes = useMemo(
+    () => Array.from({ length: 14 }, (_, i) => ({
+      left: `${6 + ((i * 37) % 88)}%`,
+      size: 2 + (i % 3),
+      delay: (i * 0.53) % 5,
+      dur: 5 + (i % 5),
+    })),
+    [],
+  )
+
   return (
     <motion.div
       className={styles.splash}
       role="status"
       aria-label="Carregando o Oratio"
-      initial={{ clipPath: "inset(0 0 0% 0)" }}
-      animate={{ clipPath: leaving && !reduce ? "inset(0 0 100% 0)" : "inset(0 0 0% 0)" }}
-      transition={{ duration: leaving ? 0.7 : 0, ease: EASE }}
+      aria-busy={!leaving}
+      initial={{ y: "0%" }}
+      animate={{ y: leaving && !reduce ? "-100%" : "0%" }}
+      transition={{ duration: leaving ? 0.85 : 0, ease: [0.76, 0, 0.24, 1], delay: leaving ? 0.28 : 0 }}
       onAnimationComplete={() => { if (leaving && !reduce) onDone?.() }}
     >
       <div className={styles.tex} />
-      <svg className={styles.grain} aria-hidden="true">
-        <filter id="splash-grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#splash-grain)" />
-      </svg>
+      <div className={styles.rays} aria-hidden="true" />
+      <div className={styles.motes} aria-hidden="true">
+        {motes.map((m, i) => (
+          <i key={i} style={{ left: m.left, width: m.size, height: m.size, animationDelay: `${m.delay}s`, animationDuration: `${m.dur}s` }} />
+        ))}
+      </div>
 
-      <div className={styles.stage}>
+      <motion.div
+        className={styles.stage}
+        animate={leaving && !reduce ? { opacity: 0, scale: 1.06, y: -16 } : { opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: leaving ? 0.35 : 0, ease: EASE }}
+      >
         <div className={styles.hero}>
           <motion.span
             className={styles.ringA}
@@ -79,12 +107,13 @@ export default function Splash({ leaving: bootDone = false, onDone }: Props) {
             transition={{ duration: 0.9, ease: EASE }}
           />
           <span className={styles.ringB} />
+          <span className={styles.glow} />
 
           <motion.div
             className={styles.emblem}
-            initial={{ opacity: 0, scale: 0.9, y: 10 }}
+            initial={{ opacity: 0, scale: 0.86, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ type: "spring", stiffness: 160, damping: 18, delay: 0.1 }}
+            transition={{ type: "spring", stiffness: 150, damping: 17, delay: 0.1 }}
           >
             <img src="/icon-noBack-512.png" alt="" draggable={false} />
             <span className={styles.shineMask}>
@@ -92,7 +121,7 @@ export default function Splash({ leaving: bootDone = false, onDone }: Props) {
                 className={styles.shine}
                 initial={{ x: "-130%" }}
                 animate={{ x: "130%" }}
-                transition={{ duration: 0.7, ease: EASE, delay: 0.55 }}
+                transition={{ duration: 0.8, ease: EASE, delay: 0.6, repeat: Infinity, repeatDelay: 2.4 }}
               />
             </span>
           </motion.div>
@@ -103,9 +132,9 @@ export default function Splash({ leaving: bootDone = false, onDone }: Props) {
             <motion.span
               key={i}
               aria-hidden="true"
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: EASE, delay: 0.35 + i * 0.06 }}
+              transition={{ duration: 0.55, ease: EASE, delay: 0.4 + i * 0.07 }}
             >
               {ch}
             </motion.span>
@@ -116,19 +145,27 @@ export default function Splash({ leaving: bootDone = false, onDone }: Props) {
           className={styles.tag}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: EASE, delay: 0.75 }}
+          transition={{ duration: 0.6, ease: EASE, delay: 0.9 }}
         >
           Reze. Medite. Caminhe diariamente com Cristo.
         </motion.p>
 
-        <div className={styles.bar} aria-hidden="true">
+        <motion.div
+          className={styles.bar}
+          aria-hidden="true"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 0.5 }}
+        >
           <motion.i
-            initial={{ scaleX: 0.08 }}
-            animate={{ scaleX: leaving ? 1 : 0.85 }}
-            transition={{ duration: leaving ? 0.3 : 2.2, ease: EASE }}
+            initial={{ scaleX: 0.04 }}
+            animate={{ scaleX: Math.max(progress, 0.04) }}
+            transition={{ type: "spring", stiffness: 70, damping: 20, mass: 0.9 }}
+            onAnimationComplete={() => { if (progress >= 1) setBarFull(true) }}
           />
-        </div>
-      </div>
+          <span className={styles.glint} />
+        </motion.div>
+      </motion.div>
     </motion.div>
   )
 }

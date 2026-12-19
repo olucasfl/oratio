@@ -86,7 +86,7 @@ describe("Profile", () => {
   it("shows a loading state before the profile resolves", () => {
     getProfileMock.mockReturnValue(new Promise(() => {}))
     renderProfile()
-    expect(screen.getByRole("status", { name: "Carregando perfil" })).toBeInTheDocument()
+    expect(screen.getByTestId("loading-screen")).toBeInTheDocument()
   })
 
   it("renders the profile data and caches it once loaded", async () => {

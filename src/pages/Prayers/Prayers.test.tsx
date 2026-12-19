@@ -46,8 +46,9 @@ describe("Prayers", () => {
 
   it("shows the skeleton while loading", () => {
     getPrayerMock.mockReturnValue(new Promise(() => {}))
-    const { container } = renderPrayer()
-    expect(container.querySelector(".skeleton")).toBeInTheDocument()
+    renderPrayer()
+    expect(screen.getByTestId("loading-screen")).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: /Voltar/ })).toBeInTheDocument()
   })
 
   it("renders the prayer once loaded", async () => {
