@@ -68,7 +68,7 @@ export default function CollectionDetail() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" })
-    if (!isLoggedIn()) { navigate("/oratio/biblia"); return }
+    if (!isLoggedIn()) { navigate("/oratio/biblia", { replace: true }); return }
     load()
     getAllMarks().then((marks) => {
       const map: Record<string, string> = {}

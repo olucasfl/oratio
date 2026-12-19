@@ -88,7 +88,7 @@ describe("Confissao", () => {
   it("goes back home", () => {
     renderPage()
     fireEvent.click(screen.getByRole("button", { name: "Voltar" }))
-    expect(navigateMock).toHaveBeenCalledWith("/oratio/home")
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/home", { replace: true })
   })
 
 })
