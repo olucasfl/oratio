@@ -96,3 +96,11 @@
  .backdrop,.sheet,.fab{ transition:none; }
  .root[data-open="true"] .tile,.root[data-open="true"] .item,.root[data-open="true"] .empty,.root[data-open="true"] .sec,.skel i{ animation:none; }
 }
+
+.chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.chip{
+ padding:9px 14px; border-radius:999px; border:1px solid #e3d3b3; background:#fff; color:#5a0d0f; cursor:pointer;
+ font:600 14px/1 var(--oratio-font-text); font-family:inherit; box-shadow:0 4px 12px -10px rgba(58,7,9,.4);
+ transition:transform .18s, border-color .2s, background .2s;
+}
+.chip:active{ transform:scale(.96); border-color:#c39a35; background:#fbf3df; }
