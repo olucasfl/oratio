@@ -167,6 +167,21 @@ describe("BibliaChapter", () => {
       expect(screen.queryByRole("button", { name: "Ver em latim" })).not.toBeInTheDocument()
     })
 
+    it("capítulo com numeração diferente (Marcos 4): dá pra selecionar e grifar o versículo em latim", async () => {
+      getChapterMock.mockReturnValue({ versiculos: [{ versiculo: 1, texto: "Outra vez começou a ensinar..." }] })
+      renderPage("/oratio/biblia/São Marcos/4")
+      fireEvent.click(screen.getByRole("tab", { name: "Latim" }))
+      const v3 = await screen.findByText(/Audite: ecce exiit seminans/)
+      fireEvent.click(v3)
+      expect(screen.getByRole("status")).toHaveTextContent("1 versículo")
+      fireEvent.click(screen.getByRole("button", { name: "Grifar de verde" }))
+      await waitFor(() => expect(upsertMarkMock).toHaveBeenCalledTimes(1))
+      expect(upsertMarkMock).toHaveBeenCalledWith(expect.objectContaining({
+        book: "São Marcos", chapter: 4, verse: 3, reference: "São Marcos 4,3 (Vulgata)",
+        text: expect.stringContaining("Audite: ecce exiit seminans"), highlighted: true, highlightColor: "green",
+      }))
+    })
+
     it("volta para português", async () => {
       localStorage.setItem("bibliaLatimModo", "la")
       renderPage()
