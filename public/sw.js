@@ -236,7 +236,10 @@ self.addEventListener("fetch", (event) => {
   request.destination === "script" ||
   request.destination === "image" ||
   request.destination === "font" ||
-  url.pathname.startsWith("/assets/")
+  url.pathname.startsWith("/assets/") ||
+  /* texto da Bíblia em latim (public/latim/*.json): grande demais p/ pré-cache, vai pro
+     cache em runtime no 1º uso e funciona offline depois */
+  url.pathname.startsWith("/latim/")
 
  if (!isAsset) return
 

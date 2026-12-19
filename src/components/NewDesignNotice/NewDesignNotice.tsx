@@ -2,15 +2,18 @@ import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 
 import Logo from "../Logo/Logo"
-import { clearReleaseNotice, hasReleaseNotice } from "../../utils/releaseNotice"
+import { useLocation } from "react-router-dom"
+import { markReleaseSeen, shouldShowReleaseNotice } from "../../utils/releaseNotice"
 import { markOverlayClosed, markOverlayOpen } from "../../utils/overlayCoordinator"
 import styles from "./NewDesignNotice.module.css"
 
 /*
- "Chegou o novo design do Oratio" — aparece uma vez, logo depois de a pessoa
- tocar em "Atualizar" no UpdateBanner. Não aparece em abertura normal do app.
- Movimento só sob `prefers-reduced-motion: no-preference`.
+ "Chegou o novo design do Oratio" — quem entrar nos 21 dias seguintes ao lançamento vê uma
+ vez; depois de ver (qualquer jeito de sair) ou passado o prazo, nunca mais. Ver
+ `utils/releaseNotice.ts`. Não abre nas telas de entrada/consentimento/boas-vindas: espera a
+ pessoa chegar ao app. Movimento só sob `prefers-reduced-motion: no-preference`.
 */
+const TELAS_SEM_AVISO = ["/login","/register","/oratio/boas-vindas","/oratio/consentimento","/termos-de-uso","/politica-de-privacidade","/forgot","/reset","/verify"]
 const HIGHLIGHTS = [
   "Um visual novo, o “Missal iluminado”, para celular, tablet e computador",
   "Transições suaves e carregamento mais claro em cada tela",
@@ -25,14 +28,26 @@ const SPARKS = Array.from({ length: 14 }, (_, i) => ({
 
 export default function NewDesignNotice(){
 
- const [open,setOpen] = useState(() => hasReleaseNotice())
+ const { pathname } = useLocation()
+ const [open,setOpen] = useState(false)
  const btn = useRef<HTMLButtonElement>(null)
+
+ /* abre na primeira tela "de app" e já grava o visto: sair, recarregar ou fechar não repete */
+ useEffect(()=>{
+  if(open) return
+  if(TELAS_SEM_AVISO.some(r => pathname.startsWith(r))) return
+  if(!shouldShowReleaseNotice()) return
+  markReleaseSeen()
+  // abrir depende da rota e do localStorage (efeito externo ao React): precisa ser aqui
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  setOpen(true)
+ },[pathname,open])
 
  useEffect(()=>{
   if(!open) return
   markOverlayOpen("new-design-notice")
   btn.current?.focus()
-  const onKey = (e:KeyboardEvent)=>{ if(e.key === "Escape"){ clearReleaseNotice(); setOpen(false) } }
+  const onKey = (e:KeyboardEvent)=>{ if(e.key === "Escape"){ setOpen(false) } }
   window.addEventListener("keydown", onKey)
   return ()=>{
    window.removeEventListener("keydown", onKey)
@@ -41,7 +56,6 @@ export default function NewDesignNotice(){
  },[open])
 
  function close(){
-  clearReleaseNotice()
   setOpen(false)
  }
 

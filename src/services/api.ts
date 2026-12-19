@@ -1,5 +1,6 @@
 import axios, { AxiosError } from "axios";
 import type { InternalAxiosRequestConfig } from "axios";
+import { RELEASE_SEEN_KEY } from "../utils/releaseNotice";
 
 /*
 ================================
@@ -87,6 +88,12 @@ const KEEP_ON_LOGOUT = new Set([
   // Preferência de aparelho (tamanho de fonte, tema de leitura da Bíblia),
   // não é dado de conta — não faz sentido resetar no logout.
   "bibliaLeituraPrefs",
+  // Aba lembrada na folha "Ver em latim" (latim / fiel / Ave-Maria): preferência de leitura.
+  "bibliaLatimAba",
+  // Modo de leitura da Bíblia (português / latim / comparar): preferência de aparelho.
+  "bibliaLatimModo",
+  // "Já vi" do aviso de novidade (novo design): por aparelho; se o logout apagasse, o aviso voltaria.
+  RELEASE_SEEN_KEY,
 ]);
 
 export function clearSession(redirectTo: string = "/login") {

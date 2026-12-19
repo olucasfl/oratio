@@ -136,6 +136,8 @@ useEffect(()=>{
       // se entrassem nessa limpeza, o aviso voltaria a aparecer a cada
       // nova versão do app, mesmo pra quem já fechou ele há semanas.
       if (key.startsWith("oratio_quaresma_nudge_")) return
+      // idem o "já vi" do aviso de novidade (utils/releaseNotice.ts)
+      if (key.startsWith("oratio_release_seen_")) return
 
       if (
         key.includes("oratio") ||
