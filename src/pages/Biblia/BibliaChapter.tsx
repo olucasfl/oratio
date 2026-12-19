@@ -14,7 +14,8 @@ import {
  Bookmark,
  MoreHorizontal,
  NotebookPen,
- BookMarked
+ BookMarked,
+ Languages
 } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
 
@@ -43,6 +44,8 @@ from "../../components/ReadingPanel/ReadingPanel"
 
 import VerseActionSheet
 from "../../components/VerseActionSheet/VerseActionSheet"
+import LatimSheet from "../../components/LatimSheet/LatimSheet"
+import { loadLatim, getCapitulo, infoCapitulo, type LatimData } from "../../services/bibliaLatimService"
 
 import VerseNoteEditor
 from "../../components/VerseNoteEditor/VerseNoteEditor"
@@ -84,6 +87,19 @@ const DOCK_COLORS: { value:HighlightColor; label:string }[] = [
  { value:"blue",  label:"azul" }
 ]
 
+type ModoLeitura = "pt" | "la"
+const MODO_KEY = "bibliaLatimModo" // preferência de aparelho; em KEEP_ON_LOGOUT (api.ts)
+const MODOS: { value: ModoLeitura; label: string }[] = [
+ { value:"pt",  label:"Português" },
+ { value:"la",  label:"Latim" },
+]
+function lerModo(): ModoLeitura {
+ try {
+  const v = localStorage.getItem(MODO_KEY)
+  return v === "la" ? "la" : "pt"
+ } catch { return "pt" }
+}
+
 export default function BibliaChapter(){
 
  const { book,chapter } = useParams()
@@ -113,6 +129,24 @@ export default function BibliaChapter(){
  const hasNext = !!getChapter(book!, chapterNum + 1)
 
  const [sheetVerse,setSheetVerse] = useState<number | null>(null)
+ const [latimVerse,setLatimVerse] = useState<number | null>(null)
+ const [modo,setModoState] = useState<ModoLeitura>(lerModo)
+ const [latimData,setLatimData] = useState<LatimData | null>(null)
+ const [latimErro,setLatimErro] = useState(false)
+ const [latimTentativa,setLatimTentativa] = useState(0)
+ const setModo = (m:ModoLeitura)=>{
+  setModoState(m)
+  try { localStorage.setItem(MODO_KEY, m) } catch { /* sem storage: só não lembra */ }
+ }
+ /* o latim só baixa quando alguém pede (não entra no bundle) */
+ useEffect(()=>{
+  if(modo === "pt" || latimData) return
+  let vivo = true
+  loadLatim()
+   .then(d=>{ if(vivo){ setLatimData(d); setLatimErro(false) } })
+   .catch(()=>{ if(vivo) setLatimErro(true) })
+  return ()=>{ vivo = false }
+ },[modo,latimData,latimTentativa])
  const [noteVerse,setNoteVerse]   = useState<number | null>(null)
  const [collVerse,setCollVerse]   = useState<number | null>(null)
  const [noteSaving,setNoteSaving] = useState(false)
@@ -377,6 +411,15 @@ export default function BibliaChapter(){
  const sheetMark = sheetVerse !== null ? marks[sheetVerse] : undefined
  const noteMark  = noteVerse  !== null ? marks[noteVerse]  : undefined
 
+ /* modo latim / comparar */
+ const infoLatim = modo !== "pt" ? infoCapitulo(book!, chapterNum) : null
+ const latimOk   = modo !== "pt" && !!latimData && !!infoLatim
+ const alinhado  = latimOk && !!infoLatim?.mesmaNumeracao
+ const latCap    = latimOk ? getCapitulo(latimData!, book!, chapterNum) : null
+ const carregandoLatim = modo !== "pt" && !latimData && !latimErro
+ const capituloAparte  = latimOk && !alinhado   // numeração diferente: mostra o capítulo da Vulgata inteiro
+ const listaPt = modo === "pt" || alinhado
+
  return(
 
   <div className={`${styles.container} page-enter`}>
@@ -511,9 +554,61 @@ export default function BibliaChapter(){
       <span className={styles.rule} />
     </div>
 
-    {capitulo.versiculos.map((v:Verse)=>{
+    <div className={styles.modoBar} role="tablist" aria-label="Idioma de leitura">
+      {MODOS.map(m=>(
+        <button
+          key={m.value}
+          type="button"
+          role="tab"
+          aria-selected={modo === m.value}
+          className={`${styles.modoBtn} ${modo === m.value ? styles.modoBtnOn : ""}`}
+          onClick={()=>setModo(m.value)}
+        >
+          {modo === m.value && (
+            <motion.span layoutId="biblia-modo" className={styles.modoPill} transition={reduce ? { duration:0 } : { type:"spring", stiffness:420, damping:36 }} />
+          )}
+          <span className={styles.modoLabel}>{m.label}</span>
+        </button>
+      ))}
+    </div>
+
+    {carregandoLatim && (
+      <div className={styles.latimLoad} role="status" aria-live="polite">
+        <span className={styles.latimCruz} aria-hidden="true">✠</span>
+        <span>Abrindo o latim…</span>
+      </div>
+    )}
+
+    {modo !== "pt" && latimErro && !latimData && (
+      <div className={styles.latimErro} role="alert">
+        <p>Não consegui abrir o latim agora. Ele precisa ser baixado uma vez (depois funciona offline).</p>
+        <button type="button" className={styles.latimRetry} onClick={()=>{ setLatimErro(false); setLatimTentativa(t=>t+1) }}>Tentar de novo</button>
+      </div>
+    )}
+
+    {capituloAparte && (
+      <div className={styles.latimAviso} role="note">
+        {infoLatim?.semCapitulo
+          ? `Este capítulo não existe com este número na Vulgata: nela, ${book} tem ${infoLatim.capitulosVulgata} capítulos. A numeração dos livros difere entre a Bíblia em português e a latina.`
+          : `A numeração deste capítulo é diferente da Bíblia em português. Abaixo está o capítulo ${chapterNum} da Vulgata, inteiro.`}
+      </div>
+    )}
+
+    {capituloAparte && latCap && (
+      <div key={`${modo}-aparte`} className={styles.aparte}>
+        {latCap.map(v=>(
+          <p key={v.numero} className={styles.verse} style={{ cursor:"default" }}>
+            <span className={styles.number}>{v.numero}</span>
+            <span lang="la">{v.latim}</span>
+          </p>
+        ))}
+      </div>
+    )}
+
+    {listaPt && !carregandoLatim && !(modo !== "pt" && !latimOk) && capitulo.versiculos.map((v:Verse)=>{
 
       const mark = marks[v.versiculo]
+      const lv = alinhado ? latCap?.[v.versiculo - 1] : undefined
       const isSel = selected === v.versiculo
 
       return(
@@ -533,7 +628,7 @@ export default function BibliaChapter(){
             className={mark?.highlighted ? styles.hl : undefined}
             data-hl-color={mark?.highlighted ? (mark.highlightColor ?? "amber") : undefined}
           >
-            {v.texto}
+            {modo === "la" && lv ? <span lang="la">{lv.latim}</span> : v.texto}
           </span>
 
           {mark?.favorite && (
@@ -592,6 +687,12 @@ export default function BibliaChapter(){
 
      <button
        className={styles.dockBtn}
+       aria-label="Ver em latim"
+       onClick={()=>withSelected((v)=>setLatimVerse(v))}
+     ><Languages size={17}/></button>
+
+     <button
+       className={styles.dockBtn}
        aria-label="Mais ações do versículo"
        onClick={()=>withSelected((v)=>openSheet(v))}
      ><MoreHorizontal size={17}/></button>
@@ -626,6 +727,16 @@ export default function BibliaChapter(){
      onClose={()=>setPanelOpen(false)}
      prefs={prefs}
      update={update}
+   />
+
+   <LatimSheet
+     open={latimVerse !== null}
+     onClose={()=>setLatimVerse(null)}
+     livro={book!}
+     capitulo={chapterNum}
+     versiculo={latimVerse ?? 1}
+     textoAve={latimVerse !== null ? (capitulo.versiculos.find((v:Verse)=>v.versiculo === latimVerse)?.texto ?? "") : ""}
+     theme={prefs.theme}
    />
 
    <VerseActionSheet
