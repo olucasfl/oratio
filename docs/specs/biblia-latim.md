@@ -32,7 +32,7 @@ gerado por IA nem traduzido por nós: os dois lados vêm de textos publicados.
 
 Medido em 2026-12-19: Clementina × Figueiredo têm a mesma numeração em **1.326 de 1.334 capítulos**
 (73 livros). Os 8 capítulos que diferem (por 1 versículo) são: Gênesis 5, João 11, 2 Coríntios 1,
-3 João 1 e Salmos 15, 42 e 125 (4 salmos no total, ver o script de medição) — ver Decisão 2. Livros extras da Clementina
+3 João 1 e Salmos 15, 42, 125 e 135 — ver Decisão 2. Livros extras da Clementina
 (Oração de Manassés, III/IV Esdras, Salmo adicional, Laodicenses) **ficam de fora** (não são do
 cânon de 73 livros do app).
 
