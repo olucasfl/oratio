@@ -428,6 +428,7 @@ export default function BibliaChapter(){
  async function grifarSel(vs:number[], cor:HighlightColor){
   const todosIguais = vs.every(n=>markOf(n)?.highlighted && markOf(n)?.highlightColor === cor)
   const oks = await Promise.all(vs.map(n=>applyMark(n, todosIguais ? { highlighted:false } : { highlighted:true, highlightColor:cor }, snapDe(n))))
+  if(oks.every(Boolean)) setSel([])   // ação feita: solta a seleção
   if(oks.every(Boolean) && !todosIguais){
    setToast({
     text: vs.length > 1 ? `Grifo salvo em ${vs.length} versículos` : "Grifo salvo",
@@ -446,7 +447,8 @@ export default function BibliaChapter(){
 
  async function toggleFavoriteQuick(vs:number[]){
   const todosFav = vs.every(n=>!!markOf(n)?.favorite)
-  await Promise.all(vs.map(n=>applyMark(n, { favorite: !todosFav }, snapDe(n))))
+  const oks = await Promise.all(vs.map(n=>applyMark(n, { favorite: !todosFav }, snapDe(n))))
+  if(oks.every(Boolean)) setSel([])   // ação feita: solta a seleção
  }
 
  async function saveNote(note:string){
@@ -458,6 +460,7 @@ export default function BibliaChapter(){
   setNoteSaving(false)
   if(ok){
    setNoteVerse(null)
+   setSel([])   // anotação salva: solta a seleção
    if(note.trim()){
     setToast({
      text:"Anotação salva",
@@ -472,7 +475,7 @@ export default function BibliaChapter(){
   setNoteSaving(true)
   const ok = await applyMark(noteVerse, { note: "" }, snapDe(noteVerse))
   setNoteSaving(false)
-  if(ok) setNoteVerse(null)
+  if(ok){ setNoteVerse(null); setSel([]) }
  }
 
  // link de atalho pro toast: pousa direto na aba/livro/capítulo do que
