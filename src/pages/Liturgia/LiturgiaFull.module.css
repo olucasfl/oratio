@@ -577,6 +577,10 @@
 .sectionTitle::before{ content:"Parte " counter(parte) " de 4"; display:block; margin-bottom:6px; font:700 10px var(--oratio-font-title); letter-spacing:.22em; text-transform:uppercase; color:#8a6a1f; }
 .block,.blockLeitura,.blockEvangelho{ counter-increment:item; background:transparent; border:0; border-radius:0; box-shadow:none; border-bottom:1px solid #eadfce; padding:18px 0; }
 .block:hover{ transform:none; box-shadow:none; }
+/* A barra vermelha (destaque do :hover, que no iPhone "gruda" depois do toque) ficava
+   colada no texto porque o padding-left foi zerado acima. Reserva um respiro fixo —
+   com a borda sempre transparente, o texto não "pula" quando a barra aparece. */
+.block{ padding-left:14px; border-left:4px solid transparent; }
 .block:last-child,.blockEvangelho:last-child{ border-bottom:0; }
 .blockTitle{ display:flex; align-items:center; gap:12px; font:700 12px var(--oratio-font-title); letter-spacing:.16em; text-transform:uppercase; color:#3a0709; }
 .blockTitle::before{ content:counter(item); flex:none; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 30% 20%,#a82a2c,#7d1113); color:#fff; font:700 13px var(--oratio-font-title); letter-spacing:0; }
