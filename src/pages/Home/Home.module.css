@@ -226,96 +226,46 @@ TOP BUTTONS
 }
 
 
-.guestBanner{
+/* Aviso de visitante: no fluxo da página, abaixo da saudação (nada fixo, nada por cima do menu). */
+.helloMain{ flex:1; min-width:0; }
 
- display:flex;
- align-items:center;
- gap:12px;
-
- position:fixed;
- top:calc(10px + env(safe-area-inset-top));
- left:20px;
- right:20px;
-
- max-width:var(--home-content-max);
- margin:0 auto;
-
+.guestNotice{
+ display:flex; align-items:center; flex-wrap:wrap; gap:10px 12px;
+ margin-top:14px; max-width:520px;
  padding:12px 14px;
+ border-radius:18px;
+ border:1px solid rgba(164,124,34,.35);
+ background:linear-gradient(135deg,#fff8ec,#f9ead3);
+ box-shadow:0 6px 18px rgba(123,17,19,.08);
+ color:#3a0709;
+}
 
- border:none;
- border-radius:16px;
+.guestNoticeIcon{
+ flex:none; width:36px; height:36px; border-radius:50%;
+ display:flex; align-items:center; justify-content:center;
+ background:linear-gradient(135deg,#b0181a,#7d1113); color:#f6e4b0;
+}
 
- background:linear-gradient(135deg,#b0181a,#7d1113);
+.guestNoticeText{
+ flex:1 1 170px; min-width:0;
+ display:flex; flex-direction:column; gap:2px; text-align:left;
+}
+.guestNoticeText strong{ font-size:14px; font-weight:700; line-height:1.2; }
+.guestNoticeText span{ font-size:12.5px; line-height:1.35; color:#6b4a3a; }
 
- box-shadow:0 10px 26px rgba(123,17,19,.3);
-
- color:#fff;
-
- text-align:left;
-
- cursor:pointer;
-
- z-index:150;
-
+.guestNoticeBtn{
+ flex:none; border:0; cursor:pointer;
+ padding:9px 16px; border-radius:999px;
+ background:linear-gradient(135deg,#b0181a,#7d1113); color:#fff;
+ font-size:13px; font-weight:700; letter-spacing:.02em;
+ box-shadow:0 4px 12px rgba(123,17,19,.25);
  transition:transform .15s;
-
 }
+.guestNoticeBtn:active{ transform:scale(.97); }
 
-.guestBannerSpacer{
-
- height:82px;
-
- flex:none;
-
-}
-
-.guestBanner:active{
-
- transform:scale(.98);
-
-}
-
-.guestBannerIcon{
-
- flex:none;
-
- width:34px;
- height:34px;
-
- display:flex;
- align-items:center;
- justify-content:center;
-
- border-radius:50%;
-
- background:rgba(255,255,255,.18);
-
-}
-
-.guestBannerText{
-
- flex:1;
-
- display:flex;
- flex-direction:column;
- gap:2px;
-
- text-align:left;
-
-}
-
-.guestBannerText strong{
-
- font-size:13px;
- font-weight:700;
-
-}
-
-.guestBannerText span{
-
- font-size:12px;
- color:rgba(255,255,255,.85);
-
+/* telas estreitas: o botão desce para a linha de baixo e ocupa a largura toda */
+@media (max-width:400px){
+ .guestNoticeBtn{ flex:1 1 100%; }
 }
 
 /* =========================

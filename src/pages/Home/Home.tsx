@@ -3,7 +3,6 @@ import { QUARESMA_ENABLED } from "../../config/features"
 import v from "./HomeV2.module.css"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { useEffect, useMemo, useCallback, useRef, useState } from "react"
-import { createPortal } from "react-dom"
 import type { ComponentType } from "react"
 
 
@@ -27,7 +26,7 @@ import QuaresmaNudge
 from "../../components/QuaresmaNudge/QuaresmaNudge"
 
 import {
- Sparkles,
+ UserPlus,
  ChevronRight,
  Circle,
  Bell,
@@ -331,46 +330,6 @@ export default function Home(){
 
    {!guest && <NotificationNudge/>}
 
-   {guest && (
-
-    <>
-
-     {createPortal(
-
-      <button
-       className={styles.guestBanner}
-       // abaixo da fileira de botões do topo (menu 46px em 16px + safe-area)
-       // nos DOIS modos: no PWA a barra ficava em 10px e cobria o menu
-       style={{ top:"calc(72px + env(safe-area-inset-top))" }}
-       onClick={()=>navigate("/register")}
-      >
-
-       <span className={styles.guestBannerIcon}>
-        <Sparkles size={16}/>
-       </span>
-
-       <span className={styles.guestBannerText}>
-        <strong>Você está navegando sem conta</strong>
-        <span>Crie a sua para salvar seu progresso</span>
-       </span>
-
-       <ChevronRight size={18}/>
-
-      </button>,
-
-      document.body
-
-     )}
-
-     <div
-      className={styles.guestBannerSpacer}
-      style={{ height:"142px" }}
-     />
-
-    </>
-
-   )}
-
    <GuestWelcomeModal
     open={showWelcome}
     onClose={()=>setShowWelcome(false)}
@@ -404,7 +363,7 @@ export default function Home(){
 
      {desktop && <GlobalSearch className={v.search}/>}
 
-     {/* Visitante: sem botões aqui — a faixa "Você está navegando sem conta" já leva ao cadastro. */}
+     {/* Visitante: sem botões aqui — o aviso "Você ainda não tem conta" (abaixo da saudação) leva ao cadastro. */}
      {!guest && (
       <span className={v.tools}>
        <NotificationBell inline/>
@@ -424,9 +383,30 @@ export default function Home(){
     {/* SAUDAÇÃO */}
 
     <div className={`${v.hello} ${v.full} o-r`}>
-     <div>
+     <div className={styles.helloMain}>
       <div className={`o-eb ${v.date}`}>{dataLonga}</div>
       <h1 className={`o-dp ${v.hi}`}>{saudacao}</h1>
+
+      {/* Visitante: aviso NO FLUXO da página (não fixo) — antes era uma faixa fixa
+          que ficava por cima do menu e do conteúdo ao rolar. */}
+      {guest && (
+       <div className={styles.guestNotice} role="note">
+        <span className={styles.guestNoticeIcon} aria-hidden="true">
+         <UserPlus size={18}/>
+        </span>
+        <span className={styles.guestNoticeText}>
+         <strong>Você ainda não tem conta</strong>
+         <span>Crie a sua para salvar seu progresso e usar o Oratio completo.</span>
+        </span>
+        <button
+         type="button"
+         className={styles.guestNoticeBtn}
+         onClick={()=>navigate("/register")}
+        >
+         Criar conta
+        </button>
+       </div>
+      )}
      </div>
      {!guest && streak !== null && streak > 0 && (
       <button
