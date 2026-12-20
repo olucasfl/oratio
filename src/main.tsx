@@ -2,6 +2,11 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 
+import "@fontsource-variable/fraunces/wght.css";
+import "@fontsource-variable/literata/wght.css";
+import "@fontsource-variable/literata/wght-italic.css";
+import "@fontsource-variable/figtree/wght.css";
+import "@fontsource/cinzel/latin-600.css"; /* só o wordmark "ORATIO" */
 import "./styles/global.css";
 import "./styles/variables.css";
 import "./styles/motion.css";

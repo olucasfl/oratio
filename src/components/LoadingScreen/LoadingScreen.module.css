@@ -16,7 +16,7 @@
 
 .center{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:24px 24px 12vh; text-align:center; }
 .embedded .center{ padding:28px 16px; }
-.text{ margin:0; font-family:"Cormorant Garamond",serif; font-style:italic; font-size:26px; color:#3a0709; animation:lsRise .6s var(--ease-out,ease) .1s both; }
+.text{ margin:0; font-family:var(--oratio-font-text); font-style:italic; font-size:26px; color:#3a0709; animation:lsRise .6s var(--ease-out,ease) .1s both; }
 @keyframes lsRise{ from{ opacity:0; transform:translateY(10px) } to{ opacity:1; transform:none } }
 
 .slow{ margin-top:8px; display:flex; flex-direction:column; align-items:center; gap:10px; animation:lsRise .5s ease both; }
