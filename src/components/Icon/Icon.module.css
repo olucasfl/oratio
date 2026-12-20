@@ -5,6 +5,7 @@
  o flash do texto enquanto carrega.
 */
 .icon{
+ font-size-adjust:none; /* o ajuste global do body não pode encolher os ícones */
  font-family:"Material Symbols Rounded";
  font-weight:400;
  font-style:normal;

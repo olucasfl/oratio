@@ -20,7 +20,7 @@ export default function AppToaster() {
           color: "#3a0709",
           border: "1px solid #eadfce",
           borderRadius: 22,
-          fontFamily: "var(--oratio-font-text, 'Cormorant Garamond', serif)",
+          fontFamily: "var(--oratio-font-text, 'Literata Variable', serif)",
           fontSize: 18,
           fontWeight: 600,
           boxShadow: "0 22px 40px -20px rgba(58,7,9,.5)",

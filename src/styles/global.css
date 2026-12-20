@@ -312,3 +312,13 @@ scroll-behavior:auto !important;
   -webkit-user-select:none;
   user-select:none;
 }
+
+
+/* ===== Tipografia em 3 camadas =====
+   Títulos (h1–h4) em Fraunces; controles, abas e navegação em Figtree. !important porque muitas
+   classes de módulo ainda fixam font-family no próprio título/botão. */
+h1,h2,h3,h4{ font-family:var(--oratio-font-display) !important; }
+button,input,select,textarea,nav,nav a,[role=tab],[role=button]{ font-family:var(--oratio-font-ui) !important; }
+
+/* Literata tem x-height maior que a Cormorant: normaliza para o texto não "crescer". */
+body{ font-size-adjust:0.46; }

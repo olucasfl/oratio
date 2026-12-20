@@ -48,7 +48,7 @@
 .num{ font-size:88px; line-height:1.25; margin:-.16em 0 -.2em; padding:.04em .06em; font-weight:700; }
 .bigText{ padding-bottom:10px; font-size:clamp(20px,5.6vw,26px); line-height:1.1; font-style:italic; color:#f6e4b0; }
 .week{ margin-top:18px; display:flex; justify-content:space-between; gap:4px; }
-.day{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:6px; font-family:"Cinzel",serif; font-weight:700; font-size:13px; color:#e8d5a8; }
+.day{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:6px; font-family:var(--oratio-font-ui); font-weight:700; font-size:13px; color:#e8d5a8; }
 .day i{ width:min(38px,100%); aspect-ratio:1; height:auto; max-width:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-style:normal; }
 .dotOn{ background:linear-gradient(180deg,#f6e4b0,#c39a35); color:#7d1113; }
 .dotOff{ box-shadow:inset 0 0 0 1.5px rgba(246,228,176,.5); }
@@ -79,10 +79,10 @@
  box-shadow:0 6px 12px -6px rgba(58,7,9,.6), inset 0 0 0 1px rgba(246,228,176,.35);
 }
 .stats strong{
- font-family:"Cormorant Garamond",serif; font-size:40px; line-height:.95; font-weight:700; letter-spacing:-.01em;
+ font-family:var(--oratio-font-text); font-size:40px; line-height:.95; font-weight:700; letter-spacing:-.01em;
  background:linear-gradient(180deg,#7d1113,#3a0709); -webkit-background-clip:text; background-clip:text; color:transparent;
 }
-.statLabel{ font-family:"Cinzel",serif; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#8a6a1f; margin-top:6px; }
+.statLabel{ font-family:var(--oratio-font-ui); font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#8a6a1f; margin-top:6px; }
 
 .tiles{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 .tiles:has(> :only-child){ grid-template-columns:1fr; }
@@ -125,7 +125,7 @@
 
 .offline{ display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:20px; background:#f3e8d2; color:#3a0709; font-size:16px; line-height:1.25; }
 .notice{ margin:0; padding:14px 16px; border-radius:18px; background:#f3e8d2; color:#3b342b; font-size:16px; }
-.logout{ margin-top:6px; background:none; border:0; cursor:pointer; font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:700; color:#3a0709; min-height:48px; }
+.logout{ margin-top:6px; background:none; border:0; cursor:pointer; font-family:var(--oratio-font-text); font-size:24px; font-weight:700; color:#3a0709; min-height:48px; }
 .delete{ background:none; border:0; cursor:pointer; font:inherit; font-size:16px; color:#b0181a; text-decoration:underline; min-height:44px; }
 
 .skTitle{ width:90px; height:16px; }

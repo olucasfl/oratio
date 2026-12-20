@@ -93,6 +93,21 @@ describe("Home", () => {
     expect(navigateMock).not.toHaveBeenCalled()
   })
 
+  it("visitante vê o aviso 'sem conta' no fluxo da página e o botão leva ao cadastro", () => {
+    isLoggedInMock.mockReturnValue(false)
+    renderHome()
+    expect(screen.getByRole("note")).toHaveTextContent("Você ainda não tem conta")
+
+    fireEvent.click(screen.getByRole("button", { name: "Criar conta" }))
+    expect(navigateMock).toHaveBeenCalledWith("/register")
+  })
+
+  it("quem tem conta não vê o aviso de visitante", () => {
+    isLoggedInMock.mockReturnValue(true)
+    renderHome()
+    expect(screen.queryByRole("note")).not.toBeInTheDocument()
+  })
+
   it("navigates straight to an unlocked shortcut", () => {
     renderHome()
     fireEvent.click(screen.getByRole("button", { name: "Orações" }))

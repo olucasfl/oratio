@@ -10,7 +10,7 @@
 .ringB{ width:min(440px,100vw); height:min(440px,100vw); border:1px dashed rgba(246,228,176,.22); animation:o-spin 50s linear infinite; }
 .mark{
  position:absolute; left:0; right:0; bottom:-6vh; text-align:center; pointer-events:none;
- font-family:"Cormorant Garamond",serif; font-weight:600; line-height:.8; font-size:min(46vw,360px);
+ font-family:var(--oratio-font-display); font-weight:600; line-height:.8; font-size:min(46vw,360px);
  color:rgba(246,228,176,.07); letter-spacing:.04em;
 }
 .content{ position:relative; display:flex; flex-direction:column; align-items:center; max-width:440px; animation:o-rise .7s var(--ease-out) both; }
@@ -25,7 +25,7 @@
 .actions > *{
  min-height:50px; padding:0 22px; border-radius:999px; cursor:pointer; text-decoration:none;
  display:flex; align-items:center; justify-content:center;
- font-family:"Cinzel",serif; font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+ font-family:var(--oratio-font-ui); font-size:13px; letter-spacing:.14em; text-transform:uppercase;
  border:1px solid rgba(246,228,176,.45); background:transparent; color:#f6e4b0;
  transition:transform .15s, background .2s;
 }
