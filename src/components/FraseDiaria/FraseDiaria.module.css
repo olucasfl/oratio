@@ -139,7 +139,7 @@ MODAL DA FRASE
 }
 
 .texto {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--oratio-font-text);
   font-size: 1.12rem;
   color: #2b2b2b;
   line-height: 1.5;
@@ -148,7 +148,7 @@ MODAL DA FRASE
 }
 
 .autor {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--oratio-font-ui);
   font-size: 0.8rem;
   color: #7a0f11;
   letter-spacing: 0.03em;

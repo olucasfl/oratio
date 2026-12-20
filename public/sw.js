@@ -1,4 +1,4 @@
-const CACHE_NAME = "oratio-cache-v30"
+const CACHE_NAME = "oratio-cache-v31"
 
 /* ============================= */
 /* APP SHELL */

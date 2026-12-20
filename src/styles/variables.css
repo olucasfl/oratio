@@ -58,8 +58,13 @@
    FONTES
 ========================= */
 
---oratio-font-title:'Cinzel',serif;
---oratio-font-text:'Cormorant Garamond',serif;
+/* Três camadas (self-hosted via @fontsource, sem depender de rede externa):
+   display = títulos solenes · text = leitura longa · ui = botões, rótulos, menus.
+   --oratio-font-title é legado (era Cinzel: rótulos em caixa-alta) e agora aponta para a ui. */
+--oratio-font-display:'Fraunces Variable',Georgia,serif;
+--oratio-font-text:'Literata Variable',Georgia,serif;
+--oratio-font-ui:'Figtree Variable',system-ui,-apple-system,'Segoe UI',sans-serif;
+--oratio-font-title:var(--oratio-font-ui);
 --oratio-font-scale:1;
 
 

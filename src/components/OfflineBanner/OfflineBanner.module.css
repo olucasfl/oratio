@@ -13,11 +13,11 @@
 .online{ background:#f4ead8; }
 .online > svg{ color:#8a6a1f }
 .text{ flex:1; display:flex; flex-direction:column; min-width:0; }
-.text strong{ font-family:var(--oratio-font-text,"Cormorant Garamond",serif); font-size:21px; font-weight:700; line-height:1.05; color:#3a0709; }
-.text small{ font-family:var(--oratio-font-text,"Cormorant Garamond",serif); font-size:18px; color:#4b3410; line-height:1.15; }
+.text strong{ font-family:var(--oratio-font-text,var(--oratio-font-text)); font-size:21px; font-weight:700; line-height:1.05; color:#3a0709; }
+.text small{ font-family:var(--oratio-font-text,var(--oratio-font-text)); font-size:18px; color:#4b3410; line-height:1.15; }
 .retry{
  flex:none; min-height:44px; padding:0 18px; border:0; border-radius:22px; cursor:pointer;
- background:#3a0709; color:#f6e4b0; font-family:var(--oratio-font-text,"Cormorant Garamond",serif); font-size:18px; font-weight:700;
+ background:#3a0709; color:#f6e4b0; font-family:var(--oratio-font-text,var(--oratio-font-text)); font-size:18px; font-weight:700;
  transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s;
 }
 .retry:hover{ transform:translateY(-2px); }

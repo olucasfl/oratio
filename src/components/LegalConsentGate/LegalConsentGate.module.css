@@ -163,7 +163,7 @@
   animation: o-sheet .6s var(--ease-out) both;
 }
 .card h2{
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--oratio-font-text);
   font-weight: 600;
   font-size: clamp(32px, 5vw, 46px);
   line-height: 1;
@@ -195,7 +195,7 @@
 .linkButton{ color: #b0181a; font-weight: 700; }
 .actions{ margin-top: 16px; gap: 12px; }
 .buttonPrimary, .buttonSecondary{
-  height: 56px; border-radius: 28px; font-family: "Cinzel", serif; font-size: 13px;
+  height: 56px; border-radius: 28px; font-family: var(--oratio-font-ui); font-size: 13px;
   font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
   transition: transform .35s var(--ease-out), background .4s, box-shadow .35s;
 }
@@ -224,5 +224,5 @@
 .doc:active{ transform:scale(.97); }
 .docIcon{ flex:none; width:48px; height:48px; border-radius:24px; background:#f4ead8; display:flex; align-items:center; justify-content:center; }
 .docText{ flex:1; display:flex; flex-direction:column; gap:2px; }
-.docText strong{ font-family:"Cormorant Garamond",serif; font-size:22px; line-height:1.1; color:#3a0709; font-weight:600; }
+.docText strong{ font-family:var(--oratio-font-text); font-size:22px; line-height:1.1; color:#3a0709; font-weight:600; }
 .docText small{ font-size:16px; color:#6b6258; }

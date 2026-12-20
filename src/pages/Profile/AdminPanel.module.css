@@ -1786,7 +1786,7 @@ div.statCard:hover {
   box-shadow: 0 10px 28px -16px rgba(58,7,9,.7);
   backdrop-filter: none;
 }
-.headerTop h1 { font-family:"Cormorant Garamond",serif; font-weight:600; font-size:28px; line-height:1; color:#f6e4b0; }
+.headerTop h1 { font-family:var(--oratio-font-text); font-weight:600; font-size:28px; line-height:1; color:#f6e4b0; }
 .headerTop p { color:#e8d5a8; font-size:13px; }
 .headerEyebrow { display:block; margin-bottom:6px; color:#d9b255; }
 .backButton, .refreshBtn {
@@ -1796,7 +1796,7 @@ div.statCard:hover {
 .refreshBtnDone { background:#d9b255; color:#3a0709; }
 
 .tabBar { background: rgba(0,0,0,.22); border-radius: 999px; padding: 4px; }
-.tabBtn { color:#e8d5a8; border-radius: 999px; font-family:"Cinzel",serif; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; }
+.tabBtn { color:#e8d5a8; border-radius: 999px; font-family:var(--oratio-font-ui); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; }
 .tabBtnActive { background: linear-gradient(180deg,#f6e4b0,#d9b255 46%,#a47c22); color:#3a0709; box-shadow: 0 4px 12px -4px rgba(0,0,0,.5); }
 
 .section {
@@ -1805,7 +1805,7 @@ div.statCard:hover {
 }
 .section::before { content:""; position:absolute; left:22px; right:22px; top:0; height:2px; background:linear-gradient(90deg,transparent,#d9b255,transparent); }
 .sectionTitle { color:#3a0709; }
-.sectionTitle h2 { font-family:"Cormorant Garamond",serif; font-weight:600; font-size:24px; }
+.sectionTitle h2 { font-family:var(--oratio-font-text); font-weight:600; font-size:24px; }
 .sectionTitle svg { color:#a47c22; }
 
 .statCard {
@@ -1815,13 +1815,13 @@ div.statCard:hover {
 }
 .statCard:hover { border-color:#d9b255; }
 .statIcon { background:linear-gradient(180deg,#7d1113,#3a0709); color:#f6e4b0; border-radius:11px; width:32px; height:32px; box-shadow: inset 0 0 0 1px rgba(246,228,176,.3); }
-.statLabel { font-family:"Cinzel",serif; font-size:10.5px; letter-spacing:.14em; color:#8a6a1f; }
-.statValue { font-family:"Cormorant Garamond",serif; font-weight:700; font-size:34px; color:#3a0709; }
+.statLabel { font-family:var(--oratio-font-ui); font-size:10.5px; letter-spacing:.14em; color:#8a6a1f; }
+.statValue { font-family:var(--oratio-font-text); font-weight:700; font-size:34px; color:#3a0709; }
 
 .userCard, .compactRow { background:#fffdf9; border:1px solid #eadfce; box-shadow: 0 8px 18px -16px rgba(92,12,14,.4); }
 .userCard:hover { border-color:#d9b255; }
 .userCardAdmin { border-color:#d9b255; background: linear-gradient(180deg,#fffdf9,#faf1dc); }
-.userAvatar, .compactAvatar, .detailAvatar { background: linear-gradient(180deg,#7d1113,#3a0709); color:#f6e4b0; box-shadow: 0 0 0 2px #fffdf9, 0 0 0 3px #d9b255; font-family:"Cormorant Garamond",serif; }
+.userAvatar, .compactAvatar, .detailAvatar { background: linear-gradient(180deg,#7d1113,#3a0709); color:#f6e4b0; box-shadow: 0 0 0 2px #fffdf9, 0 0 0 3px #d9b255; font-family:var(--oratio-font-text); }
 .adminBadge { background: linear-gradient(180deg,#f6e4b0,#d9b255); color:#3a0709; }
 
 .chartCard, .systemCard, .detailCard { background:#fffdf9; border:1px solid #eadfce; border-radius:20px; }
@@ -1840,7 +1840,7 @@ div.statCard:hover {
 .section{ background:transparent; border:0; box-shadow:none; padding:0; border-radius:0; }
 .section::before{ display:none; }
 .sectionTitle{ margin-bottom:10px; }
-.sectionTitle h2{ font-family:"Cinzel",serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#8a6a1f; font-weight:600; }
+.sectionTitle h2{ font-family:var(--oratio-font-ui); font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#8a6a1f; font-weight:600; }
 .sectionHint{ margin:0 0 14px; }
 
 .flat{ display:flex; flex-direction:column; gap:16px; animation:o-rise .5s var(--ease-out) both; }
@@ -1858,7 +1858,7 @@ div.statCard:hover {
 }
 .hero :global(.o-eb){ color:#d9b255; }
 .heroNum{
- font-family:"Cormorant Garamond",serif; font-weight:600; font-size:64px; line-height:.95;
+ font-family:var(--oratio-font-text); font-weight:600; font-size:64px; line-height:.95;
  background:linear-gradient(180deg,#f6e4b0,#d9b255 46%,#a47c22); -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 .hero .statDelta{ color:#e8d5a8; opacity:1; }
@@ -1876,17 +1876,17 @@ div.statCard:hover {
 div.tile{ cursor:default; }
 .tile:hover:not(div){ border-color:#d9b255; transform:translateY(-2px); }
 .tileIcon{ width:30px; height:30px; border-radius:10px; display:grid; place-items:center; margin-bottom:8px; background:rgba(125,17,19,.08); color:#7d1113; }
-.tileNum{ font-family:"Cormorant Garamond",serif; font-size:34px; line-height:1; font-weight:700; color:#3a0709; }
-.tileLabel{ font-family:"Cinzel",serif; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:#8a6a1f; margin-top:4px; }
+.tileNum{ font-family:var(--oratio-font-text); font-size:34px; line-height:1; font-weight:700; color:#3a0709; }
+.tileLabel{ font-family:var(--oratio-font-ui); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:#8a6a1f; margin-top:4px; }
 
 .listCols{ display:grid; gap:18px; }
 .listCols .flatHead{ margin-bottom:8px; }
 .rows{ background:#fffdf9; border:1px solid #eadfce; border-radius:22px; overflow:hidden; }
 .row{ display:flex; align-items:center; gap:12px; padding:12px 16px; }
 .row + .row{ border-top:1px solid #eadfce; }
-.rank{ width:18px; text-align:center; font-family:"Cormorant Garamond",serif; font-size:20px; font-weight:700; color:#a47c22; }
+.rank{ width:18px; text-align:center; font-family:var(--oratio-font-text); font-size:20px; font-weight:700; color:#a47c22; }
 .rowInfo{ display:flex; flex-direction:column; min-width:0; flex:1; }
-.rowInfo strong{ font-family:"Cormorant Garamond",serif; font-size:19px; font-weight:600; color:#3a0709; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rowInfo strong{ font-family:var(--oratio-font-text); font-size:19px; font-weight:600; color:#3a0709; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .rowInfo span{ font-size:14px; color:#6b6258; }
 
 @media (min-width:700px){
@@ -1903,12 +1903,12 @@ div.tile{ cursor:default; }
 
 /* ===== abas Usuários / Gráficos / Sistema ===== */
 .heroStatic{ cursor:default; }
-.heroState{ font-family:"Cormorant Garamond",serif; font-weight:600; font-size:40px; line-height:1;
+.heroState{ font-family:var(--oratio-font-text); font-weight:600; font-size:40px; line-height:1;
  background:linear-gradient(180deg,#f6e4b0,#d9b255 46%,#a47c22); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.tileSmall{ font-family:"Cormorant Garamond",serif; font-size:24px; line-height:1.1; font-weight:700; color:#3a0709; overflow-wrap:anywhere; }
+.tileSmall{ font-family:var(--oratio-font-text); font-size:24px; line-height:1.1; font-weight:700; color:#3a0709; overflow-wrap:anywhere; }
 .flat + *, .section > .flatHead{ margin-bottom:12px; }
 .summary{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin:0 0 14px; font-size:16px; font-style:italic; color:#6b6258; }
-.summary strong{ font-family:"Cormorant Garamond",serif; font-style:normal; font-size:22px; color:#3a0709; margin-right:2px; }
+.summary strong{ font-family:var(--oratio-font-text); font-style:normal; font-size:22px; color:#3a0709; margin-right:2px; }
 .summary i{ width:4px; height:4px; border-radius:50%; background:#d9b255; }
 
 /* busca em pílula e filtros */
@@ -1940,7 +1940,7 @@ div.tile{ cursor:default; }
 .errorLogItem{ border:0; border-radius:0; background:transparent; }
 .errorLogItem + .errorLogItem{ border-top:1px solid #eadfce; }
 .errorLogHeader{ margin-top:18px; }
-.errorLogHeader h3{ font-family:"Cinzel",serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#8a6a1f; font-weight:600; }
+.errorLogHeader h3{ font-family:var(--oratio-font-ui); font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#8a6a1f; font-weight:600; }
 .heroStatic + .tileGrid{ margin-top:12px; }
 
 /* ===== modais do Admin — vinho e ouro ===== */
