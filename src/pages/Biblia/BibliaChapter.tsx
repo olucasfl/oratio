@@ -1,6 +1,6 @@
 import { useParams,useNavigate,useSearchParams } from "react-router-dom"
 import useBackOrHome from "../../hooks/useBackOrHome"
-import { useState,useRef,useEffect,useCallback } from "react"
+import { useState,useRef,useEffect,useLayoutEffect,useCallback } from "react"
 import { createPortal } from "react-dom"
 
 import {
@@ -16,7 +16,8 @@ import {
  NotebookPen,
  BookMarked,
  X,
- CheckCheck
+ CheckCheck,
+ Languages
 } from "lucide-react"
 import { motion, useReducedMotion, AnimatePresence } from "motion/react"
 
@@ -162,7 +163,21 @@ export default function BibliaChapter(){
  const [latimData,setLatimData] = useState<LatimData | null>(null)
  const [latimErro,setLatimErro] = useState(false)
  const [latimTentativa,setLatimTentativa] = useState(0)
+ const modoBarRef = useRef<HTMLDivElement | null>(null)
+ const [modoBarFora,setModoBarFora] = useState(false)   // barra do topo fora de vista → mostra o seletor flutuante
+ const [modoMenu,setModoMenu] = useState(false)
+ /* versículo no topo da tela antes de trocar o idioma, p/ voltar a ele depois */
+ const anchorRef = useRef<{ verse:number; top:number } | null>(null)
  const setModo = (m:ModoLeitura)=>{
+  if(m !== modo && modoBarFora){
+   const nums = Object.keys(verseRefs.current).map(Number).sort((a,b)=>a-b)
+   for(const n of nums){
+    const el = verseRefs.current[n]
+    if(!el) continue
+    const r = el.getBoundingClientRect()
+    if(r.bottom > 70){ anchorRef.current = { verse:n, top:r.top }; break }
+   }
+  }
   setModoState(m)
   try { localStorage.setItem(MODO_KEY, m) } catch { /* sem storage: só não lembra */ }
  }
@@ -184,6 +199,31 @@ export default function BibliaChapter(){
 
  const verseRefs =
   useRef<Record<number,HTMLParagraphElement | null>>({})
+
+ /* o seletor flutuante só existe enquanto a barra de idioma do topo está fora de vista */
+ useEffect(()=>{
+  const el = modoBarRef.current
+  if(!el || typeof IntersectionObserver === "undefined") return
+  const io = new IntersectionObserver(([e])=>{
+   // "acima da tela" = rolou além dela; abaixo/visível = não precisa do flutuante
+   const acima = !e.isIntersecting && e.boundingClientRect.bottom < 0
+   setModoBarFora(acima)
+   if(!acima) setModoMenu(false)
+  }, { threshold:0 })
+  io.observe(el)
+  return ()=>io.disconnect()
+ },[book,chapter])
+
+ /* depois de trocar o idioma (e o texto novo montar), volta pro mesmo versículo */
+ useLayoutEffect(()=>{
+  const a = anchorRef.current
+  if(!a) return
+  if(modo !== "pt" && !latimData && !latimErro) return   // latim ainda baixando
+  const el = verseRefs.current[a.verse]
+  anchorRef.current = null
+  if(!el) return
+  window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - a.top, behavior:"instant" })
+ },[modo,latimData,latimErro])
 
  /* scroll to top apenas quando não tem versículo alvo */
  useEffect(()=>{
@@ -657,7 +697,7 @@ export default function BibliaChapter(){
       <span className={styles.rule} />
     </div>
 
-    <div className={styles.modoBar} role="tablist" aria-label="Idioma de leitura">
+    <div ref={modoBarRef} className={styles.modoBar} role="tablist" aria-label="Idioma de leitura">
       {MODOS.map(m=>(
         <button
           key={m.value}
@@ -967,6 +1007,46 @@ export default function BibliaChapter(){
      message={gateMsg || ""}
      onClose={()=>setGateMsg(null)}
    />
+
+   {/* troca de idioma sem voltar ao topo: só aparece com a barra do topo fora de vista */}
+   <AnimatePresence>
+     {modoBarFora && sel.length === 0 && (
+       <motion.div
+         key="modo-flutuante"
+         className={styles.modoFloat}
+         initial={reduce ? false : { opacity:0, y:10 }}
+         animate={{ opacity:1, y:0 }}
+         exit={reduce ? { opacity:0 } : { opacity:0, y:10 }}
+         transition={{ duration:.2 }}
+       >
+         {modoMenu && (
+           <div className={styles.modoFloatMenu} role="menu" aria-label="Idioma de leitura">
+             {MODOS.map(m=>(
+               <button
+                 key={m.value}
+                 type="button"
+                 role="menuitemradio"
+                 aria-checked={modo === m.value}
+                 className={`${styles.modoFloatItem} ${modo === m.value ? styles.modoFloatItemOn : ""}`}
+                 onClick={()=>{ setModo(m.value); setModoMenu(false) }}
+               >{m.label}</button>
+             ))}
+           </div>
+         )}
+         <button
+           type="button"
+           className={styles.modoFloatBtn}
+           aria-haspopup="menu"
+           aria-expanded={modoMenu}
+           aria-label={`Idioma de leitura: ${MODOS.find(m=>m.value===modo)?.label}. Trocar`}
+           onClick={()=>setModoMenu(v=>!v)}
+         >
+           <Languages size={15} aria-hidden="true" />
+           <span>{modo === "pt" ? "PT" : modo === "la" ? "LA" : "PT·LA"}</span>
+         </button>
+       </motion.div>
+     )}
+   </AnimatePresence>
 
    {toast && createPortal(
      <div className={styles.toast}>
