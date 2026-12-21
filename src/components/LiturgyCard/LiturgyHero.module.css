@@ -180,6 +180,15 @@ button.card:focus-visible{ outline:2px solid var(--hf); outline-offset:3px; }
 /* Leitura em versículos: número em pílula dourada, texto corrido com bastante respiro. */
 .readerPara{ margin:0 0 1.05em; }
 .readerPara:last-child{ margin-bottom:0; }
+
+/* Salmo em estrofes, como no folheto: cada estrofe abre com "–", os versos ficam em linhas próprias
+   e há um espaço em branco entre as estrofes (sem numeração e sem linhas). */
+.readerStanza{ margin:0 0 1.15em; }
+.readerStanza:last-child{ margin-bottom:0; }
+.readerStanzaText{ margin:0; }
+.readerStanzaLine:first-child::before{ content:"– "; }
+.readerStanzaLine{ display:block; }
+
 .readerText :global(.verse){
  display:inline-block; min-width:1.9em; margin:0 .55em 0 0; padding:1px 7px; vertical-align:baseline; top:-.12em;
  font-family:var(--oratio-font-ui); font-size:11px; font-weight:700; letter-spacing:.04em; text-align:center;
