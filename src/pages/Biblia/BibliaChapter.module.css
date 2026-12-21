@@ -1041,3 +1041,28 @@ button.toolPill:hover:not(:disabled){ transform:translateY(-1px); }
 .textCard[data-reading-theme="sepia"] .fonteBadge{ color:#7b5a1c; }
 .toolShare{ padding:0; width:38px; justify-content:center; }
 .toolShare button{ width:100%; height:100%; display:inline-flex; align-items:center; justify-content:center; border:0; background:none; padding:0; color:#1f4a39; cursor:pointer; }
+
+/* seletor de idioma flutuante (só com a barra do topo fora de vista) */
+.modoFloat{
+  position:fixed; right:14px; z-index:39;
+  bottom:calc(var(--bottom-inset) + 84px); /* acima do dock de marcação, que aparece ao rolar */
+  display:flex; flex-direction:column; align-items:flex-end; gap:8px;
+}
+.modoFloatBtn{
+  display:inline-flex; align-items:center; gap:6px;
+  border:0; cursor:pointer; padding:10px 14px; border-radius:999px;
+  background:linear-gradient(135deg,#8c1c1c,#5e0f10); color:#fff;
+  font:700 12px/1 var(--oratio-font-ui, inherit); letter-spacing:.4px;
+  box-shadow:0 10px 24px -10px rgba(94,15,16,.7);
+}
+.modoFloatMenu{
+  display:flex; flex-direction:column; padding:5px; border-radius:16px;
+  background:rgba(255,253,246,.97); backdrop-filter:blur(12px);
+  box-shadow:0 18px 40px -14px rgba(40,25,10,.5), 0 0 0 1px rgba(94,15,16,.12);
+}
+.modoFloatItem{
+  border:0; background:transparent; cursor:pointer; text-align:left; white-space:nowrap;
+  padding:10px 14px; border-radius:11px; color:#2a2220;
+  font:600 13px/1 var(--oratio-font-ui, inherit);
+}
+.modoFloatItemOn{ background:rgba(94,15,16,.12); color:#5e0f10; }

@@ -162,6 +162,31 @@ describe("BibliaChapter", () => {
       expect(screen.getByText(/Vulgata Clementina · Figueiredo/)).toBeInTheDocument()
     })
 
+    it("seletor flutuante: some com a barra do topo à vista e troca o idioma quando ela sai de vista", async () => {
+      let callback: IntersectionObserverCallback = () => {}
+      vi.stubGlobal("IntersectionObserver", class {
+        constructor(cb: IntersectionObserverCallback) { callback = cb }
+        observe() {}
+        disconnect() {}
+        unobserve() {}
+      })
+      renderPage()
+      expect(screen.queryByRole("button", { name: /Trocar/ })).not.toBeInTheDocument()
+
+      // barra do topo rolou pra cima da tela
+      act(() => callback([{ isIntersecting: false, boundingClientRect: { bottom: -40 } } as IntersectionObserverEntry], {} as IntersectionObserver))
+      fireEvent.click(await screen.findByRole("button", { name: /Idioma de leitura: Português/ }))
+      fireEvent.click(screen.getByRole("menuitemradio", { name: "Latim" }))
+
+      expect(await screen.findByText(/In principio creavit Deus/)).toBeInTheDocument()
+      expect(localStorage.getItem("bibliaLatimModo")).toBe("la")
+      expect(screen.getByRole("button", { name: /Idioma de leitura: Latim/ })).toBeInTheDocument()
+
+      // barra voltou à vista: o flutuante some
+      act(() => callback([{ isIntersecting: true, boundingClientRect: { bottom: 100 } } as IntersectionObserverEntry], {} as IntersectionObserver))
+      await waitFor(() => expect(screen.queryByRole("button", { name: /Trocar/ })).not.toBeInTheDocument())
+    })
+
     it("não existe mais botão 'Ver em latim' na barra", () => {
       renderPage()
       expect(screen.queryByRole("button", { name: "Ver em latim" })).not.toBeInTheDocument()
