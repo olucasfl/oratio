@@ -8,6 +8,7 @@ import { motion, useReducedMotion } from "motion/react"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import type { LiturgyData, LiturgyReading } from "../../hooks/useLiturgy"
 import { buildQuickReadingShareText } from "../../utils/liturgyShareText"
+import { splitStanzas } from "../../utils/splitStanzas"
 import { splitParagraphs } from "../../utils/liturgyParagraphs"
 import { isLoggedIn } from "../../utils/auth"
 import GuestGateModal from "../GuestGateModal/GuestGateModal"
@@ -289,9 +290,10 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
    ? [{ type:"extra" as ReadingType, label:"Extra", ref:L?.extras?.[0]?.referencia }]
    : []),
   { type:"primeira", label:"1ª Leitura", ref:L?.primeiraLeitura?.[0]?.referencia },
+  /* ordem da Missa: 1ª leitura → Salmo → 2ª leitura → Evangelho */
+  { type:"salmo", label:"Salmo", ref:L?.salmo?.[0]?.referencia },
   { type:"segunda", label:"2ª Leitura", ref:L?.segundaLeitura?.[0]?.referencia,
     disabled:(L?.segundaLeitura?.length ?? 0) === 0 },
-  { type:"salmo", label:"Salmo", ref:L?.salmo?.[0]?.referencia },
   { type:"evangelho", label:"Evangelho", ref:L?.evangelho?.[0]?.referencia }
  ]
  const activeTab = tabs.find((t)=>t.type === tab && !t.disabled) ?? tabs[tabs.length - 1]
@@ -542,7 +544,17 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
        )}
 
        <div className={`${styles.modalText} ${h.readerText}`}>
-        {modal.tipoLeitura === "salmo"
+        {modal.tipoLeitura === "salmo" && splitStanzas(modal.texto || "").length > 0
+         ? splitStanzas(modal.texto || "").map((linhas,i)=>(
+          <div key={i} className={h.readerStanza}>
+           <p className={h.readerStanzaText}>
+            {linhas.map((linha,j)=>(
+             <span key={j} className={h.readerStanzaLine}>{formatVerses(linha, false)}</span>
+            ))}
+           </p>
+          </div>
+         ))
+         : modal.tipoLeitura === "salmo"
          ? formatVerses(modal.texto || "")
          : splitParagraphs(modal.texto || "").map((par,i)=>(
           <p key={i} className={h.readerPara}>{formatVerses(par, i === 0)}</p>
