@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from "@testing-library/react"
 import { MemoryRouter } from "react-router-dom"
-import { describe, it, expect, vi, beforeEach } from "vitest"
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 
 const navigateMock = vi.fn()
 
@@ -16,6 +16,7 @@ vi.mock("../../utils/rosaryList", () => ({
   ROSARIES: [
     { slug: "gozosos", name: "Mistérios Gozosos" },
     { slug: "dolorosos", name: "Mistérios Dolorosos" },
+    { slug: "sete-dores", name: "Terço das 7 Dores de Maria" },
   ],
 }))
 
@@ -27,6 +28,8 @@ const getRosaryProgressMock = getRosaryProgress as unknown as ReturnType<typeof 
 function renderPage() {
   return render(<MemoryRouter><RosaryHome /></MemoryRouter>)
 }
+
+afterEach(() => { vi.useRealTimers() })
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -64,6 +67,54 @@ describe("RosaryHome", () => {
     getRosaryProgressMock.mockResolvedValue([{ type: "gozosos", currentStep: 4, totalSteps: 20 }])
     renderPage()
     expect(await screen.findByText(/Continuar/)).toHaveTextContent("5/20")
+  })
+
+  describe("atalho do dia", () => {
+
+    function setDay(iso: string) {
+      vi.useFakeTimers({ toFake: ["Date"] })
+      vi.setSystemTime(new Date(`${iso}T12:00:00`))
+    }
+
+    it("terça: sugere os Dolorosos e abre o terço pelo botão", async () => {
+      setDay("2026-12-22")
+      renderPage()
+      const hoje = screen.getByRole("region", { name: "Terço sugerido para hoje" })
+      expect(hoje).toHaveTextContent("Mistérios Dolorosos")
+      expect(hoje).toHaveTextContent("terça-feira")
+      fireEvent.click(screen.getByRole("button", { name: "Rezar o de hoje" }))
+      expect(navigateMock).toHaveBeenCalledWith("/oratio/rosary/dolorosos")
+    })
+
+    it("não esconde nem reordena os terços: todos seguem na lista e só o de hoje tem o selo", () => {
+      setDay("2026-12-22")
+      renderPage()
+      expect(screen.getByText("Mistérios Gozosos")).toBeInTheDocument()
+      expect(screen.getByText("Terço das 7 Dores de Maria")).toBeInTheDocument()
+      expect(screen.getAllByText("Hoje", { selector: "em" })).toHaveLength(1)
+    })
+
+    it("terço sem dia fixo (Sete Dores) nunca vira sugestão nem ganha selo", () => {
+      setDay("2026-12-25") // sexta: Dolorosos
+      renderPage()
+      expect(screen.getByRole("region", { name: "Terço sugerido para hoje" })).not.toHaveTextContent("7 Dores")
+    })
+
+    it("com progresso salvo no terço de hoje, o botão vira Continuar", async () => {
+      setDay("2026-12-21") // segunda: Gozosos
+      getRosaryProgressMock.mockResolvedValue([{ type: "gozosos", currentStep: 2, totalSteps: 20 }])
+      renderPage()
+      expect(await screen.findByRole("button", { name: "Continuar" })).toBeInTheDocument()
+    })
+
+    it("some enquanto a pessoa busca outro terço", () => {
+      setDay("2026-12-22")
+      renderPage()
+      fireEvent.change(screen.getByPlaceholderText("Pesquisar terço..."), { target: { value: "7 dores" } })
+      expect(screen.queryByRole("region", { name: "Terço sugerido para hoje" })).not.toBeInTheDocument()
+      expect(screen.getByText("Terço das 7 Dores de Maria")).toBeInTheDocument()
+    })
+
   })
 
 })

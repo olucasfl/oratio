@@ -573,13 +573,13 @@ sexta"); vale o do Vaticano. Nenhum texto devocional novo é escrito: só se rea
 - [ ] **Dado** um navegador sem a API (ou pedido recusado), **quando** abro o terço, **então** nada muda na tela e não há erro.
 
 ### 10.5 Checklist
-- [ ] `rosaryOfTheDay` + mapa + teste de coerência com `ROSARY_DAYS`
-- [ ] Cartão "Hoje" + selo na lista (`RosaryHome`), mobile 360–1280, claro/escuro
-- [ ] `useWakeLock` + testes
-- [ ] `RosaryPage` usa o hook (sem botão, sem mudança visual)
+- [x] `rosaryOfTheDay` + mapa + teste de coerência com `ROSARY_DAYS`
+- [x] Cartão "Hoje" + selo na lista (`RosaryHome`), mobile 360–1280, claro/escuro
+- [x] `useWakeLock` + testes
+- [x] `RosaryPage` usa o hook (sem botão, sem mudança visual)
 - [ ] Prints (mobile e desktop) e teste manual no iPhone/Android
-- [ ] `docs/ARCHITECTURE.md`: seção do Terço atualizada
-- [ ] Sem chave nova de `localStorage`, sem rota nova, sem dependência nova
+- [x] `docs/ARCHITECTURE.md`: seção do Terço atualizada
+- [x] Sem chave nova de `localStorage`, sem rota nova, sem dependência nova
 
 ### 10.6 Ideias de Terço que **não** foram aprovadas (ficam fora até você pedir)
 Toque grande/vibração, intenção do terço, meditação por mistério, modo resposta, tela final, estatísticas

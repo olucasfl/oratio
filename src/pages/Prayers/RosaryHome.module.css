@@ -783,3 +783,73 @@ VERY SMALL DEVICES
 .badge span{ min-width:0; overflow-wrap:anywhere; }
 .card{ min-width:0; }
 .cardInfo strong{ overflow-wrap:anywhere; }
+
+
+/*
+=========================
+HOJE (atalho do dia — não esconde nenhum terço)
+=========================
+*/
+
+.today{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin:0 0 18px;
+  padding:18px 20px;
+  border-radius:22px;
+  color:#f6e4b0;
+  background:linear-gradient(135deg,#8c1c1c,#5e0f10);
+  box-shadow:0 14px 30px -16px rgba(94,15,16,.7);
+}
+.todayText{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;
+}
+.todayLabel{
+  font:700 11px/1.2 var(--oratio-font-ui, inherit);
+  letter-spacing:.8px;
+  text-transform:uppercase;
+  opacity:.85;
+}
+.todayText strong{
+  font:600 20px/1.15 var(--oratio-font-display, inherit);
+  color:#fff;
+}
+.todayText small{
+  font:500 13px/1.3 var(--oratio-font-ui, inherit);
+  opacity:.8;
+}
+.todayButton{
+  flex:none;
+  border:0;
+  cursor:pointer;
+  padding:12px 18px;
+  border-radius:999px;
+  background:#f6e4b0;
+  color:#5e0f10;
+  font:700 14px/1 var(--oratio-font-ui, inherit);
+  transition:transform .15s;
+}
+.todayButton:active{ transform:scale(.97); }
+
+.cardInfo strong .todayBadge{
+  display:inline-block;
+  margin-left:8px;
+  padding:3px 8px;
+  border-radius:999px;
+  vertical-align:middle;
+  font:700 11px/1 var(--oratio-font-ui, inherit);
+  font-style:normal;
+  letter-spacing:.3px;
+  color:#5e0f10;
+  background:#f3e3b8;
+}
+
+@media (max-width:480px){
+  .today{ flex-direction:column; align-items:stretch; text-align:left; }
+  .todayButton{ width:100%; padding:14px 18px; }
+}
