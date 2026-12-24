@@ -185,6 +185,8 @@ export function resolveVoxLink(href: string | undefined | null): ResolvedVoxLink
     return { kind: "terco", to: `/oratio/rosary/${encodeURIComponent(r.slug)}`, label: r.name }
   }
 
+  if (target === "oracoes") return { kind: "oracao", to: "/oratio/prayers", label: "Orações" }
+
   if (target === "oracao") {
     const slug = params.get("slug") ?? ""
     if (!/^[a-z0-9-]{1,80}$/.test(slug)) return null

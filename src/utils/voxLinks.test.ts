@@ -101,6 +101,7 @@ describe("resolveVoxLink", () => {
     expect(resolveVoxLink("oratio:oracao?slug=ave-maria")!.to).toBe("/oratio/prayers/ave-maria")
     expect(resolveVoxLink("oratio:oracao?slug=../admin")).toBeNull()
     expect(resolveVoxLink("oratio:oracao")).toBeNull()
+    expect(resolveVoxLink("oratio:oracoes")).toEqual({ kind: "oracao", to: "/oratio/prayers", label: "Orações" })
   })
   it("alvo desconhecido e link comum → null", () => {
     expect(resolveVoxLink("oratio:admin")).toBeNull()
