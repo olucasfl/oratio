@@ -23,7 +23,7 @@ import {
 } from "lucide-react"
 
 
-import { ROSARY_DAYS, rosaryOfTheDay, WEEKDAY_NAMES }
+import { ROSARY_DAYS, rosaryOfTheDay }
 from "../../utils/rosaryDays"
 
 import { getRosaryProgress }
@@ -190,10 +190,6 @@ export default function RosaryHome(){
   sai de cena enquanto a pessoa busca outro terço.
   */
   const todaySlug = rosaryOfTheDay()
-  const todayRosary =
-    ROSARIES.find((r)=>r.slug === todaySlug)
-  const todayProgress =
-    progressMap[todaySlug]
 
   return(
 
@@ -267,49 +263,6 @@ export default function RosaryHome(){
           </div>
 
         </div>
-
-        {/* =========================
-        HOJE
-        ========================= */}
-
-        {todayRosary && !searchText && (
-
-          <section
-            className={styles.today}
-            aria-label="Terço sugerido para hoje"
-          >
-
-            <div className={styles.todayText}>
-
-              <span className={styles.todayLabel}>
-                Hoje · {WEEKDAY_NAMES[new Date().getDay()]}
-              </span>
-
-              <strong>
-                {todayRosary.name}
-              </strong>
-
-              <small>
-                Sugerido para hoje
-              </small>
-
-            </div>
-
-            <button
-              type="button"
-              className={styles.todayButton}
-              onClick={()=>
-                goToRosary(todayRosary.slug)
-              }
-            >
-              {todayProgress
-                ? "Continuar"
-                : "Rezar o de hoje"}
-            </button>
-
-          </section>
-
-        )}
 
         {/* =========================
         LIST

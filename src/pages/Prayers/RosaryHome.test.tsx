@@ -76,16 +76,6 @@ describe("RosaryHome", () => {
       vi.setSystemTime(new Date(`${iso}T12:00:00`))
     }
 
-    it("terça: sugere os Dolorosos e abre o terço pelo botão", async () => {
-      setDay("2026-12-22")
-      renderPage()
-      const hoje = screen.getByRole("region", { name: "Terço sugerido para hoje" })
-      expect(hoje).toHaveTextContent("Mistérios Dolorosos")
-      expect(hoje).toHaveTextContent("terça-feira")
-      fireEvent.click(screen.getByRole("button", { name: "Rezar o de hoje" }))
-      expect(navigateMock).toHaveBeenCalledWith("/oratio/rosary/dolorosos")
-    })
-
     it("não esconde nem reordena os terços: todos seguem na lista e só o de hoje tem o selo", () => {
       setDay("2026-12-22")
       renderPage()
@@ -94,25 +84,19 @@ describe("RosaryHome", () => {
       expect(screen.getAllByText("Hoje", { selector: "em" })).toHaveLength(1)
     })
 
-    it("terço sem dia fixo (Sete Dores) nunca vira sugestão nem ganha selo", () => {
+    it("não há mais faixa de sugestão: só o selo Hoje no terço do dia", () => {
+      setDay("2026-12-22") // terça: Dolorosos
+      renderPage()
+      expect(screen.queryByRole("region", { name: "Terço sugerido para hoje" })).not.toBeInTheDocument()
+      expect(screen.queryByRole("button", { name: "Rezar o de hoje" })).not.toBeInTheDocument()
+      const selo = screen.getByText("Hoje", { selector: "em" })
+      expect(selo.closest("strong")).toHaveTextContent("Mistérios Dolorosos")
+    })
+
+    it("terço sem dia fixo (Sete Dores) nunca ganha o selo", () => {
       setDay("2026-12-25") // sexta: Dolorosos
       renderPage()
-      expect(screen.getByRole("region", { name: "Terço sugerido para hoje" })).not.toHaveTextContent("7 Dores")
-    })
-
-    it("com progresso salvo no terço de hoje, o botão vira Continuar", async () => {
-      setDay("2026-12-21") // segunda: Gozosos
-      getRosaryProgressMock.mockResolvedValue([{ type: "gozosos", currentStep: 2, totalSteps: 20 }])
-      renderPage()
-      expect(await screen.findByRole("button", { name: "Continuar" })).toBeInTheDocument()
-    })
-
-    it("some enquanto a pessoa busca outro terço", () => {
-      setDay("2026-12-22")
-      renderPage()
-      fireEvent.change(screen.getByPlaceholderText("Pesquisar terço..."), { target: { value: "7 dores" } })
-      expect(screen.queryByRole("region", { name: "Terço sugerido para hoje" })).not.toBeInTheDocument()
-      expect(screen.getByText("Terço das 7 Dores de Maria")).toBeInTheDocument()
+      expect(screen.getByText("Terço das 7 Dores de Maria").closest("strong")).not.toHaveTextContent("Hoje")
     })
 
   })

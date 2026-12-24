@@ -35,6 +35,8 @@ describe("parseBibleRef", () => {
   it("versículo único", () => {
     expect(parseBibleRef("Jo 14,6")).toEqual({ livro: "São João", capitulo: 14, de: 6, ate: undefined })
     expect(parseBibleRef("São João 14:6")).toEqual({ livro: "São João", capitulo: 14, de: 6, ate: undefined })
+    expect(parseBibleRef("1 Pedro 5,7")).toEqual({ livro: "I São Pedro", capitulo: 5, de: 7, ate: undefined })
+    expect(parseBibleRef("I Pedro 5,7")?.livro).toBe("I São Pedro")
   })
   it("faixa de versículos", () => {
     expect(parseBibleRef("Sl 23,1-3")).toEqual({ livro: "Salmos", capitulo: 23, de: 1, ate: 3 })
