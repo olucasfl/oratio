@@ -6,6 +6,7 @@ import ScrollToTop from "./components/ScrollToTop"
 
 /* Sempre carregados (boot + guard) */
 import AppShell from "./components/AppShell/AppShell"
+import VoxReturnBar from "./components/VoxReturnBar/VoxReturnBar"
 import PageTransition from "./components/PageTransition/PageTransition"
 import NotFound from "./pages/NotFound/NotFound"
 import RouteFallback from "./components/RouteFallback/RouteFallback"
@@ -305,6 +306,7 @@ return(
 {cleared && <NewDesignNotice />}
 
 {cleared && <InstallAppNudge />}
+{cleared && <VoxReturnBar />}
 
 <FlashToast />
 

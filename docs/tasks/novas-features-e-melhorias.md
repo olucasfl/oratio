@@ -407,21 +407,21 @@ que o Vox cite por conta própria, como o §/versículo que ele já escreve hoje
 - [ ] Branch a partir da `develop` (`feat/vox-guia-links`)
 
 #### Fase 1 — links (front)
-- [ ] `src/utils/voxLinks.ts`: parser de `oratio:alvo?params`, validação (§ 1–2865; livro/cap/versículo via `bibliaService`), resolução → rota, rebaixamento
-- [ ] Aliases de livros (Jo, Sl, Mc, 1Cor, "São João"…) + faixa de versículos
-- [ ] `VoxLink` (botão-link com ícone por alvo) e `VoxMarkdown`: `components.a` + `urlTransform` só para `oratio:`
-- [ ] `Catecismo`: `?artigo=N` → busca e abre a página; destaca; erro amigável se não achar
-- [ ] `BibliaChapter`: `?verse=3-7` (faixa destacada)
-- [ ] Testes: parser, rebaixamento, VoxLink, Catecismo `?artigo=`, faixa
+- [x] `src/utils/voxLinks.ts`: parser de `oratio:alvo?params`, validação (§ 1–2865; livro/cap/versículo via `bibliaService`), resolução → rota, rebaixamento
+- [x] Aliases de livros (Jo, Sl, Mc, 1Cor, "São João"…) + faixa de versículos
+- [x] `VoxLink` (botão-link com ícone por alvo) e `VoxMarkdown`: `components.a` + `urlTransform` só para `oratio:`
+- [x] `Catecismo`: `?artigo=N` → busca e abre a página; destaca; erro amigável se não achar
+- [x] `BibliaChapter`: `?verse=3-7` (faixa destacada)
+- [x] Testes: parser, rebaixamento, VoxLink, Catecismo `?artigo=`, faixa
 - [ ] Loop: vitest → tsc → eslint → build
 
 #### Fase 2 — volta (front)
-- [ ] `src/utils/voxReturn.ts` (store `sessionStorage["oratio_vox_return"]`; limpar no logout)
-- [ ] `VoxLink` grava o retorno antes de navegar (push, não replace)
-- [ ] `VoxReturnBar` no shell (fora de `/oratio/vox`; sobre a navbar; SideRail no desktop; some com teclado aberto)
-- [ ] `Vox.tsx`: ao montar, consome o retorno → abre a conversa certa e rola até a mensagem
-- [ ] Botão voltar do sistema cai na mesma conversa
-- [ ] Testes: store, barra (mostra/some/✕), retomada, logout limpa
+- [x] `src/utils/voxReturn.ts` (store `sessionStorage["oratio_vox_return"]`; limpar no logout)
+- [x] `VoxLink` grava o retorno antes de navegar (push, não replace)
+- [x] `VoxReturnBar` no shell (fora de `/oratio/vox`; sobre a navbar; SideRail no desktop; some com teclado aberto)
+- [x] `Vox.tsx`: ao montar, consome o retorno → abre a conversa certa e rola até a mensagem
+- [x] Botão voltar do sistema cai na mesma conversa
+- [x] Testes: store, barra (mostra/some/✕), retomada, logout limpa
 - [ ] Prints mobile (393) e desktop; teste manual iPhone PWA
 
 #### Fase 3 — conhecimento (back, `oratio-api`)

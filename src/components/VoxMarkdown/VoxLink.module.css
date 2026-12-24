@@ -1,0 +1,29 @@
+/* Botão-link do Vox: no corpo da frase, nunca azul-sublinhado. Alvo de toque ≥ 44px de altura
+   efetiva (padding + margem), quebra de linha em vez de estourar a bolha. */
+.link{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ max-width:100%;
+ min-height:36px;
+ margin:3px 2px;
+ padding:6px 12px 6px 10px;
+ border-radius:999px;
+ border:1px solid color-mix(in srgb, var(--oratio-primary) 28%, transparent);
+ background:color-mix(in srgb, var(--oratio-primary) 8%, transparent);
+ color:var(--oratio-primary);
+ font-weight:700;
+ font-size:.92em;
+ line-height:1.25;
+ text-decoration:none;
+ vertical-align:middle;
+ white-space:normal;
+ word-break:break-word;
+ -webkit-tap-highlight-color:transparent;
+ transition:background .15s, transform .1s;
+}
+.link:hover{ background:color-mix(in srgb, var(--oratio-primary) 14%, transparent); }
+.link:active{ transform:scale(.98); }
+.link:focus-visible{ outline:2px solid var(--oratio-primary); outline-offset:2px; }
+.icon{ flex:none; }
+.text{ min-width:0; }
