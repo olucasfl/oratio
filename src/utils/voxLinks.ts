@@ -83,8 +83,8 @@ function chaveLivro(texto: string): string {
   let t = texto
     .normalize("NFD").replace(/\p{Diacritic}/gu, "")
     .toLowerCase().replace(/\./g, "").trim()
+  t = t.replace(/\bsao\b/g, " ").trim() // antes do numeral: "I São Pedro" e "1 Pedro" dão a mesma chave
   t = t.replace(/^(iii|ii|i)\s+/, (_, r: string) => String(r.length))
-  t = t.replace(/\bsao\b/g, "")
   return t.replace(/\s+/g, "")
 }
 
