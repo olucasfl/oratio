@@ -10,7 +10,7 @@ vi.mock("react-router-dom", async (importOriginal) => ({
   useNavigate: () => navigateMock,
 }))
 
-vi.mock("../../services/bibliaService", () => ({ getChapter: vi.fn() }))
+vi.mock("../../services/bibliaService", () => ({ getChapter: vi.fn(), getBook: vi.fn(() => ({ capitulos: Array.from({ length: 50 }) })) }))
 vi.mock("../../services/readingProgressService", () => ({ saveReadingProgress: vi.fn() }))
 vi.mock("../../hooks/useReadingPrefs", () => ({
   useReadingPrefs: () => ({
@@ -359,6 +359,14 @@ describe("BibliaChapter", () => {
     )
   })
 
+  it("rodapé do capítulo: 'Continuar' leva ao capítulo seguinte e 'Voltar' ao anterior", () => {
+    renderPage()
+    const nav = screen.getByRole("navigation", { name: "Navegação entre capítulos" })
+    expect(nav).toHaveTextContent("Capítulo 1 de 50")
+    fireEvent.click(screen.getByRole("button", { name: /Continuar\s*Capítulo 2/ }))
+    expect(navigateMock).toHaveBeenCalledWith("/oratio/biblia/G%C3%AAnesis/2", { replace: true })
+  })
+
   it("shows a 'Ver' shortcut to Minha Bíblia right after highlighting a verse", async () => {
     renderPage()
     fireEvent.click(screen.getByText(/A terra era sem forma/))
@@ -370,6 +378,26 @@ describe("BibliaChapter", () => {
       "/oratio/biblia/minha?tab=grifados&book=G%C3%AAnesis&chapter=1",
       { state: { readingBook: "Gênesis", readingChapter: 1 } },
     )
+  })
+
+  it("?verse=1-2 (faixa do link do Vox) rola até o primeiro e destaca todos os versículos da faixa", async () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    renderPage("/oratio/biblia/Gênesis/1?verse=1-2")
+    await waitFor(() => expect(scroll).toHaveBeenCalledTimes(1))
+    const v1 = screen.getByText(/No princípio criou Deus/).closest("[class*='verse']") as HTMLElement
+    const v2 = screen.getByText(/A terra era sem forma/).closest("[class*='verse']") as HTMLElement
+    expect(v1.className).toMatch(/highlight/)
+    expect(v2.className).toMatch(/highlight/)
+  })
+
+  it("?verse= com lixo não rola nem quebra", async () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    renderPage("/oratio/biblia/Gênesis/1?verse=abc")
+    await act(async () => { await new Promise(r => setTimeout(r, 400)) })
+    expect(scroll).not.toHaveBeenCalled()
+    expect(screen.getByText("Capítulo 1")).toBeInTheDocument()
   })
 
 })

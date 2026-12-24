@@ -10,6 +10,7 @@ import type { DocumentProps, TextItem } from "react-pdf"
 import "../../utils/pdfConfig"
 import "react-pdf/dist/Page/TextLayer.css"
 import "react-pdf/dist/Page/AnnotationLayer.css"
+import { usePdfZoom, safePdfDpr } from "../../hooks/usePdfZoom"
 import { usePublishHeightVar } from "../../hooks/usePublishHeightVar"
 import { saveReadingProgress } from "../../services/readingProgressService"
 
@@ -96,6 +97,19 @@ export default function Catecismo() {
     }
   }
 
+  /* ── ?artigo=N (link do Vox): busca o § e abre a página, uma vez só ── */
+  const artigoParam = searchParams.get("artigo")
+  const artigoFeito = useRef(false)
+  useEffect(() => {
+    if (!loaded || !pdf || artigoFeito.current || !artigoParam) return
+    const n = Number(artigoParam)
+    if (!Number.isInteger(n) || n < 1 || n > 2865) return
+    artigoFeito.current = true
+    setInputArtigo(String(n))
+    void irParaArtigo(String(n))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded, pdf, artigoParam])
+
   /* ── persiste estado ── */
   useEffect(() => { if (loaded) localStorage.setItem(PAGE_KEY, String(page)) }, [page, loaded])
   useEffect(() => { if (loaded) localStorage.setItem(ZOOM_KEY, String(zoomLevel)) }, [zoomLevel, loaded])
@@ -131,9 +145,9 @@ export default function Catecismo() {
   }
 
   /* ── busca por artigo ── */
-  async function irParaArtigo() {
+  async function irParaArtigo(valor?: string) {
     if (!pdf) return
-    const artigo = inputArtigo.trim()
+    const artigo = (valor ?? inputArtigo).trim()
     if (!artigo) return
 
     setSearchLoading(true)
@@ -141,7 +155,7 @@ export default function Catecismo() {
 
     try {
       const encontrados: ArtigoResultado[] = []
-      const regex = new RegExp(`${artigo}\\s*\\.`)
+      const regex = new RegExp(`(?<!\\d)${artigo}\\s*\\.`)
 
       for (let i = 1; i <= numPages; i++) {
         const p    = await pdf.getPage(i)
@@ -181,9 +195,10 @@ export default function Catecismo() {
 
   function prevPage() { setPage(p => Math.max(p - 1, 1)) }
   function nextPage() { setPage(p => Math.min(p + 1, numPages)) }
-  function zoomOut()  { setZoomLevel(z => Math.max(parseFloat((z - 0.25).toFixed(2)), 0.4)) }
-  function zoomIn()   { setZoomLevel(z => Math.min(parseFloat((z + 0.25).toFixed(2)), 4.0)) }
-  function resetZoom(){ setZoomLevel(1.0) }
+  const { zoomTo, zoomBy, onRendered } = usePdfZoom(viewerRef, zoomLevel, setZoomLevel)
+  function zoomOut()  { zoomBy(-0.25) }
+  function zoomIn()   { zoomBy(0.25) }
+  function resetZoom(){ zoomTo(1) }
 
   return (
 
@@ -207,7 +222,7 @@ export default function Catecismo() {
               onChange={e => setInputArtigo(e.target.value)}
               onKeyDown={e => handleKey(e, "artigo")}
             />
-            <button onClick={irParaArtigo}>
+            <button onClick={() => irParaArtigo()}>
               {searchLoading ? "..." : "Buscar"}
             </button>
           </div>
@@ -291,6 +306,8 @@ export default function Catecismo() {
                 key={`${page}-${pageWidth}`}
                 pageNumber={page}
                 width={pageWidth}
+                devicePixelRatio={safePdfDpr(pageWidth)}
+                onRenderSuccess={onRendered}
                 renderTextLayer={false}
                 renderAnnotationLayer={false}
               />

@@ -7,6 +7,7 @@ import { Document, Page } from "react-pdf"
 import "react-pdf/dist/Page/TextLayer.css"
 import "react-pdf/dist/Page/AnnotationLayer.css"
 import "../../utils/pdfConfig"
+import { usePdfZoom, safePdfDpr } from "../../hooks/usePdfZoom"
 import { usePublishHeightVar } from "../../hooks/usePublishHeightVar"
 
 import useBackOrHome from "../../hooks/useBackOrHome"
@@ -43,9 +44,10 @@ export default function ConsecrationCarta() {
   /* largura final aplicada ao Page */
   const pageWidth = baseWidth ? Math.round(baseWidth * zoomLevel) : undefined
 
-  function zoomIn()  { setZoomLevel(z => Math.min(z + 0.25, 4.0)) }
-  function zoomOut() { setZoomLevel(z => Math.max(z - 0.25, 0.4)) }
-  function resetZoom(){ setZoomLevel(1.0) }
+  const { zoomTo, zoomBy, onRendered } = usePdfZoom(containerRef, zoomLevel, setZoomLevel)
+  function zoomIn()  { zoomBy(0.25) }
+  function zoomOut() { zoomBy(-0.25) }
+  function resetZoom(){ zoomTo(1) }
 
   return (
 
@@ -96,6 +98,8 @@ export default function ConsecrationCarta() {
               <Page
                 pageNumber={1}
                 width={pageWidth}
+                devicePixelRatio={safePdfDpr(pageWidth)}
+                onRenderSuccess={onRendered}
                 renderTextLayer={false}
                 renderAnnotationLayer={false}
               />
