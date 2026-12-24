@@ -23,7 +23,7 @@ import {
 } from "lucide-react"
 
 
-import { ROSARY_DAYS }
+import { ROSARY_DAYS, rosaryOfTheDay, WEEKDAY_NAMES }
 from "../../utils/rosaryDays"
 
 import { getRosaryProgress }
@@ -185,6 +185,16 @@ export default function RosaryHome(){
 
         )
 
+  /*
+  Atalho do dia: só sugere (nada some nem muda de ordem na lista abaixo) e
+  sai de cena enquanto a pessoa busca outro terço.
+  */
+  const todaySlug = rosaryOfTheDay()
+  const todayRosary =
+    ROSARIES.find((r)=>r.slug === todaySlug)
+  const todayProgress =
+    progressMap[todaySlug]
+
   return(
 
     <main className={`${styles.page} page-enter`}>
@@ -259,6 +269,49 @@ export default function RosaryHome(){
         </div>
 
         {/* =========================
+        HOJE
+        ========================= */}
+
+        {todayRosary && !searchText && (
+
+          <section
+            className={styles.today}
+            aria-label="Terço sugerido para hoje"
+          >
+
+            <div className={styles.todayText}>
+
+              <span className={styles.todayLabel}>
+                Hoje · {WEEKDAY_NAMES[new Date().getDay()]}
+              </span>
+
+              <strong>
+                {todayRosary.name}
+              </strong>
+
+              <small>
+                Sugerido para hoje
+              </small>
+
+            </div>
+
+            <button
+              type="button"
+              className={styles.todayButton}
+              onClick={()=>
+                goToRosary(todayRosary.slug)
+              }
+            >
+              {todayProgress
+                ? "Continuar"
+                : "Rezar o de hoje"}
+            </button>
+
+          </section>
+
+        )}
+
+        {/* =========================
         LIST
         ========================= */}
 
@@ -317,6 +370,11 @@ export default function RosaryHome(){
 
                   <strong>
                     {r.name}
+                    {r.slug === todaySlug && (
+                      <em className={styles.todayBadge}>
+                        Hoje
+                      </em>
+                    )}
                   </strong>
 
                   {ROSARY_DAYS[r.slug] && (

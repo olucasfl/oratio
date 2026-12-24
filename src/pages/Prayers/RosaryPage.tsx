@@ -45,6 +45,7 @@ import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 import GuestGateModal from "../../components/GuestGateModal/GuestGateModal"
 
 import useBackOrHome from "../../hooks/useBackOrHome"
+import { useWakeLock } from "../../hooks/useWakeLock"
 import LoadingScreen from "../../components/LoadingScreen/LoadingScreen"
 /* =========================
 FORMATAR TEMPO
@@ -83,6 +84,9 @@ export default function RosaryPage(){
 
   const [current,setCurrent] =
     useState(0)
+
+  /* a tela não apaga enquanto a pessoa reza (libera ao sair do terço) */
+  useWakeLock(true)
 
   const [loading,setLoading] =
     useState(true)
