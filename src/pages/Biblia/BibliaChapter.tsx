@@ -119,7 +119,15 @@ export default function BibliaChapter(){
  const navigate         = useNavigate()
  const goBack           = useBackOrHome(`/oratio/biblia/${book ?? ""}`)
 
- const targetVerse = Number(searchParams.get("verse")) || 0
+ /* ?verse=6 ou ?verse=3-7 (faixa, vinda de um link do Vox): rola até o primeiro e destaca todos */
+ const verseParam = searchParams.get("verse") ?? ""
+ const [targetVerse, targetEnd] = (() => {
+  const m = verseParam.match(/^(\d{1,3})(?:-(\d{1,3}))?$/)
+  if(!m) return [0, 0] as const
+  const de = Number(m[1])
+  const ate = m[2] ? Number(m[2]) : de
+  return [de, ate > de ? ate : de] as const
+ })()
 
  const capitulo =
   getChapter(book!,Number(chapter))
@@ -269,21 +277,25 @@ export default function BibliaChapter(){
 
   const timer = setTimeout(()=>{
 
-   const el = verseRefs.current[targetVerse]
-   if(!el) return
+   const els: HTMLElement[] = []
+   for(let v = targetVerse; v <= targetEnd; v++){
+    const e = verseRefs.current[v]
+    if(e) els.push(e)
+   }
+   if(!els.length) return
 
-   el.scrollIntoView({ behavior:"smooth", block:"center" })
-   el.classList.add(styles.highlight)
+   els[0].scrollIntoView({ behavior:"smooth", block:"center" })
+   for(const e of els) e.classList.add(styles.highlight)
 
    setTimeout(()=>{
-    el.classList.remove(styles.highlight)
+    for(const e of els) e.classList.remove(styles.highlight)
    }, 2500)
 
   }, 250) // aguarda o DOM renderizar
 
   return ()=> clearTimeout(timer)
 
- },[targetVerse])
+ },[targetVerse, targetEnd])
 
  function goToVerse(){
 

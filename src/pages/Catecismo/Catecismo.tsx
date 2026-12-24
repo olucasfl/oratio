@@ -97,6 +97,19 @@ export default function Catecismo() {
     }
   }
 
+  /* ── ?artigo=N (link do Vox): busca o § e abre a página, uma vez só ── */
+  const artigoParam = searchParams.get("artigo")
+  const artigoFeito = useRef(false)
+  useEffect(() => {
+    if (!loaded || !pdf || artigoFeito.current || !artigoParam) return
+    const n = Number(artigoParam)
+    if (!Number.isInteger(n) || n < 1 || n > 2865) return
+    artigoFeito.current = true
+    setInputArtigo(String(n))
+    void irParaArtigo(String(n))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded, pdf, artigoParam])
+
   /* ── persiste estado ── */
   useEffect(() => { if (loaded) localStorage.setItem(PAGE_KEY, String(page)) }, [page, loaded])
   useEffect(() => { if (loaded) localStorage.setItem(ZOOM_KEY, String(zoomLevel)) }, [zoomLevel, loaded])
@@ -132,9 +145,9 @@ export default function Catecismo() {
   }
 
   /* ── busca por artigo ── */
-  async function irParaArtigo() {
+  async function irParaArtigo(valor?: string) {
     if (!pdf) return
-    const artigo = inputArtigo.trim()
+    const artigo = (valor ?? inputArtigo).trim()
     if (!artigo) return
 
     setSearchLoading(true)
@@ -142,7 +155,7 @@ export default function Catecismo() {
 
     try {
       const encontrados: ArtigoResultado[] = []
-      const regex = new RegExp(`${artigo}\\s*\\.`)
+      const regex = new RegExp(`(?<!\\d)${artigo}\\s*\\.`)
 
       for (let i = 1; i <= numPages; i++) {
         const p    = await pdf.getPage(i)
@@ -209,7 +222,7 @@ export default function Catecismo() {
               onChange={e => setInputArtigo(e.target.value)}
               onKeyDown={e => handleKey(e, "artigo")}
             />
-            <button onClick={irParaArtigo}>
+            <button onClick={() => irParaArtigo()}>
               {searchLoading ? "..." : "Buscar"}
             </button>
           </div>

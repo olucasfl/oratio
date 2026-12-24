@@ -32,6 +32,7 @@ import {
   getVoxProfiles, setVoxProfile, dismissVoxIntro,
 } from "../../services/voxService"
 import Vox from "./Vox"
+import { setVoxReturn, getVoxReturn } from "../../utils/voxReturn"
 
 const m = {
   bootstrap: getBootstrap as unknown as ReturnType<typeof vi.fn>,
@@ -283,6 +284,43 @@ describe("Vox", () => {
       expect(screen.queryByText(/Aqui você troca o estilo de resposta/)).not.toBeInTheDocument()
     })
 
+  })
+
+  describe("links e caminho de volta", () => {
+
+    it("resposta com link do Vox mostra botão-link que aponta para o destino", async () => {
+      m.messages.mockResolvedValue([
+        { id: "a1", role: "assistant", content: "Leia o [Catecismo §1857](oratio:catecismo?n=1857).", createdAt: "2026-02-01T10:00:05Z" },
+      ])
+      renderVox()
+      const link = await screen.findByRole("link", { name: /Catecismo §1857/ })
+      expect(link).toHaveAttribute("href", "/oratio/catecismo?artigo=1857")
+    })
+
+    it("seguir o link grava a conversa e a mensagem de onde saiu", async () => {
+      sessionStorage.clear()
+      m.messages.mockResolvedValue([
+        { id: "a1", role: "assistant", content: "Leia [Jo 14,6](oratio:biblia?ref=Jo 14,6).", createdAt: "2026-02-01T10:00:05Z" },
+      ])
+      renderVox()
+      fireEvent.click(await screen.findByRole("link", { name: /Jo 14,6/ }))
+      expect(getVoxReturn()).toMatchObject({ conversationId: "c1", messageId: "a1" })
+    })
+
+    it("voltando de um link, reabre a MESMA conversa (não a ativa do servidor) e consome o retorno", async () => {
+      sessionStorage.clear()
+      setVoxReturn({ conversationId: "c9", messageId: "a1" })
+      renderVox()
+      await waitFor(() => expect(m.messages).toHaveBeenCalledWith("c9"))
+      expect(m.messages).not.toHaveBeenCalledWith("c1")
+      expect(getVoxReturn()).toBeNull()
+    })
+
+    it("sem retorno, abre a conversa ativa como sempre", async () => {
+      sessionStorage.clear()
+      renderVox()
+      await waitFor(() => expect(m.messages).toHaveBeenCalledWith("c1"))
+    })
   })
 
 })

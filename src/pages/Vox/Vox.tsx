@@ -72,6 +72,7 @@ import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal"
 import VoxMarkdown from "../../components/VoxMarkdown/VoxMarkdown"
+import { takeVoxReturn } from "../../utils/voxReturn"
 import VoxSettingsPanel from "../../components/VoxSettingsPanel/VoxSettingsPanel"
 import VoxProfilesIntroModal from "../../components/VoxProfilesIntroModal/VoxProfilesIntroModal"
 
@@ -334,6 +335,7 @@ export default function Vox(){
  const gearHintShown = useRef(false)
 
  const bottomRef = useRef<HTMLDivElement | null>(null)
+ const pendingScrollRef = useRef<string | null>(null)
  const chatAreaRef = useRef<HTMLElement | null>(null)
  const textareaRef = useRef<HTMLTextAreaElement | null>(null)
  const editTextareaRef = useRef<HTMLTextAreaElement | null>(null)
@@ -492,6 +494,22 @@ export default function Vox(){
   scrollToBottom()
  },[messages])
 
+ /* depois de reabrir a conversa vinda de um link, leva a mensagem do link ao meio da tela.
+    Roda depois da rolagem automática ao fim (rAF + 50ms de scrollToBottom). */
+ useEffect(()=>{
+  const id = pendingScrollRef.current
+  if(!id || loadingConversation || messages.length === 0) return
+  const t = setTimeout(()=>{
+   const area = chatAreaRef.current
+   const el = area?.querySelector<HTMLElement>(`[data-msg-id="${CSS.escape(id)}"]`)
+   if(area && el){
+    pendingScrollRef.current = null
+    area.scrollTop += el.getBoundingClientRect().top - area.getBoundingClientRect().top - area.clientHeight / 3
+   }
+  }, 120)
+  return ()=> clearTimeout(t)
+ },[messages, loadingConversation])
+
  // O textarea cresce (growTextarea) até 140px em mensagens com várias
  // linhas, e o contador de caracteres soma outra faixa quando o texto
  // passa de 800 — o composer fica bem mais alto que o valor fixo
@@ -589,12 +607,19 @@ useEffect(()=>{
 
       const ask = askRef.current
 
+      /* voltando de um link (barra "Voltar ao Vox"): reabre a MESMA conversa e rola até a mensagem.
+         Consumir apaga o retorno, então a barra some. Um "ask" novo vence (conversa nova). */
+      const back = takeVoxReturn()
+
       if(ask){
         askRef.current = null
         const fresh = await createConversation()
         if(!fresh?.id) throw new Error()
         await openConversation(fresh.id)
         setAskToSend(ask)
+      }else if(back?.conversationId){
+        if(back.messageId) pendingScrollRef.current = back.messageId
+        await openConversation(back.conversationId)
       }else{
         await openConversation(bootstrap.active.id)
       }
@@ -1442,6 +1467,7 @@ useEffect(()=>{
 
       <div
        key={msg.id}
+       data-msg-id={msg.id}
        className={`${styles.message} ${
         isUser ? styles.userMessage : styles.aiMessage
        } ${msg.status === "failed" ? styles.messageFailed : ""}`}
@@ -1561,7 +1587,13 @@ useEffect(()=>{
 
           </div>
 
-          <VoxMarkdown>{msg.content}</VoxMarkdown>
+          <VoxMarkdown
+            returnTo={conversationId ? {
+              conversationId,
+              messageId: msg.id,
+              title: conversations.find(c => c.id === conversationId)?.title || undefined,
+            } : undefined}
+          >{msg.content}</VoxMarkdown>
 
           <small className={styles.messageTime}>
             {formatTime(msg.createdAt)}

@@ -95,6 +95,8 @@ const KEEP_ON_LOGOUT = new Set([
 ]);
 
 export function clearSession(redirectTo: string = "/login") {
+  // o "voltar ao Vox" é da sessão da aba: não pode sobreviver ao logout
+  try { sessionStorage.removeItem("oratio_vox_return"); } catch { /* sem sessionStorage */ }
   for (let i = localStorage.length - 1; i >= 0; i--) {
     const key = localStorage.key(i);
     if (key && !KEEP_ON_LOGOUT.has(key)) {

@@ -103,4 +103,20 @@ describe("Catecismo", () => {
     expect(screen.getByText("100%")).toBeInTheDocument()
   })
 
+  it("?artigo=N (link do Vox) busca o § e abre a página sozinho", async () => {
+    renderPage("/oratio/catecismo?artigo=1210")
+    await waitFor(() => expect(screen.getByText("7 / 20")).toBeInTheDocument())
+  })
+
+  it("?artigo= inválido é ignorado (fica na página inicial, sem erro)", async () => {
+    renderPage("/oratio/catecismo?artigo=99999")
+    await act(async () => {})
+    expect(screen.getByText("1 / 20")).toBeInTheDocument()
+  })
+
+  it("?artigo= de um § que não existe mostra 'Nenhum artigo encontrado.'", async () => {
+    renderPage("/oratio/catecismo?artigo=2000")
+    expect(await screen.findByText("Nenhum artigo encontrado.")).toBeInTheDocument()
+  })
+
 })

@@ -400,6 +400,54 @@ que o Vox cite por conta própria, como o §/versículo que ele já escreve hoje
 - **Confissão (dado sensível)** → só título do passo no `context`; teste que garante.
 
 
+### 9.2b Confiabilidade doutrinária (decidido com o Lucas em 2026-12-24)
+
+**Problema real (conversa de teste, missa de sábado 19h com leituras de casamento):** o Vox citou de
+memória artigos que não conferem (cânon 1248 com três redações, "IGMR nº 11", "IGMR §64-66/§69",
+"cân. 1246 §1"), contradisse-se e, no fim, adotou o texto colado pelo usuário. Causas no código: modelo
+`gpt-4.1-mini` **sem ferramenta e sem texto oficial**, **sem `temperature`** (padrão alto), memória de só
+**6 mensagens** (`take:6`), e regras anti-invenção que o modelo ignora. **O Vox hoje NÃO tem a Bíblia nem
+o Catecismo do app**: eles moram só no frontend (JSON e PDF) e o backend não os enxerga.
+
+**Três tipos de conteúdo, organizados e rotulados:**
+1. **Texto oficial literal**, indexado por referência (`can. 1248 §1`, `CIC §2181`, `IGMR 372`, `Jo 14,6`).
+   O Vox só cita número que a consulta devolveu; mostra o trecho e o link. Sem retorno → diz que não
+   encontrou e manda ao pároco.
+2. **Fichas doutrinárias aprovadas por humano** (sacerdote/revisor) para temas que costumam gerar
+   confusão (obrigação dominical e missa vespertina, jejum eucarístico, indulgências, missas rituais…).
+   Cada ficha: pergunta típica, conclusão, fontes oficiais exatas, o que é norma e o que é prática.
+   Servem também de **gabarito do conjunto de perguntas-ouro**.
+3. **Mapa do app** (já planejado na 3a).
+
+**Formato de cada trecho (arquivo estático versionado):**
+`{ id, documento, ref, texto, idioma, fonteUrl, edicao, verificado }`. Busca **por referência** (exata,
+sem custo) e **por assunto** (embeddings pré-calculados offline; o corpus é pequeno e cabe em memória,
+sem infraestrutura nova).
+
+**Fontes e extração (a conferir caso a caso):**
+
+| Documento | De onde | Situação |
+|---|---|---|
+| Bíblia | `bibliaAveMaria.json` do app | pronto, só exportar |
+| Catecismo | PDF do repositório (ou texto do Vaticano) | extrair por § e conferir por amostragem |
+| Código de Direito Canônico | vatican.va (latim, inglês, alemão e outras; **português a confirmar**) ou edição em PDF que o Lucas tiver | decisão do Lucas |
+| IGMR / Missal | edição da CNBB (a tradução tem direitos) | decisão do Lucas |
+| Encíclicas e documentos | vatican.va em português | extração direta |
+
+**Cuidados:** texto vem de fonte oficial, nunca de memória; conferência por amostragem de referências
+conhecidas antes de ligar; hash de contrato (conteúdo mudou sem refazer o export → teste vermelho); onde a
+tradução tiver direitos autorais, usar na busca interna e mostrar só trecho curto com link (a confirmar).
+
+**Itens rápidos (backend, sem depender da base):** `temperature` baixa (~0,2) em dúvida doutrinária;
+memória de ~14-16 mensagens com teto; bloco curto de regras inegociáveis **no fim** do prompt (só cita
+número com texto em mãos; pediu "documento oficial" e não tem → diz que não tem; não oferece o que não
+consegue fazer, como buscar link; resposta de outra IA colada: compara com as fontes, não adota nem
+rejeita no automático; ao mudar de posição, diz o que mudou); validador de números (§ do Catecismo fora de
+1–2865, cânon fora de 1–1752); conjunto de perguntas-ouro rodado a cada mudança de prompt.
+
+**Dependências do Lucas:** PDFs/fonte em português do Código de Direito Canônico e da IGMR; quem revisa as
+fichas e o gabarito (sacerdote ou revisor de confiança).
+
 ### 9.3 Checklist
 
 #### Fase 0 — decisões
@@ -407,21 +455,21 @@ que o Vox cite por conta própria, como o §/versículo que ele já escreve hoje
 - [ ] Branch a partir da `develop` (`feat/vox-guia-links`)
 
 #### Fase 1 — links (front)
-- [ ] `src/utils/voxLinks.ts`: parser de `oratio:alvo?params`, validação (§ 1–2865; livro/cap/versículo via `bibliaService`), resolução → rota, rebaixamento
-- [ ] Aliases de livros (Jo, Sl, Mc, 1Cor, "São João"…) + faixa de versículos
-- [ ] `VoxLink` (botão-link com ícone por alvo) e `VoxMarkdown`: `components.a` + `urlTransform` só para `oratio:`
-- [ ] `Catecismo`: `?artigo=N` → busca e abre a página; destaca; erro amigável se não achar
-- [ ] `BibliaChapter`: `?verse=3-7` (faixa destacada)
-- [ ] Testes: parser, rebaixamento, VoxLink, Catecismo `?artigo=`, faixa
+- [x] `src/utils/voxLinks.ts`: parser de `oratio:alvo?params`, validação (§ 1–2865; livro/cap/versículo via `bibliaService`), resolução → rota, rebaixamento
+- [x] Aliases de livros (Jo, Sl, Mc, 1Cor, "São João"…) + faixa de versículos
+- [x] `VoxLink` (botão-link com ícone por alvo) e `VoxMarkdown`: `components.a` + `urlTransform` só para `oratio:`
+- [x] `Catecismo`: `?artigo=N` → busca e abre a página; destaca; erro amigável se não achar
+- [x] `BibliaChapter`: `?verse=3-7` (faixa destacada)
+- [x] Testes: parser, rebaixamento, VoxLink, Catecismo `?artigo=`, faixa
 - [ ] Loop: vitest → tsc → eslint → build
 
 #### Fase 2 — volta (front)
-- [ ] `src/utils/voxReturn.ts` (store `sessionStorage["oratio_vox_return"]`; limpar no logout)
-- [ ] `VoxLink` grava o retorno antes de navegar (push, não replace)
-- [ ] `VoxReturnBar` no shell (fora de `/oratio/vox`; sobre a navbar; SideRail no desktop; some com teclado aberto)
-- [ ] `Vox.tsx`: ao montar, consome o retorno → abre a conversa certa e rola até a mensagem
-- [ ] Botão voltar do sistema cai na mesma conversa
-- [ ] Testes: store, barra (mostra/some/✕), retomada, logout limpa
+- [x] `src/utils/voxReturn.ts` (store `sessionStorage["oratio_vox_return"]`; limpar no logout)
+- [x] `VoxLink` grava o retorno antes de navegar (push, não replace)
+- [x] `VoxReturnBar` no shell (fora de `/oratio/vox`; sobre a navbar; SideRail no desktop; some com teclado aberto)
+- [x] `Vox.tsx`: ao montar, consome o retorno → abre a conversa certa e rola até a mensagem
+- [x] Botão voltar do sistema cai na mesma conversa
+- [x] Testes: store, barra (mostra/some/✕), retomada, logout limpa
 - [ ] Prints mobile (393) e desktop; teste manual iPhone PWA
 
 #### Fase 3 — conhecimento (back, `oratio-api`)

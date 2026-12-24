@@ -380,4 +380,24 @@ describe("BibliaChapter", () => {
     )
   })
 
+  it("?verse=1-2 (faixa do link do Vox) rola até o primeiro e destaca todos os versículos da faixa", async () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    renderPage("/oratio/biblia/Gênesis/1?verse=1-2")
+    await waitFor(() => expect(scroll).toHaveBeenCalledTimes(1))
+    const v1 = screen.getByText(/No princípio criou Deus/).closest("[class*='verse']") as HTMLElement
+    const v2 = screen.getByText(/A terra era sem forma/).closest("[class*='verse']") as HTMLElement
+    expect(v1.className).toMatch(/highlight/)
+    expect(v2.className).toMatch(/highlight/)
+  })
+
+  it("?verse= com lixo não rola nem quebra", async () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    renderPage("/oratio/biblia/Gênesis/1?verse=abc")
+    await act(async () => { await new Promise(r => setTimeout(r, 400)) })
+    expect(scroll).not.toHaveBeenCalled()
+    expect(screen.getByText("Capítulo 1")).toBeInTheDocument()
+  })
+
 })

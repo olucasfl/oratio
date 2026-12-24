@@ -1,0 +1,58 @@
+/* Pílula compacta acima da navbar (celular) / no canto inferior, ao lado do SideRail (desktop).
+   z-index abaixo do dock de marcação da Bíblia (40): o dock, que é uma ação em andamento, passa por cima. */
+.wrap{
+ position:fixed;
+ left:50%;
+ translate:-50% 0;
+ bottom:calc(var(--bottom-inset) + 12px);
+ z-index:30;
+ display:flex;
+ align-items:stretch;
+ max-width:calc(100vw - 24px);
+ border-radius:999px;
+ background:rgba(94,15,16,.96);
+ color:#f6e4b0;
+ box-shadow:0 12px 28px -12px rgba(30,5,5,.7), 0 0 0 1px rgba(246,228,176,.25);
+ backdrop-filter:blur(8px);
+ animation:voxReturnIn .25s ease-out both;
+}
+.aboveFooter{ bottom:calc(var(--pdf-footer-height, 76px) + env(safe-area-inset-bottom, 0px) + 12px); }
+
+.back, .close{
+ border:0;
+ background:none;
+ color:inherit;
+ cursor:pointer;
+ font:inherit;
+ -webkit-tap-highlight-color:transparent;
+}
+.back{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ min-height:44px;
+ padding:0 8px 0 16px;
+ font-size:13.5px;
+ font-weight:700;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+.close{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:44px;
+ min-height:44px;
+ opacity:.8;
+}
+.back:focus-visible, .close:focus-visible{ outline:2px solid #f6e4b0; outline-offset:-3px; border-radius:999px; }
+
+@media (min-width:769px){
+ .wrap{ left:calc(50% + 38px); } /* centra na área livre ao lado do SideRail (76px) */
+}
+@media (max-width:360px){
+ .back span{ font-size:12.5px; }
+}
+@media (prefers-reduced-motion:reduce){ .wrap{ animation:none; } }
+@keyframes voxReturnIn{ from{ opacity:0; transform:translateY(8px) } to{ opacity:1; transform:none } }
