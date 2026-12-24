@@ -10,6 +10,7 @@ import type { DocumentProps, TextItem } from "react-pdf"
 import "../../utils/pdfConfig"
 import "react-pdf/dist/Page/TextLayer.css"
 import "react-pdf/dist/Page/AnnotationLayer.css"
+import { usePdfZoom, safePdfDpr } from "../../hooks/usePdfZoom"
 import { usePublishHeightVar } from "../../hooks/usePublishHeightVar"
 import { saveReadingProgress } from "../../services/readingProgressService"
 
@@ -181,9 +182,10 @@ export default function Catecismo() {
 
   function prevPage() { setPage(p => Math.max(p - 1, 1)) }
   function nextPage() { setPage(p => Math.min(p + 1, numPages)) }
-  function zoomOut()  { setZoomLevel(z => Math.max(parseFloat((z - 0.25).toFixed(2)), 0.4)) }
-  function zoomIn()   { setZoomLevel(z => Math.min(parseFloat((z + 0.25).toFixed(2)), 4.0)) }
-  function resetZoom(){ setZoomLevel(1.0) }
+  const { zoomTo, zoomBy, onRendered } = usePdfZoom(viewerRef, zoomLevel, setZoomLevel)
+  function zoomOut()  { zoomBy(-0.25) }
+  function zoomIn()   { zoomBy(0.25) }
+  function resetZoom(){ zoomTo(1) }
 
   return (
 
@@ -291,6 +293,8 @@ export default function Catecismo() {
                 key={`${page}-${pageWidth}`}
                 pageNumber={page}
                 width={pageWidth}
+                devicePixelRatio={safePdfDpr(pageWidth)}
+                onRenderSuccess={onRendered}
                 renderTextLayer={false}
                 renderAnnotationLayer={false}
               />
