@@ -1,0 +1,41 @@
+.pager{
+  margin:34px auto 6px;
+  padding-top:26px;
+  border-top:1px solid color-mix(in srgb, currentColor 14%, transparent);
+  display:flex; flex-direction:column; gap:20px;
+}
+.fim{ text-align:center; }
+.ornamento{ display:block; font-size:18px; color:#a87a1c; opacity:.85; }
+.fimTitulo{
+  margin:6px 0 2px;
+  font:600 20px/1.2 var(--oratio-font-display, inherit);
+}
+.fimSub{ margin:0; font:500 13px/1.3 var(--oratio-font-ui, inherit); opacity:.65; }
+.barra{
+  width:min(220px,70%); height:4px; margin:14px auto 0; border-radius:999px;
+  background:color-mix(in srgb, currentColor 14%, transparent); overflow:hidden;
+}
+.barraFill{ display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#8c1c1c,#a87a1c); }
+
+.botoes{ display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:stretch; }
+.btn{
+  display:flex; align-items:center; gap:8px; min-height:60px;
+  padding:10px 14px; border-radius:16px; cursor:pointer; text-align:left;
+  border:1px solid color-mix(in srgb, currentColor 18%, transparent);
+  background:color-mix(in srgb, currentColor 5%, transparent);
+  color:inherit; font-family:var(--oratio-font-ui, inherit);
+  transition:transform .15s, background .2s;
+}
+.btn:active{ transform:scale(.98); }
+.btnNext{
+  justify-content:flex-end; text-align:right; border-color:transparent; color:#fff;
+  background:linear-gradient(135deg,#8c1c1c,#5e0f10);
+  box-shadow:0 10px 24px -12px rgba(94,15,16,.7);
+}
+.txt{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.txtNext{ align-items:flex-end; }
+.txt small{ font:600 11px/1 var(--oratio-font-ui, inherit); letter-spacing:.4px; text-transform:uppercase; opacity:.7; }
+.txt strong{ font:700 15px/1.15 var(--oratio-font-ui, inherit); overflow-wrap:anywhere; }
+.fimBiblia{ grid-column:2; margin:0; align-self:center; text-align:center; font:italic 500 14px/1.4 var(--oratio-font-text, inherit); opacity:.8; }
+
+@media (max-width:360px){ .botoes{ grid-template-columns:1fr; } .fimBiblia{ grid-column:1; } }

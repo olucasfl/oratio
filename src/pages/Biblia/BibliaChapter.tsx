@@ -1,4 +1,5 @@
 import { useParams,useNavigate,useSearchParams } from "react-router-dom"
+import ChapterPager from "./ChapterPager"
 import useBackOrHome from "../../hooks/useBackOrHome"
 import { useState,useRef,useEffect,useLayoutEffect,useCallback } from "react"
 import { createPortal } from "react-dom"
@@ -829,6 +830,12 @@ export default function BibliaChapter(){
     {modo !== "pt" && latimOk && (
       <p className={styles.credito}>{CREDITO_CURTO}</p>
     )}
+
+    <ChapterPager
+      book={book!}
+      chapter={chapterNum}
+      onGo={(b, n)=>navigate(`/oratio/biblia/${encodeURIComponent(b)}/${n}`, { replace: true })}
+    />
 
    </motion.div>
 

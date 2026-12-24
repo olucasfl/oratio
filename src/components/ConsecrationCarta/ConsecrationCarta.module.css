@@ -109,13 +109,17 @@ real (zoom de fonte alto / paisagem em tela pequena). */
   overscroll-behavior:contain;
   display:flex;
   flex-direction:column;
-  align-items:center;
+  align-items:flex-start;
+  touch-action:pan-x pan-y;   /* a pinça é nossa (usePdfZoom), não do navegador */
 }
+.viewer > *{ margin-inline:auto; }  /* centraliza, mas rola inteiro quando maior que a tela */
 .viewer canvas{
   display:block;
   border-radius:var(--oratio-radius-md);
   box-shadow:var(--oratio-shadow-medium);
-  max-width:100%;
+  /* NUNCA max-width:100%: com zoom a largura passa do contêiner e o limite espremia só a
+     largura (a altura não), distorcendo a página. O contêiner rola em vez disso. */
+  max-width:none;
 }
 
 /* ESTADOS */
