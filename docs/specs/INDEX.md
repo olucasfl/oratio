@@ -20,6 +20,7 @@ no mesmo commit — e `/docs-sync` confere se ela bate com a realidade.
 | Novo design ("Missal iluminado") | `specs/novo-design.md` | `tasks/novo-design-plan.md` | `tasks/novo-design-todo.md` | n/a (só frontend) | 🚧 **em implementação** — branch `feat/novo-design-abas`; Fases 0–7 feitas, falta QA (Fase 8); Pote removido |
 | Latim nas orações (PT ⇄ LA) | `specs/latim.md` | `tasks/latim-plan.md` | (no próprio plano) | possivelmente (Decisão 1) | 📝 **rascunho** (2026-12-18) — inventário feito; Fase 0 (auditoria do português) aberta; **nenhum latim escrito** (só de fonte oficial, 2 fontes, "aceito"). |
 | Bíblia em latim (Vulgata Clementina ⇄ Figueiredo/Ave-Maria) | `specs/biblia-latim.md` | — | — | n/a | ✅ **implementada** na branch `feat/biblia-latim` (2026-12-19, "aceito" do Lucas): seletor PT/LA no capítulo + folha "Ver em latim" (comparar 3 versões). |
+| Novas features e melhorias (planejamento) | — | `tasks/novas-features-e-melhorias.md` | (na seção 9 do próprio plano) | `oratio-api/docs/specs/vox-guia.md` (a criar, Fase 3 do Vox) | 📝 **planejamento** (2026-12-24) — documento único com melhorias e features novas, em ondas; cada item é detalhado e executado a partir dele. Primeiro detalhado: M1 Vox, o guia do app (links, barra de volta, mapa do app). Nenhum código ainda. |
 
 ## Dívidas conhecidas (medidas em 2026-09-04)
 
