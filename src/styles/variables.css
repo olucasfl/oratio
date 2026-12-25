@@ -66,6 +66,7 @@
 --oratio-font-ui:'Figtree Variable',system-ui,-apple-system,'Segoe UI',sans-serif;
 --oratio-font-title:var(--oratio-font-ui);
 --oratio-font-scale:1;
+--oratio-base-zoom:0.9;
 
 
 /* =========================

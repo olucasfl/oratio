@@ -12,7 +12,15 @@ export interface VoxReturn {
   conversationId: string
   messageId?: string
   title?: string
+  /** tela do destino ("/oratio/biblia"): sair dela apaga o retorno (a barra só vale enquanto se está lá) */
+  area?: string
   at: number
+}
+
+/** "/oratio/biblia/Joao/3?x=1" → "/oratio/biblia" */
+export function areaOf(to: string): string {
+  const path = to.split(/[?#]/)[0]
+  return path.split("/").slice(0, 3).join("/")
 }
 
 export function getVoxReturn(): VoxReturn | null {
@@ -25,6 +33,7 @@ export function getVoxReturn(): VoxReturn | null {
       conversationId: v.conversationId,
       messageId: typeof v.messageId === "string" ? v.messageId : undefined,
       title: typeof v.title === "string" ? v.title : undefined,
+      area: typeof v.area === "string" && v.area.startsWith("/oratio/") ? v.area : undefined,
       at: typeof v.at === "number" ? v.at : 0,
     }
   } catch {

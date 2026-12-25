@@ -54,8 +54,13 @@ de verdade, sem quebrar layout, e sem herdar o resultado de volta pro
 padding de safe-area do body (por isso fica no #root, não no body).
 Sem suporte no Firefox — degrada bem, fica só sem efeito lá.
 */
+/*
+--oratio-base-zoom: o "Normal" ficava grande demais em celular grande (iPhone 17, 402pt de largura): este fator
+reduz tudo em ~10% para TODOS os tamanhos; Pequena/Normal/Grande continuam sendo 0,9/1/1,15 em cima dele.
+Para ajustar o tamanho geral, mude só este número (variables.css).
+*/
 #root{
-zoom:var(--oratio-font-scale, 1);
+zoom:calc(var(--oratio-font-scale, 1) * var(--oratio-base-zoom, 1));
 }
 
 

@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, act } from "@testing-library/react"
-import { MemoryRouter, Routes, Route, useLocation } from "react-router-dom"
+import { MemoryRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom"
 import { describe, it, expect, beforeEach } from "vitest"
 import VoxReturnBar from "./VoxReturnBar"
 import { setVoxReturn, getVoxReturn } from "../../utils/voxReturn"
@@ -70,5 +70,37 @@ describe("VoxReturnBar", () => {
     setVoxReturn({ conversationId: "c1" })
     renderAt("/oratio/catecismo")
     expect(screen.getByRole("region", { name: "Voltar ao Vox" }).className).toMatch(/aboveFooter/)
+  })
+
+  it("sair da tela do destino apaga o retorno; voltar a ela não traz a barra de volta", () => {
+    setVoxReturn({ conversationId: "c1", area: "/oratio/biblia" })
+    function Nav() {
+      const nav = useNavigate()
+      return (<>
+        <button onClick={() => nav("/oratio/biblia/Joao/3")}>cap</button>
+        <button onClick={() => nav("/oratio/profile")}>perfil</button>
+        <button onClick={() => nav("/oratio/biblia")}>biblia</button>
+      </>)
+    }
+    render(
+      <MemoryRouter initialEntries={["/oratio/biblia/Joao/1"]}>
+        <VoxReturnBar />
+        <Nav />
+      </MemoryRouter>,
+    )
+    expect(screen.getByText(/Voltar à conversa com o Vox/)).toBeInTheDocument()
+    fireEvent.click(screen.getByText("cap"))
+    expect(screen.getByText(/Voltar à conversa com o Vox/)).toBeInTheDocument()
+    fireEvent.click(screen.getByText("perfil"))
+    expect(screen.queryByText(/Voltar à conversa/)).not.toBeInTheDocument()
+    expect(getVoxReturn()).toBeNull()
+    fireEvent.click(screen.getByText("biblia"))
+    expect(screen.queryByText(/Voltar à conversa/)).not.toBeInTheDocument()
+  })
+
+  it("retorno sem área (antigo) segue valendo em qualquer tela", () => {
+    setVoxReturn({ conversationId: "c1" })
+    renderAt("/oratio/profile")
+    expect(screen.getByText(/Voltar à conversa com o Vox/)).toBeInTheDocument()
   })
 })
