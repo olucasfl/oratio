@@ -13,6 +13,8 @@ export interface SpiritualProgress {
   rosariesPrayed: number
   lastPrayerDate: string | null
   prayerStreak: number
+  /** dias em que entrou no app ("YYYY-MM-DD", Brasília); ausente em backend antigo */
+  recentLoginDays?: string[]
 }
 
 export interface UserProfile {

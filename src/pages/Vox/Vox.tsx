@@ -77,6 +77,9 @@ import VoxSettingsPanel from "../../components/VoxSettingsPanel/VoxSettingsPanel
 import VoxProfilesIntroModal from "../../components/VoxProfilesIntroModal/VoxProfilesIntroModal"
 
 import useBackOrHome from "../../hooks/useBackOrHome"
+
+/* tempo até o aviso de erro sumir sozinho */
+const ERROR_AUTO_DISMISS_MS = 6000
 interface Message{
  id:string
  // "system-note" = marcador local (ex.: "Perfil alterado para X"); não é
@@ -580,6 +583,13 @@ useEffect(()=>{
   if(showVoxIntro) ensureVoxProfilesLoaded()
   // eslint-disable-next-line react-hooks/exhaustive-deps
  },[showVoxIntro])
+
+ // o aviso de erro some sozinho (a menos que haja uma pergunta a copiar: aí fica até a pessoa dispensar)
+ useEffect(()=>{
+  if(!error || failedQuestion) return
+  const t = setTimeout(()=>{ setError(null); setErrorCode(null) }, ERROR_AUTO_DISMISS_MS)
+  return ()=> clearTimeout(t)
+ },[error, failedQuestion])
 
  // dica da engrenagem some sozinha depois de alguns segundos
  useEffect(()=>{
