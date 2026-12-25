@@ -303,8 +303,12 @@ describe("Vox", () => {
         { id: "a1", role: "assistant", content: "Leia [Jo 14,6](oratio:biblia?ref=Jo 14,6).", createdAt: "2026-02-01T10:00:05Z" },
       ])
       renderVox()
-      fireEvent.click(await screen.findByRole("link", { name: /Jo 14,6/ }))
-      expect(getVoxReturn()).toMatchObject({ conversationId: "c1", messageId: "a1" })
+      const link = await screen.findByRole("link", { name: /Jo 14,6/ })
+      /* o link pode aparecer um instante antes de o id da conversa entrar no estado: clica de novo até gravar */
+      await waitFor(() => {
+        fireEvent.click(link)
+        expect(getVoxReturn()).toMatchObject({ conversationId: "c1", messageId: "a1", area: "/oratio/biblia" })
+      })
     })
 
     it("voltando de um link, reabre a MESMA conversa (não a ativa do servidor) e consome o retorno", async () => {

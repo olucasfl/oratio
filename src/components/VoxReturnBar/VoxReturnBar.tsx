@@ -33,8 +33,10 @@ function useKeyboardOpen() {
 
 /*
  "↩ Voltar à conversa com o Vox": aparece em qualquer tela fora do Vox enquanto houver um
- retorno guardado (a pessoa seguiu um link de uma resposta). Navegar dentro do destino não a
- apaga; só some ao voltar ao Vox, dispensar (✕), sair da conta ou fechar a aba.
+ retorno guardado (a pessoa seguiu um link de uma resposta) e a pessoa continua na tela do
+ destino. Navegar dentro dela (capítulo → capítulo) não apaga; sair para outra tela apaga de vez
+ (voltar depois não traz a barra). Também some ao voltar ao Vox, dispensar (✕), sair da conta ou
+ fechar a aba.
 */
 export default function VoxReturnBar() {
   const { pathname } = useLocation()
@@ -51,6 +53,12 @@ export default function VoxReturnBar() {
       window.removeEventListener("storage", sync)
     }
   }, [])
+
+  /* saiu da tela do destino → o retorno acaba (só vale onde o link levou) */
+  useEffect(() => {
+    if (!ret?.area || !pathname.startsWith("/oratio/") || pathname.startsWith("/oratio/vox")) return
+    if (!pathname.startsWith(ret.area)) clearVoxReturn()
+  }, [pathname, ret])
 
   if (!ret || keyboardOpen || pathname.startsWith("/oratio/vox") || !pathname.startsWith("/oratio/")) return null
 

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from "vitest"
-import { getVoxReturn, setVoxReturn, clearVoxReturn, takeVoxReturn, VOX_RETURN_KEY, VOX_RETURN_EVENT } from "./voxReturn"
+import { areaOf, getVoxReturn, setVoxReturn, clearVoxReturn, takeVoxReturn, VOX_RETURN_KEY, VOX_RETURN_EVENT } from "./voxReturn"
 
 beforeEach(() => sessionStorage.clear())
 
@@ -32,5 +32,14 @@ describe("voxReturn", () => {
     expect(getVoxReturn()).toBeNull()
     sessionStorage.setItem(VOX_RETURN_KEY, JSON.stringify({ messageId: "m" }))
     expect(getVoxReturn()).toBeNull()
+  })
+
+  it("areaOf pega as duas primeiras partes do caminho; área fora de /oratio/ é ignorada", () => {
+    expect(areaOf("/oratio/biblia/Joao/3?x=1")).toBe("/oratio/biblia")
+    expect(areaOf("/oratio/prayer/abc")).toBe("/oratio/prayer")
+    setVoxReturn({ conversationId: "c1", area: "/oratio/biblia" })
+    expect(getVoxReturn()?.area).toBe("/oratio/biblia")
+    sessionStorage.setItem("oratio_vox_return", JSON.stringify({ conversationId: "c1", area: "https://x.com" }))
+    expect(getVoxReturn()?.area).toBeUndefined()
   })
 })
