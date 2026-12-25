@@ -41,6 +41,7 @@ import {
 
 import useBackOrHome from "../../hooks/useBackOrHome"
 import LoadingScreen from "../../components/LoadingScreen/LoadingScreen"
+import { weekDots } from "../../utils/weekDots"
 export default function Profile(){
 
  const navigate = useNavigate()
@@ -480,32 +481,8 @@ export default function Profile(){
  const initials = (profile.name || "?")
   .split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()
 
- /*
- Os 7 dias da semana de oração. `prayerStreak` é uma sequência de DIAS EM QUE
- A PESSOA ENTROU NO APP (o backend a atualiza no LOGIN — `updateLoginStreak`),
- apesar do nome e de `lastPrayerDate` só mudar ao concluir uma oração/terço.
- Ancorar as bolinhas em `lastPrayerDate` as apagava quando a pessoa tinha
- sequência de 4 dias mas a última oração concluída era de 2 dias atrás. Como
- a sequência é atualizada ao abrir o app, ela termina HOJE: marcamos os
- últimos `streak` dias, terminando hoje (fuso America/Sao_Paulo).
- */
- const streakDots = (()=>{
-  const day = 86400000
-  // dia civil em America/Sao_Paulo (o mesmo fuso do backend), em "número de dia",
-  // sem depender do fuso do aparelho nem da troca de horário de verão.
-  const fmt = new Intl.DateTimeFormat("en-CA",{ timeZone:"America/Sao_Paulo", year:"numeric", month:"2-digit", day:"2-digit" })
-  const dayNum = (d:Date)=>{
-   const [y,m,dd] = fmt.format(d).split("-").map(Number)
-   return Math.round(Date.UTC(y,m-1,dd) / day)
-  }
-  const todayN = dayNum(new Date())
-  return Array.from({ length:7 },(_,i)=>{
-   const t = todayN - (6 - i)
-   const label = "DSTQQSS"[new Date(t * day).getUTCDay()]
-   const on = streak > 0 && t > todayN - streak
-   return { label, on }
-  })
- })()
+ // as 7 bolinhas: dias em que entrou (backend) + sequência atual; marcas passadas não somem (utils/weekDots)
+ const streakDots = weekDots(streak, profile.spiritualProgress?.recentLoginDays)
 
  return(
 

@@ -89,6 +89,16 @@ describe("Vox", () => {
     expect(await screen.findByText("Não foi possível carregar suas conversas.")).toBeInTheDocument()
   })
 
+  it("o aviso de erro some sozinho depois de alguns segundos", async () => {
+    m.bootstrap.mockResolvedValue({ error: true })
+    renderVox()
+    expect(await screen.findByText("Não foi possível carregar suas conversas.")).toBeInTheDocument()
+    await waitFor(
+      () => expect(screen.queryByText("Não foi possível carregar suas conversas.")).not.toBeInTheDocument(),
+      { timeout: 8000 },
+    )
+  }, 12000)
+
   it("prefills the input with a draft passed via navigation state and clears that state", async () => {
     const draft = 'João 3,16 — "Porque Deus amou o mundo…"\n\nO que este versículo quer me dizer?'
     render(
