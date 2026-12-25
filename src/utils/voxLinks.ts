@@ -41,18 +41,61 @@ export function repairVoxLinks(md: string): string {
   return md.replace(/\]\((?!<)(oratio:[^)\n]*)\)/gi, (_m, dest: string) => `](${dest.trim().replace(/ /g, "%20")})`)
 }
 
+const CATECISMO_NO_APP = 2557 // o PDF do app não tem a 4ª parte (2558+)
+const ROTULO_CATECISMO = /(?:cat[eé]cismo[^§\n]*§\s*|\bcic\b\s*§?\s*)(\d{1,4})\b/i
+
+/** Rótulo de citação ("Filipenses 4,6-7", "Catecismo da Igreja Católica §1818") → botão que abre o texto no app. */
+function botaoDoRotulo(rotulo: string): { href: string; texto: string } | null {
+  const t = rotulo.replace(/\*/g, "").trim()
+  const c = t.match(ROTULO_CATECISMO)
+  if (c) {
+    const n = Number(c[1])
+    return n >= 1 && n <= CATECISMO_NO_APP ? { href: `oratio:catecismo?n=${n}`, texto: "Abrir no Catecismo" } : null
+  }
+  const r = parseBibleRef(t)
+  if (!r || r.de === undefined || r.livro === "Salmos" || !getBook(r.livro)) return null
+  return { href: `oratio:biblia?ref=${t.replace(/ /g, "%20")}`, texto: "Ler na Bíblia" }
+}
+
 /**
- * Passagem bíblica em negrito com versículo ("**Filipenses 4,6-7**") vira botão da Bíblia, automaticamente: o modelo
- * costuma esquecer o link. Só livro que existe no app; Salmos ficam de fora (numeração diferente da usual); sem
- * versículo não mexe (evita falso positivo). Texto já em link não é tocado. Funciona também em mensagens antigas.
+ * Botão logo ABAIXO de cada citação do Vox. A citação vem como um rótulo em negrito ("**Filipenses 4,6-7**" ou
+ * "**Catecismo da Igreja Católica §1818**"), antes do bloco `>` ou na primeira linha dele; quando o bloco termina,
+ * entra um parágrafo com o botão que abre o texto no app. Só Bíblia (livro do app, com versículo, fora Salmos) e
+ * Catecismo (1–2557). Não repete se o Vox já pôs um link logo depois. Funciona também em mensagens antigas.
  */
-export function linkBibleRefs(md: string): string {
-  return md.replace(/\*\*([^*\n[\]()]{3,40})\*\*/g, (full, inner: string) => {
-    const texto = inner.trim()
-    const r = parseBibleRef(texto)
-    if (!r || r.de === undefined || r.livro === "Salmos" || !getBook(r.livro)) return full
-    return `**[${texto}](oratio:biblia?ref=${texto.replace(/ /g, "%20")})**`
-  })
+export function addQuoteButtons(md: string): string {
+  const linhas = md.split("\n")
+  const out: string[] = []
+  const ehCitacao = (l: string | undefined) => l !== undefined && /^\s*>/.test(l)
+  let i = 0
+  while (i < linhas.length) {
+    const linha = linhas[i]
+    const antes = linha.match(/^\s*\*\*([^*\n]{3,60})\*\*\s*$/)
+    const dentro = linha.match(/^\s*>\s*\*\*([^*\n]{3,60})\*\*\s*$/)
+    let rotulo: string | null = null
+    if (antes && ehCitacao(linhas[i + 1])) {
+      rotulo = antes[1]
+      out.push(linha)
+      i++
+    } else if (dentro) {
+      rotulo = dentro[1]
+    }
+    if (rotulo === null) {
+      out.push(linha)
+      i++
+      continue
+    }
+    while (i < linhas.length && ehCitacao(linhas[i])) {
+      out.push(linhas[i])
+      i++
+    }
+    const botao = botaoDoRotulo(rotulo)
+    if (!botao || i >= linhas.length) continue // sem botão, ou bloco ainda aberto (streaming)
+    const proxima = linhas.slice(i).find(l => l.trim() !== "")
+    if (proxima && /\]\(oratio:/.test(proxima) && proxima === linhas[i + (linhas[i].trim() === "" ? 1 : 0)]) continue
+    out.push("", `[${botao.texto}](${botao.href})`)
+  }
+  return out.join("\n")
 }
 
 /** Quebra `oratio:alvo?a=1&b=2` (aceita espaços, %20 e +, e o alvo em qualquer caixa). */
@@ -202,6 +245,11 @@ export function resolveVoxLink(href: string | undefined | null): ResolvedVoxLink
   if (target === "oracoes") return { kind: "oracao", to: "/oratio/prayers", label: "Orações" }
 
   if (target === "oracao") {
+    const id = params.get("id") ?? ""
+    if (id) {
+      if (!/^[0-9a-f-]{36}$/i.test(id)) return null
+      return { kind: "oracao", to: `/oratio/prayer/${id}`, label: "Oração" }
+    }
     const slug = params.get("slug") ?? ""
     if (!/^[a-z0-9-]{1,80}$/.test(slug)) return null
     return { kind: "oracao", to: `/oratio/prayers/${slug}`, label: "Oração" }
