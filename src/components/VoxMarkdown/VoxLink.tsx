@@ -5,7 +5,7 @@ import {
 } from "lucide-react"
 
 import { resolveVoxLink } from "../../utils/voxLinks"
-import { setVoxReturn } from "../../utils/voxReturn"
+import { areaOf, setVoxReturn } from "../../utils/voxReturn"
 import type { VoxReturn } from "../../utils/voxReturn"
 import type { VoxLinkKind } from "../../utils/voxLinks"
 import styles from "./VoxLink.module.css"
@@ -40,7 +40,7 @@ export default function VoxLink({ href, children, returnTo }: Props) {
       to={link.to}
       className={styles.link}
       data-vox-link={link.kind}
-      onClick={() => { if (returnTo) setVoxReturn(returnTo) }}
+      onClick={() => { if (returnTo) setVoxReturn({ ...returnTo, area: areaOf(link.to) }) }}
     >
       <Icon size={15} aria-hidden="true" className={styles.icon} />
       <span className={styles.text}>{children || link.label}</span>

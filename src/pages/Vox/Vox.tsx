@@ -348,6 +348,9 @@ export default function Vox(){
   Pergunta vinda da Home (PC): abre uma conversa NOVA e já envia o texto.
   Fica num ref porque o state da navegação é limpo logo no mount.
  */
+ /* instância desmontada não pode consumir o retorno do Vox (a barra "Voltar") de quem veio depois */
+ const mountedRef = useRef(true)
+ useEffect(()=>{ mountedRef.current = true; return ()=>{ mountedRef.current = false } },[])
  const askRef = useRef<string | null>(
   ((location.state as { ask?: string } | null)?.ask || "").trim() || null
  )
@@ -593,6 +596,7 @@ useEffect(()=>{
       setLoadingConversation(true)
 
       const bootstrap = await getBootstrap()
+      if(!mountedRef.current) return
 
       if(bootstrap?.error || !bootstrap?.active?.id){
         throw new Error()
