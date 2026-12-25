@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { repairVoxLinks, resolveVoxLink, parseBibleRef, parseVoxHref, isVoxHref, resolverLivro } from "./voxLinks"
+import { linkBibleRefs, repairVoxLinks, resolveVoxLink, parseBibleRef, parseVoxHref, isVoxHref, resolverLivro } from "./voxLinks"
 
 describe("parseVoxHref / isVoxHref", () => {
   it("reconhece o esquema oratio: e ignora o resto", () => {
@@ -120,5 +120,19 @@ describe("repairVoxLinks", () => {
     expect(repairVoxLinks("[a](<oratio:biblia?ref=Jo 14,6>)")).toBe("[a](<oratio:biblia?ref=Jo 14,6>)")
     expect(repairVoxLinks("[a](https://x.com/a b)")).toBe("[a](https://x.com/a b)")
     expect(repairVoxLinks("[a](oratio:biblia?ref=Jo 14")).toBe("[a](oratio:biblia?ref=Jo 14")
+  })
+})
+
+describe("linkBibleRefs", () => {
+  it("passagem em negrito com versículo vira botão da Bíblia", () => {
+    const md = linkBibleRefs("**Filipenses 4,6-7**\n> texto\n\n**I São Pedro 5,7**")
+    expect(md).toContain("**[Filipenses 4,6-7](oratio:biblia?ref=Filipenses%204,6-7)**")
+    expect(md).toContain("**[I São Pedro 5,7](oratio:biblia?ref=I%20São%20Pedro%205,7)**")
+    expect(resolveVoxLink("oratio:biblia?ref=I%20São%20Pedro%205,7")!.to).toContain("/oratio/biblia/")
+  })
+  it("não mexe em Salmos, sem versículo, citação de norma, nem em link já feito", () => {
+    for (const t of ["**Salmos 22,1**", "**Filipenses 4**", "**CIC 2180**", "**Código de Direito Canônico, cânon 1248**", "**[Jo 14,6](oratio:biblia?ref=Jo%2014,6)**", "**importante**"]) {
+      expect(linkBibleRefs(t)).toBe(t)
+    }
   })
 })

@@ -41,6 +41,20 @@ export function repairVoxLinks(md: string): string {
   return md.replace(/\]\((?!<)(oratio:[^)\n]*)\)/gi, (_m, dest: string) => `](${dest.trim().replace(/ /g, "%20")})`)
 }
 
+/**
+ * Passagem bíblica em negrito com versículo ("**Filipenses 4,6-7**") vira botão da Bíblia, automaticamente: o modelo
+ * costuma esquecer o link. Só livro que existe no app; Salmos ficam de fora (numeração diferente da usual); sem
+ * versículo não mexe (evita falso positivo). Texto já em link não é tocado. Funciona também em mensagens antigas.
+ */
+export function linkBibleRefs(md: string): string {
+  return md.replace(/\*\*([^*\n[\]()]{3,40})\*\*/g, (full, inner: string) => {
+    const texto = inner.trim()
+    const r = parseBibleRef(texto)
+    if (!r || r.de === undefined || r.livro === "Salmos" || !getBook(r.livro)) return full
+    return `**[${texto}](oratio:biblia?ref=${texto.replace(/ /g, "%20")})**`
+  })
+}
+
 /** Quebra `oratio:alvo?a=1&b=2` (aceita espaços, %20 e +, e o alvo em qualquer caixa). */
 export function parseVoxHref(href: string): { target: string; params: URLSearchParams } | null {
   const raw = href.trim()
