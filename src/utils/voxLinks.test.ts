@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { linkBibleRefs, repairVoxLinks, resolveVoxLink, parseBibleRef, parseVoxHref, isVoxHref, resolverLivro } from "./voxLinks"
+import { addQuoteButtons, repairVoxLinks, resolveVoxLink, parseBibleRef, parseVoxHref, isVoxHref, resolverLivro } from "./voxLinks"
 
 describe("parseVoxHref / isVoxHref", () => {
   it("reconhece o esquema oratio: e ignora o resto", () => {
@@ -123,16 +123,36 @@ describe("repairVoxLinks", () => {
   })
 })
 
-describe("linkBibleRefs", () => {
-  it("passagem em negrito com versículo vira botão da Bíblia", () => {
-    const md = linkBibleRefs("**Filipenses 4,6-7**\n> texto\n\n**I São Pedro 5,7**")
-    expect(md).toContain("**[Filipenses 4,6-7](oratio:biblia?ref=Filipenses%204,6-7)**")
-    expect(md).toContain("**[I São Pedro 5,7](oratio:biblia?ref=I%20São%20Pedro%205,7)**")
-    expect(resolveVoxLink("oratio:biblia?ref=I%20São%20Pedro%205,7")!.to).toContain("/oratio/biblia/")
+describe("addQuoteButtons", () => {
+  it("botão logo abaixo da citação da Bíblia (rótulo antes do bloco)", () => {
+    const md = addQuoteButtons("**Filipenses 4,6-7**\n> Não vos inquieteis\n> com nada\n\nOutro parágrafo")
+    expect(md).toBe("**Filipenses 4,6-7**\n> Não vos inquieteis\n> com nada\n\n[Ler na Bíblia](oratio:biblia?ref=Filipenses%204,6-7)\n\nOutro parágrafo")
   })
-  it("não mexe em Salmos, sem versículo, citação de norma, nem em link já feito", () => {
-    for (const t of ["**Salmos 22,1**", "**Filipenses 4**", "**CIC 2180**", "**Código de Direito Canônico, cânon 1248**", "**[Jo 14,6](oratio:biblia?ref=Jo%2014,6)**", "**importante**"]) {
-      expect(linkBibleRefs(t)).toBe(t)
+  it("botão abaixo da citação do Catecismo (rótulo dentro do bloco)", () => {
+    const md = addQuoteButtons("> **Catecismo da Igreja Católica §1818**\n> \"A virtude da esperança\"\n\nFim")
+    expect(md).toContain("[Abrir no Catecismo](oratio:catecismo?n=1818)")
+    expect(md.indexOf("[Abrir no Catecismo]")).toBeGreaterThan(md.indexOf("A virtude"))
+    expect(md.indexOf("[Abrir no Catecismo]")).toBeLessThan(md.indexOf("Fim"))
+  })
+  it("aceita 'CIC 2180' e livro numerado por extenso", () => {
+    expect(addQuoteButtons("**CIC 2180**\n> x\n\nfim")).toContain("oratio:catecismo?n=2180")
+    expect(addQuoteButtons("**I São Pedro 5,7**\n> x\n\nfim")).toContain("oratio:biblia?ref=I%20São%20Pedro%205,7")
+  })
+  it("não põe botão em Salmos, sem versículo, cânon/IGMR, Catecismo fora do app, nem com bloco ainda aberto", () => {
+    for (const t of ["**Salmos 22,1**\n> x\n\nfim", "**Filipenses 4**\n> x\n\nfim", "**can. 1248**\n> x\n\nfim", "**IGMR 372**\n> x\n\nfim", "**CIC 2600**\n> x\n\nfim", "**Filipenses 4,6-7**\n> x"]) {
+      expect(addQuoteButtons(t)).toBe(t)
     }
+  })
+  it("não duplica quando o Vox já pôs o link logo depois", () => {
+    const t = "**Filipenses 4,6-7**\n> x\n\n[Fl 4,6-7](oratio:biblia?ref=Fl%204,6-7)\n\nfim"
+    expect(addQuoteButtons(t)).toBe(t)
+  })
+})
+
+describe("oratio:oracao?id=", () => {
+  it("abre a oração direto pelo id; id inválido vira texto", () => {
+    const id = "123e4567-e89b-12d3-a456-426614174000"
+    expect(resolveVoxLink(`oratio:oracao?id=${id}`)).toEqual({ kind: "oracao", to: `/oratio/prayer/${id}`, label: "Oração" })
+    expect(resolveVoxLink("oratio:oracao?id=../admin")).toBeNull()
   })
 })
