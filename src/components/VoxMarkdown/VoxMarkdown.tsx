@@ -4,7 +4,7 @@ import remarkGfm from "remark-gfm"
 import styles from "./VoxMarkdown.module.css"
 import VoxLink from "./VoxLink"
 import type { VoxReturnTarget } from "./VoxLink"
-import { isVoxHref, repairVoxLinks } from "../../utils/voxLinks"
+import { isVoxHref, linkBibleRefs, repairVoxLinks } from "../../utils/voxLinks"
 
 interface Props {
   children: string
@@ -46,7 +46,7 @@ export default function VoxMarkdown({ children, returnTo }: Props) {
           },
         }}
       >
-        {repairVoxLinks(children)}
+        {linkBibleRefs(repairVoxLinks(children))}
       </ReactMarkdown>
     </div>
   )
