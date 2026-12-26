@@ -266,10 +266,18 @@ api.interceptors.response.use(
       } catch (err) {
 
         /*
-        ❌ refresh falhou → logout
+        O refresh falhou. Só é "sessão expirada" quando o SERVIDOR recusou o
+        token (401/403). Rede caída, timeout, servidor dormindo/reiniciando
+        (Render free + deploys: 502/503/504) NÃO é sessão inválida: deslogar
+        aí jogava a pessoa pro login "sessão expirou" à toa, com o refresh
+        token ainda válido. Nesses casos mantém os tokens e só rejeita — a
+        próxima requisição tenta o refresh de novo.
         */
         processQueue(err, null);
-        logout();
+        const status = (err as AxiosError)?.response?.status;
+        if (status === 401 || status === 403) {
+          logout();
+        }
 
         return Promise.reject(err);
 
