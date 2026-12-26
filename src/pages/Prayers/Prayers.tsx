@@ -39,10 +39,14 @@ export default function Prayers(){
     useParams<{ id:string }>()
 
 
-  const goBack = useBackOrHome("/oratio/prayers")
-
   const [prayer,setPrayer] =
-    useState<{ title:string; content?:string; [k:string]:unknown } | null>(null)
+    useState<{ title:string; content?:string; category?:{ slug?:string }; [k:string]:unknown } | null>(null)
+
+  // o pai da oração é a categoria dela (a API manda `category.slug`); sem isso, a lista de categorias
+  const categorySlug = prayer?.category?.slug
+  const goBack = useBackOrHome(
+    categorySlug && /^[a-z0-9-]{1,80}$/.test(categorySlug) ? `/oratio/prayers/${categorySlug}` : "/oratio/prayers"
+  )
 
   const [loading,setLoading] =
     useState(true)
