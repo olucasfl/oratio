@@ -711,18 +711,16 @@ div.statCard:hover {
 .userNameRow strong {
   font-size: 15px;
   color: var(--oratio-text-dark);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .userEmail {
   margin: 0 0 4px;
   font-size: 12px;
   color: var(--oratio-text-soft);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .userDate {
@@ -974,17 +972,15 @@ div.statCard:hover {
 .compactNameRow strong {
   font-size: 13.5px;
   color: var(--oratio-text-dark);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .compactEmail {
   font-size: 11px;
   color: var(--oratio-text-soft);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .compactStreak {
@@ -1879,19 +1875,20 @@ div.tile{ cursor:default; }
 .tileNum{ font-family:var(--oratio-font-text); font-size:34px; line-height:1; font-weight:700; color:#3a0709; }
 .tileLabel{ font-family:var(--oratio-font-ui); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:#8a6a1f; margin-top:4px; }
 
-.listCols{ display:grid; gap:18px; }
+.listCols{ display:grid; gap:18px; grid-template-columns:minmax(0,1fr); } /* minmax(0,…): sem isso a coluna crescia até caber o nome mais longo e estourava a tela */
+.listCols > *{ min-width:0; }
 .listCols .flatHead{ margin-bottom:8px; }
 .rows{ background:#fffdf9; border:1px solid #eadfce; border-radius:22px; overflow:hidden; }
 .row{ display:flex; align-items:center; gap:12px; padding:12px 16px; }
 .row + .row{ border-top:1px solid #eadfce; }
 .rank{ width:18px; text-align:center; font-family:var(--oratio-font-text); font-size:20px; font-weight:700; color:#a47c22; }
 .rowInfo{ display:flex; flex-direction:column; min-width:0; flex:1; }
-.rowInfo strong{ font-family:var(--oratio-font-text); font-size:19px; font-weight:600; color:#3a0709; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rowInfo strong{ font-family:var(--oratio-font-text); font-size:19px; font-weight:600; color:#3a0709; white-space:normal; overflow-wrap:anywhere; line-height:1.2; } /* nome inteiro, quebrando em 2 linhas se precisar */
 .rowInfo span{ font-size:14px; color:#6b6258; }
 
 @media (min-width:700px){
  .tileGrid{ grid-template-columns:repeat(4,1fr); }
- .listCols{ grid-template-columns:1fr 1fr; }
+ .listCols{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
 }
 @media (min-width:1100px){
  .flat{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:18px; align-items:start; }
