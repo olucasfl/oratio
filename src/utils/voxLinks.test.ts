@@ -156,3 +156,15 @@ describe("oratio:oracao?id=", () => {
     expect(resolveVoxLink("oratio:oracao?id=../admin")).toBeNull()
   })
 })
+
+describe("liturgia e santo com ?data=", () => {
+  it("levam ao dia pedido; data inválida ou impossível vira o link de hoje", () => {
+    expect(resolveVoxLink("oratio:liturgia?data=2026-12-27")?.to).toBe("/oratio/liturgia-completa?data=2026-12-27")
+    expect(resolveVoxLink("oratio:santo?data=2026-12-27")?.to).toBe("/oratio/santo-do-dia?data=2026-12-27")
+    for (const ruim of ["2026-02-30", "amanha", "27/12/2026", "2026-12-27;x", ""]) {
+      expect(resolveVoxLink(`oratio:santo?data=${ruim}`)?.to).toBe("/oratio/santo-do-dia")
+      expect(resolveVoxLink(`oratio:liturgia?data=${ruim}`)?.to).toBe("/oratio/liturgia-completa")
+    }
+    expect(resolveVoxLink("oratio:liturgia")?.to).toBe("/oratio/liturgia-completa")
+  })
+})
