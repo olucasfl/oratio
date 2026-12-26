@@ -285,11 +285,11 @@ describe("response interceptor — 401 refresh flow", () => {
     expect(req2.headers.Authorization).toBe("Bearer new-access")
   })
 
-  it("rejects the whole queue and logs out when the refresh call itself fails", async () => {
+  it("rejects the whole queue and logs out when the server REFUSES the refresh token (401)", async () => {
     localStorage.setItem("access_token", "old-access")
     localStorage.setItem("refresh_token", "old-refresh")
 
-    const refreshErr = new Error("refresh failed")
+    const refreshErr = Object.assign(new Error("refused"), { response: { status: 401 } })
     vi.spyOn(axios, "post").mockRejectedValue(refreshErr)
 
     const rejected = getResponseRejected()
@@ -298,6 +298,27 @@ describe("response interceptor — 401 refresh flow", () => {
 
     await expect(rejected(err)).rejects.toBe(refreshErr)
     expect(window.location.href).toBe("/login?expirou=1")
+  })
+
+  it("does NOT log out when the refresh fails by network/timeout/5xx (server asleep or redeploying): keeps the tokens", async () => {
+    for (const refreshErr of [
+      new Error("Network Error"),
+      Object.assign(new Error("bad gateway"), { response: { status: 502 } }),
+      Object.assign(new Error("unavailable"), { response: { status: 503 } }),
+    ]) {
+      window.location.href = "/oratio/home"
+      localStorage.setItem("access_token", "old-access")
+      localStorage.setItem("refresh_token", "old-refresh")
+      vi.spyOn(axios, "post").mockRejectedValue(refreshErr)
+
+      const rejected = getResponseRejected()
+      const err = { response: { status: 401 }, config: { url: "/oratio/rosary", headers: {} } as TestConfig }
+
+      await expect(rejected(err)).rejects.toBe(refreshErr)
+      expect(window.location.href).not.toContain("/login")
+      expect(localStorage.getItem("refresh_token")).toBe("old-refresh")
+      expect(localStorage.getItem("access_token")).toBe("old-access")
+    }
   })
 
 })
