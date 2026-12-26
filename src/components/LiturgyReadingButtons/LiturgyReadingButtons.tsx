@@ -339,35 +339,46 @@ export default function LiturgyReadingButtons({ liturgy, dateOffset = 0 }: Props
      active === "segunda" ? L?.segundaLeitura?.[0] :
      active === "salmo" ? L?.salmo?.[0] :
      L?.evangelho?.[0]
+    /*
+    O cartão (caixa com borda) fica PARADO; só o conteúdo faz a transição. Antes, o cartão inteiro era remontado
+    a cada aba (key) e deslizava 28px com a CSS `transition: transform` ainda ligada nele: as duas animações
+    disputavam o mesmo `transform` e o cartão dava uma "travadinha" e voltava ao lugar. Agora: sem transition CSS
+    de transform no cartão, o toque vira `whileTap` do motion, e o conteúdo só troca com um fade curto.
+    */
     return(
      <Card
       className={h.card}
-      key={active}
-      initial={reduce ? false : { opacity:0, x:dir*28 }}
-      animate={{ opacity:1, x:0 }}
-      transition={{ duration:0.38, ease:[0.16,1,0.3,1] }}
+      key={activeTab.disabled ? "off" : "on"}
       {...(activeTab.disabled ? {} : {
        type:"button" as const,
        onClick:()=>openModal(active),
+       whileTap: reduce ? undefined : { scale:0.985 },
        "aria-label":`Ler ${activeTab.label}`
       })}
      >
-      {activeTab.disabled ? (
-       <p className={h.cardOff}>Não há {activeTab.label.toLowerCase()} hoje — só aos domingos e solenidades.</p>
-      ) : (
-       <div className={h.cardTop}>
-        <span className={h.cardId}>
-         <span className={`o-eb ${h.cardEb}`}>{activeTab.label}</span>
-         <span className={`o-dp ${h.cardRef}`}>{activeTab.ref || "Abrir"}</span>
-         {reading?.titulo && reading.titulo.trim().toLowerCase() !== activeTab.label.toLowerCase() && (
-          <span className={h.cardBook}>{reading.titulo}</span>
-         )}
-        </span>
-        <span className={`${h.readBtn} o-press`} aria-hidden="true">
-         Ler<ArrowRight size={16}/>
-        </span>
-       </div>
-      )}
+      <motion.div
+       key={active}
+       initial={reduce ? false : { opacity:0, x:dir*10 }}
+       animate={{ opacity:1, x:0 }}
+       transition={{ duration:0.22, ease:[0.16,1,0.3,1] }}
+      >
+       {activeTab.disabled ? (
+        <p className={h.cardOff}>Não há {activeTab.label.toLowerCase()} hoje — só aos domingos e solenidades.</p>
+       ) : (
+        <div className={h.cardTop}>
+         <span className={h.cardId}>
+          <span className={`o-eb ${h.cardEb}`}>{activeTab.label}</span>
+          <span className={`o-dp ${h.cardRef}`}>{activeTab.ref || "Abrir"}</span>
+          {reading?.titulo && reading.titulo.trim().toLowerCase() !== activeTab.label.toLowerCase() && (
+           <span className={h.cardBook}>{reading.titulo}</span>
+          )}
+         </span>
+         <span className={`${h.readBtn} o-press`} aria-hidden="true">
+          Ler<ArrowRight size={16}/>
+         </span>
+        </div>
+       )}
+      </motion.div>
      </Card>
     )
    })()}
