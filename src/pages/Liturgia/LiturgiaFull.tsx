@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { useSearchParams } from "react-router-dom"
 import type { ReactNode, CSSProperties } from "react"
 
 import { motion, useReducedMotion } from "motion/react"
@@ -6,6 +7,7 @@ import { toast } from "sonner"
 import styles from "./LiturgiaFull.module.css"
 import { ChevronLeft, ChevronRight, Calendar, RotateCcw } from "lucide-react"
 import { getLiturgiaFull } from "../../services/liturgiaService"
+import { dataValida } from "../../utils/voxLinks"
 import { useOffline } from "../../hooks/useOffline"
 import { usePullToRefresh } from "../../hooks/usePullToRefresh"
 import { getFerialColor } from "../../utils/liturgicalCelebration"
@@ -48,7 +50,12 @@ interface EvangelhoValor { abertura?:Fala[]; final?:Fala[]; referencia?:string; 
 export default function LiturgiaFull(){
 
   const [missa, setMissa] = useState<Missa | null>(null)
-  const [dataSelecionada, setDataSelecionada] = useState(new Date())
+  /* ?data=AAAA-MM-DD (link do Vox: "a Missa de amanhã"); sem ela ou inválida, hoje */
+  const [searchParams] = useSearchParams()
+  const [dataSelecionada, setDataSelecionada] = useState(()=>{
+    const q = searchParams.get("data") ?? ""
+    return dataValida(q) ? new Date(Number(q.slice(0,4)), Number(q.slice(5,7)) - 1, Number(q.slice(8,10))) : new Date()
+  })
   const [showAviso, setShowAviso] = useState(true)
   const [erro, setErro] = useState(false)
   const [parte, setParte] = useState(0)

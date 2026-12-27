@@ -199,6 +199,15 @@ function rotuloBiblia(r: BibleRef): string {
   return `${r.livro} ${r.capitulo}${v}`
 }
 
+/** "AAAA-MM-DD" que existe no calendário (2026-02-30 não passa) */
+export function dataValida(iso: string): boolean {
+  const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/)
+  if (!m) return false
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])]
+  const t = new Date(Date.UTC(y, mo - 1, d))
+  return y >= 2000 && y <= 2100 && t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d
+}
+
 /* ───────── resolução ───────── */
 
 const ROTAS_FIXAS: Partial<Record<VoxLinkKind, { to: string; label: string }>> = {
@@ -256,7 +265,15 @@ export function resolveVoxLink(href: string | undefined | null): ResolvedVoxLink
   }
 
   const fixa = (ROTAS_FIXAS as Record<string, { to: string; label: string } | undefined>)[target]
-  if (fixa) return { kind: target as VoxLinkKind, ...fixa }
+  if (fixa) {
+    /* liturgia e santo aceitam ?data=AAAA-MM-DD: "a Missa de amanhã" leva à de amanhã, não à de hoje.
+       Data inválida é descartada (vai para hoje), nunca quebra o link. */
+    if (target === "liturgia" || target === "santo") {
+      const data = params.get("data") ?? ""
+      if (dataValida(data)) return { kind: target, to: `${fixa.to}?data=${data}`, label: fixa.label }
+    }
+    return { kind: target as VoxLinkKind, ...fixa }
+  }
 
   return null
 }

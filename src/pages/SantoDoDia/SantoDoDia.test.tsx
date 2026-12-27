@@ -23,6 +23,10 @@ const resolveMock = resolveSaintOfDay as unknown as ReturnType<typeof vi.fn>
 
 let locationState: unknown = null
 
+function renderAt(url: string) {
+  return render(<MemoryRouter initialEntries={[url]}><SantoDoDia /></MemoryRouter>)
+}
+
 function renderPage() {
   return render(<MemoryRouter><SantoDoDia /></MemoryRouter>)
 }
@@ -70,4 +74,13 @@ describe("SantoDoDia", () => {
     expect(screen.getByText(/Ainda não escrevemos os detalhes/)).toBeInTheDocument()
   })
 
+
+  it("?data= de amanhã/depois busca a liturgia daquele dia (offset) e data inválida usa hoje", () => {
+    const amanha = new Date(); amanha.setDate(amanha.getDate() + 1)
+    const iso = `${amanha.getFullYear()}-${String(amanha.getMonth() + 1).padStart(2, "0")}-${String(amanha.getDate()).padStart(2, "0")}`
+    renderAt(`/oratio/santo-do-dia?data=${iso}`)
+    expect(useLiturgyMock).toHaveBeenLastCalledWith(1, false)
+    renderAt("/oratio/santo-do-dia?data=lixo")
+    expect(useLiturgyMock).toHaveBeenLastCalledWith(0, false)
+  })
 })
