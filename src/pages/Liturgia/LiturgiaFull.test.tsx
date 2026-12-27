@@ -93,6 +93,13 @@ describe("LiturgiaFull", () => {
     expect(screen.getByTestId("loading-screen")).toBeInTheDocument()
   })
 
+  it("?data=AAAA-MM-DD (link do Vox) abre o dia pedido; data inválida cai em hoje", async () => {
+    getLiturgiaFullMock.mockResolvedValue(MISSA)
+    render(<MemoryRouter initialEntries={["/oratio/liturgia-completa?data=2026-12-27"]}><LiturgiaFull /></MemoryRouter>)
+    await screen.findByText("Terça-feira da 1ª Semana")
+    expect(getLiturgiaFullMock).toHaveBeenCalledWith("27", "12", 2026)
+  })
+
   it("renders the liturgy once loaded and caches it", async () => {
     getLiturgiaFullMock.mockResolvedValue(MISSA)
     renderPage()

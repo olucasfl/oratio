@@ -14,6 +14,11 @@ function LegalPage(){
   return <button onClick={goBack}>voltar</button>
 }
 
+function ChildPage(){
+  const goBack = useBackOrHome("/oratio/biblia")
+  return <button onClick={goBack}>voltar-pai</button>
+}
+
 function OtherPage(){
   const navigate = useNavigate()
   return <button onClick={() => navigate("/termos-de-uso")}>abrir-termos</button>
@@ -24,6 +29,7 @@ function renderAt(initial: string){
     <MemoryRouter initialEntries={[initial]}>
       <Routes>
         <Route path="/termos-de-uso" element={<LegalPage />} />
+        <Route path="/oratio/biblia/Joao/3" element={<ChildPage />} />
         <Route path="*" element={<OtherPage />} />
       </Routes>
       <LocationDisplay />
@@ -50,6 +56,24 @@ describe("useBackOrHome", () => {
     fireEvent.click(screen.getByText("voltar"))
 
     await waitFor(() => expect(screen.getByTestId("loc")).toHaveTextContent("/oratio/profile"))
+  })
+
+
+  it("com pai: vai SEMPRE ao pai, ignorando o histórico (veio do Santo do dia, do Vox, de onde for)", async () => {
+    renderAt("/oratio/santo-do-dia")
+    expect(screen.getByTestId("loc")).toHaveTextContent("/oratio/santo-do-dia")
+    // navega para a tela-filha por um caminho qualquer
+    render(
+      <MemoryRouter initialEntries={["/oratio/santo-do-dia", "/oratio/vox", "/oratio/biblia/Joao/3"]} initialIndex={2}>
+        <Routes>
+          <Route path="/oratio/biblia/Joao/3" element={<ChildPage />} />
+          <Route path="*" element={<div>qualquer</div>} />
+        </Routes>
+        <LocationDisplay />
+      </MemoryRouter>,
+    )
+    fireEvent.click(screen.getByText("voltar-pai"))
+    await waitFor(() => expect(screen.getAllByTestId("loc").some(e => e.textContent === "/oratio/biblia")).toBe(true))
   })
 
 })
