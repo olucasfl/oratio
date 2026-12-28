@@ -546,14 +546,25 @@ duas colunas nunca se sobrepõem, em nenhum zoom.
  box-sizing:border-box;
  overflow-y:auto;
  overflow-x:hidden;
- margin:0 auto;
+ margin:0;
  width:100%;
- max-width:var(--vox-content-max);
+ /* a ROLAGEM ocupa a área toda (barra de rolagem na borda da tela); a coluna de leitura é o .chatInner, centralizada */
  padding:
   calc(var(--vox-header-height) + env(safe-area-inset-top) + 20px)
   20px
   calc(var(--vox-input-actual-height, calc(var(--vox-input-height) + env(safe-area-inset-bottom))) + 20px)
   20px;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+
+.chatInner{
+ width:100%;
+ max-width:var(--vox-content-max);
+ margin:0 auto;
+ min-width:0;
+ flex:1 0 auto;
  display:flex;
  flex-direction:column;
  gap:12px;
@@ -1219,6 +1230,30 @@ em vez de cair sozinho colado à esquerda da 2ª linha.
  outline-offset:2px;
 }
 
+/* controles da barra de conversas: a alça e o "mostrar" só existem no PC (ver @media 1025px abaixo) */
+.resizer,
+.reopenBtn{ display:none; }
+
+/* botão do topo da barra: recolhe no PC, fecha a gaveta no tablet/celular */
+.collapseBtn{
+ display:inline-flex;
+ align-self:flex-end;
+ align-items:center;
+ justify-content:center;
+ width:40px;
+ height:40px;
+ margin:-4px -4px 8px 0;
+ flex:none;
+ border:0;
+ border-radius:12px;
+ background:transparent;
+ color:#6b4f12;
+ cursor:pointer;
+ -webkit-tap-highlight-color:transparent;
+}
+.collapseBtn:hover{ background:rgba(125,17,19,.07); }
+.collapseBtn:focus-visible{ outline:2px solid #b8952f; outline-offset:2px; }
+
 /* =========================
    RESPONSIVO
 ========================= */
@@ -1231,7 +1266,81 @@ em vez de cair sozinho colado à esquerda da 2ª linha.
  .inputWrapper{
   left:var(--vox-sidebar-width);
   width:calc(100% - var(--vox-sidebar-width));
+  transition:left .22s var(--vox-ease), width .22s var(--vox-ease);
  }
+
+ .sidebar{
+  position:relative;
+  transition:width .22s var(--vox-ease), flex-basis .22s var(--vox-ease), padding .22s var(--vox-ease);
+ }
+
+ /* arrastando: sem animação, a barra acompanha o ponteiro */
+ .container[data-resizing] .sidebar,
+ .container[data-resizing] .inputWrapper{ transition:none; }
+ .container[data-resizing]{ cursor:col-resize; user-select:none; }
+
+ /* recolhida: some por completo (sem sobrar faixa nem borda) e a conversa ocupa a tela */
+ .container[data-sidebar="collapsed"] .sidebar{
+  width:0;
+  flex-basis:0;
+  padding-left:0;
+  padding-right:0;
+  border-right-width:0;
+  overflow:hidden;
+  visibility:hidden;
+ }
+
+ .collapseBtn{ display:inline-flex; }
+
+ /* alça de arrastar na borda da barra */
+ .resizer{
+  display:block;
+  position:fixed;
+  top:calc(var(--vox-header-height) + env(safe-area-inset-top));
+  bottom:0;
+  left:calc(var(--vox-sidebar-width) - 4px);
+  width:9px;
+  z-index:43;
+  cursor:col-resize;
+  touch-action:none;
+  background:transparent;
+  transition:left .22s var(--vox-ease);
+ }
+ .container[data-resizing] .resizer{ transition:none; }
+ .resizer::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:4px;
+  width:2px;
+  background:transparent;
+  transition:background .15s;
+ }
+ .resizer:hover::after,
+ .resizer:focus-visible::after,
+ .container[data-resizing] .resizer::after{ background:var(--vox-gold-line); }
+ .resizer:focus-visible{ outline:none; }
+
+ /* barra recolhida: botão para trazê-la de volta, no canto da área de conversa */
+ .reopenBtn{
+  display:flex;
+  position:fixed;
+  top:calc(var(--vox-header-height) + env(safe-area-inset-top) + 10px);
+  left:14px;
+  z-index:44;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  border:1px solid #eadfce;
+  border-radius:12px;
+  background:#fffdf9;
+  color:#6b4f12;
+  cursor:pointer;
+  box-shadow:0 10px 22px -14px rgba(92,12,14,.45);
+ }
+ .reopenBtn:hover{ background:#fff; }
 }
 
 @media (max-width:1024px){
@@ -1254,6 +1363,7 @@ em vez de cair sozinho colado à esquerda da 2ª linha.
 }
 
 @media (min-width:601px) and (max-width:1024px){
+ .container{ --vox-content-max:760px; }
  .message{
   max-width:min(68%, 640px);
  }
@@ -1283,8 +1393,8 @@ em vez de cair sozinho colado à esquerda da 2ª linha.
    14px
    calc(var(--vox-input-actual-height, calc(var(--vox-input-height) + env(safe-area-inset-bottom))) + 18px)
    14px;
-  gap:14px;
  }
+ .chatInner{ gap:14px; }
 
  .message{
   max-width:90%;

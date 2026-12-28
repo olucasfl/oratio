@@ -1,14 +1,20 @@
-import { useState, useRef, useEffect, useLayoutEffect, useMemo } from "react"
+import { useState, useRef, useEffect, useLayoutEffect, useMemo, useCallback, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react"
 import Spinner from "../../components/Spinner/Spinner"
 import { useNavigate, useLocation } from "react-router-dom"
 
 import styles from "./Vox.module.css"
+import {
+ VOX_SIDEBAR_MIN, VOX_SIDEBAR_MAX,
+ clampSidebarWidth, readVoxSidebar, saveVoxSidebar,
+} from "../../utils/voxSidebar"
 
 import type { LucideIcon } from "lucide-react"
 
 import {
  Plus,
  Menu,
+ PanelLeftClose,
+ PanelLeftOpen,
  Trash2,
  Pencil,
  ChevronLeft,
@@ -298,6 +304,62 @@ export default function Vox(){
  const [conversationId,setConversationId] = useState<string | null>(null)
  const [conversations,setConversations] = useState<Conversation[]>([])
  const [menuOpen,setMenuOpen] = useState(false)
+
+ /* barra de conversas no PC: recolher e redimensionar (preferência do aparelho, utils/voxSidebar.ts).
+    Em tablet/celular ela é uma gaveta (menuOpen) e estes valores não se aplicam. */
+ const [sidebar,setSidebar] = useState(readVoxSidebar)
+ const [resizing,setResizing] = useState(false)
+ const asideRef = useRef<HTMLElement | null>(null)
+
+ const updateSidebar = useCallback((patch: Partial<{ collapsed:boolean; width:number }>, persist = true)=>{
+  setSidebar(prev => {
+   const next = { ...prev, ...patch }
+   next.width = clampSidebarWidth(next.width)
+   if(persist) saveVoxSidebar(next)
+   return next
+  })
+ },[])
+
+ /* o botão do topo da barra: no PC recolhe; na gaveta (tablet/celular) fecha */
+ function collapseSidebar(){
+  if(window.matchMedia("(min-width:1025px)").matches){
+   updateSidebar({ collapsed:true })
+  }else{
+   setMenuOpen(false)
+  }
+ }
+
+ function startResize(e: ReactPointerEvent<HTMLDivElement>){
+  e.preventDefault()
+  const handle = e.currentTarget
+  handle.setPointerCapture?.(e.pointerId)
+  const startX = e.clientX
+  const startWidth = sidebar.width
+  /* o #root tem `zoom` (escala de fonte × zoom-base): px da tela ≠ px do CSS. Calibra pela largura REAL da barra. */
+  const rendered = asideRef.current?.getBoundingClientRect().width || 0
+  const ratio = rendered > 0 ? rendered / startWidth : 1
+  setResizing(true)
+
+  const move = (ev: PointerEvent)=>{
+   updateSidebar({ width: startWidth + (ev.clientX - startX) / ratio }, false)
+  }
+  const stop = ()=>{
+   handle.removeEventListener("pointermove", move)
+   handle.removeEventListener("pointerup", stop)
+   handle.removeEventListener("pointercancel", stop)
+   setResizing(false)
+   setSidebar(prev => { saveVoxSidebar(prev); return prev })
+  }
+  handle.addEventListener("pointermove", move)
+  handle.addEventListener("pointerup", stop)
+  handle.addEventListener("pointercancel", stop)
+ }
+
+ function resizeByKey(e: ReactKeyboardEvent<HTMLDivElement>){
+  const step = e.shiftKey ? 48 : 16
+  if(e.key === "ArrowLeft"){ e.preventDefault(); updateSidebar({ width: sidebar.width - step }) }
+  else if(e.key === "ArrowRight"){ e.preventDefault(); updateSidebar({ width: sidebar.width + step }) }
+ }
 
  const [searchQuery,setSearchQuery] = useState("")
 
@@ -1205,7 +1267,12 @@ useEffect(()=>{
 
  return(
 
-  <div className={`${styles.container} page-enter`}>
+  <div
+   className={`${styles.container} page-enter`}
+   data-sidebar={sidebar.collapsed ? "collapsed" : "open"}
+   data-resizing={resizing || undefined}
+   style={{ "--vox-sidebar-width": sidebar.collapsed ? "0px" : `${sidebar.width}px` } as CSSProperties}
+  >
 
    {menuOpen && (
     <div
@@ -1214,7 +1281,16 @@ useEffect(()=>{
     />
    )}
 
-   <aside className={`${styles.sidebar} ${menuOpen ? styles.open : ""}`}>
+   <aside ref={asideRef} className={`${styles.sidebar} ${menuOpen ? styles.open : ""}`}>
+
+    <button
+     type="button"
+     className={styles.collapseBtn}
+     onClick={collapseSidebar}
+     aria-label="Recolher a lista de conversas"
+    >
+     <PanelLeftClose size={20} />
+    </button>
 
     <div className={styles.sidebarHeader}>
 
@@ -1336,6 +1412,32 @@ useEffect(()=>{
 
    </aside>
 
+   {!sidebar.collapsed && (
+    <div
+     className={styles.resizer}
+     role="separator"
+     aria-orientation="vertical"
+     aria-label="Ajustar a largura da lista de conversas"
+     aria-valuemin={VOX_SIDEBAR_MIN}
+     aria-valuemax={VOX_SIDEBAR_MAX}
+     aria-valuenow={sidebar.width}
+     tabIndex={0}
+     onPointerDown={startResize}
+     onKeyDown={resizeByKey}
+    />
+   )}
+
+   {sidebar.collapsed && (
+    <button
+     type="button"
+     className={styles.reopenBtn}
+     onClick={()=>updateSidebar({ collapsed:false })}
+     aria-label="Mostrar a lista de conversas"
+    >
+     <PanelLeftOpen size={22} />
+    </button>
+   )}
+
    <header className={styles.header}>
 
     <div className={styles.headerActions}>
@@ -1424,6 +1526,8 @@ useEffect(()=>{
    )}
 
    <main className={styles.chatArea} ref={chatAreaRef}>
+
+    <div className={styles.chatInner}>
 
     {loadingConversation ? (
 
@@ -1666,6 +1770,8 @@ useEffect(()=>{
     )}
 
     <div ref={bottomRef}></div>
+
+    </div>
 
    </main>
 
