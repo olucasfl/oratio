@@ -92,6 +92,8 @@ const KEEP_ON_LOGOUT = new Set([
   "bibliaLatimModo",
   // "Já vi" do aviso de novidade (novo design): por aparelho; se o logout apagasse, o aviso voltaria.
   RELEASE_SEEN_KEY,
+  // Barra de conversas do Vox no PC (recolhida/largura): preferência de aparelho (utils/voxSidebar.ts).
+  "vox_sidebar",
 ]);
 
 export function clearSession(redirectTo: string = "/login") {
