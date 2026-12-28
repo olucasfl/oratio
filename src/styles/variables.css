@@ -122,7 +122,9 @@
 --safe-bottom:env(safe-area-inset-bottom, 0px);
 --navbar-bump:40px; /* o botão redondo da casinha sobe ~36px acima da navbar e cobriria o conteúdo do centro */
 --navbar-h:0px;
---bottom-inset:max(var(--safe-bottom), var(--navbar-h));
+--vox-bar-space:0px; /* a barra "Voltar ao Vox" (VoxReturnBar) ocupa este espaço embaixo enquanto estiver na tela */
+--base-inset:max(var(--safe-bottom), var(--navbar-h)); /* navbar ou área segura, SEM a barra do Vox */
+--bottom-inset:calc(var(--base-inset) + var(--vox-bar-space));
 --navbar-space:var(--bottom-inset);
 --page-end:calc(var(--navbar-space) + var(--bottom-margin));
 
@@ -187,5 +189,8 @@
 
 /* a navbar aparece (BottomNavbar.tsx marca <html data-navbar>): reserva a altura dela.
    78px até 768px de largura, 88px acima (mesmos valores do BottomNavbar.module.css) */
+/* barra "Voltar ao Vox" visível: tudo que fica fixo na base (dock da Bíblia, barra de seleção, toasts, botões do Terço…) usa
+   --bottom-inset e sobe junto, em vez de ficar por cima da barra (ou por baixo dela) */
+:root[data-vox-bar]{ --vox-bar-space:60px; }
 :root[data-navbar]{ --navbar-h:calc(78px + var(--navbar-bump)); }
 @media (min-width:769px){ :root[data-navbar]{ --navbar-h:calc(88px + var(--navbar-bump)); } }

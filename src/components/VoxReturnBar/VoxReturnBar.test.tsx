@@ -103,4 +103,18 @@ describe("VoxReturnBar", () => {
     renderAt("/oratio/profile")
     expect(screen.getByText(/Voltar à conversa com o Vox/)).toBeInTheDocument()
   })
+
+  it("reserva o espaço da barra (<html data-vox-bar>) enquanto aparece e solta ao sumir", () => {
+    setVoxReturn({ conversationId: "c1", area: "/oratio/biblia" })
+    const { unmount } = renderAt("/oratio/biblia/Salmos/23")
+    expect(document.documentElement.hasAttribute("data-vox-bar")).toBe(true)
+    unmount()
+    expect(document.documentElement.hasAttribute("data-vox-bar")).toBe(false)
+  })
+
+  it("telas com rodapé próprio (Catecismo) não reservam espaço extra", () => {
+    setVoxReturn({ conversationId: "c1", area: "/oratio/catecismo" })
+    renderAt("/oratio/catecismo")
+    expect(document.documentElement.hasAttribute("data-vox-bar")).toBe(false)
+  })
 })

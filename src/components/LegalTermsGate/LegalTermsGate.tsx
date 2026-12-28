@@ -59,6 +59,35 @@ function cachedAccepted(): boolean {
   }
 }
 
+/*
+ Grava o aceite no MESMO cache do perfil (`oratio-profile`, sem chave nova) assim que a API o confirma. Antes só a tela de
+ Perfil gravava esse cache — quem nunca abriu o Perfil (ou teve o cache varrido) abria o app sem internet e caía em
+ "Não foi possível verificar sua conta", sem conseguir entrar.
+*/
+function rememberAccepted(){
+  try{
+    const parsed = JSON.parse(localStorage.getItem("oratio-profile") || "{}")
+    if(parsed?.legalTermsAccepted === true) return
+    localStorage.setItem("oratio-profile", JSON.stringify({ ...parsed, legalTermsAccepted: true }))
+  }catch{
+    /* armazenamento indisponível: segue sem cache */
+  }
+}
+
+/* sem internet de verdade (ou "lie-fi", que não responde): quem já aceitou não espera a rede */
+const OFFLINE_FALLBACK_MS = 4000
+
+function withCachedTimeout<T>(request: Promise<T>): Promise<T>{
+  if(!cachedAccepted()) return request
+  return new Promise<T>((resolve, reject)=>{
+    const timer = setTimeout(()=> reject(new Error("timeout")), OFFLINE_FALLBACK_MS)
+    request.then(
+      (v)=>{ clearTimeout(timer); resolve(v) },
+      (e)=>{ clearTimeout(timer); reject(e) }
+    )
+  })
+}
+
 interface Props {
   /* `cleared`: o app pode montar popups e o guia de boas-vindas. */
   children: (cleared: boolean) => ReactNode
@@ -87,10 +116,17 @@ export default function LegalTermsGate({ children }: Props){
 
     let cancelled = false
 
-    getProfile()
+    // aparelho sem rede e aceite já guardado: abre na hora, sem esperar uma requisição que não vai voltar
+    if(typeof navigator !== "undefined" && navigator.onLine === false && cachedAccepted()){
+      setAccepted(true)
+      return
+    }
+
+    withCachedTimeout(getProfile())
       .then((u)=>{
         if(cancelled) return
         if(u?.legalTermsAccepted === true){
+          rememberAccepted()
           setAccepted(true)
           return
         }
