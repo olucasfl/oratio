@@ -1,11 +1,12 @@
 /* Pílula compacta acima da navbar (celular) / no canto inferior, ao lado do SideRail (desktop).
-   z-index abaixo do dock de marcação da Bíblia (40): o dock, que é uma ação em andamento, passa por cima. */
+   Ela mesma reserva espaço: enquanto está na tela, <html data-vox-bar> soma --vox-bar-space ao --bottom-inset,
+   e o que fica fixo na base (dock da Bíblia, barra de seleção, toasts) sobe — nada fica em cima dela nem por baixo. */
 .wrap{
  position:fixed;
  left:50%;
  translate:-50% 0;
- bottom:calc(var(--bottom-inset) + 12px);
- z-index:30;
+ bottom:calc(var(--base-inset) + 12px);
+ z-index:calc(var(--z-navbar) + 5); /* acima da navbar e da bolinha do Home; abaixo de overlays, gavetas e modais */
  display:flex;
  align-items:stretch;
  max-width:calc(100vw - 24px);

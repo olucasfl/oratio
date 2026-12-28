@@ -83,6 +83,16 @@ describe("Vox", () => {
     expect(screen.getByText("A graça é um dom de Deus.")).toBeInTheDocument()
   })
 
+  it("conversa carregada abre no FIM (scrollTop = scrollHeight), não no topo", async () => {
+    const heightSpy = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(5000)
+    renderVox()
+    await screen.findByText("A graça é um dom de Deus.")
+    const area = document.querySelector<HTMLElement>("[class*='chatArea']")
+    expect(area).not.toBeNull()
+    await waitFor(() => expect(area!.scrollTop).toBe(5000))
+    heightSpy.mockRestore()
+  })
+
   it("shows an error when the bootstrap fails", async () => {
     m.bootstrap.mockResolvedValue({ error: true })
     renderVox()
