@@ -1,4 +1,4 @@
-import { render, screen, waitFor, fireEvent } from "@testing-library/react"
+import { render, screen, waitFor, fireEvent, act } from "@testing-library/react"
 import { MemoryRouter, useLocation, useNavigate } from "react-router-dom"
 import { describe, it, expect, vi, beforeEach } from "vitest"
 
@@ -187,6 +187,43 @@ describe("LegalTermsGate", () => {
     renderGate()
 
     await waitFor(() => expect(app()).toHaveTextContent("app:true"))
+  })
+
+  it("aceite confirmado pela API é guardado no cache do perfil (sem chave nova), pra abrir offline depois", async () => {
+    getProfileMock.mockResolvedValueOnce({ legalTermsAccepted: true })
+
+    renderGate()
+
+    await waitFor(() => expect(app()).toHaveTextContent("app:true"))
+    expect(JSON.parse(localStorage.getItem("oratio-profile") || "{}").legalTermsAccepted).toBe(true)
+  })
+
+  it("aparelho sem rede + aceite guardado: abre na hora, sem consultar a API", async () => {
+    localStorage.setItem("oratio-profile", JSON.stringify({ legalTermsAccepted: true }))
+    const onLine = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false)
+
+    renderGate()
+
+    await waitFor(() => expect(app()).toHaveTextContent("app:true"))
+    expect(getProfileMock).not.toHaveBeenCalled()
+    onLine.mockRestore()
+  })
+
+  it("rede pendurada (lie-fi) + aceite guardado: depois de alguns segundos abre com o cache", async () => {
+    vi.useFakeTimers()
+    try {
+      localStorage.setItem("oratio-profile", JSON.stringify({ legalTermsAccepted: true }))
+      getProfileMock.mockReturnValueOnce(new Promise(() => {})) // nunca responde
+
+      renderGate()
+      expect(app()).toBeNull()
+
+      await act(async () => { await vi.advanceTimersByTimeAsync(4100) })
+
+      expect(app()).toHaveTextContent("app:true")
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it("falha de rede com cache NÃO aceito: não libera", async () => {

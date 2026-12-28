@@ -4,6 +4,9 @@ const CACHE_NAME = "oratio-cache-v31"
 /* APP SHELL */
 /* ============================= */
 
+/* quanto esperar a rede ao abrir o app antes de cair no que está em cache */
+const NAVIGATION_TIMEOUT_MS = 5000
+
 const APP_SHELL = [
  "/",
  "/index.html",
@@ -195,8 +198,15 @@ self.addEventListener("fetch", (event) => {
 
     try {
 
-     /* tenta rede primeiro */
-     const response = await fetch(request)
+     /*
+     Tenta a rede primeiro, mas com limite: sem internet de verdade o fetch falha na hora, porém num
+     "wi-fi sem internet" ou sinal ruim ele pode ficar pendurado por minutos e o app nem abre. Passou do limite,
+     abre o app guardado no cache (a página nova, se chegar depois, vale na próxima abertura).
+     */
+     const response = await Promise.race([
+      fetch(request),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), NAVIGATION_TIMEOUT_MS))
+     ])
 
      return response
 
