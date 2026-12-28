@@ -75,7 +75,13 @@ export function resolveSaintOfDay(
   // sem confirmação da API = conteúdo complementar do índice local
   let opcional = !celebration
 
-  if(fixedEntry?.bioId){
+  /*
+  A biografia do índice (por data fixa) só vale quando NÃO há celebração confirmada pela API (conteúdo
+  complementar) ou quando a API CONFIRMA aquele santo (abaixo, em bateData). Antes ela era atribuída
+  sempre, e num dia como 27/12/2026 — domingo, Sagrada Família — o nome vinha certo da API, mas a
+  biografia era a de São João (a do índice para 27/12), de um santo que não estava sendo celebrado.
+  */
+  if(fixedEntry?.bioId && !celebration){
     bio = SAINT_BIOS[fixedEntry.bioId] || null
   }
 
@@ -91,6 +97,7 @@ export function resolveSaintOfDay(
 
       if(bateData){
         nome = fixedEntry.nome
+        if(fixedEntry.bioId) bio = SAINT_BIOS[fixedEntry.bioId] || null
         opcional = !!fixedEntry.opcional
         grau = opcional ? "Memória Facultativa" : celebration.grau
       }else{

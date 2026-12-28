@@ -115,6 +115,33 @@ describe("resolveSaintOfDay", () => {
     expect(result?.opcional).toBe(false) // celebration existe -> não é conteúdo complementar
   })
 
+  it("REGRESSÃO 27/12/2026: a API confirma outra celebração (Sagrada Família) → NÃO mostra a biografia do santo do índice (São José aqui faz o papel de São João)", () => {
+    findSaintOfDayMock.mockReturnValue({
+      dia: 27, mes: 12, nome: "São João, Apóstolo", match: ["joao, apostolo"], bioId: "sao-jose",
+    })
+    findMovableFeastMock.mockReturnValue(null)
+
+    const result = resolveSaintOfDay(liturgy({
+      data: "27/12",
+      liturgia: "Sagrada Família: Jesus, Maria e José, Festa",
+      cor: "branco",
+    }))
+
+    expect(result?.nome).toBe("Sagrada Família: Jesus, Maria e José")
+    expect(result?.bio).toBeNull() // antes vinha a biografia do santo do índice, que não estava sendo celebrado
+  })
+
+  it("quando a API confirma o santo do índice, a biografia dele aparece", () => {
+    findSaintOfDayMock.mockReturnValue({
+      dia: 19, mes: 3, nome: "São José", match: ["sao jose"], bioId: "sao-jose",
+    })
+    findMovableFeastMock.mockReturnValue(null)
+
+    const result = resolveSaintOfDay(liturgy({ liturgia: "São José, Esposo da Virgem Maria, Solenidade", cor: "branco" }))
+
+    expect(result?.bio).toEqual({ titulo: "São José", resumo: "Esposo de Maria", texto: "..." })
+  })
+
   it("resolves the bio from SAINT_BIOS via the local entry's bioId", () => {
     findSaintOfDayMock.mockReturnValue({
       dia: 19, mes: 3, nome: "São José", match: ["sao jose"], bioId: "sao-jose",
