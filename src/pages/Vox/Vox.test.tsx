@@ -323,10 +323,10 @@ describe("Vox", () => {
         { id: "a1", role: "assistant", content: "Leia [Jo 14,6](oratio:biblia?ref=Jo 14,6).", createdAt: "2026-02-01T10:00:05Z" },
       ])
       renderVox()
-      const link = await screen.findByRole("link", { name: /Jo 14,6/ })
-      /* o link pode aparecer um instante antes de o id da conversa entrar no estado: clica de novo até gravar */
+      await screen.findByRole("link", { name: /Jo 14,6/ })
+      /* o link pode aparecer um instante antes de o id da conversa entrar no estado (e ser recriado): busca e clica de novo até gravar */
       await waitFor(() => {
-        fireEvent.click(link)
+        fireEvent.click(screen.getByRole("link", { name: /Jo 14,6/ }))
         expect(getVoxReturn()).toMatchObject({ conversationId: "c1", messageId: "a1", area: "/oratio/biblia" })
       })
     })
@@ -347,4 +347,49 @@ describe("Vox", () => {
     })
   })
 
+
+  describe("barra de conversas (PC): recolher e redimensionar", () => {
+    beforeEach(() => localStorage.removeItem("vox_sidebar"))
+
+    it("recolhe, lembra a escolha e traz de volta", async () => {
+      window.matchMedia = vi.fn().mockImplementation((q: string) => ({
+        matches: q.includes("1025"), media: q, addEventListener: vi.fn(), removeEventListener: vi.fn(),
+        addListener: vi.fn(), removeListener: vi.fn(), onchange: null, dispatchEvent: vi.fn(),
+      })) as unknown as typeof window.matchMedia
+      const { container, unmount } = renderVox()
+      await screen.findByText("A graça é um dom de Deus.")
+      const root = container.firstElementChild as HTMLElement
+      expect(root.getAttribute("data-sidebar")).toBe("open")
+
+      fireEvent.click(screen.getByRole("button", { name: "Recolher a lista de conversas" }))
+      expect(root.getAttribute("data-sidebar")).toBe("collapsed")
+      expect(JSON.parse(localStorage.getItem("vox_sidebar")!).collapsed).toBe(true)
+      unmount()
+
+      // reabrir a tela: continua recolhida; o botão traz de volta
+      const again = renderVox()
+      await screen.findByText("A graça é um dom de Deus.")
+      const root2 = again.container.firstElementChild as HTMLElement
+      expect(root2.getAttribute("data-sidebar")).toBe("collapsed")
+      fireEvent.click(screen.getByRole("button", { name: "Mostrar a lista de conversas" }))
+      expect(root2.getAttribute("data-sidebar")).toBe("open")
+    })
+
+    it("a alça muda a largura pelo teclado, com limites, e grava", async () => {
+      const { container } = renderVox()
+      await screen.findByText("A graça é um dom de Deus.")
+      const root = container.firstElementChild as HTMLElement
+      const handle = screen.getByRole("separator", { name: /largura da lista/ })
+
+      fireEvent.keyDown(handle, { key: "ArrowRight" })
+      expect(root.style.getPropertyValue("--vox-sidebar-width")).toBe("296px")
+
+      for (let i = 0; i < 20; i++) fireEvent.keyDown(handle, { key: "ArrowRight", shiftKey: true })
+      expect(root.style.getPropertyValue("--vox-sidebar-width")).toBe("420px")
+      expect(JSON.parse(localStorage.getItem("vox_sidebar")!).width).toBe(420)
+
+      for (let i = 0; i < 20; i++) fireEvent.keyDown(handle, { key: "ArrowLeft", shiftKey: true })
+      expect(root.style.getPropertyValue("--vox-sidebar-width")).toBe("220px")
+    })
+  })
 })
