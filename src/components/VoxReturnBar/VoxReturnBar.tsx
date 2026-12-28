@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useLayoutEffect, useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import { CornerUpLeft, X } from "lucide-react"
 
@@ -60,9 +60,19 @@ export default function VoxReturnBar() {
     if (!pathname.startsWith(ret.area)) clearVoxReturn()
   }, [pathname, ret])
 
-  if (!ret || keyboardOpen || pathname.startsWith("/oratio/vox") || !pathname.startsWith("/oratio/")) return null
-
+  const shown = !!ret && !keyboardOpen && !pathname.startsWith("/oratio/vox") && pathname.startsWith("/oratio/")
   const ownFooter = OWN_FOOTER.some(p => pathname.startsWith(p))
+
+  /* enquanto a barra está na tela, reserva o espaço dela na borda de baixo (variables.css: --vox-bar-space) */
+  const reserve = shown && !ownFooter
+  useLayoutEffect(() => {
+    if (!reserve) return
+    const root = document.documentElement
+    root.setAttribute("data-vox-bar", "")
+    return () => root.removeAttribute("data-vox-bar")
+  }, [reserve])
+
+  if (!shown) return null
 
   return (
     <div

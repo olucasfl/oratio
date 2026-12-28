@@ -339,6 +339,8 @@ export default function Vox(){
 
  const bottomRef = useRef<HTMLDivElement | null>(null)
  const pendingScrollRef = useRef<string | null>(null)
+ /* true logo após carregar uma conversa (abrir da lista, voltar de um link, entrar no Vox): a 1ª rolagem vai ao FIM */
+ const scrollEndOnLoadRef = useRef(false)
  const chatAreaRef = useRef<HTMLElement | null>(null)
  const textareaRef = useRef<HTMLTextAreaElement | null>(null)
  const editTextareaRef = useRef<HTMLTextAreaElement | null>(null)
@@ -499,6 +501,15 @@ export default function Vox(){
 
   scrollToBottom()
  },[messages])
+
+ /* conversa recém-carregada: abre no FIM (a última mensagem), não no topo. O efeito acima só acompanha o fim quando já
+    se estava perto dele, e uma conversa que acabou de chegar começa em scrollTop 0 — por isso uma conversa longa abria
+    lá em cima. Aqui a 1ª rolagem é incondicional; depois disso, volta a valer a regra de só seguir o fim se já estava perto. */
+ useEffect(()=>{
+  if(!scrollEndOnLoadRef.current || loadingConversation || messages.length === 0) return
+  scrollEndOnLoadRef.current = false
+  scrollToBottom()
+ },[messages, loadingConversation])
 
  /* depois de reabrir a conversa vinda de um link, leva a mensagem do link ao meio da tela.
     Roda depois da rolagem automática ao fim (rAF + 50ms de scrollToBottom). */
@@ -740,6 +751,7 @@ useEffect(()=>{
     if(requestId !== openConversationRequest.current) return
 
     setMessages(msgs || [])
+    scrollEndOnLoadRef.current = true
 
   }catch{
     setError("Erro ao abrir conversa.")
